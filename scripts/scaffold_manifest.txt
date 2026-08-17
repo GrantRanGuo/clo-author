@@ -1,0 +1,48 @@
+# ==============================================================================
+# scaffold_manifest.txt — what new_research_project.sh copies into a new project
+# ==============================================================================
+# One path per line, relative to the clo-author repo root. Directories are
+# copied recursively. Blank lines and lines starting with '#' are ignored.
+# A line starting with '!' EXCLUDES that path (used to keep clo-author-only
+# pieces out of an otherwise-copied directory).
+#
+# Everything NOT listed here stays in clo-author only. In particular these are
+# clo-author development artifacts, not research-project framework, and are
+# deliberately excluded:
+#   README.md, CHANGELOG.md, MEMORY.md, SESSION_REPORT.md, guide/, docs/,
+#   quality_reports/demo/, quality_reports/plans/*, quality_reports/session_logs/*,
+#   scripts/new_research_project.sh, scripts/scaffold_manifest.txt
+# (Fresh MEMORY.md / SESSION_REPORT.md / README.md are generated per project.)
+#
+# Always excluded regardless of this list: .DS_Store, __pycache__, *.pyc,
+# .claude/settings.local.json, .claude/state/* (except *.example), .quarto/
+# ==============================================================================
+
+# --- Claude Code framework ---------------------------------------------------
+.claude
+!.claude/skills/scaffold          # clo-author-only: creates new projects from this repo
+CLAUDE.md
+
+# --- Repo plumbing -----------------------------------------------------------
+.gitignore
+.github
+
+# --- Paper skeleton (source of truth) ----------------------------------------
+paper
+Bibliography_base.bib
+
+# --- Data / code / sandbox skeletons -----------------------------------------
+data
+scripts/R
+scripts/generate_dashboard.py
+scripts/generate_html_report.py
+explorations
+master_supporting_docs
+
+# --- Templates (session logs, quality reports, HTML design system) ------------
+templates
+
+# --- quality_reports: empty skeleton only (no clo-author dev history) ----------
+quality_reports/plans/.gitkeep
+quality_reports/session_logs/.gitkeep
+quality_reports/merges/.gitkeep

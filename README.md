@@ -10,22 +10,36 @@ Guide: [hugosantanna.github.io/clo-author](https://hugosantanna.github.io/clo-au
 
 ## To Get Started
 
-```bash
-# Fork and clone
-gh repo fork hugosantanna/clo-author --clone
-cd clo-author
+This repository is the **master template**. Each research project lives in its own folder, created from here.
 
-# Open Claude Code (terminal, VS Code, or JetBrains)
-claude
+### Start a new research project
+
+From this repo (in a terminal, or `/scaffold` inside Claude Code):
+
+```bash
+scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --field Finance
+# → creates ../Bank Runs and Deposit Insurance/  (sibling of clo-author)
+#   copies the framework, fills in CLAUDE.md, git init + initial commit
+# options: --dest DIR  --institution X  --github[=private|public]  --no-git  --dry-run  --force
 ```
 
-Then:
+What gets copied is governed by [`scripts/scaffold_manifest.txt`](scripts/scaffold_manifest.txt) — edit that file, not the script, to change the template. Each new project records its source commit in `.clo-author.json`, and `/tools upgrade` can later refresh its `.claude/` from here.
+
+Then open the new folder in Claude Code (terminal, VS Code, or JetBrains) and say:
 
 ```
 I am starting a research project on [YOUR TOPIC]. Read CLAUDE.md and help me set up.
 ```
 
-Claude reads the config, plans the approach, you approve, it runs. Works in the terminal, VS Code extension, or JetBrains.
+Claude reads the config, plans the approach, you approve, it runs.
+
+### Maintain the template
+
+```bash
+git fetch upstream                          # hugosantanna/clo-author (fetch-only)
+git log --oneline main..upstream/main       # see what changed there
+git cherry-pick <sha>                       # pull selected commits into this fork
+```
 
 ---
 
@@ -41,10 +55,11 @@ Claude reads the config, plans the approach, you approve, it runs. Works in the 
 
 ## Commands
 
-13 skills, each with modes:
+14 skills, each with modes:
 
 | Skill | What It Does |
 |-------|-------------|
+| `/scaffold` | Create a new research-project folder from this template (clo-author only) |
 | `/new-project` | Full pipeline: idea to paper |
 | `/discover` | Literature search, data discovery, research interviews |
 | `/strategize` | Identification strategy, pre-analysis plan, formal theory |
@@ -188,6 +203,6 @@ Every output needs human review. Claude plans and executes; you decide what ship
 
 ## Origin
 
-Maintained by [Hugo Sant'Anna](https://hsantanna.org) at UAB.
+Forked from [hugosantanna/clo-author](https://github.com/hugosantanna/clo-author), created and maintained by [Hugo Sant'Anna](https://hsantanna.org) at UAB. This fork is maintained by Grant Ran Guo as a personal research template; selected upstream changes are cherry-picked in.
 
 MIT License.

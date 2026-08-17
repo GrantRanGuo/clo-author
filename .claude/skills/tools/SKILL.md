@@ -129,8 +129,13 @@ Upgrade an existing project to the latest clo-author architecture.
 **Workflow:**
 ```
 Step 1: DOWNLOAD
+  - Read `.clo-author.json` (if present) to learn which clo-author commit this
+    project was scaffolded from and the source repo URL (`scaffolded_from`)
   - Clone latest clo-author into /tmp/clo-author-upgrade
-  - Or: gh release download --repo hugosantanna/clo-author
+    (default source: https://github.com/GrantRanGuo/clo-author — the maintained fork;
+     if the local checkout ~/Library/CloudStorage/Dropbox/Projects/clo-author exists, copy from it instead)
+  - Show `git log --oneline <old-commit>..HEAD -- .claude/` from the source so the user
+    sees what changed in the framework since scaffolding
 
 Step 2: PRESERVE USER CUSTOMIZATIONS
   - Save .claude/references/domain-profile.md if filled in (not just placeholders)
@@ -151,6 +156,7 @@ Step 4: DO NOT TOUCH
 Step 5: REPORT
   - List what was updated (new agents, skills, rules)
   - List what was preserved (domain profile, settings, custom profiles)
+  - Update `.clo-author.json` → new `clo_author_commit` / date
   - Clean up temp directory
 ```
 
