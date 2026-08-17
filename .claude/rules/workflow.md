@@ -176,7 +176,7 @@ The Orchestrator activates Discovery → Strategy → Execution → Peer Review 
 
 The user invokes a skill directly:
 
-> `/strategize paper/main.tex`
+> `/strategize manuscript/main.tex`
 
 This runs the strategist-critic agent alone, right now, no phase dependencies.
 

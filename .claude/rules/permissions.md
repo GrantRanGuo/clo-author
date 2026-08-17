@@ -52,7 +52,7 @@ Adding a new agent: create the agent file in `.claude/agents/`, add an entry her
 - **PHASE:** Execution
 - **PARALLEL_GROUP:** execution-data
 - **REQUIRES:** `quality_reports/strategy/{project}/strategy_memo.md` AND strategist-critic score >= 80
-- **PRODUCES:** `data/cleaned/`, `paper/figures/` (data visualization), data codebooks
+- **PRODUCES:** `data/cleaned/`, `explorations/<slug>/output/figures/` (data visualization), data codebooks, Promotion Request
 - **CRITIC:** coder-critic
 - **ESCALATION_TARGET:** strategist-critic — re-evaluates whether the data specification is tractable
 - **QUALITY_WEIGHT:** Included in code quality weight (not scored separately)
@@ -61,7 +61,7 @@ Adding a new agent: create the agent file in `.claude/agents/`, add an entry her
 - **PHASE:** Execution
 - **PARALLEL_GROUP:** execution-code
 - **REQUIRES:** `quality_reports/strategy/{project}/strategy_memo.md` AND strategist-critic score >= 80
-- **PRODUCES:** `scripts/`, `paper/tables/`, `paper/figures/`, `quality_reports/results_summary.md`
+- **PRODUCES:** `scripts/`, `explorations/<slug>/output/{tables,figures,objects}/`, `explorations/<slug>/results_summary.md`, Promotion Request (never writes to `manuscript/tables|figures/`)
 - **CRITIC:** coder-critic
 - **ESCALATION_TARGET:** strategist-critic — re-evaluates whether the strategy memo is implementable
 - **QUALITY_WEIGHT:** 15% (code quality)
@@ -69,8 +69,8 @@ Adding a new agent: create the agent file in `.claude/agents/`, add an entry her
 ## writer
 - **PHASE:** Execution
 - **PARALLEL_GROUP:** execution-write
-- **REQUIRES:** coder-critic score >= 80 AND `paper/tables/` contains `.tex` files
-- **PRODUCES:** `paper/main.tex`, `paper/sections/*.tex`, `quality_reports/claim_source_map_{project}.md`
+- **REQUIRES:** coder-critic score >= 80 AND at least one promoted table and figure (`promote.py list` non-empty; PI has run `/promote`)
+- **PRODUCES:** `manuscript/main.tex`, `manuscript/sections/*.tex`, `quality_reports/claim_source_map_{project}.md`
 - **CRITIC:** writer-critic
 - **ESCALATION_TARGET:** Orchestrator — structural rewrite, not just polish
 - **QUALITY_WEIGHT:** 10% (manuscript polish)
@@ -108,7 +108,7 @@ Adding a new agent: create the agent file in `.claude/agents/`, add an entry her
 - **PHASE:** Presentation
 - **PARALLEL_GROUP:** presentation
 - **REQUIRES:** writer-critic score >= 80
-- **PRODUCES:** `paper/talks/` or `paper/quarto/`
+- **PRODUCES:** `manuscript/talks/` or `manuscript/quarto/`
 - **CRITIC:** storyteller-critic
 - **ESCALATION_TARGET:** Writer — talk narrative issues stem from paper structure
 - **QUALITY_WEIGHT:** Advisory (reported, non-blocking)
@@ -117,7 +117,7 @@ Adding a new agent: create the agent file in `.claude/agents/`, add an entry her
 - **PHASE:** Submission
 - **PARALLEL_GROUP:** submission
 - **REQUIRES:** Overall score >= 95 AND all components >= 80
-- **PRODUCES:** `quality_reports/verification_report.md`
+- **PRODUCES:** `quality_reports/verification_report.md` (includes `promote.py verify --strict` result)
 - **CRITIC:** None — infrastructure agent
 - **ESCALATION_TARGET:** User
 - **QUALITY_WEIGHT:** 5% (replication readiness, 0 or 100)

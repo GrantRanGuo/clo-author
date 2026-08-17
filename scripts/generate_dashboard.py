@@ -66,9 +66,9 @@ def scan_metadata(root):
 
 
 def scan_sections(root):
-    """Find paper sections from main.tex \\input{} and paper/sections/."""
+    """Find paper sections from main.tex \\input{} and manuscript/sections/."""
     sections = []
-    main_tex = root / "paper" / "main.tex"
+    main_tex = root / "manuscript" / "main.tex"
 
     if main_tex.exists():
         text = main_tex.read_text(errors="replace")
@@ -76,13 +76,13 @@ def scan_sections(root):
             path_str = m.group(1)
             if not path_str.endswith(".tex"):
                 path_str += ".tex"
-            sec_path = root / "paper" / path_str
+            sec_path = root / "manuscript" / path_str
             if sec_path.exists():
                 wc = len(re.findall(r"\b\w+\b", sec_path.read_text(errors="replace")))
                 mtime = datetime.fromtimestamp(sec_path.stat().st_mtime).strftime("%Y-%m-%d")
                 sections.append({"name": sec_path.stem.replace("_", " ").title(), "file": path_str, "words": wc, "modified": mtime})
 
-    sec_dir = root / "paper" / "sections"
+    sec_dir = root / "manuscript" / "sections"
     if sec_dir.is_dir():
         seen = {s["file"] for s in sections}
         for f in sorted(sec_dir.glob("*.tex")):
@@ -142,9 +142,9 @@ def scan_scripts(root):
 
 def scan_figures_tables(root):
     """Count figures and tables."""
-    figs = list((root / "paper" / "figures").glob("*")) if (root / "paper" / "figures").is_dir() else []
+    figs = list((root / "manuscript" / "figures").glob("*")) if (root / "manuscript" / "figures").is_dir() else []
     figs = [f for f in figs if f.is_file() and f.name != ".gitkeep"]
-    tabs = list((root / "paper" / "tables").glob("*.tex")) if (root / "paper" / "tables").is_dir() else []
+    tabs = list((root / "manuscript" / "tables").glob("*.tex")) if (root / "manuscript" / "tables").is_dir() else []
     tabs = [t for t in tabs if t.name != ".gitkeep"]
     return len(figs), len(tabs)
 
@@ -434,7 +434,7 @@ def build_sections_panel(sections):
       <h2>Paper Sections</h2>
       <div class="empty-state">
         No sections found yet.<br>
-        Create <code>.tex</code> files in <code>paper/sections/</code> or add <code>\\input{}</code> to <code>main.tex</code>.
+        Create <code>.tex</code> files in <code>manuscript/sections/</code> or add <code>\\input{}</code> to <code>main.tex</code>.
       </div>
     </section>"""
 

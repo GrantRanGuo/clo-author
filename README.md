@@ -55,7 +55,7 @@ git cherry-pick <sha>                       # pull selected commits into this fo
 
 ## Commands
 
-14 skills, each with modes:
+15 skills, each with modes:
 
 | Skill | What It Does |
 |-------|-------------|
@@ -63,7 +63,8 @@ git cherry-pick <sha>                       # pull selected commits into this fo
 | `/new-project` | Full pipeline: idea to paper |
 | `/discover` | Literature search, data discovery, research interviews |
 | `/strategize` | Identification strategy, pre-analysis plan, formal theory |
-| `/analyze` | Data analysis (R, Python, Julia) |
+| `/analyze` | Data analysis (R, Python, Julia) → outputs to `explorations/`, ends with a Promotion Request |
+| `/promote` | **PI only:** move a result from `explorations/` into `manuscript/` (copy + sha256 ledger) |
 | `/write` | Draft paper sections with humanizer pass |
 | `/review` | Quality review — routes by target (paper, code, peer) |
 | `/revise` | R&R cycle: classify referee comments and route fixes |
@@ -155,19 +156,39 @@ Nothing ships below 80.
 your-project/
 ├── CLAUDE.md                    # Project config (fill in placeholders)
 ├── .claude/                     # Agents, skills, rules, hooks
-├── paper/                       # LaTeX manuscript (source of truth)
+├── manuscript/                  # LaTeX manuscript (source of truth)
 │   ├── main.tex
 │   ├── sections/
-│   ├── figures/
-│   ├── tables/
+│   ├── PROMOTIONS.md            # ledger of PI-promoted results
+│   ├── figures/                 # promoted only
+│   ├── tables/                  # promoted only
 │   ├── talks/
 │   └── replication/
+├── explorations/                # The record: ALL analysis output, kept forever
+│   └── <slug>/output/{tables,figures,objects}/
 ├── data/                        # Raw and cleaned datasets
 ├── scripts/                     # Analysis code (R, Python, Julia)
 ├── quality_reports/             # Reviews, scores, plans, traces
-├── templates/html/              # HTML report design system
-└── explorations/                # Research sandbox
+└── templates/html/              # HTML report design system
 ```
+
+---
+
+## Explorations → Manuscript: the Promotion Gate
+
+**Explorations are the record; the manuscript is the claim.** Every table and figure an agent produces
+lands in `explorations/<slug>/output/` and stays there. Only the PI moves a result into the paper:
+
+```
+/promote explorations/main-analysis/output/tables/reg_main.tex --script scripts/R/04_estimation.R --reason "headline spec"
+/promote verify      # ledger <-> files <-> sources (sha256); fails on tampering or unledgered files
+/promote list        # what is in the paper, from where, and why
+```
+
+Promotion copies the file into `manuscript/tables|figures/` and appends a row (date, source, script,
+commit, SHA-256, reason) to `manuscript/PROMOTIONS.md`. Hooks block agents from writing into those folders
+by any other route; the verifier fails submission if the ledger and the folders disagree.
+Rule: [`.claude/rules/explorations.md`](.claude/rules/explorations.md).
 
 ---
 

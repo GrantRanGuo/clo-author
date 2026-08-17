@@ -229,7 +229,7 @@ Round-aware feedback (what to fix and how) flows from the Orchestrator to the wo
 
 ## Separation of powers
 
-Critics never create artifacts. Creators never self-score. If a critic invocation produces a file in `scripts/`, `paper/`, or `paper/talks/`, the Orchestrator flags it as a violation. If a creator reports its own score, the Orchestrator discards it and dispatches the critic.
+Critics never create artifacts. Creators never self-score. If a critic invocation produces a file in `scripts/`, `manuscript/`, or `manuscript/talks/`, the Orchestrator flags it as a violation. If a creator reports its own score, the Orchestrator discards it and dispatches the critic.
 
 A critic who fixes its own findings has incentive to find only fixable issues. Separation keeps criticism honest.
 

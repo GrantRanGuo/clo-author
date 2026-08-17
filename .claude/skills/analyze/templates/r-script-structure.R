@@ -4,7 +4,7 @@
 # Project: [Project Name]
 # Paper: [Author (Year)], Section [X]
 # Inputs: [data/cleaned/analysis_sample.rds]
-# Outputs: [paper/tables/reg_main.tex, paper/figures/event_study.pdf]
+# Outputs: [explorations/<slug>/output/tables/reg_main.tex, .../figures/event_study.pdf]
 # ==============================================================================
 
 # --- Packages ----------------------------------------------------------------
@@ -22,8 +22,11 @@ set.seed(12345L)
 
 # --- Paths -------------------------------------------------------------------
 # All paths relative via here(). No setwd(), no absolute paths.
-dir.create(here("paper", "tables"), recursive = TRUE, showWarnings = FALSE)
-dir.create(here("paper", "figures"), recursive = TRUE, showWarnings = FALSE)
+# Outputs go to the exploration, never to manuscript/ (INV-18; PI promotes via /promote)
+EXPL <- here("explorations", "[slug]", "output")
+dir.create(file.path(EXPL, "tables"),  recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(EXPL, "figures"), recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(EXPL, "objects"), recursive = TRUE, showWarnings = FALSE)
 
 # --- Paper-to-Code Naming Map -----------------------------------------------
 # (Include in 01_setup.R; reference here for quick lookup)
@@ -53,10 +56,10 @@ message("Variables: ", ncol(df))
 
 # --- Export Tables -----------------------------------------------------------
 # Export bare tabular (no \begin{table} wrapper) -- INV-13
-# writeLines(tex_output, here("paper", "tables", "reg_main.tex"))
+# writeLines(tex_output, file.path(EXPL, "tables", "reg_main.tex"))
 
 # --- Export Figures ----------------------------------------------------------
 # No titles inside ggplot -- INV-12. Titles go in LaTeX \caption{}
-# ggsave(here("paper", "figures", "fig_main.pdf"), width = 6, height = 4)
+# ggsave(file.path(EXPL, "figures", "fig_main.pdf"), width = 6, height = 4)
 
 message("Script complete: [NN]_[script_name].R")

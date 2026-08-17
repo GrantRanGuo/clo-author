@@ -135,7 +135,7 @@ Verifier-lite checks:
 - Does the paper compile with `latexmk` without errors? If not: -20
 - All `\ref{}` and `\cref{}` references resolved (no "??" in output)? -3 per unresolved
 - All `\cite{}` keys exist in the bibliography file? -3 per missing
-- All cited tables/figures exist in `paper/tables/` and `paper/figures/`? -5 per missing
+- All cited tables/figures exist in `manuscript/tables/` and `manuscript/figures/` **and are promoted** (active row in `manuscript/PROMOTIONS.md`, INV-23)? -5 per missing or unledgered
 - No overfull/underfull hbox warnings exceeding 10pt? -1 per, max -5
 
 ---

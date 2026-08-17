@@ -5,13 +5,13 @@ paths:
   - "**/*.jl"
   - "**/*.do"
   - "**/*.tex"
-  - "paper/tables/**"
-  - "paper/figures/**"
+  - "manuscript/tables/**"
+  - "manuscript/figures/**"
   - "master_supporting_docs/**"
   - "explorations/**"
 ---
 
-# Content Standards: Tables, Figures, PDFs, and Explorations
+# Content Standards: Tables, Figures, and PDFs
 
 ---
 
@@ -190,12 +190,12 @@ kbl(df, format = "latex", booktabs = TRUE, escape = FALSE,
 
 ```r
 # Write .tex fragment (no \begin{table} wrapper -- added in main.tex)
-writeLines(tex_output, file.path("paper/tables", "reg_main_specification.tex"))
+writeLines(tex_output, file.path(EXPL, "tables", "reg_main_specification.tex"))   # EXPL = explorations/<slug>/output
 ```
 
 - Output **bare `tabular` environment** (no `\begin{table}` float)
 - The paper's `main.tex` wraps it with `\begin{table}`, `\caption{}`, and `\input{}`
-- Write to `paper/tables/`
+- Write to `explorations/<slug>/output/tables/`; the PI promotes to `manuscript/tables/` with `/promote` (see `explorations.md`)
 
 ### File Naming
 
@@ -397,58 +397,6 @@ done
 
 ---
 
-## 4. Exploration Folder Protocol
+## 4. Explorations and Promotion
 
-**All experimental work goes into `explorations/` first.** Never directly into production folders.
-
-### Folder Structure
-
-```
-explorations/
-├── ACTIVE_PROJECTS.md
-├── [project]/
-│   ├── README.md          # Goal, status, findings
-│   ├── R/                 # Code (use _v1, _v2 for iterations)
-│   ├── scripts/           # Test scripts
-│   ├── output/            # Results
-│   └── SESSION_LOG.md     # Progress notes
-└── ARCHIVE/
-    ├── completed_[project]/
-    └── abandoned_[project]/
-```
-
-### Lifecycle
-
-1. **Create** — `mkdir -p explorations/[name]/{R,scripts,output}` + README from `templates/exploration-readme.md`
-2. **Develop** — work entirely within the exploration folder
-3. **Decide:**
-
-   - **Graduate to production** — copy to `R/`, `scripts/`; requires quality >= 80, tests pass, code clear. Move to `ARCHIVE/completed_[project]/`
-   - **Keep exploring** — document next steps in README
-   - **Abandon** — move to `ARCHIVE/abandoned_[project]/` with explanation (use `templates/archive-readme.md`)
-
-### Graduate Checklist
-
-- [ ] Quality score >= 80
-- [ ] All tests pass
-- [ ] Results replicate within tolerance
-- [ ] Code is clear without deep context
-- [ ] README explains approach and findings
-
----
-
-## 5. Exploration Fast-Track
-
-**Lightweight workflow for experimental work.** Quality threshold: 60/100 (vs 80 for production). No planning needed.
-
-### Steps
-
-1. **Research value check** — Does this improve the project? If NO, don't build it.
-2. **Create folder** — `mkdir -p explorations/[name]/{R,scripts,output}` + README + SESSION_LOG.md
-3. **Code immediately** — no plan needed. Must-haves: code runs, results correct, goal documented. Not needed: Roxygen docs, full tests, perfect style.
-4. **Log progress** — append 2-3 lines to SESSION_LOG.md as you work
-5. **Decision point** — keep exploring, graduate to production (upgrade to 80/100), or archive with brief explanation
-
-### When to Stop (Kill Switch)
-
-At any point: stop, archive with note ("Attempted X, hit blocker Y"), move on. No guilt — exploration is inherently uncertain.
+Moved to `.claude/rules/explorations.md`. Summary: all computed output goes to `explorations/<slug>/output/`; the PI promotes selected tables/figures into `manuscript/` with `/promote` (copy + SHA-256 ledger in `manuscript/PROMOTIONS.md`). Table and figure standards in §1–2 apply to exploration outputs *before* they are requested for promotion — promotion does not reformat.

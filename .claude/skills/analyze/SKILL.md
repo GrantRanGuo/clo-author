@@ -55,8 +55,9 @@ Dispatch **Coder** agent:
 - Stage 0: Data loading (from cleaned data or raw)
 - Stage 1: Main specification (from strategy memo or user description)
 - Stage 2: Robustness checks
-- Stage 3: Publication-ready output (tables to `paper/tables/`, figures to `paper/figures/`)
-- Produce `results_summary.md` with all estimates, SEs, and key statistics (MANDATORY)
+- Stage 3: Publication-ready output to `explorations/<slug>/output/{tables,figures,objects}/` — **never** `manuscript/tables|figures/` (INV-18)
+- Produce `explorations/<slug>/results_summary.md` with all estimates, SEs, and key statistics (MANDATORY)
+- Stage 4: Promotion Request table — candidates the PI may `/promote` into the manuscript (INV-24)
 - Save scripts to `scripts/R/` (or appropriate language directory)
 
 The Coder follows these principles:
@@ -101,11 +102,12 @@ If coder-critic finds Critical or Major issues:
 2. Re-run coder-critic to verify fixes
 
 ### Step 6: Present Results
-1. **Results summary** — key estimates with SEs and interpretation (from `results_summary.md`)
+1. **Results summary** — key estimates with SEs and interpretation (from `explorations/<slug>/results_summary.md`)
 2. **Scripts created** — paths and descriptions
-3. **Output files** — tables in `paper/tables/`, figures in `paper/figures/`
+3. **Output files** — tables in `explorations/<slug>/output/tables/`, figures in `explorations/<slug>/output/figures/`
 4. **Code review score** — from coder-critic
-5. **TODO items** — missing data, additional specifications needed
+5. **Promotion Request** — the Coder's candidate table (path → proposed `manuscript/` target, script, reason). Nothing is in the manuscript until the PI runs `/promote`; say so explicitly.
+6. **TODO items** — missing data, additional specifications needed
 
 ---
 
@@ -127,8 +129,10 @@ library(modelsummary)
 
 set.seed(42)
 
-dir.create("paper/tables", recursive = TRUE, showWarnings = FALSE)
-dir.create("paper/figures", recursive = TRUE, showWarnings = FALSE)
+EXPL <- here("explorations", "main-analysis", "output")   # this analysis's exploration
+dir.create(file.path(EXPL, "tables"),  recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(EXPL, "figures"), recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(EXPL, "objects"), recursive = TRUE, showWarnings = FALSE)
 
 # 1. Data Loading ----
 

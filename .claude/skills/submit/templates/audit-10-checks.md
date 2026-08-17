@@ -17,12 +17,16 @@ The verifier runs in two modes. Standard mode (checks 1-4) runs between phase tr
 
 ### 3. File Integrity
 - Every `\input{}` and `\include{}` resolves to an existing file
-- Every referenced table in `paper/tables/` exists
-- Every referenced figure in `paper/figures/` exists
+- Every referenced table in `manuscript/tables/` exists
+- Every referenced figure in `manuscript/figures/` exists
+
+### 3b. Promotion Ledger
+- `python3 scripts/promote.py verify --strict` exits 0 (INV-23)
+- Every active promotion's `script` is under `scripts/` (replication-ready)
 
 ### 4. Output Freshness
-- Output file timestamps match latest script run
-- No stale outputs (generated before latest code change)
+- Exploration output timestamps match latest script run
+- No stale outputs (generated before latest code change); no `STALE` promotions left undecided
 
 ## Submission Checks (Additional)
 

@@ -56,7 +56,7 @@ csl: apa.csl
 
 ## [Motivating Fact or Puzzle]
 
-![](../../paper/figures/fig_motivation.pdf){fig-align="center" width="80%"}
+![](../../manuscript/figures/fig_motivation.pdf){fig-align="center" width="80%"}
 
 ::: {.notes}
 Speaker notes go here.
@@ -108,7 +108,7 @@ $$
 
 ## Main Result
 
-![](../../paper/figures/fig_main_result.pdf){fig-align="center" width="80%"}
+![](../../manuscript/figures/fig_main_result.pdf){fig-align="center" width="80%"}
 
 ## [Result Interpretation]
 
@@ -126,7 +126,7 @@ $$
 
 ## [Robustness Check 1]
 
-![](../../paper/figures/fig_robustness.pdf){fig-align="center" width="80%"}
+![](../../manuscript/figures/fig_robustness.pdf){fig-align="center" width="80%"}
 
 ---
 

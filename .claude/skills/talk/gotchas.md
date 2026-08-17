@@ -7,5 +7,5 @@ Known failure points and edge cases for presentation creation.
 - Beamer `\pause` within `itemize` can cause spacing issues -- use `\onslide` for complex reveals.
 - The job market talk is the most important format. Allocate time for iteration.
 - Talk scoring is advisory (non-blocking) -- a low score won't stop the pipeline, but it should prompt revision.
-- Custom Beamer environments from the project preamble aren't defined in the scaffold template -- check `paper/preambles/` for project-specific environments.
+- Custom Beamer environments from the project preamble aren't defined in the scaffold template -- check `manuscript/preambles/` for project-specific environments.
 - `aspectratio=169` is standard for modern projectors. Only use 4:3 if specifically requested.

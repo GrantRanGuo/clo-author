@@ -19,6 +19,7 @@
 - **Single source of truth** -- Paper `main.tex` is authoritative; talks and supplements derive from it
 - **Quality gates** -- weighted aggregate score; nothing ships below 80/100; see `quality.md`
 - **Worker-critic pairs** -- every creator has a paired critic; critics never edit files
+- **PI promotion gate** -- all output goes to `explorations/`; only the PI moves results into `manuscript/` via `/promote` (see `explorations.md`)
 - **Auto-memory** -- corrections and preferences are saved automatically via Claude Code's built-in memory system
 
 ---
@@ -38,11 +39,12 @@
 ├── CLAUDE.MD                    # This file
 ├── .claude/                     # Rules, skills, agents, hooks
 ├── Bibliography_base.bib        # Centralized bibliography
-├── paper/                       # Main LaTeX manuscript (source of truth)
+├── manuscript/                  # Main LaTeX manuscript (source of truth)
 │   ├── main.tex                 # Primary paper file
 │   ├── sections/                # Section-level .tex files
-│   ├── figures/                 # Generated figures (.pdf, .png)
-│   ├── tables/                  # Generated tables (.tex)
+│   ├── PROMOTIONS.md            # Ledger of PI-promoted tables/figures (copy + sha256)
+│   ├── figures/                 # PROMOTED figures only (via /promote)
+│   ├── tables/                  # PROMOTED tables only (via /promote)
 │   ├── talks/                   # Beamer presentations
 │   ├── quarto/                  # Quarto RevealJS presentations
 │   ├── preambles/               # LaTeX headers / shared preamble
@@ -53,7 +55,7 @@
 │   └── cleaned/                 # Processed datasets ready for analysis
 ├── scripts/                     # Analysis code (R, Python, Julia)
 ├── quality_reports/             # Plans, session logs, reviews, scores
-├── explorations/                # Research sandbox (see rules)
+├── explorations/                # The record: ALL analysis output lives here (see explorations.md)
 ├── templates/                   # Session log, quality report templates
 └── master_supporting_docs/      # Reference papers and data docs
 ```
@@ -64,16 +66,16 @@
 
 ```bash
 # Paper compilation (latexmk handles multi-pass + biber automatically)
-cd paper && latexmk main.tex
+cd manuscript && latexmk main.tex
 
 # Talk compilation
-cd paper/talks && latexmk talk.tex
+cd manuscript/talks && latexmk talk.tex
 
 # Clean auxiliary files
-cd paper && latexmk -c
+cd manuscript && latexmk -c
 ```
 
-> **Note:** `paper/latexmkrc` configures XeLaTeX, TEXINPUTS, and BIBINPUTS.
+> **Note:** `manuscript/latexmkrc` configures XeLaTeX, TEXINPUTS, and BIBINPUTS.
 > On Overleaf, set compiler to XeLaTeX via Menu > Compiler — Overleaf reads `latexmkrc` automatically.
 
 ---
@@ -98,7 +100,8 @@ See `quality.md` for weighted aggregation formula.
 | `/new-project [topic]` | Full pipeline: idea → paper (orchestrated) |
 | `/discover [mode] [topic]` | Discovery: interview, literature, data, ideation |
 | `/strategize [mode] [question]` | Identification strategy, pre-analysis plan, or formal theory section (`theory` mode) |
-| `/analyze [dataset]` | End-to-end data analysis |
+| `/analyze [dataset]` | End-to-end data analysis → `explorations/<slug>/output/` + Promotion Request |
+| `/promote [path\|revoke\|verify\|list]` | **PI only:** move a result into `manuscript/` (copy + sha256 ledger) |
 | `/write [section]` | Draft paper sections + humanizer pass (`style-guide` mode extracts voice from prior papers) |
 | `/review [file/--flag]` | Quality reviews (routes by target: paper, code, peer) |
 | `/revise [report]` | R&R cycle: classify + route referee comments |
@@ -125,8 +128,9 @@ See `quality.md` for weighted aggregation formula.
 <!-- Options: by-script (default) or by-purpose -->
 Output organization: by-script
 
-<!-- by-script:  paper/figures/main_regression/figure1.pdf, paper/tables/main_regression/table1.tex -->
-<!-- by-purpose: paper/figures/estimation/coefplot_main.pdf, paper/tables/robustness/alt_controls.tex -->
+<!-- Applies inside explorations/<slug>/output/{figures,tables}/ and is preserved on promotion.
+     by-script:  output/figures/main_regression/figure1.pdf  -> manuscript/figures/main_regression/figure1.pdf
+     by-purpose: output/figures/estimation/coefplot_main.pdf -> manuscript/figures/estimation/coefplot_main.pdf -->
 
 ---
 
@@ -134,7 +138,7 @@ Output organization: by-script
 
 | Component | File | Status | Description |
 |-----------|------|--------|-------------|
-| Paper | `paper/main.tex` | [draft/submitted/R&R] | [Brief description] |
+| Paper | `manuscript/main.tex` | [draft/submitted/R&R] | [Brief description] |
 | Data | `scripts/R/` | [complete/in-progress] | [Analysis description] |
-| Replication | `paper/replication/` | [not started/ready] | [Deposit status] |
-| Job Market Talk | `paper/talks/job_market_talk.tex` | -- | [Status] |
+| Replication | `manuscript/replication/` | [not started/ready] | [Deposit status] |
+| Job Market Talk | `manuscript/talks/job_market_talk.tex` | -- | [Status] |

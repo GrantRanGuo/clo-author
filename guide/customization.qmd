@@ -342,7 +342,7 @@ Fast-track explorations skip the planning step. The only requirements: code runs
 
 ## Graduation checklist
 
-To move an exploration into production (`scripts/R/`, `paper/tables/`, etc.):
+To move an exploration into production (`scripts/R/`, `manuscript/tables/`, etc.):
 
 - [ ] Quality score >= 80
 - [ ] All tests pass

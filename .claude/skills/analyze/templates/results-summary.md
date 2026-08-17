@@ -77,16 +77,29 @@
 ## Output Files
 
 ### Tables
-| File | Description | Paper location |
-|------|-------------|---------------|
-| `paper/tables/[name].tex` | [what it shows] | Table [N] |
+| File | Description | Intended paper location |
+|------|-------------|------------------------|
+| `explorations/[slug]/output/tables/[name].tex` | [what it shows] | Table [N] |
 
 ### Figures
-| File | Description | Paper location |
-|------|-------------|---------------|
-| `paper/figures/[name].pdf` | [what it shows] | Figure [N] |
+| File | Description | Intended paper location |
+|------|-------------|------------------------|
+| `explorations/[slug]/output/figures/[name].pdf` | [what it shows] | Figure [N] |
 
 ### Intermediate Objects
 | File | Description |
 |------|-------------|
-| `scripts/R/output/[name].rds` | [what it contains] |
+| `explorations/[slug]/output/objects/[name].rds` | [what it contains] |
+
+---
+
+## Promotion Request
+
+Candidates for the PI to move into the manuscript with `/promote` (INV-24). Each must already meet manuscript standards (INV-1..13). Nothing below is in the paper until promoted.
+
+| Candidate (under `output/`) | Proposed target (`manuscript/`) | Producing script | Why it belongs in the paper |
+|-----------------------------|----------------------------------|------------------|-----------------------------|
+| `tables/[name].tex` | `tables/[name].tex` | `scripts/R/04_estimation.R` | [main specification / headline result] |
+| `figures/[name].pdf` | `figures/[name].pdf` | `scripts/R/06_figures.R` | [...] |
+
+Suggested command for each: `/promote explorations/[slug]/output/tables/[name].tex --script scripts/R/04_estimation.R --reason "..."`

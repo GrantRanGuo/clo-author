@@ -4,7 +4,7 @@ Purpose: [one sentence]
 Project: [Project Name]
 Paper: [Author (Year)], Section [X]
 Inputs: [data/cleaned/analysis_data.parquet]
-Outputs: [paper/tables/reg_main.tex, paper/figures/event_study.pdf]
+Outputs: [explorations/<slug>/output/tables/reg_main.tex, .../figures/event_study.pdf]
 """
 
 # --- Packages ----------------------------------------------------------------
@@ -21,10 +21,13 @@ import statsmodels.api as sm
 # --- Paths -------------------------------------------------------------------
 # All paths relative to project root. No os.chdir(), no absolute paths.
 ROOT = Path(__file__).resolve().parents[2]  # Adjust depth to reach project root
-TABLE_DIR = ROOT / "paper" / "tables"
-FIGURE_DIR = ROOT / "paper" / "figures"
-TABLE_DIR.mkdir(parents=True, exist_ok=True)
-FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+# Outputs go to the exploration, never to manuscript/ (INV-18; PI promotes via /promote)
+EXPL = ROOT / "explorations" / "[slug]" / "output"
+TABLE_DIR = EXPL / "tables"
+FIGURE_DIR = EXPL / "figures"
+OBJECT_DIR = EXPL / "objects"
+for d in (TABLE_DIR, FIGURE_DIR, OBJECT_DIR):
+    d.mkdir(parents=True, exist_ok=True)
 
 # --- Seed --------------------------------------------------------------------
 # Single seed per script. SEED defined in 01_setup.py; override here only if

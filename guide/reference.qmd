@@ -31,7 +31,7 @@ subtitle: "Every command, what it dispatches, and what it produces"
 
 **What happens:**
 
-1. Enter plan mode. Create the folder scaffold (`data/`, `scripts/`, `paper/`, `quality_reports/`). Draft a high-level plan and save it to `quality_reports/plans/`. Wait for user approval.
+1. Enter plan mode. Create the folder scaffold (`data/`, `scripts/`, `manuscript/`, `quality_reports/`). Draft a high-level plan and save it to `quality_reports/plans/`. Wait for user approval.
 2. Run `/discover interview` to produce the research specification and domain profile.
 3. Run `/discover lit` and `/discover data` in parallel --- librarian and explorer agents search for literature and datasets.
 4. Run `/strategize` to design the identification strategy. If the paper type calls for formal theory, also run `/strategize theory`.
@@ -57,7 +57,7 @@ subtitle: "Every command, what it dispatches, and what it produces"
 - `.claude/references/domain-profile.md`
 - `quality_reports/strategy_memo_[topic].md`
 - `scripts/R/` (analysis scripts)
-- `paper/sections/` (LaTeX drafts)
+- `manuscript/sections/` (LaTeX drafts)
 - `quality_reports/reviews/` (referee reports)
 
 **What to do next:** The pipeline pauses at each phase transition for your approval. Review the research spec, strategy memo, analysis results, and referee feedback at each gate before proceeding.
@@ -169,14 +169,14 @@ subtitle: "Every command, what it dispatches, and what it produces"
 
 | Mode | Agents | Output Path |
 |------|--------|-------------|
-| default | Data-engineer + Coder + coder-critic | `scripts/R/`, `paper/tables/`, `paper/figures/`, `quality_reports/results_summary.md` |
+| default | Data-engineer + Coder + coder-critic | `scripts/R/`, `manuscript/tables/`, `manuscript/figures/`, `quality_reports/results_summary.md` |
 | `--dual` | Data-engineer + 2 Coders (parallel) + 2 coder-critics + comparison | Same as above for both languages + `quality_reports/cross_language_comparison.md` |
 
 **Output artifacts:**
 
 - Numbered scripts in `scripts/R/` (or language-appropriate directory) following the standard layout: `00_master`, `01_setup`, `02_data_preparation`, `03_descriptive`, `04_estimation`, `05_robustness`, `06_figures`, `07_tables`.
-- Publication-ready tables (`.tex`) in `paper/tables/`. Bare `tabular` environments only --- no `\begin{table}` wrappers.
-- Publication-ready figures (`.pdf`) in `paper/figures/`. No titles inside figures.
+- Publication-ready tables (`.tex`) in `manuscript/tables/`. Bare `tabular` environments only --- no `\begin{table}` wrappers.
+- Publication-ready figures (`.pdf`) in `manuscript/figures/`. No titles inside figures.
 - `results_summary.md` with all point estimates, standard errors, sample sizes, and anomaly flags. This is the mandatory handoff artifact to the Writer.
 - `.rds` files for every computed object (model fits, cleaned data, summary statistics).
 - Code review report in `quality_reports/`.
@@ -217,13 +217,13 @@ subtitle: "Every command, what it dispatches, and what it produces"
 
 | Mode | Agent | Output Path |
 |------|-------|-------------|
-| `[section]` / `full` | Writer | `paper/sections/[section].tex` |
+| `[section]` / `full` | Writer | `manuscript/sections/[section].tex` |
 | `humanize` | Writer (cleanup mode) | Edited file in place |
 | `style-guide` | Writer (style-extraction mode) | `.claude/references/personal-style-guide.md` |
 
 **Output artifacts:**
 
-- LaTeX section files in `paper/sections/`.
+- LaTeX section files in `manuscript/sections/`.
 - Claim-source map in `quality_reports/claim_source_map_[project].md` linking every numerical claim to its source table, figure, or computation.
 - Personal style guide (for `style-guide` mode) documenting sentence-length distribution, passive-voice frequency, lexicon patterns, and citation conventions.
 
@@ -328,7 +328,7 @@ The most polymorphic skill in the system. Routing depends on file type and flags
 
 - `quality_reports/referee_response_tracker.md` --- summary counts, action items by priority (HIGH/MEDIUM/FLAGGED/LOW)
 - `quality_reports/referee_response_[journal]_[date].tex` --- LaTeX response letter with referee quotes, color-coded responses, page references
-- Revised section files in `paper/sections/` (for CLARIFICATION and REWRITE items)
+- Revised section files in `manuscript/sections/` (for CLARIFICATION and REWRITE items)
 
 **What to do next:** Review all DISAGREE items --- these require your judgment. Approve NEW ANALYSIS tasks before they execute. Check the response letter tone matches your voice. Proceed to `/review --peer --r2` to simulate the next referee round.
 
@@ -363,8 +363,8 @@ Quarto RevealJS is the default output format. Beamer is available via `--beamer`
 
 | Mode | Agents | Output Path |
 |------|--------|-------------|
-| `create` | Storyteller + storyteller-critic | `paper/quarto/[format]_talk.qmd` |
-| `create --beamer` | Storyteller + storyteller-critic | `paper/talks/[format]_talk.tex` |
+| `create` | Storyteller + storyteller-critic | `manuscript/quarto/[format]_talk.qmd` |
+| `create --beamer` | Storyteller + storyteller-critic | `manuscript/talks/[format]_talk.tex` |
 | `audit` | Visual checks (no agent dispatch) | Advisory report |
 | `compile` | Compilation only | Compiled HTML or PDF |
 
@@ -404,14 +404,14 @@ Quarto RevealJS is the default output format. Beamer is available via `--beamer`
 | Mode | Agents | Output Path |
 |------|--------|-------------|
 | `target` | Orchestrator (journal selection) | `quality_reports/journal_recommendations_[date].md` |
-| `package` | Coder + Verifier | `paper/replication/` |
+| `package` | Coder + Verifier | `manuscript/replication/` |
 | `audit` | Verifier (10 checks) | Pass/fail audit report |
 | `final` | All agents + gate enforcement | `quality_reports/quality_gate_[date].md` + HTML report |
 
 **Output artifacts:**
 
 - **Target:** Ranked journal list with rationale.
-- **Package:** Master script, README, data documentation, codebook in `paper/replication/`.
+- **Package:** Master script, README, data documentation, codebook in `manuscript/replication/`.
 - **Audit:** Pass/fail on 10 checks (master script runs, tables reproduce, figures reproduce, README complete, data docs present, numbered script order, dependencies listed, runtime documented, output paths match, no hardcoded paths).
 - **Final:** Quality gate report. If PASS: cover letter draft + submission checklist. If FAIL: blocking issues listed.
 
@@ -430,7 +430,7 @@ Each subcommand is lightweight --- no multi-agent orchestration.
 | Subcommand | Description |
 |------------|-------------|
 | `commit [message]` | Stage changes, create commit. Notes quality score if available. Never stages `.env` or credentials. |
-| `compile [file]` | LaTeX compilation via latexmk. Routes to `paper/` or `paper/talks/` based on file location. |
+| `compile [file]` | LaTeX compilation via latexmk. Routes to `manuscript/` or `manuscript/talks/` based on file location. |
 | `validate-bib` | Cross-reference all `\cite{}` keys against `Bibliography_base.bib`. Reports missing, unused, and duplicate entries. |
 | `lint [file\|dir]` | Grep-based mechanical linting for R/Python/Julia against prohibited patterns. Catches `setwd()`, absolute paths, missing seed, `T`/`F` literals, `sapply()`, and more. Severity-graded (HIGH/MEDIUM/LOW). Always advisory. |
 | `journal` | Regenerate the research journal timeline from quality reports and git history. |
@@ -438,7 +438,7 @@ Each subcommand is lightweight --- no multi-agent orchestration.
 | `dashboard [--open]` | Regenerate the project dashboard HTML. Opens in browser by default. |
 | `deploy` | Render Quarto guide site and publish to GitHub Pages. |
 | `learn` | Extract reusable knowledge from the current session into auto-memory. |
-| `upgrade` | Upgrade `.claude/` to the latest clo-author release. Preserves domain profile, custom journal profiles, and settings. Does not touch `paper/`, `scripts/`, `data/`, or any user content. |
+| `upgrade` | Upgrade `.claude/` to the latest clo-author release. Preserves domain profile, custom journal profiles, and settings. Does not touch `manuscript/`, `scripts/`, `data/`, or any user content. |
 
 **What to do next:** Run `validate-bib` before commits to catch broken citations. Run `lint` before `/review --code` to clear mechanical violations. Run `dashboard` after any significant work to refresh the project overview.
 
@@ -461,7 +461,7 @@ Session-scoped edit guard. Blocks Write and Edit operations on files outside the
 
 | Command | Effect |
 |---------|--------|
-| `/freeze paper/` | Only allow edits in `paper/` |
+| `/freeze manuscript/` | Only allow edits in `manuscript/` |
 | `/freeze scripts/ data/` | Only allow edits in `scripts/` and `data/` |
 | `/freeze off` | Deactivate --- all paths editable again |
 
@@ -472,7 +472,7 @@ Session-scoped edit guard. Blocks Write and Edit operations on files outside the
 - Session-scoped --- resets when the conversation ends
 - Only blocks Claude's Edit and Write tools, not the user's editor
 
-**When to use:** During focused writing sessions (freeze everything except `paper/`), during code review (freeze everything except notes), or when editing data pipelines (freeze `paper/` to prevent accidental manuscript changes).
+**When to use:** During focused writing sessions (freeze everything except `manuscript/`), during code review (freeze everything except notes), or when editing data pipelines (freeze `manuscript/` to prevent accidental manuscript changes).
 
 ---
 

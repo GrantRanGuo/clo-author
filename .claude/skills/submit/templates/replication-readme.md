@@ -22,14 +22,14 @@
 | Script | Input | Output | Description |
 |--------|-------|--------|-------------|
 | `01_clean.R` | `data/raw/` | `data/cleaned/` | Data cleaning |
-| `02_analysis.R` | `data/cleaned/` | `paper/tables/` | Main analysis |
+| `02_analysis.R` | `data/cleaned/` | `explorations/<slug>/output/tables/` | Main analysis |
 
 ## Instructions for Replication
 
 1. Install required packages: `[command]`
 2. Place raw data in `data/raw/` (see Data Availability above)
 3. Run scripts in numerical order: `[command]`
-4. Output appears in `paper/tables/` and `paper/figures/`
+4. Output appears in `explorations/<slug>/output/tables/` and `.../figures/`; the manuscript's copies in `manuscript/tables|figures/` are listed with SHA-256 in `manuscript/PROMOTIONS.md` — regenerated files should match those hashes
 
 ## References
 

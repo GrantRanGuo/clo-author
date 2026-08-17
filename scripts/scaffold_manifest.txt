@@ -28,7 +28,7 @@ CLAUDE.md
 .github
 
 # --- Paper skeleton (source of truth) ----------------------------------------
-paper
+manuscript
 Bibliography_base.bib
 
 # --- Data / code / sandbox skeletons -----------------------------------------
@@ -36,6 +36,7 @@ data
 scripts/R
 scripts/generate_dashboard.py
 scripts/generate_html_report.py
+scripts/promote.py
 explorations
 master_supporting_docs
 

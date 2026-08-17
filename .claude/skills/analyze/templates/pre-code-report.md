@@ -56,7 +56,7 @@
 ### Output Plan
 **Tables:** [list planned tables with filenames]
 **Figures:** [list planned figures with filenames]
-**Output directory:** [paper/tables/ and paper/figures/ — confirm by-script or by-purpose from CLAUDE.md]
+**Output directory:** [explorations/<slug>/output/{tables,figures,objects}/ — name the slug; confirm by-script or by-purpose from CLAUDE.md. Never manuscript/tables|figures/ (INV-18)]
 
 ### Feasibility Assessment
 **Blockers:** [any issues that prevent implementation — missing data, unavailable packages, unclear spec]

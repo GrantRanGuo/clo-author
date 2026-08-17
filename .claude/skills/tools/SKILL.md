@@ -41,15 +41,15 @@ Automated multi-pass compilation via latexmk.
 
 For papers:
 ```bash
-cd paper && latexmk [file]
+cd manuscript && latexmk [file]
 ```
 
 For talks:
 ```bash
-cd paper/talks && latexmk [file]
+cd manuscript/talks && latexmk [file]
 ```
 
-Note: `paper/latexmkrc` configures XeLaTeX, TEXINPUTS, and BIBINPUTS. Falls back to manual 3-pass if latexmk is unavailable.
+Note: `manuscript/latexmkrc` configures XeLaTeX, TEXINPUTS, and BIBINPUTS. Falls back to manual 3-pass if latexmk is unavailable.
 
 ### `/tools validate-bib` — Bibliography Validation
 Cross-reference all \cite{} keys in paper and talk files against Bibliography_base.bib.
@@ -149,7 +149,7 @@ Step 3: REPLACE
   - Restore saved customizations from Step 2
 
 Step 4: DO NOT TOUCH
-  - paper/, scripts/, data/, explorations/, quality_reports/
+  - manuscript/, scripts/, data/, explorations/, quality_reports/
   - CLAUDE.md, Bibliography_base.bib, README.md, .gitignore
   - Any other user content
 

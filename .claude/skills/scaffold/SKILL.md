@@ -1,6 +1,6 @@
 ---
 name: scaffold
-description: Create a new research project folder from this clo-author template. Copies the framework (.claude/, CLAUDE.md, paper/ skeleton, templates, scripts, data dirs) into a new sibling folder, fills in the project name, stamps the source commit, and initialises git. Use when the user says "start a new research project", "scaffold a project", "create a project folder for [topic]", or "/scaffold [name]".
+description: Create a new research project folder from this clo-author template. Copies the framework (.claude/, CLAUDE.md, manuscript/ skeleton, templates, scripts, data dirs) into a new sibling folder, fills in the project name, stamps the source commit, and initialises git. Use when the user says "start a new research project", "scaffold a project", "create a project folder for [topic]", or "/scaffold [name]".
 argument-hint: "\"<Project Name>\" [--field X] [--institution Y] [--dest DIR] [--github[=private|public]] [--no-git] [--dry-run]"
 allowed-tools: Read,Bash,AskUserQuestion
 user-invocable: true
@@ -51,7 +51,7 @@ Relay the script's summary verbatim: the new path, file count, and the "next ste
 |---|---|
 | `.claude/` (agents, skills, rules, hooks, references, settings.json) | `.claude/skills/scaffold/` |
 | `CLAUDE.md` (placeholders filled where known) | `README.md`, `CHANGELOG.md`, `MEMORY.md`, `SESSION_REPORT.md` (fresh ones generated) |
-| `paper/` skeleton, `Bibliography_base.bib`, `data/`, `scripts/R/`, `scripts/generate_*.py` | `guide/`, `docs/` (framework website) |
+| `manuscript/` skeleton, `Bibliography_base.bib`, `data/`, `scripts/R/`, `scripts/generate_*.py`, `scripts/promote.py` | `guide/`, `docs/` (framework website) |
 | `templates/`, `explorations/`, `master_supporting_docs/` | `quality_reports/demo/`, `plans/*`, `session_logs/*` (clo-author dev history) |
 | `.gitignore`, `.github/workflows/compile-paper.yml` | `scripts/new_research_project.sh`, `scripts/scaffold_manifest.txt` |
 

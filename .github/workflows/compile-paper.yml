@@ -3,11 +3,11 @@ name: Compile Paper
 on:
   push:
     paths:
-      - 'paper/**'
+      - 'manuscript/**'
       - 'Bibliography_base.bib'
   pull_request:
     paths:
-      - 'paper/**'
+      - 'manuscript/**'
       - 'Bibliography_base.bib'
 
 jobs:
@@ -20,11 +20,11 @@ jobs:
       - name: Check for main.tex
         id: check
         run: |
-          if [ -f paper/main.tex ]; then
+          if [ -f manuscript/main.tex ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::paper/main.tex not found — skipping compilation (template repo)"
+            echo "::notice::manuscript/main.tex not found — skipping compilation (template repo)"
           fi
 
       - name: Compile main paper
@@ -32,7 +32,7 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
-          working_directory: paper
+          working_directory: manuscript
           latexmk_use_xelatex: true
 
       - name: Upload PDF
@@ -40,4 +40,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: paper-pdf
-          path: paper/main.pdf
+          path: manuscript/main.pdf

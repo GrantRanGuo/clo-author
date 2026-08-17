@@ -53,12 +53,12 @@ Claude reads the configuration, fills in your project details, and begins planni
 Once setup is done, describe what you need:
 
 - "Review my paper" --- checks identification strategy, code, writing, and LaTeX in parallel
-- `/review --methods paper/main.tex` --- validates your causal design assumptions, clustering, and inference
+- `/review --methods manuscript/main.tex` --- validates your causal design assumptions, clustering, and inference
 - `/analyze Data/cleaned/survey.csv` --- cleans data, runs your specification, produces tables and figures
 - `/new-project health insurance` --- walks you through the full pipeline from literature review to submission
 
 ::: {.callout-tip title="Just Want to Try 2 Commands?"}
-Already have a paper? `/review paper/main.tex` runs writer-critic, strategist-critic, and the verifier.
+Already have a paper? `/review manuscript/main.tex` runs writer-critic, strategist-critic, and the verifier.
 Want to draft a section? `/write intro` produces a structured first draft adapted to your paper type.
 Everything else is optional --- explore when you're ready.
 :::
@@ -114,8 +114,8 @@ If you prefer to configure things yourself instead of letting Claude handle it:
 **Test it:**
 
 ```bash
-/tools compile paper/main.tex
-/review --proofread paper/main.tex
+/tools compile manuscript/main.tex
+/review --proofread manuscript/main.tex
 ```
 :::
 

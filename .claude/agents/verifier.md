@@ -27,13 +27,13 @@ Checks 1–10. Full AEA Data Editor compliance audit before journal submission.
 
 ### 1. LaTeX Compilation
 ```bash
-cd paper && latexmk main.tex 2>&1 | tail -30
+cd manuscript && latexmk main.tex 2>&1 | tail -30
 ```
 - Check exit code (0 = success)
 - Count `Overfull \\hbox` warnings
 - Check for `undefined citations`
 - Verify PDF generated
-- Note: `paper/latexmkrc` configures XeLaTeX, TEXINPUTS, BIBINPUTS
+- Note: `manuscript/latexmkrc` configures XeLaTeX, TEXINPUTS, BIBINPUTS
 
 ### 2. Script Execution
 ```bash
@@ -46,11 +46,19 @@ Rscript scripts/R/FILENAME.R 2>&1 | tail -20
 
 ### 3. File Integrity
 - Every `\input{}`, `\include{}` reference resolves to an existing file
-- Every referenced table in `paper/tables/` exists
-- Every referenced figure in `paper/figures/` exists
+- Every referenced table in `manuscript/tables/` exists
+- Every referenced figure in `manuscript/figures/` exists
+
+### 3b. Promotion Ledger (INV-23 / INV-24)
+```bash
+python3 scripts/promote.py verify --strict
+```
+- FAIL on `MISSING`, `MODIFIED`, `UNLEDGERED` (manuscript folder and ledger disagree)
+- In Submission mode also FAIL on `STALE`, `NO-SOURCE`, `NO-SCRIPT`, and if any active row's `script` is not under `scripts/` (result not replication-ready — see `explorations.md` §4)
+- In Standard mode those are warnings
 
 ### 4. Output Freshness
-- Timestamps of output files match latest script run
+- Timestamps of exploration outputs match latest script run
 - No stale outputs (generated before latest code change)
 
 ---
@@ -123,6 +131,6 @@ In the weighted overall score (quality.md), Verifier contributes 5% weight.
 ## Important Rules
 
 1. Run verification commands from the correct working directory
-2. Use `latexmk` for compilation — `paper/latexmkrc` handles TEXINPUTS and BIBINPUTS
+2. Use `latexmk` for compilation — `manuscript/latexmkrc` handles TEXINPUTS and BIBINPUTS
 3. Report ALL issues, even minor warnings
 4. For Beamer talks: same compilation check, but results are advisory

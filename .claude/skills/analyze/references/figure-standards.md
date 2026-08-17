@@ -93,7 +93,7 @@ scale_color_manual(values = c("#1b9e77", "#d95f02", "#7570b3"))
 In R:
 ```r
 ggsave(
-  here("paper", "figures", "fig_event_study.pdf"),
+  file.path(EXPL, "figures", "fig_event_study.pdf"),   # EXPL = explorations/<slug>/output
   plot = p,
   width = 6,
   height = 4,
@@ -137,14 +137,14 @@ rdplot(y = df$outcome, x = df$running_var, c = cutoff,
 ```r
 # PDF for LaTeX inclusion (vector graphics)
 ggsave(
-  here("paper", "figures", "fig_main.pdf"),
+  file.path(EXPL, "figures", "fig_main.pdf"),
   plot = p,
   width = 6, height = 4
 )
 
 # PNG only for raster content
 ggsave(
-  here("paper", "figures", "map_treatment.png"),
+  file.path(EXPL, "figures", "map_treatment.png"),
   plot = p_map,
   width = 8, height = 6, dpi = 300
 )

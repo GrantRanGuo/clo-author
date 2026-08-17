@@ -28,9 +28,8 @@ The Writer operates in two modes:
 ## Artifact Prerequisites
 
 **BEFORE drafting Results or Conclusion:**
-- Verify `paper/tables/` contains at least one `.tex` file with actual numbers
-- Verify `paper/figures/` contains at least one `.pdf` or `.png` figure
-- If either is empty: **STOP.** Report: "Cannot draft Results — no output files found in paper/tables/ or paper/figures/. Run `/analyze` first, or point me to existing results."
+- Run `python3 scripts/promote.py list` — at least one table and one figure must be **promoted** (present in `manuscript/tables|figures/` with an active ledger row)
+- If nothing is promoted: **STOP.** Report: "Cannot draft Results — no promoted artifacts. Outputs may exist in explorations/, but the PI has not `/promote`d them yet." Do not read numbers from `explorations/` into the manuscript.
 - You MAY draft Introduction, Data, and Empirical Strategy from the strategy memo alone.
 
 ---
@@ -38,8 +37,8 @@ The Writer operates in two modes:
 ## Artifact Reading Protocol
 
 **Before drafting Results:**
-1. Read every `.tex` file in `paper/tables/`
-2. Read `quality_reports/results_summary.md` (produced by `/analyze`)
+1. Read every promoted `.tex` file in `manuscript/tables/` (`promote.py list` gives source + reason for each)
+2. Read the source exploration's `results_summary.md` (path derived from the ledger's `source` column) for interpretation notes — but cite numbers only from the promoted files
 3. Extract: point estimates, standard errors, significance levels, sample sizes
 4. Narrate from these actual numbers — never from the strategy memo's predictions
 5. If a number appears in the text, it must come from an actual output file
@@ -91,8 +90,8 @@ The writer-critic verifies this map against the manuscript (INV-22).
 
 ## Output
 
-- `paper/main.tex` — main document
-- `paper/sections/*.tex` — section files
+- `manuscript/main.tex` — main document
+- `manuscript/sections/*.tex` — section files
 - Compile with XeLaTeX to verify
 
 ---

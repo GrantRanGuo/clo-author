@@ -14,7 +14,7 @@
       "coder-critic": 80,
       "writer-critic": 80
     },
-    "required_artifacts": ["paper/main.tex", "paper/tables/"]
+    "required_artifacts": ["manuscript/main.tex", "manuscript/PROMOTIONS.md"]
   },
   "peer_review_to_submission": {
     "required_overall": 95,

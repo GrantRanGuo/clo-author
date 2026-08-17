@@ -108,7 +108,7 @@ For path-specific protection, replace the basename check with a full-path match:
 
 ```bash
 # Protect a specific file by full path
-if [[ "$FILE" == */paper/main.tex ]]; then
+if [[ "$FILE" == */manuscript/main.tex ]]; then
   echo "Protected: main.tex. Edit manually." >&2
   exit 2
 fi
@@ -124,7 +124,7 @@ fi
 
 Two guards in one hook, both session-scoped and both opt-in. When neither guard is active, the hook reads a single JSON file, finds nothing, and exits --- zero overhead in the common case.
 
-**Freeze** locks edits to a set of allowed directories. Invoke `/freeze paper/` and every Write or Edit targeting a file outside `paper/` gets blocked. The `.claude/` directory is always exempt (we cannot freeze ourselves out of configuration changes).
+**Freeze** locks edits to a set of allowed directories. Invoke `/freeze manuscript/` and every Write or Edit targeting a file outside `manuscript/` gets blocked. The `.claude/` directory is always exempt (we cannot freeze ourselves out of configuration changes).
 
 **Careful** blocks destructive Bash commands. Invoke `/careful` and patterns like `rm -rf`, `git reset --hard`, and `git push --force` are intercepted before they execute. Non-destructive Bash commands pass through untouched.
 
@@ -136,7 +136,7 @@ Both guards read from a single file: `.claude/state/session-guards.json`. The `/
 {
   "freeze": {
     "active": true,
-    "allowed_paths": ["paper/", "scripts/"],
+    "allowed_paths": ["manuscript/", "scripts/"],
     "activated_at": "2026-05-09T14:30:00",
     "reason": "User invoked /freeze"
   },
@@ -187,7 +187,7 @@ The hook always exits 0. Blocking is communicated through stdout JSON (`{"decisi
 
 | Command | Effect |
 |---------|--------|
-| `/freeze paper/` | Only allow edits in `paper/` |
+| `/freeze manuscript/` | Only allow edits in `manuscript/` |
 | `/freeze scripts/ data/` | Only allow edits in `scripts/` and `data/` |
 | `/freeze off` | Deactivate freeze |
 | `/careful` | Block destructive commands |
@@ -520,7 +520,7 @@ case "$FILE" in
 esac
 
 echo "LaTeX file edited: $FILE"
-echo "Remember to compile with: cd paper && latexmk main.tex"
+echo "Remember to compile with: cd manuscript && latexmk main.tex"
 
 exit 0
 ```
@@ -557,7 +557,7 @@ The simplest test is to trigger the event. For a `PostToolUse` hook on `Edit|Wri
 For standalone testing of the script itself:
 
 ```bash
-echo '{"tool_name": "Edit", "tool_input": {"file_path": "paper/main.tex"}}' \
+echo '{"tool_name": "Edit", "tool_input": {"file_path": "manuscript/main.tex"}}' \
   | CLAUDE_PROJECT_DIR="$(pwd)" .claude/hooks/my-custom-hook.sh
 echo "Exit code: $?"
 ```

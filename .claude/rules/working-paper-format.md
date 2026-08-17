@@ -226,7 +226,7 @@ Each section uses `\section{}` with `\label{sec:name}`. Subsections use `\subsec
 ```
 
 - `\printbibliography` replaces `\bibliography{}`/`\bibliographystyle{}`
-- Compile with `latexmk` (handles biber passes automatically): `cd paper && latexmk main.tex`
+- Compile with `latexmk` (handles biber passes automatically): `cd manuscript && latexmk main.tex`
 - Single-spaced or `\small` references
 - New page before references
 
@@ -234,7 +234,7 @@ Each section uses `\section{}` with `\label{sec:name}`. Subsections use `\subsec
 
 ```bash
 # Preferred: latexmk handles multi-pass + biber automatically
-cd paper && latexmk main.tex
+cd manuscript && latexmk main.tex
 
 # Manual fallback (if latexmk unavailable):
 xelatex main.tex
@@ -243,7 +243,7 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-Note: `paper/latexmkrc` configures XeLaTeX mode, TEXINPUTS, and BIBINPUTS. On Overleaf, set compiler to XeLaTeX via Menu — Overleaf reads `latexmkrc` automatically.
+Note: `manuscript/latexmkrc` configures XeLaTeX mode, TEXINPUTS, and BIBINPUTS. On Overleaf, set compiler to XeLaTeX via Menu — Overleaf reads `latexmkrc` automatically.
 
 ## What the Writer-Critic Checks
 

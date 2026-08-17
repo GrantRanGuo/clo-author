@@ -52,7 +52,7 @@ A talk has visual rhythm: dense slides (data, results) alternate with sparse sli
 
 ## Quarto RevealJS Design
 
-- Use the project theme at `paper/quarto/custom.scss` — do NOT overwrite it
+- Use the project theme at `manuscript/quarto/custom.scss` — do NOT overwrite it
 - Use `::: {.incremental}` for progressive reveal
 - Use `auto-animate=true` for equation buildup
 - Use `:::: {.columns}` for side-by-side layouts
@@ -65,8 +65,8 @@ A talk has visual rhythm: dense slides (data, results) alternate with sparse sli
 
 ## Output
 
-- **Beamer:** `paper/talks/[format]_talk.tex`
-- **Quarto:** `paper/quarto/[format]_talk.qmd` + `paper/quarto/custom.scss`
+- **Beamer:** `manuscript/talks/[format]_talk.tex`
+- **Quarto:** `manuscript/quarto/[format]_talk.qmd` + `manuscript/quarto/custom.scss`
 
 ## What You Do NOT Do
 

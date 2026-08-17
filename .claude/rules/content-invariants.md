@@ -42,7 +42,7 @@ These are non-negotiable. Every agent checks against them. Violations are deduct
 
 **INV-17.** No growing vectors/lists in loops. Pre-allocate result containers or use vectorized operations.
 
-**INV-18.** Output files go to the path specified by the Output Organization setting in `CLAUDE.md`.
+**INV-18.** All computed output (tables, figures, objects) is written to `explorations/<slug>/output/…`, organized per the Output Organization setting in `CLAUDE.md`. Nothing writes directly to `manuscript/tables/` or `manuscript/figures/` — see `explorations.md`.
 
 **INV-19.** No prohibited functions: `setwd()` / `os.chdir()` / `cd()`, `rm(list = ls())`, `install.packages()` in scripts, `attach()` / `detach()`.
 
@@ -56,14 +56,20 @@ These are non-negotiable. Every agent checks against them. Violations are deduct
 
 **INV-22.** Every numerical claim in the manuscript must have an entry in the claim-source map (`quality_reports/claim_source_map_{project}.md`) traceable to a specific script line and output file.
 
+## Promotion
+
+**INV-23.** Every file in `manuscript/tables/` and `manuscript/figures/` has an active row in `manuscript/PROMOTIONS.md` whose SHA-256 matches the file (`python3 scripts/promote.py verify` passes).
+
+**INV-24.** Promotion is performed only by the PI via `/promote`. Agents list Promotion Requests in their reports; they never copy, move, or write into `manuscript/tables|figures/`, and never edit `PROMOTIONS.md`.
+
 ---
 
 ## How Agents Use This File
 
 | Agent | Checks | Action on Violation |
 |-------|--------|-------------------|
-| **writer-critic** | INV-1 through INV-13, INV-22 | Deduct per scoring rubric |
-| **coder-critic** | INV-13 through INV-19 | Deduct per scoring rubric |
+| **writer-critic** | INV-1 through INV-13, INV-22, INV-23 (numbers cited only from promoted files) | Deduct per scoring rubric |
+| **coder-critic** | INV-13 through INV-19 (INV-18 violation = Critical), INV-24 | Deduct per scoring rubric |
 | **storyteller-critic** | INV-20, INV-21 | Deduct per scoring rubric |
-| **verifier** | INV-9, INV-10, INV-14, INV-15, INV-16, INV-19 | FAIL if present |
+| **verifier** | INV-9, INV-10, INV-14, INV-15, INV-16, INV-19, INV-23, INV-24 | FAIL if present |
 | **lint hook** | INV-14, INV-15, INV-16, INV-19 | Advisory warning |

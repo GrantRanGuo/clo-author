@@ -79,7 +79,7 @@ I borrowed Thariq's conviction that HTML is underused as a *delivery format*. No
 
 Two Python scripts do all the generation:
 
-`scripts/generate_dashboard.py` scans your project structure --- `CLAUDE.md`, `paper/sections/`, `data/`, `scripts/`, `quality_reports/`, `Bibliography_base.bib`, git log --- and produces a single HTML file. No dependencies beyond the standard library.
+`scripts/generate_dashboard.py` scans your project structure --- `CLAUDE.md`, `manuscript/sections/`, `data/`, `scripts/`, `quality_reports/`, `Bibliography_base.bib`, git log --- and produces a single HTML file. No dependencies beyond the standard library.
 
 `scripts/generate_html_report.py` takes markdown report files as input and produces one of the five detail report types. Each subcommand knows the structure of its input markdown (where the scores are, where the comments start, how issues are classified) and transforms it into the appropriate interactive layout.
 

@@ -5,6 +5,8 @@ Session Guard Hook -- PreToolUse
 Enforces session-scoped guards:
 - freeze: blocks Edit/Write outside allowed directories
 - careful: blocks destructive Bash commands
+and one always-on guard:
+- promotion gate: blocks Bash writes into manuscript/tables|figures/ except via scripts/promote.py
 
 Reads guard configuration from .claude/state/session-guards.json.
 If no guards are active or the file doesn't exist, passes through immediately.
@@ -105,6 +107,41 @@ def check_careful(tool_name: str, tool_input: dict, guards: dict) -> tuple:
     return True, ""
 
 
+# ---------------------------------------------------------------------------
+# Promotion gate (always on; see .claude/rules/explorations.md)
+# Bash commands that copy/move/redirect into manuscript/tables|figures/ are
+# blocked unless the command is the promotion script itself.
+# ---------------------------------------------------------------------------
+PROMOTION_DIRS = r"manuscript/(tables|figures)/"
+PROMOTION_WRITE_PATTERNS = [
+    # write verbs whose argument list reaches into the protected folders
+    r"\b(cp|mv|rsync|install|ln|tee|touch|dd)\b[^|;&\n]*" + PROMOTION_DIRS,
+    # shell redirection into the protected folders
+    r">>?\s*[\"']?\S*" + PROMOTION_DIRS,
+    # in-line R/Python writers targeting the folders
+    r"\b(ggsave|write(Lines|_csv|table|\.table)?|saveRDS|savefig|to_(csv|latex))\s*\([^)]*" + PROMOTION_DIRS,
+    # deleting promoted files by hand (use /promote revoke)
+    r"\b(rm|unlink)\b[^|;&\n]*" + PROMOTION_DIRS,
+]
+PROMOTION_ALLOW = re.compile(r"scripts/promote\.py|python3?\s+\S*promote\.py")
+
+
+def check_promotion_gate(tool_name: str, tool_input: dict) -> tuple:
+    if tool_name != "Bash":
+        return True, ""
+    command = tool_input.get("command", "")
+    if not command or PROMOTION_ALLOW.search(command):
+        return True, ""
+    for pattern in PROMOTION_WRITE_PATTERNS:
+        if re.search(pattern, command):
+            return False, (
+                "PROMOTION GATE: this command writes into manuscript/tables|figures/. "
+                "Outputs belong in explorations/<slug>/output/; only the PI moves them via /promote "
+                "(scripts/promote.py). See .claude/rules/explorations.md (INV-18, INV-24)."
+            )
+    return True, ""
+
+
 def main() -> int:
     """Main hook entry point."""
     try:
@@ -114,6 +151,12 @@ def main() -> int:
 
     tool_name = hook_input.get("tool_name", "")
     tool_input = hook_input.get("tool_input", {})
+
+    # Always-on promotion gate (independent of session guards)
+    allowed, message = check_promotion_gate(tool_name, tool_input)
+    if not allowed:
+        print(json.dumps({"decision": "block", "reason": message}))
+        return 0
 
     guards = load_guards()
     if not guards:

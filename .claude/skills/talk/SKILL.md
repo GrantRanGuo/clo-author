@@ -36,7 +36,7 @@ Generate a presentation from the paper.
 **Step 1: Parse Arguments**
 
 - **Format** (required): `job-market` | `seminar` | `short` | `lightning`
-- **Paper path** (optional): defaults to `paper/main.tex`
+- **Paper path** (optional): defaults to `manuscript/main.tex`
 - **Engine**: Quarto RevealJS (default) or Beamer (`--beamer`)
 - If no format specified, ask the user.
 
@@ -53,7 +53,7 @@ The Storyteller follows these design principles:
 
 Compile with `quarto render` (Quarto) or XeLaTeX (Beamer).
 
-Save to `paper/quarto/[format]_talk.qmd` (Quarto, default) or `paper/talks/[format]_talk.tex` (Beamer).
+Save to `manuscript/quarto/[format]_talk.qmd` (Quarto, default) or `manuscript/talks/[format]_talk.tex` (Beamer).
 
 **Step 3: Dispatch Storyteller-Critic**
 
@@ -103,12 +103,12 @@ Run visual quality checks:
 
 Automated compilation via latexmk:
 ```bash
-cd paper/talks && latexmk [file]
+cd manuscript/talks && latexmk [file]
 ```
 
 For Quarto:
 ```bash
-cd paper/quarto && quarto render [file]
+cd manuscript/quarto && quarto render [file]
 ```
 
 ---

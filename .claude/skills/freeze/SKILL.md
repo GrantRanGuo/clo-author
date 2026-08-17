@@ -6,12 +6,12 @@ user-invocable: true
 
 # Freeze -- Session-Scoped Edit Guard
 
-Blocks Write and Edit operations on files outside the specified directories. Use when reviewing code (freeze everything except notes), when writing (freeze scripts), or when editing data pipelines (freeze paper/).
+Blocks Write and Edit operations on files outside the specified directories. Use when reviewing code (freeze everything except notes), when writing (freeze scripts), or when editing data pipelines (freeze manuscript/).
 
 ## Usage
 
 ```
-/freeze paper/          # Only allow edits in paper/
+/freeze manuscript/          # Only allow edits in manuscript/
 /freeze scripts/ data/  # Only allow edits in scripts/ and data/
 /freeze off             # Deactivate all freeze guards
 ```
@@ -33,7 +33,7 @@ When the user invokes `/freeze [dirs]`:
 {
   "freeze": {
     "active": true,
-    "allowed_paths": ["paper/", "scripts/"],
+    "allowed_paths": ["manuscript/", "scripts/"],
     "activated_at": "2026-05-09T14:30:00",
     "reason": "User invoked /freeze"
   }

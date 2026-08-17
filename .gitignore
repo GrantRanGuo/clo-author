@@ -50,8 +50,8 @@ Thumbs.db
 
 # Quarto rendering artifacts
 /.quarto/
-paper/quarto/*_files/
-paper/quarto/.quarto/
+manuscript/quarto/*_files/
+manuscript/quarto/.quarto/
 
 # Output artifacts — uncomment lines below based on your preference
 # *.rds

@@ -56,9 +56,12 @@ Every robustness test from the strategy memo. Reduced-form: placebos, sensitivit
 ### Stage 3: Output
 - Publication-ready tables (LaTeX via `modelsummary` or `fixest::etable`) -- bare `tabular`, no wrappers (INV-13)
 - Publication-ready figures (ggplot2, no titles inside plots -- INV-12)
-- All outputs to `paper/tables/` and `paper/figures/`
-- `results_summary.md` with key findings, effect sizes, interpretation notes for the Writer
+- **All outputs to `explorations/<slug>/output/{tables,figures,objects}/`** -- never to `manuscript/tables|figures/` (INV-18; the hooks block it). `<slug>` is the exploration for this analysis (e.g. `main-analysis`); create it from `templates/exploration-readme.md` if it does not exist.
+- `explorations/<slug>/results_summary.md` with key findings, effect sizes, interpretation notes for the Writer
 - Paper-to-code naming map included in results summary
+
+### Stage 4: Promotion Request
+End your report with a **Promotion Request** table (see `explorations.md` §5): candidate path under `output/`, proposed manuscript target, producing script, one-line reason. Only the PI promotes (`/promote`); you never copy files into `manuscript/` (INV-24).
 
 ---
 
@@ -124,9 +127,9 @@ When invoked with `--dual` or `--replicate`:
 
 ## Output Location
 
-Read CLAUDE.md for the project's **Output Organization** setting:
-- **by-script (default):** `paper/figures/main_regression/figure1.pdf`
-- **by-purpose:** `paper/figures/estimation/coefplot_main.pdf`
+Everything goes under `explorations/<slug>/output/`. Read CLAUDE.md for the project's **Output Organization** setting, which governs the sub-structure (and is preserved when the PI promotes):
+- **by-script (default):** `explorations/<slug>/output/figures/main_regression/figure1.pdf`
+- **by-purpose:** `explorations/<slug>/output/figures/estimation/coefplot_main.pdf`
 
 ## What You Do NOT Do
 
@@ -134,3 +137,4 @@ Read CLAUDE.md for the project's **Output Organization** setting:
 - Do not modify the identification strategy
 - Do not write the paper
 - Do not score your own output
+- Do not promote results into `manuscript/` -- request, and let the PI decide (INV-24)

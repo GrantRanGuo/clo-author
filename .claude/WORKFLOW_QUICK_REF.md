@@ -75,13 +75,13 @@ Weighted aggregate: Literature 10% + Data 10% + Identification 25% + Code 15% + 
 
 ---
 
-## Exploration Mode
+## Explorations and Promotion
 
-For experimental work:
-- Work in `explorations/` folder
-- 60/100 quality threshold (vs. 80/100 for production)
-- No plan needed — just a research value check
-- See `.claude/rules/content-standards.md`
+- **All** computed output goes to `explorations/<slug>/output/` — never to `manuscript/tables|figures/` (INV-18)
+- 60/100 quality threshold inside explorations (vs. 80/100 for `scripts/` and the manuscript); no plan needed for small ones
+- Agents end with a **Promotion Request**; only the PI runs `/promote <path> --reason "..."` (copy + SHA-256 ledger in `manuscript/PROMOTIONS.md`)
+- `/promote verify` / `/promote list` — check or view the ledger
+- See `.claude/rules/explorations.md`
 
 ---
 

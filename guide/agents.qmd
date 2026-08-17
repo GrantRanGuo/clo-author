@@ -26,7 +26,7 @@ Three agents have no paired critic because they are infrastructure (orchestrator
 
 ## Separation of Powers
 
-**Critics never create. Creators never self-score.** If a critic invocation produces a file in `scripts/`, `paper/`, or `paper/talks/`, the orchestrator flags it as a violation. If a creator reports its own score, the orchestrator discards it and dispatches the critic.
+**Critics never create. Creators never self-score.** If a critic invocation produces a file in `scripts/`, `manuscript/`, or `manuscript/talks/`, the orchestrator flags it as a violation. If a creator reports its own score, the orchestrator discards it and dispatches the critic.
 
 This prevents the system from rubber-stamping its own output. A critic who fixes their own findings has incentive to find only fixable issues. Separation keeps criticism honest.
 
@@ -97,12 +97,12 @@ The **data-engineer** takes raw data and produces clean, analysis-ready datasets
 
 The **coder** translates the strategy memo into numbered analysis scripts (`00_master.R` through `07_tables.R`) with engineering discipline: numerical guards, pre-allocation, a single seed, `here()` for all paths, and a paper-to-code naming map linking every $\beta$ and $Y_{it}$ to its code variable. It implements the main specification, all robustness checks from the memo, and exports bare `tabular` environments for tables.
 
-The **writer** drafts the manuscript after code is approved. It refuses to write Results without actual output files in `paper/tables/` --- this gate exists because the distinction between "the strategy predicts X" and "the data shows X" is the difference between a proposal and a paper. It maintains a claim-source map tracing every numerical claim to a specific script line and output file.
+The **writer** drafts the manuscript after code is approved. It refuses to write Results without actual output files in `manuscript/tables/` --- this gate exists because the distinction between "the strategy predicts X" and "the data shows X" is the difference between a proposal and a paper. It maintains a claim-source map tracing every numerical claim to a specific script line and output file.
 
 The **coder-critic** reviews both the data-engineer and coder across 16 categories: strategic alignment (does the code match the memo?), code quality (reproducibility, numerics, function design), and infrastructure (checkpointing, error handling, prohibited patterns). The **writer-critic** runs 8 checks: structure, claims-evidence, identification fidelity, AI-pattern detection, LaTeX format, compilation, voice fidelity, and notation consistency.
 
 **Activates:** Data-engineer and coder after strategist-critic score >= 80. Writer after coder-critic score >= 80.
-**Produces:** `data/cleaned/`, `scripts/R/`, `paper/tables/`, `paper/figures/`, `paper/sections/`
+**Produces:** `data/cleaned/`, `scripts/R/`, `manuscript/tables/`, `manuscript/figures/`, `manuscript/sections/`
 **Quality gate:** Coder-critic and writer-critic both >= 80 before Peer Review.
 
 ## Review Team
@@ -124,7 +124,7 @@ The **storyteller** creates talks from the paper in four formats (job market 40-
 The **storyteller-critic** checks narrative flow (does the hook work?), visual quality (text overflow, font sizes, one idea per slide), content fidelity (numbers match the paper), and compilation. Presentation scores are advisory --- they do not block commits or PRs.
 
 **Activates:** After writer-critic score >= 80. Can run parallel with Peer Review.
-**Produces:** `paper/talks/` or `paper/quarto/`
+**Produces:** `manuscript/talks/` or `manuscript/quarto/`
 **Quality gate:** Advisory only.
 
 ## Infrastructure

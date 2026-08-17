@@ -19,19 +19,19 @@ Draft paper sections, apply a cleanup pass, or extract a personal style guide fr
 Draft a specific section: `intro`, `strategy`, `results`, `conclusion`, `abstract`, or `full`.
 
 **Agent:** Writer
-**Output:** LaTeX section file in paper/sections/
+**Output:** LaTeX section file in manuscript/sections/
 
 Workflow:
 
 #### 1. Context Gathering
 
 Before drafting, read all available context:
-1. Read existing paper draft in `paper/` (if it exists)
+1. Read existing paper draft in `manuscript/` (if it exists)
 2. Read `master_supporting_docs/` for notes, outlines, research specs
 3. Read most recent `quality_reports/research_spec_*.md` or `quality_reports/lit_review_*.md`
 4. Read `.claude/references/domain-profile.md` for field conventions
 5. Check `Bibliography_base.bib` for available citations
-6. Scan `paper/tables/` and `paper/figures/` for generated output
+6. Run `python3 scripts/promote.py list` — only promoted tables/figures may be cited (INV-23); if none, Results/Conclusion cannot be drafted yet
 7. Read `quality_reports/results_summary.md` if it exists (from Coder)
 
 #### 2. Paper Type Detection
@@ -59,7 +59,7 @@ Based on `$ARGUMENTS`:
 
 #### 4. Dispatch Writer
 
-Dispatch Writer with paper type and argument-move templates for the target section. The writer drafts using paragraph types (motivation, result statement, mechanism, etc.), applies design-specific moves, then runs the cleanup pass. Save to `paper/sections/[section].tex`.
+Dispatch Writer with paper type and argument-move templates for the target section. The writer drafts using paragraph types (motivation, result statement, mechanism, etc.), applies design-specific moves, then runs the cleanup pass. Save to `manuscript/sections/[section].tex`.
 
 #### 5. Quality Self-Check
 
@@ -74,7 +74,7 @@ Before presenting the draft:
 - [ ] Effect sizes stated with units
 - [ ] No banned hedging phrases
 - [ ] Notation consistent throughout
-- [ ] All tables/figures referenced actually exist in `paper/tables/` or `paper/figures/`
+- [ ] All tables/figures referenced are promoted (active row in `manuscript/PROMOTIONS.md`, file present)
 - [ ] Results narrated correctly for output type (tables, event study figures, counterfactuals)
 - [ ] Personal style guide loaded (not template) — or user prompted to run `/write style-guide`
 - [ ] Claim-source map produced for all numerical claims (`quality_reports/claim_source_map_{project}.md`)

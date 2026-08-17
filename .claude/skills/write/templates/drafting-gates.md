@@ -29,8 +29,8 @@ User may adjust:
 ## GATE 3: Results + Robustness + Conclusion
 
 **Hard prerequisite:** Requires actual output files (see Artifact Prerequisites in the agent).
-- `paper/tables/` must contain at least one `.tex` file with actual numbers
-- `paper/figures/` must contain at least one `.pdf` or `.png` figure
+- At least one table and one figure must be **promoted** (`python3 scripts/promote.py list`); files in `manuscript/tables|figures/` without a ledger row do not count (INV-23)
+- Numbers may be cited only from promoted files, never from `explorations/` directly
 
 Present to user. Wait for approval.
 

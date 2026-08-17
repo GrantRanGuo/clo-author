@@ -189,12 +189,12 @@ kbl(df, format = "latex", booktabs = TRUE, escape = FALSE,
 
 ```r
 # Write .tex fragment (no \begin{table} wrapper -- added in main.tex)
-writeLines(tex_output, here("paper", "tables", "reg_main_specification.tex"))
+writeLines(tex_output, file.path(EXPL, "tables", "reg_main_specification.tex"))   # EXPL = explorations/<slug>/output
 ```
 
 - Output **bare `tabular` environment** (no `\begin{table}` float)
 - The paper's `main.tex` wraps it with `\begin{table}`, `\caption{}`, and `\input{}`
-- Write to `paper/tables/`
+- Write to `explorations/<slug>/output/tables/`; the PI promotes it to `manuscript/tables/` with `/promote` (INV-18/24)
 
 ---
 

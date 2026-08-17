@@ -26,6 +26,20 @@ PROTECTED_PATTERNS=(
   "quality-score-*.json"
 )
 
+# ------------------------------------------------------------
+# Promotion gate (see .claude/rules/explorations.md):
+# manuscript/tables/ and manuscript/figures/ are written ONLY by
+# scripts/promote.py; the ledger is edited only by that script.
+# ------------------------------------------------------------
+case "$FILE" in
+  */manuscript/tables/*|*/manuscript/figures/*|manuscript/tables/*|manuscript/figures/*)
+    echo "Promotion gate: $FILE is under manuscript/tables|figures. Write the artifact to explorations/<slug>/output/ and ask the PI to /promote it (INV-18/INV-24)." >&2
+    exit 2 ;;
+  */manuscript/PROMOTIONS.md|manuscript/PROMOTIONS.md)
+    echo "Promotion gate: PROMOTIONS.md is maintained by scripts/promote.py (via /promote). Do not edit it directly." >&2
+    exit 2 ;;
+esac
+
 BASENAME=$(basename "$FILE")
 for PATTERN in "${PROTECTED_PATTERNS[@]}"; do
   if [[ "$BASENAME" == "$PATTERN" ]]; then
