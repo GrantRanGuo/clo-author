@@ -52,7 +52,7 @@ Produce:
 Save to `quality_reports/literature/[project-name]/`:
 
 1. `annotated_bibliography.md` — organized by category with summaries
-2. `references.bib` — BibTeX entries for all papers
+2. `references.bib` — BibTeX entries for all papers, each tiered per `.claude/rules/reference.md` (CORE = proximity 1–2 or relied-upon result → PDF saved to `reference/papers/<bibkey>.pdf` + row in `reference/VERIFICATION.md`; STANDARD = DOI/metadata check; unconfirmable → `% UNVERIFIED`)
 3. `frontier_map.md` — what's been done, what's the gap, where your paper fits
 4. `positioning.md` — suggested contribution statement and differentiation
 

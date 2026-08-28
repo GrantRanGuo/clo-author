@@ -166,7 +166,8 @@ your-project/
 │   └── replication/
 ├── explorations/                # The record: ALL analysis output, kept forever
 │   └── <slug>/output/{tables,figures,objects}/
-├── data/                        # Raw and cleaned datasets
+├── reference/                   # Cited-paper PDFs (<bibkey>.pdf) + verification ledger
+├── data/                        # Raw and cleaned datasets (+ docs/ codebooks)
 ├── scripts/                     # Analysis code (R, Python, Julia)
 ├── quality_reports/             # Reviews, scores, plans, traces
 └── templates/html/              # HTML report design system

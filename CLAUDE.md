@@ -52,12 +52,17 @@
 │   └── replication/             # Replication package for deposit
 ├── data/                        # Project data
 │   ├── raw/                     # Original untouched data (often gitignored)
-│   └── cleaned/                 # Processed datasets ready for analysis
+│   ├── cleaned/                 # Processed datasets ready for analysis
+│   └── docs/                    # Codebooks and data documentation
 ├── scripts/                     # Analysis code (R, Python, Julia)
 ├── quality_reports/             # Plans, session logs, reviews, scores
 ├── explorations/                # The record: ALL analysis output lives here (see explorations.md)
 ├── templates/                   # Session log, quality report templates
-└── master_supporting_docs/      # Reference papers and data docs
+└── reference/                   # Source documents (see reference.md)
+    ├── VERIFICATION.md          # Citation verification ledger
+    ├── papers/                  # Cited literature: <bibkey>.pdf
+    ├── slides/                  # Supporting slide decks
+    └── own-work/                # PI's prior papers (style corpus)
 ```
 
 ---

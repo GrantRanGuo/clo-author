@@ -27,7 +27,7 @@ Workflow:
 
 Before drafting, read all available context:
 1. Read existing paper draft in `manuscript/` (if it exists)
-2. Read `master_supporting_docs/` for notes, outlines, research specs
+2. Read `quality_reports/specs/` and `quality_reports/plans/` for research specs and outlines
 3. Read most recent `quality_reports/research_spec_*.md` or `quality_reports/lit_review_*.md`
 4. Read `.claude/references/domain-profile.md` for field conventions
 5. Check `Bibliography_base.bib` for available citations
@@ -103,7 +103,9 @@ One-shot extraction of the user's writing voice from their published or drafted 
 - Once at the start of a project, after pointing at a directory of the user's prior papers
 - After publishing a new paper that shifts voice (re-run to refresh the profile)
 
-**Input:** `$ARGUMENTS` — path to a directory containing prior papers (.tex or .pdf). If omitted, defaults to `master_supporting_docs/` and scans for .tex/.pdf files.
+**Input:** `$ARGUMENTS` — path to a directory containing prior papers (.tex or .pdf). If omitted, defaults to `reference/own-work/` and scans for .tex/.pdf files.
+
+> The canonical own-work corpus lives in the clo-author template repo's `reference/own-work/`; the generated guide ships to every project via `/scaffold` and `/tools upgrade` (see `reference.md` §6). Run style extraction there unless this project needs a voice override.
 
 **Agent:** Writer (style-extraction mode)
 **Output:** `.claude/references/personal-style-guide.md`

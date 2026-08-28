@@ -74,7 +74,7 @@ Search and synthesize academic literature.
 
 Workflow:
 1. Read `.claude/references/domain-profile.md` for field journals and seminal references
-2. Check `master_supporting_docs/` for uploaded papers
+2. Check `reference/papers/` for already-stored PDFs (named `<bibkey>.pdf`) and `reference/VERIFICATION.md` for what is already verified
 3. Read `bibliography_base.bib` for papers already in the project
 4. Dispatch Librarian to search:
    - Top-5 journals (AER, Econometrica, QJE, JPE, REStud)

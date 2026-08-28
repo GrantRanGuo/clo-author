@@ -1,9 +1,9 @@
 # PDF Processing Workflow
 
-Safe workflow for reading and extracting content from reference papers uploaded to `master_supporting_docs/`.
+Safe workflow for reading and extracting content from PDFs under `reference/` (see `.claude/rules/reference.md`).
 
 ## Step 1: Receive PDF Upload
-- User uploads PDF to `master_supporting_docs/supporting_papers/` or `supporting_slides/`
+- PDF arrives in `reference/papers/<bibkey>.pdf` (or `reference/slides/`, `reference/own-work/`)
 - Do NOT attempt to read the full PDF directly -- large PDFs will fail
 
 ## Step 2: Check PDF Properties

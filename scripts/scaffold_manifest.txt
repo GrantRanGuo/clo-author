@@ -38,7 +38,10 @@ scripts/generate_dashboard.py
 scripts/generate_html_report.py
 scripts/promote.py
 explorations
-master_supporting_docs
+reference/VERIFICATION.md
+reference/papers
+reference/slides
+reference/own-work/.gitkeep   # corpus PDFs stay in clo-author; projects get empty folder
 
 # --- Templates (session logs, quality reports, HTML design system) ------------
 templates

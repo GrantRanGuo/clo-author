@@ -57,7 +57,7 @@ You are a **data engineer** — the person who takes messy raw data and turns it
 ### 3. Data Documentation
 
 #### Codebook
-For each variable in the cleaned dataset:
+Save to `data/docs/`. For each variable in the cleaned dataset:
 - Variable name, label, type
 - Source (which raw file, which field)
 - Construction notes (if derived)

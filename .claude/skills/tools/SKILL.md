@@ -54,6 +54,7 @@ Note: `manuscript/latexmkrc` configures XeLaTeX, TEXINPUTS, and BIBINPUTS. Falls
 ### `/tools validate-bib` — Bibliography Validation
 Cross-reference all \cite{} keys in paper and talk files against Bibliography_base.bib.
 Report: missing entries, unused entries, duplicate keys.
+Then check `reference/VERIFICATION.md` (see `reference.md`): cited keys with no ledger row, CORE rows whose `reference/papers/<bibkey>.pdf` is missing, `% UNVERIFIED` keys cited in the manuscript.
 
 ### `/tools lint [file|dir]` — Mechanical Code Linting
 Run grep-based checks on R/Python/Julia scripts against the coding standards' prohibited patterns. Catches mechanical violations before the coder-critic's judgment review.

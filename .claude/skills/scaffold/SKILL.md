@@ -52,7 +52,7 @@ Relay the script's summary verbatim: the new path, file count, and the "next ste
 | `.claude/` (agents, skills, rules, hooks, references, settings.json) | `.claude/skills/scaffold/` |
 | `CLAUDE.md` (placeholders filled where known) | `README.md`, `CHANGELOG.md`, `MEMORY.md`, `SESSION_REPORT.md` (fresh ones generated) |
 | `manuscript/` skeleton, `Bibliography_base.bib`, `data/`, `scripts/R/`, `scripts/generate_*.py`, `scripts/promote.py` | `guide/`, `docs/` (framework website) |
-| `templates/`, `explorations/`, `master_supporting_docs/` | `quality_reports/demo/`, `plans/*`, `session_logs/*` (clo-author dev history) |
+| `templates/`, `explorations/`, `reference/` (papers, slides, ledger; own-work ships empty) | `quality_reports/demo/`, `plans/*`, `session_logs/*` (clo-author dev history) |
 | `.gitignore`, `.github/workflows/compile-paper.yml` | `scripts/new_research_project.sh`, `scripts/scaffold_manifest.txt` |
 
 To change the list, edit `scripts/scaffold_manifest.txt` -- never hard-code paths in the script.
