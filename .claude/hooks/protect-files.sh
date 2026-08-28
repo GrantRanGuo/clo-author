@@ -35,6 +35,12 @@ case "$FILE" in
   */manuscript/tables/*|*/manuscript/figures/*|manuscript/tables/*|manuscript/figures/*)
     echo "Promotion gate: $FILE is under manuscript/tables|figures. Write the artifact to explorations/<slug>/output/ and ask the PI to /promote it (INV-18/INV-24)." >&2
     exit 2 ;;
+  */data/mirror/*|data/mirror/*)
+    echo "Data mirror is READ-ONLY: $FILE. Request additions from the mirror agent; never edit the mirror (data-sourcing.md)." >&2
+    exit 2 ;;
+  */data/raw/*|data/raw/*)
+    echo "data/raw/ is append-only: files arrive once and are never edited in place. Fix problems in the cleaning script and write to data/cleaned/ (data-sourcing.md)." >&2
+    exit 2 ;;
   */manuscript/PROMOTIONS.md|manuscript/PROMOTIONS.md)
     echo "Promotion gate: PROMOTIONS.md is maintained by scripts/promote.py (via /promote). Do not edit it directly." >&2
     exit 2 ;;

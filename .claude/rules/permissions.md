@@ -20,7 +20,7 @@ Adding a new agent: create the agent file in `.claude/agents/`, add an entry her
 - **PHASE:** Discovery
 - **PARALLEL_GROUP:** discovery
 - **REQUIRES:** Research idea or research spec
-- **PRODUCES:** `quality_reports/data-assessment/{project}/`
+- **PRODUCES:** `quality_reports/data-assessment/{project}/`, `data/SOURCES.md` rows (registered sources)
   - Required files: `data_sources.md`, `data_dictionary.md`, `access_instructions.md`
 - **CRITIC:** explorer-critic
 - **ESCALATION_TARGET:** User — data feasibility deadlock, user decides resource trade-offs
@@ -52,7 +52,7 @@ Adding a new agent: create the agent file in `.claude/agents/`, add an entry her
 - **PHASE:** Execution
 - **PARALLEL_GROUP:** execution-data
 - **REQUIRES:** `quality_reports/strategy/{project}/strategy_memo.md` AND strategist-critic score >= 80
-- **PRODUCES:** `data/cleaned/`, `explorations/<slug>/output/figures/` (data visualization), data codebooks, Promotion Request
+- **PRODUCES:** `data/cleaned/`, `data/SOURCES.md` rows, `explorations/<slug>/output/figures/` (data visualization), data codebooks (`data/docs/`), Promotion Request
 - **CRITIC:** coder-critic
 - **ESCALATION_TARGET:** strategist-critic — re-evaluates whether the data specification is tractable
 - **QUALITY_WEIGHT:** Included in code quality weight (not scored separately)

@@ -50,9 +50,11 @@
 │   ├── preambles/               # LaTeX headers / shared preamble
 │   ├── supplementary/           # Online appendix and supplements
 │   └── replication/             # Replication package for deposit
-├── data/                        # Project data
-│   ├── raw/                     # Original untouched data (often gitignored)
-│   ├── cleaned/                 # Processed datasets ready for analysis
+├── data/                        # Project data (see data-sourcing.md)
+│   ├── SOURCES.md               # Provenance ledger — every input registered
+│   ├── mirror/ -> [PI mirror]   # Read-only symlink to local data mirror
+│   ├── raw/                     # Non-mirror originals — append-only, never edited
+│   ├── cleaned/                 # ONLY editable data location (script-built)
 │   └── docs/                    # Codebooks and data documentation
 ├── scripts/                     # Analysis code (R, Python, Julia)
 ├── quality_reports/             # Plans, session logs, reviews, scores

@@ -114,6 +114,10 @@ Output format for each paper:
 ### `/discover data [requirements]` — Data Discovery
 Find and assess datasets for the research question.
 
+**Step 0 — Intake question (once per project, also asked in `interview` mode):** ask the PI where the data comes from — **(a) in hand** (mirror or files: register in `data/SOURCES.md`, verify, skip discovery), **(b) discovery needed**, or **(c) both**. See `data-sourcing.md`.
+
+**Step 0b — Mirror first:** if `.claude/state/data-mirror.json` exists, list `data/mirror/` and match project needs against it before any web search. Mirror-met needs are registered in `data/SOURCES.md` (origin=mirror). To request additions: `ListAgents` → confirm the session matching `agent_hint` → `SendMessage` with dataset, variables, period, format. The mirror is read-only — never write into it. (Agent messaging runs in the main session, not inside the Explorer subagent.)
+
 **Agents:** Explorer (finder) → explorer-critic (assessor)
 **Output:** Ranked data sources with feasibility grades
 

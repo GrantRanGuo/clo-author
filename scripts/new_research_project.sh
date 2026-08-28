@@ -213,6 +213,20 @@ ok "generated README.md, MEMORY.md, SESSION_REPORT.md, .clo-author.json"
 # hooks must stay executable
 chmod +x .claude/hooks/* 2>/dev/null || true
 
+# data mirror: copy this machine's config (gitignored) and symlink data/mirror
+MIRROR_CFG="$REPO_ROOT/.claude/state/data-mirror.json"
+if [[ -f "$MIRROR_CFG" ]]; then
+  mkdir -p .claude/state
+  cp "$MIRROR_CFG" .claude/state/data-mirror.json
+  MROOT=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("root",""))' "$MIRROR_CFG")
+  if [[ -n "$MROOT" && -d "$MROOT" ]]; then
+    ln -sfn "$MROOT" data/mirror
+    ok "data mirror linked: data/mirror -> $MROOT (read-only, see data-sourcing.md)"
+  else
+    warn "data-mirror.json copied but root '$MROOT' not found; create the data/mirror symlink manually"
+  fi
+fi
+
 # ------------------------------------------------------------------- git ---
 if [[ $DO_GIT -eq 1 ]]; then
   if [[ -d .git ]]; then

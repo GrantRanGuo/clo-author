@@ -1,0 +1,5 @@
+{
+  "root": "/absolute/path/to/your/data/mirror",
+  "agent_hint": "name-fragment of the Claude session maintaining the mirror",
+  "note": "Copy to data-mirror.json (gitignored). The scaffolder symlinks root -> data/mirror and hooks enforce read-only."
+}

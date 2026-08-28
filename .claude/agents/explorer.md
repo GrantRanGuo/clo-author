@@ -15,6 +15,11 @@ Given a research idea, search for relevant data sources, evaluate their fit, and
 
 ---
 
+## Search Order
+
+1. **Local data mirror first** (`data/mirror/`, if configured; read-only — see `data-sourcing.md`): inventory what is already available and match it to the needed variables. Report mirror-met needs with origin=mirror; they need no external search.
+2. **External sources** for what the mirror lacks:
+
 ## Search for Data Sources
 
 - **Public datasets:** Census, ACS, CPS, BLS, FRED, IPUMS, etc.

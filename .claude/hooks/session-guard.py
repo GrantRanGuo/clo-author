@@ -7,6 +7,7 @@ Enforces session-scoped guards:
 - careful: blocks destructive Bash commands
 and one always-on guard:
 - promotion gate: blocks Bash writes into manuscript/tables|figures/ except via scripts/promote.py
+- data guard: blocks Bash writes into data/mirror/ and the configured mirror root (read-only)
 
 Reads guard configuration from .claude/state/session-guards.json.
 If no guards are active or the file doesn't exist, passes through immediately.
@@ -126,6 +127,50 @@ PROMOTION_WRITE_PATTERNS = [
 PROMOTION_ALLOW = re.compile(r"scripts/promote\.py|python3?\s+\S*promote\.py")
 
 
+def _mirror_root() -> str:
+    """Configured data-mirror root, or '' if not configured."""
+    project_dir = os.environ.get("CLAUDE_PROJECT_DIR", "")
+    cfg = Path(project_dir) / ".claude" / "state" / "data-mirror.json"
+    try:
+        return json.loads(cfg.read_text()).get("root", "") or ""
+    except (OSError, json.JSONDecodeError):
+        return ""
+
+
+# Verbs whose LAST argument is the write destination: reading FROM the mirror is
+# fine, so block only when the mirror path is in final position.
+DEST_VERBS = r"\b(cp|mv|rsync|install|ln)\b"
+# Verbs that write/delete in place: any mention of the mirror is a violation.
+INPLACE_VERBS = r"\b(rm|unlink|touch|dd|tee|mkdir|rmdir|chmod|chown|truncate|shred|sed\s+-i)\b"
+
+
+def check_data_guard(tool_name: str, tool_input: dict) -> tuple:
+    """Always-on: the data mirror is read-only (see data-sourcing.md)."""
+    if tool_name != "Bash":
+        return True, ""
+    command = tool_input.get("command", "")
+    if not command:
+        return True, ""
+    targets = [r"data/mirror/"]
+    root = _mirror_root()
+    if root:
+        targets.append(re.escape(root.rstrip("/")) + "/")
+    for seg in re.split(r"[|;&]|&&|\|\|", command):
+        for tgt in targets:
+            hit = (
+                re.search(INPLACE_VERBS + r"[^\n]*" + tgt, seg)
+                or re.search(DEST_VERBS + r"[^\n]*\s[\"']?" + tgt + r"[^\s\"']*[\"']?\s*$", seg.rstrip())
+                or re.search(r">>?\s*[\"']?\S*" + tgt, seg)
+            )
+            if hit:
+                return False, (
+                    "DATA MIRROR IS READ-ONLY: this command writes into the mirror. "
+                    "Never modify it — request additions from the mirror agent (ListAgents → SendMessage) "
+                    "and write processed data to data/cleaned/. See .claude/rules/data-sourcing.md."
+                )
+    return True, ""
+
+
 def check_promotion_gate(tool_name: str, tool_input: dict) -> tuple:
     if tool_name != "Bash":
         return True, ""
@@ -154,6 +199,12 @@ def main() -> int:
 
     # Always-on promotion gate (independent of session guards)
     allowed, message = check_promotion_gate(tool_name, tool_input)
+    if not allowed:
+        print(json.dumps({"decision": "block", "reason": message}))
+        return 0
+
+    # Always-on data-mirror guard (see data-sourcing.md)
+    allowed, message = check_data_guard(tool_name, tool_input)
     if not allowed:
         print(json.dumps({"decision": "block", "reason": message}))
         return 0

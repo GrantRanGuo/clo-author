@@ -49,7 +49,8 @@ Phase 5: Submission (depends on Phase 4, score >= 95)
 
 Before any work begins:
 1. **Enter plan mode** — use `EnterPlanMode`
-2. **Create the project folder structure** — `data/raw/`, `data/cleaned/`, `scripts/R/`, `manuscript/sections/`, `manuscript/figures/`, `manuscript/tables/`, `explorations/main-analysis/output/{tables,figures,objects}/`, etc.
+2. **Data intake question** (`data-sourcing.md`): data in hand / discovery / both — default mirror-first; register in-hand sources in `data/SOURCES.md`
+3. **Create the project folder structure** — `data/raw/`, `data/cleaned/`, `scripts/R/`, `manuscript/sections/`, `manuscript/figures/`, `manuscript/tables/`, `explorations/main-analysis/output/{tables,figures,objects}/`, etc.
 3. **Draft a high-level plan** — what phases are needed, estimated scope
 4. **Save to disk** — `quality_reports/plans/YYYY-MM-DD_new-project.md`
 5. **Present to user** — wait for approval before proceeding
