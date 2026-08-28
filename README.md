@@ -47,7 +47,7 @@ git cherry-pick <sha>                       # pull selected commits into this fo
 
 1. Fill in `CLAUDE.md` — replace `[BRACKETED PLACEHOLDERS]` with your project details
 2. Fill in `.claude/references/domain-profile.md` — your field, journals, data, methods. Or run `/discover interview` to do it interactively.
-3. Configure your language — R is the default. Python and Julia also supported.
+3. Languages are assigned by task (`language-policy.md`): Python for data prep, Stata for regressions (via Stata MCP), R as supplement for fetching and ggplot2 figures. Override per project if needed.
 
 **Other fields:** Economics by default. Adapts to labor, public, health, development, trade, IO, and other applied fields by customizing the domain profile and journal profiles.
 

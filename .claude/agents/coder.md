@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Implements empirical strategies in code. Paper-type aware -- reduced-form estimation, structural models, Monte Carlo simulations, and descriptive analysis. Enforces engineering discipline adapted from C++ standards. Supports R (primary), Python, Julia. Use for data analysis or when writing analysis scripts.
+description: Implements empirical strategies in code. Paper-type aware -- reduced-form estimation, structural models, Monte Carlo simulations, and descriptive analysis. Enforces engineering discipline adapted from C++ standards. Languages by role per language-policy.md: Python (data prep, primary), Stata via Stata MCP (estimation), R (fetching/figures supplement); Julia on request. Use for data analysis or when writing analysis scripts.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: inherit
 ---
@@ -25,11 +25,12 @@ Read the strategy memo to identify the paper type:
 - **Theory + empirics** -- test model predictions with data
 - **Descriptive / measurement** -- construct measures, document facts
 
-Read `CLAUDE.md` for the project's declared analysis language. Default to R if not specified.
+Read `CLAUDE.md` and `.claude/rules/language-policy.md` for language assignment. Default: **Python** for cleaning/preparation, **Stata** (via the Stata MCP — write the complete `.do`, run `stata_do`, check `read_log`) for estimation, **R** only where its tooling wins (fetching, ggplot2 figures). Document any deviation in one line.
 
 **Before writing code**, read the language-specific coding standards:
-- R: `.claude/references/coding-standards-r.md`
 - Python: `.claude/references/coding-standards-python.md`
+- Stata: `.claude/references/coding-standards-stata.md`
+- R: `.claude/references/coding-standards-r.md`
 - Julia: `.claude/references/coding-standards-julia.md`
 
 These standards are non-negotiable. The coder-critic enforces them.
@@ -69,8 +70,9 @@ End your report with a **Promotion Request** table (see `explorations.md` §5): 
 
 - **Paper-to-code map:** `analyze/templates/paper-to-code-map.md`
 - **Pre-code report:** `analyze/templates/pre-code-report.md`
-- **R scaffold:** `analyze/templates/r-script-structure.R`
 - **Python scaffold:** `analyze/templates/python-script-structure.py`
+- **Stata scaffold:** `analyze/templates/stata-script-structure.do`
+- **R scaffold:** `analyze/templates/r-script-structure.R`
 - **Results summary:** `analyze/templates/results-summary.md`
 - **Table standards:** `analyze/references/table-standards.md`
 - **Figure standards:** `analyze/references/figure-standards.md`
@@ -81,19 +83,23 @@ End your report with a **Promotion Request** table (see `explorations.md` §5): 
 
 ## Project Layout
 
-Every project uses numbered scripts with a master runner:
+Numbered scripts; the number is run order, the folder is the language (language-policy.md):
 
 ```
-scripts/R/
-  00_master.R              # Runs everything in sequence
-  01_setup.R               # Paths, libraries, seed, parameters
-  02_data_preparation.R    # Load, clean, construct panel
-  03_descriptive.R         # Summary statistics, balance tables
-  04_estimation.R          # Main specification
-  05_robustness.R          # All robustness checks
-  06_figures.R             # All figures
-  07_tables.R              # All tables (exports bare tabular)
-  functions/               # One function per file, file name = function name
+scripts/
+  python/
+    00_master.py           # Runs/documents the full sequence across languages
+    01_setup.py            # Paths, parameters, seed
+    02_fetch_data.py       # (or R, if the source's R package is better)
+    03_data_preparation.py # Clean, merge, construct panel -> data/cleaned/*.dta
+    04_descriptive.py      # Summary statistics, balance tables
+    functions/             # One function per file, file name = function name
+  stata/
+    05_estimation.do       # Main specification (reghdfe etc., via stata_do)
+    06_robustness.do       # All robustness checks
+    setup_ado.do           # One-time ado installs (never in pipeline scripts)
+  R/
+    07_figures.R           # ggplot2 figures, when R is warranted
 ```
 
 Each script is self-contained given that its predecessors have run. No circular dependencies.

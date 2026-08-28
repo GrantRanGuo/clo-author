@@ -33,7 +33,9 @@ Bibliography_base.bib
 
 # --- Data / code / sandbox skeletons -----------------------------------------
 data
+scripts/python
 scripts/R
+scripts/stata
 scripts/generate_dashboard.py
 scripts/generate_html_report.py
 scripts/promote.py

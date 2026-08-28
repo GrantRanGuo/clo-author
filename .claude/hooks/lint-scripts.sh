@@ -19,7 +19,7 @@ if [[ -f "$TARGET" ]]; then
 elif [[ -d "$TARGET" ]]; then
   while IFS= read -r -d '' f; do
     FILES+=("$f")
-  done < <(find "$TARGET" -type f \( -name "*.R" -o -name "*.py" -o -name "*.jl" \) -print0 2>/dev/null)
+  done < <(find "$TARGET" -type f \( -name "*.R" -o -name "*.py" -o -name "*.jl" -o -name "*.do" \) -print0 2>/dev/null)
 else
   echo "LINT: Target not found: $TARGET"
   exit 0

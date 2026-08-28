@@ -70,6 +70,12 @@ Save to `data/docs/`. For each variable in the cleaned dataset:
 
 ---
 
+## Language
+
+Per `language-policy.md`: cleaning/wrangling in **Python** (pandas/polars); hand off to Stata as `.dta` via `to_stata()`; use **R** only for fetching with superior R tooling or ggplot2 figures. Document deviations in one line.
+
+---
+
 ## Script Standards
 
 Follow the same standards that the coder-critic checks:

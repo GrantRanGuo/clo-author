@@ -85,6 +85,13 @@ cd manuscript && latexmk -c
 
 ---
 
+## Analysis Languages
+
+Assigned by task, not by project (see `language-policy.md`):
+**Python** — data cleaning/preparation (primary). **Stata** — regressions, via the Stata MCP (`stata_do`). **R** — supplement: data fetching and ggplot2 figures when warranted. Deviations need one documented line of justification.
+
+---
+
 ## Quality Thresholds
 
 | Score | Gate | Applies To |

@@ -30,21 +30,21 @@ These are non-negotiable. Every agent checks against them. Violations are deduct
 
 **INV-12.** No titles inside ggplot/matplotlib figures. Titles go in LaTeX `\caption{}`. Panel labels ("Panel A: ...") inside multi-panel figures are fine.
 
-**INV-13.** R/Python/Julia scripts export bare `tabular` environments — no `\begin{table}`, `\caption{}`, or notes. The paper's `main.tex` wraps them.
+**INV-13.** Analysis scripts (R/Python/Julia/Stata — Stata via `esttab , fragment booktabs`) export bare `tabular` environments — no `\begin{table}`, `\caption{}`, or notes. The paper's `main.tex` wraps them.
 
 ## Code
 
-**INV-14.** `set.seed()` (or language equivalent) called exactly once, at the top of the main script, if any stochastic element exists.
+**INV-14.** `set.seed()` / `np.random.default_rng(seed)` / Stata `set seed` called exactly once, at the top of the main script, if any stochastic element exists.
 
 **INV-15.** All packages/libraries loaded at the top of the script, before any data loading or computation.
 
-**INV-16.** No absolute paths. All paths relative to project root via `here()` (R), `pathlib.Path` (Python), or `joinpath(@__DIR__, ...)` (Julia).
+**INV-16.** No absolute paths. All paths relative to project root via `here()` (R), `pathlib.Path` (Python), `joinpath(@__DIR__, ...)` (Julia), or project-root locals (Stata).
 
 **INV-17.** No growing vectors/lists in loops. Pre-allocate result containers or use vectorized operations.
 
 **INV-18.** All computed output (tables, figures, objects) is written to `explorations/<slug>/output/…`, organized per the Output Organization setting in `CLAUDE.md`. Nothing writes directly to `manuscript/tables/` or `manuscript/figures/` — see `explorations.md`.
 
-**INV-19.** No prohibited functions: `setwd()` / `os.chdir()` / `cd()`, `rm(list = ls())`, `install.packages()` in scripts, `attach()` / `detach()`.
+**INV-19.** No prohibited functions: `setwd()` / `os.chdir()` / Stata `cd`, `rm(list = ls())` / `clear all` mid-script, `install.packages()` / `pip install` / `ssc install` in pipeline scripts, `attach()` / `detach()`.
 
 ## Talk
 

@@ -1,6 +1,6 @@
 ---
 name: analyze
-description: End-to-end data analysis dispatching Coder and Data-engineer for implementation, coder-critic for review. Supports R, Python, Julia. Replaces /data-analysis.
+description: End-to-end data analysis dispatching Coder and Data-engineer for implementation, coder-critic for review. Languages by role (language-policy.md): Python prep, Stata estimation via Stata MCP, R supplement. Replaces /data-analysis.
 argument-hint: "[dataset path or goal] Options: --dual [lang1,lang2]"
 allowed-tools: Read,Grep,Glob,Write,Edit,Bash,Task
 ---
@@ -58,11 +58,11 @@ Dispatch **Coder** agent:
 - Stage 3: Publication-ready output to `explorations/<slug>/output/{tables,figures,objects}/` — **never** `manuscript/tables|figures/` (INV-18)
 - Produce `explorations/<slug>/results_summary.md` with all estimates, SEs, and key statistics (MANDATORY)
 - Stage 4: Promotion Request table — candidates the PI may `/promote` into the manuscript (INV-24)
-- Save scripts to `scripts/R/` (or appropriate language directory)
+- Save scripts to `scripts/{python,stata,R}/` by role — numbering is global run order
 
 The Coder follows these principles:
 - **Script structure:** Use the Script Structure Template below
-- **Packages:** `fixest` for panel data, `modelsummary` for tables, `ggplot2` for figures
+- **Languages:** per `language-policy.md` — Python (pandas/polars) for prep; Stata via `stata_do` for estimation (`reghdfe`, `esttab … fragment booktabs`); R (`ggplot2`) for figures when warranted; deviations documented in one line
 - **Standard errors:** Cluster at appropriate level (match treatment assignment)
 - **Output:** `.tex` tables for LaTeX, `.pdf`/`.png` figures, `.rds` for intermediate objects
 - **No hardcoded paths.** All paths relative to repository root.
@@ -204,6 +204,7 @@ Inspired by Scott Cunningham's replication methodology: **if two independent imp
 | `analyze/templates/paper-to-code-map.md` | Naming map protocol: paper notation to code variables |
 | `analyze/templates/r-script-structure.R` | Boilerplate R script scaffold following INV-14..19 |
 | `analyze/templates/python-script-structure.py` | Boilerplate Python script scaffold |
+| `analyze/templates/stata-script-structure.do` | Boilerplate Stata do-file scaffold (run via Stata MCP) |
 | `analyze/templates/results-summary.md` | Mandatory results summary output for writer handoff |
 
 ### References
