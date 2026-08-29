@@ -118,7 +118,7 @@ PROMOTION_WRITE_PATTERNS = [
     # write verbs whose argument list reaches into the protected folders
     r"\b(cp|mv|rsync|install|ln|tee|touch|dd)\b[^|;&\n]*" + PROMOTION_DIRS,
     # shell redirection into the protected folders
-    r">>?\s*[\"']?\S*" + PROMOTION_DIRS,
+    r"(?<![-\w])>>?\s*[\"']?\S*" + PROMOTION_DIRS,
     # in-line R/Python writers targeting the folders
     r"\b(ggsave|write(Lines|_csv|table|\.table)?|saveRDS|savefig|to_(csv|latex))\s*\([^)]*" + PROMOTION_DIRS,
     # deleting promoted files by hand (use /promote revoke)
@@ -160,7 +160,7 @@ def check_data_guard(tool_name: str, tool_input: dict) -> tuple:
             hit = (
                 re.search(INPLACE_VERBS + r"[^\n]*" + tgt, seg)
                 or re.search(DEST_VERBS + r"[^\n]*\s[\"']?" + tgt + r"[^\s\"']*[\"']?\s*$", seg.rstrip())
-                or re.search(r">>?\s*[\"']?\S*" + tgt, seg)
+                or re.search(r"(?<![-\w])>>?\s*[\"']?\S*" + tgt, seg)
             )
             if hit:
                 return False, (
