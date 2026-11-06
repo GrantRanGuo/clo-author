@@ -1,7 +1,7 @@
 # Requirements Specification: [Title]
 
 **Date:** [YYYY-MM-DD]
-**Status:** DRAFT | APPROVED
+**Status:** DRAFT | AUTHORIZED | COMPLETED
 
 ---
 
@@ -40,7 +40,7 @@
 **Status Definitions:**
 - **CLEAR:** Fully specified, no ambiguity
 - **ASSUMED:** Reasonable assumption made in absence of clarity; user can override
-- **BLOCKED:** Cannot proceed until this is answered
+- **BLOCKED:** The named dependent work cannot proceed until answered; independent authorized work continues
 
 ---
 
@@ -51,6 +51,6 @@
 
 ---
 
-## Approval
+## Authorization and Open Decisions
 
-[ ] User approved: [Date]
+[Record the request/approved plan covering this scope. Add a separate approval checkpoint only when the user requested one or a consequential missing choice/protected action requires it.]

@@ -17,7 +17,8 @@
       "agent": "",
       "critic": "",
       "current_round": 0,
-      "max_rounds": 3,
+      "diagnose_after_rounds": 3,
+      "nonconvergence_policy": "framework/rules/agents.md#nonconverging-work",
       "last_score": null,
       "issues_remaining": []
     }

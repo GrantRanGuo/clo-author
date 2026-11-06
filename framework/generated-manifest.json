@@ -1,0 +1,1086 @@
+{
+  "files": {
+    ".agents/skills/analyze/SKILL.md": {
+      "sha256": "3d827fa493e3c3907a19ec546b47c6a1ed6a5bc75ff6ab500255d9d6ca5c7936",
+      "source": "framework/skills/analyze/workflow.md"
+    },
+    ".agents/skills/analyze/config/replication-tolerances.json": {
+      "sha256": "dd719f709d31bfddc8c718a6a915541ecf5877737f25145250bc500d3956a4b0",
+      "source": "framework/skills/analyze/config/replication-tolerances.json"
+    },
+    ".agents/skills/analyze/gotchas.md": {
+      "sha256": "0b4f19abb4e0feba5829e2727fba7c08288e2028325f514e96ea713d5e1c8c41",
+      "source": "framework/skills/analyze/gotchas.md"
+    },
+    ".agents/skills/analyze/references/figure-standards.md": {
+      "sha256": "61bc90b8841b52a4b6d149353f821238a728b6ae3f67560e4a32a124a31db851",
+      "source": "framework/skills/analyze/references/figure-standards.md"
+    },
+    ".agents/skills/analyze/references/r-output.md": {
+      "sha256": "4688018bc0609e1d02ccfc78b665b8625941c1782a8344e5be8a1d00090fbd39",
+      "source": "framework/skills/analyze/references/r-output.md"
+    },
+    ".agents/skills/analyze/references/table-standards.md": {
+      "sha256": "c54fd2fbb61df0d0be283240dc75d1f9e0c47884f10705dc1104a6bf6b39df68",
+      "source": "framework/skills/analyze/references/table-standards.md"
+    },
+    ".agents/skills/analyze/templates/paper-to-code-map.md": {
+      "sha256": "311cfc7de043fffea081c681404ef9479a658012071e2712da4974d989e8f83d",
+      "source": "framework/skills/analyze/templates/paper-to-code-map.md"
+    },
+    ".agents/skills/analyze/templates/pre-code-report.md": {
+      "sha256": "743db66990313b40237efea6edddad41f59771c18fdcb15ea0c28409dc4a7ac5",
+      "source": "framework/skills/analyze/templates/pre-code-report.md"
+    },
+    ".agents/skills/analyze/templates/python-script-structure.py": {
+      "sha256": "eae5f0bc3a12dda2a9ae5e7829faebb04b018b8714f5dd4245466d39e92888a1",
+      "source": "framework/skills/analyze/templates/python-script-structure.py"
+    },
+    ".agents/skills/analyze/templates/r-script-structure.R": {
+      "sha256": "07979edb1c4ce217d5841c1e1eda2751d443f1e3af32e4144fa02ba2a62fc507",
+      "source": "framework/skills/analyze/templates/r-script-structure.R"
+    },
+    ".agents/skills/analyze/templates/results-summary.md": {
+      "sha256": "12fbd04cc57e8365435882f778452140471377586c2ca8551aa84cf1eb1f5df5",
+      "source": "framework/skills/analyze/templates/results-summary.md"
+    },
+    ".agents/skills/analyze/templates/stata-script-structure.do": {
+      "sha256": "3afcb72a7bfe330c3ba32c176890702967a8509d94560116133fa87ef4c6a4d6",
+      "source": "framework/skills/analyze/templates/stata-script-structure.do"
+    },
+    ".agents/skills/careful/SKILL.md": {
+      "sha256": "02c492eb1b56141916d7f6e5bcf19670857f04df90b0f0079a01a98c0bafae26",
+      "source": "framework/skills/careful/workflow.md"
+    },
+    ".agents/skills/careful/gotchas.md": {
+      "sha256": "e56b136f55cb6281e6cc1ce0ac7c3f464d58f948c0fdbd8671cca3a420c221eb",
+      "source": "framework/skills/careful/gotchas.md"
+    },
+    ".agents/skills/checkpoint/SKILL.md": {
+      "sha256": "2c3f279d8c70d668cf6c86dca4e5a910d365ca2c76ba6656ec3e45f3e70e6287",
+      "source": "framework/skills/checkpoint/workflow.md"
+    },
+    ".agents/skills/checkpoint/gotchas.md": {
+      "sha256": "188191eb464434a38c734da511eee8e52730bb8caf12fde4600237c56a62a65a",
+      "source": "framework/skills/checkpoint/gotchas.md"
+    },
+    ".agents/skills/checkpoint/templates/memory-entry-types.md": {
+      "sha256": "df8d2c1c27753db5d3b725d4d402805fe667333b49059f834de9dfd1e337a4dd",
+      "source": "framework/skills/checkpoint/templates/memory-entry-types.md"
+    },
+    ".agents/skills/checkpoint/templates/research-journal-entry.md": {
+      "sha256": "8b29d60d8a2364c528482cf6f96756a997101cc3628dd6e03f13d3f8337f903f",
+      "source": "framework/skills/checkpoint/templates/research-journal-entry.md"
+    },
+    ".agents/skills/checkpoint/templates/session-report-entry.md": {
+      "sha256": "0444e3d683746606e2479f682fb6735bb42c1fa296e675e24dee986d5a9f31b3",
+      "source": "framework/skills/checkpoint/templates/session-report-entry.md"
+    },
+    ".agents/skills/coherence/SKILL.md": {
+      "sha256": "d422eedc7ce5f378b63deeab25d6b783dbdab497e08f71e37b87f7a52dfd2bb9",
+      "source": "framework/skills/coherence/workflow.md"
+    },
+    ".agents/skills/dashboard/SKILL.md": {
+      "sha256": "6ee5fb8c6d37ed334426180c4ce014251b0a7d4d00732c5f474d09fc57ffdd12",
+      "source": "framework/skills/dashboard/workflow.md"
+    },
+    ".agents/skills/discover/SKILL.md": {
+      "sha256": "1e96ebfc9332c04a8734720e546f9b21ca57f57c521e9e43939b661993e1fc64",
+      "source": "framework/skills/discover/workflow.md"
+    },
+    ".agents/skills/discover/gotchas.md": {
+      "sha256": "5473b6ebc57cbd5788172b22429bf2ed894ffb6d06957e5e5fba9e9d4f3f3efe",
+      "source": "framework/skills/discover/gotchas.md"
+    },
+    ".agents/skills/discover/references/pdf-processing.md": {
+      "sha256": "f938e017fd042217a77de2071bf4b3e27f3536e8b304a677e95f0ec9855bf7d2",
+      "source": "framework/skills/discover/references/pdf-processing.md"
+    },
+    ".agents/skills/discover/templates/data-assessment.md": {
+      "sha256": "6ad0133ea7b163edb03123df72dd4cf64886f1536e38b037d16c06e013fb3545",
+      "source": "framework/skills/discover/templates/data-assessment.md"
+    },
+    ".agents/skills/discover/templates/interview-flow.md": {
+      "sha256": "d32f415f61cdef37ae3de6fef6d97ba9362ae323a795e8a0f75a8970c3524064",
+      "source": "framework/skills/discover/templates/interview-flow.md"
+    },
+    ".agents/skills/discover/templates/lit-review-entry.md": {
+      "sha256": "59f6551397ea2deaabedf712532d5253322a91db3255ee6827cbfa8df2d371f6",
+      "source": "framework/skills/discover/templates/lit-review-entry.md"
+    },
+    ".agents/skills/discover/templates/research-ideas.md": {
+      "sha256": "5d6b380d288ac1a02b2c453556cb544d6a110619deec879b06d30d4891785150",
+      "source": "framework/skills/discover/templates/research-ideas.md"
+    },
+    ".agents/skills/discover/templates/research-spec.md": {
+      "sha256": "5bc67a889b1550961e42a6dc556024514dd331cd5901185f7b358b9990db82eb",
+      "source": "framework/skills/discover/templates/research-spec.md"
+    },
+    ".agents/skills/explain/SKILL.md": {
+      "sha256": "b17d7e72e786325920af7d977a54ba1e2a5ce4e37ec2b143d66e42b78667458b",
+      "source": "framework/skills/explain/workflow.md"
+    },
+    ".agents/skills/explain/references/evidence.md": {
+      "sha256": "4d3c2f5f532dd61e67e46ac4d5f88d1a8159f77f01f827d28283eaf96c3815f5",
+      "source": "framework/skills/explain/references/evidence.md"
+    },
+    ".agents/skills/explain/templates/explainer-doc.md": {
+      "sha256": "8ff248940696a6de0dec9c8f69a54e5ee40d6460b999812b5f2e96cbbfc21c1e",
+      "source": "framework/skills/explain/templates/explainer-doc.md"
+    },
+    ".agents/skills/freeze/SKILL.md": {
+      "sha256": "0de59dc6c9dcce0c3390684b874075481494397ef2d9202b70477f5e089ccdf7",
+      "source": "framework/skills/freeze/workflow.md"
+    },
+    ".agents/skills/freeze/gotchas.md": {
+      "sha256": "55ecaff9af06ba1223677efff7f964c8ee3ff789f96a461e63c003d36e6d7ff7",
+      "source": "framework/skills/freeze/gotchas.md"
+    },
+    ".agents/skills/new-project/SKILL.md": {
+      "sha256": "391415635e31aab42c2ea573b2030f6e3c4f28e6f44508aba397052981ba251c",
+      "source": "framework/skills/new-project/workflow.md"
+    },
+    ".agents/skills/new-project/gotchas.md": {
+      "sha256": "74e5d6238d788b68b1716753154357ec19331ca53dc69265f6a5ab2174e4af90",
+      "source": "framework/skills/new-project/gotchas.md"
+    },
+    ".agents/skills/promote/SKILL.md": {
+      "sha256": "80fbff329d94595b6d71b9bf7a7aa5f907a2a515105116aeda15aafbf7877b0e",
+      "source": "framework/skills/promote/workflow.md"
+    },
+    ".agents/skills/promote/agents/openai.yaml": {
+      "sha256": "2c07eb835de9a8fdb6d52365b99052b98e478fc93f93d18182510b8619e35e5c",
+      "source": "framework/manifest.json"
+    },
+    ".agents/skills/promote/gotchas.md": {
+      "sha256": "25f4570a3d3131288f5721dc144fd256c5b10352a1f28f6db20fc7c526f87f07",
+      "source": "framework/skills/promote/gotchas.md"
+    },
+    ".agents/skills/review/SKILL.md": {
+      "sha256": "a9d8845acf03c8a763b297caefede1ba2ebe1379550ff906c11ef4192ef47248",
+      "source": "framework/skills/review/workflow.md"
+    },
+    ".agents/skills/review/config/scoring-rubrics.md": {
+      "sha256": "4f4d60e5dba4d7c1b8d05e46e34ac9fa5ebde7353767a59757f56e92e829c985",
+      "source": "framework/skills/review/config/scoring-rubrics.md"
+    },
+    ".agents/skills/review/gotchas.md": {
+      "sha256": "56971447dafd8dcf1a17a18c05b3e7daf732007a278d50e74ad9d975d4083b99",
+      "source": "framework/skills/review/gotchas.md"
+    },
+    ".agents/skills/review/references/r-code-checks.md": {
+      "sha256": "659b228a6240b5d2c0c29a6e11e3712866e0e916b790dd249d727b26c1eac7a6",
+      "source": "framework/skills/review/references/r-code-checks.md"
+    },
+    ".agents/skills/review/references/review-contract.md": {
+      "sha256": "4049902a8a7ec289b7b0dd5df4f7159441154d1b197621b8b88dcb08f3bc76ef",
+      "source": "framework/skills/review/references/review-contract.md"
+    },
+    ".agents/skills/review/templates/causal-audit-4-phases.md": {
+      "sha256": "5ed2840ceaeb078cc41fa1f49b436b13789987e52b44dddac16122e32915f29a",
+      "source": "framework/skills/review/templates/causal-audit-4-phases.md"
+    },
+    ".agents/skills/review/templates/code-review-16-categories.md": {
+      "sha256": "f8abf67347b68ff7abf8600c000c73ee0e1c88dd1b738f471b0fb9f31fb1d46f",
+      "source": "framework/skills/review/templates/code-review-16-categories.md"
+    },
+    ".agents/skills/review/templates/data-review-6-categories.md": {
+      "sha256": "bf0e40f4807e8c61786aaa6ab57dcc252e00a5a3064da5f630b25757b5434f1b",
+      "source": "framework/skills/review/templates/data-review-6-categories.md"
+    },
+    ".agents/skills/review/templates/disposition-pool.md": {
+      "sha256": "821429c78892c58c976f4d696f32f2a198677b8c3dadd7d6e833015096341946",
+      "source": "framework/skills/review/templates/disposition-pool.md"
+    },
+    ".agents/skills/review/templates/literature-review-6-categories.md": {
+      "sha256": "f53bd0cbe33a9fccebd0919351d2186347bf3cd7c861e05e5206d55819e5bc5c",
+      "source": "framework/skills/review/templates/literature-review-6-categories.md"
+    },
+    ".agents/skills/review/templates/manuscript-review-8-categories.md": {
+      "sha256": "a9eac7747c2bdce9b7391d8ec9545fbf2ee99e865f3fa341668e748824d9be64",
+      "source": "framework/skills/review/templates/manuscript-review-8-categories.md"
+    },
+    ".agents/skills/review/templates/referee-report-template.md": {
+      "sha256": "92ea2a9647c66e5f7f482dc7b0ca28768102509dbde098237532d16752f97fe2",
+      "source": "framework/skills/review/templates/referee-report-template.md"
+    },
+    ".agents/skills/review/templates/talk-review-6-categories.md": {
+      "sha256": "ddd69886ec7b305741715f3a07394691a98fa4e761eb7fb8de7c55d9f11cc567",
+      "source": "framework/skills/review/templates/talk-review-6-categories.md"
+    },
+    ".agents/skills/review/templates/theory-review-4-phases.md": {
+      "sha256": "06dad489d7ec8d0073446d0bb6b3b199c02ac1f804ac094a9a78ed07c5f48216",
+      "source": "framework/skills/review/templates/theory-review-4-phases.md"
+    },
+    ".agents/skills/revise/SKILL.md": {
+      "sha256": "4001010181dbe8661fccdb5b6f8ac63da986ba09cab700d88bfd0155fd160144",
+      "source": "framework/skills/revise/workflow.md"
+    },
+    ".agents/skills/revise/gotchas.md": {
+      "sha256": "96c74ec92a5778f4772cb5cfffbd37979cf35952d4f96a0701bf024a886290b9",
+      "source": "framework/skills/revise/gotchas.md"
+    },
+    ".agents/skills/revise/templates/diplomatic-disagreement.md": {
+      "sha256": "a0f4455104bfd53f72e8248ab00b421ee3b5c3543d2b145db069bd31fc8fca25",
+      "source": "framework/skills/revise/templates/diplomatic-disagreement.md"
+    },
+    ".agents/skills/revise/templates/response-letter.tex": {
+      "sha256": "addbca047f56ff538d9deeafce48a63f0e5207ddee003def6ebc1173bc2c180e",
+      "source": "framework/skills/revise/templates/response-letter.tex"
+    },
+    ".agents/skills/revise/templates/response-tracker.md": {
+      "sha256": "fd68906c2365d8c575b2ef652b926869f1d58a26a491e867b220cd4319cff317",
+      "source": "framework/skills/revise/templates/response-tracker.md"
+    },
+    ".agents/skills/scaffold/SKILL.md": {
+      "sha256": "941eb7c8857b73bea1f720f92ab4ef853358cd377153972f32e6be94c8487a5b",
+      "source": "framework/skills/scaffold/workflow.md"
+    },
+    ".agents/skills/scaffold/gotchas.md": {
+      "sha256": "e26b2da130094b561e824836e8fcbd9cbd2cca449a987a3235d26defb2d53b18",
+      "source": "framework/skills/scaffold/gotchas.md"
+    },
+    ".agents/skills/strategize/SKILL.md": {
+      "sha256": "c380bdef06ca369e843b3e287fa77c44bf407c50cc54957ec264e8f58a25d178",
+      "source": "framework/skills/strategize/workflow.md"
+    },
+    ".agents/skills/strategize/gotchas.md": {
+      "sha256": "d543c391be9bdb5010015e3012b6d8d3f0ecfd8c1c2bca029a790be8bcb01791",
+      "source": "framework/skills/strategize/gotchas.md"
+    },
+    ".agents/skills/strategize/references/pap-interview-flow.md": {
+      "sha256": "8d312d6d05a29c8247429cf784e69cc1ffb657e266b85b565a2208900db87ca0",
+      "source": "framework/skills/strategize/references/pap-interview-flow.md"
+    },
+    ".agents/skills/strategize/templates/decision-record.md": {
+      "sha256": "ffa0a245eef259f426682f0963f33d00dc3367a1dcfe08649ea503d4c2df0a7c",
+      "source": "framework/skills/strategize/templates/decision-record.md"
+    },
+    ".agents/skills/strategize/templates/design-checklists/descriptive.md": {
+      "sha256": "f3ef13b66189452ba1ab68f928055d335077c798f2d9e1b29226aa4c7617cc23",
+      "source": "framework/skills/strategize/templates/design-checklists/descriptive.md"
+    },
+    ".agents/skills/strategize/templates/design-checklists/did.md": {
+      "sha256": "8e5a0481db98fe414f63a6c1535610d4f9e6507dc49950c6f5ff4555ea488290",
+      "source": "framework/skills/strategize/templates/design-checklists/did.md"
+    },
+    ".agents/skills/strategize/templates/design-checklists/event-study.md": {
+      "sha256": "06e959739c3138c2b7f9906c24ec904bb0e305d422b49799a811b0a199ae3d7a",
+      "source": "framework/skills/strategize/templates/design-checklists/event-study.md"
+    },
+    ".agents/skills/strategize/templates/design-checklists/iv.md": {
+      "sha256": "3d3b110b069c3afea731ed558f385476615de10549d1bf191e602ecc46cb1a78",
+      "source": "framework/skills/strategize/templates/design-checklists/iv.md"
+    },
+    ".agents/skills/strategize/templates/design-checklists/rdd.md": {
+      "sha256": "9d13761b7138e1df9e4b1ec07be69861f8be8f500c0badf5fc571a1ab764b4ba",
+      "source": "framework/skills/strategize/templates/design-checklists/rdd.md"
+    },
+    ".agents/skills/strategize/templates/design-checklists/structural.md": {
+      "sha256": "7aeebe418d9862af9b1e6058b5adde6b0e662536f4a132be153b5c4f6b6b1a6b",
+      "source": "framework/skills/strategize/templates/design-checklists/structural.md"
+    },
+    ".agents/skills/strategize/templates/pap-templates/aea-rct.md": {
+      "sha256": "e638b32ee333a8aed6ce87ebe8d9b11f2f3962bcc0f994746b85613d52e8ed62",
+      "source": "framework/skills/strategize/templates/pap-templates/aea-rct.md"
+    },
+    ".agents/skills/strategize/templates/pap-templates/egap.md": {
+      "sha256": "31896980e5e6f45c4b0d93be178fcc9faef763757abca97d8521c51653efd700",
+      "source": "framework/skills/strategize/templates/pap-templates/egap.md"
+    },
+    ".agents/skills/strategize/templates/pap-templates/osf.md": {
+      "sha256": "d7cfb69c2430a6fe185d84ef18c65db47e6c55c7b8f76369a72626e25ee26126",
+      "source": "framework/skills/strategize/templates/pap-templates/osf.md"
+    },
+    ".agents/skills/strategize/templates/pre-strategy-report.md": {
+      "sha256": "8892b9a87ad27a3cc10c2fc0595aa0574e880a964fde7c01d7417d30774ba0f1",
+      "source": "framework/skills/strategize/templates/pre-strategy-report.md"
+    },
+    ".agents/skills/strategize/templates/robustness-plan.md": {
+      "sha256": "d618e8d9b2bde39030ae722d342dac3907bfe8471f56b004081d39212de86c61",
+      "source": "framework/skills/strategize/templates/robustness-plan.md"
+    },
+    ".agents/skills/strategize/templates/strategy-memo.md": {
+      "sha256": "ec3b692a1e5130dd717f85310608e0e2d9affe40c9a31834015f5945351a6274",
+      "source": "framework/skills/strategize/templates/strategy-memo.md"
+    },
+    ".agents/skills/strategize/templates/theory-memo.md": {
+      "sha256": "9fbc04d3d6be01c12617874329e5349872e1a0d29b6bc27b2faec717bf1edf4a",
+      "source": "framework/skills/strategize/templates/theory-memo.md"
+    },
+    ".agents/skills/submit/SKILL.md": {
+      "sha256": "0bc2894455c4bc9e9ec29368e803c93f1a26fcc20e1be4bc12c1a809f38304f4",
+      "source": "framework/skills/submit/workflow.md"
+    },
+    ".agents/skills/submit/gotchas.md": {
+      "sha256": "a7ce7599d118b28e09bf6c4231bc57e3cc9eeff5a2910fb3fe9b83cf4a515e5d",
+      "source": "framework/skills/submit/gotchas.md"
+    },
+    ".agents/skills/submit/templates/audit-10-checks.md": {
+      "sha256": "b24d28c98710d5fc6f656aac1f4b4be06b8a144a4ccb44cc88a593bbe56e5790",
+      "source": "framework/skills/submit/templates/audit-10-checks.md"
+    },
+    ".agents/skills/submit/templates/cover-letter.tex": {
+      "sha256": "8903cc629a474a5b373704f48946d2f89ebcd7206544d791c99db6fad0fa6c97",
+      "source": "framework/skills/submit/templates/cover-letter.tex"
+    },
+    ".agents/skills/submit/templates/replication-readme.md": {
+      "sha256": "a70df7f7715fb06fbf368e9d57e005afca56506f6c4ce1bdf75aff10c69b695a",
+      "source": "framework/skills/submit/templates/replication-readme.md"
+    },
+    ".agents/skills/submit/templates/submission-checklist.md": {
+      "sha256": "42ac0216c3144be915be14c06219b177aade03b32a0eb7ab9c9fa830d539c976",
+      "source": "framework/skills/submit/templates/submission-checklist.md"
+    },
+    ".agents/skills/talk/SKILL.md": {
+      "sha256": "de62a8257891b4f17782d8440c190b037bd3c3e89b49a3cc1fadad958806c4f4",
+      "source": "framework/skills/talk/workflow.md"
+    },
+    ".agents/skills/talk/gotchas.md": {
+      "sha256": "290e4101f13f704b8641da904b705780c26e9b1833061bb96b4f3db3a8b4b1f9",
+      "source": "framework/skills/talk/gotchas.md"
+    },
+    ".agents/skills/talk/references/slide-design-principles.md": {
+      "sha256": "c00f49a4c082015128644949d1603731ce7e1de549cb961ce89f29a4e44e9a47",
+      "source": "framework/skills/talk/references/slide-design-principles.md"
+    },
+    ".agents/skills/talk/templates/beamer-scaffold.tex": {
+      "sha256": "f82d48c61f2de41a6a526c5f1414a141eb736f5800a9ec63d3cc897fd63a2805",
+      "source": "framework/skills/talk/templates/beamer-scaffold.tex"
+    },
+    ".agents/skills/talk/templates/format-constraints.md": {
+      "sha256": "ce36c32f6059dcdbdb70688da962ad3ff3d7ebaf418f3d75de08845d3e0a88a6",
+      "source": "framework/skills/talk/templates/format-constraints.md"
+    },
+    ".agents/skills/talk/templates/narrative-arcs.md": {
+      "sha256": "fb01b7d65fc347706ba0b31c7044fd9a5ede644324f24e992499afcab8ba8305",
+      "source": "framework/skills/talk/templates/narrative-arcs.md"
+    },
+    ".agents/skills/talk/templates/quarto-scaffold.qmd": {
+      "sha256": "b877f35ef48ab886c52c31a32f2b889903e197eb9e3959dbcc0110ec7a79fb09",
+      "source": "framework/skills/talk/templates/quarto-scaffold.qmd"
+    },
+    ".agents/skills/tools/SKILL.md": {
+      "sha256": "1ff711ad10134a6d8a03ffaf229115295e4c9593cf0fe8deea60a718d26aed57",
+      "source": "framework/skills/tools/workflow.md"
+    },
+    ".agents/skills/tools/gotchas.md": {
+      "sha256": "e244d0667b3e3092ce42d7dc3a2a470315dbdf9aaa162bb847fca99456420766",
+      "source": "framework/skills/tools/gotchas.md"
+    },
+    ".agents/skills/write/SKILL.md": {
+      "sha256": "94abf01ba92ef24ac83dade109603b7b30c7b034c6046c17aaf3cf9e607e76d0",
+      "source": "framework/skills/write/workflow.md"
+    },
+    ".agents/skills/write/gotchas.md": {
+      "sha256": "b2aca8552ae3906fdd1d49457c48ea3ca6779e65b0ee58cd35960411bfc48df2",
+      "source": "framework/skills/write/gotchas.md"
+    },
+    ".agents/skills/write/references/notation-protocol.md": {
+      "sha256": "d38aeab3b89982d988dfa0a348496c2e403aedd4e1d342398bb515e84dab99c2",
+      "source": "framework/skills/write/references/notation-protocol.md"
+    },
+    ".agents/skills/write/templates/claim-source-map.md": {
+      "sha256": "aa7137522ba7713b8ef14a1b37d49dc18156d4c61b2eeff4c022f6921573321d",
+      "source": "framework/skills/write/templates/claim-source-map.md"
+    },
+    ".agents/skills/write/templates/cleanup-patterns.md": {
+      "sha256": "78e6e6f69f93976d4d0777beb47237b0ce5f06933b26f581cbdedcc1435dd9d3",
+      "source": "framework/skills/write/templates/cleanup-patterns.md"
+    },
+    ".agents/skills/write/templates/drafting-gates.md": {
+      "sha256": "c5c65f92f4a4aef46d458ce1971d569f4375ee4de5d41728200cb560f43f218c",
+      "source": "framework/skills/write/templates/drafting-gates.md"
+    },
+    ".agents/skills/write/templates/paragraph-moves.md": {
+      "sha256": "178d4a3f5fe9f9637298aebc67e22f563025b4b237f319d08b027a5cab40f472",
+      "source": "framework/skills/write/templates/paragraph-moves.md"
+    },
+    ".agents/skills/write/templates/section-templates.md": {
+      "sha256": "f95467bcecf4a2f805c9c63b4ced23b43cd53cd79a30c7e5635812384afd4114",
+      "source": "framework/skills/write/templates/section-templates.md"
+    },
+    ".agents/skills/write/templates/style-extraction-protocol.md": {
+      "sha256": "b178196b49780026c2428d6131a2c6382878e353469b2a7d231a7dfe0ea30471",
+      "source": "framework/skills/write/templates/style-extraction-protocol.md"
+    },
+    ".claude/agents/coder-critic.md": {
+      "sha256": "b721f344f221076f38ceffd1430b0877756d1b00a6a4972eb67d5fcc86835245",
+      "source": "framework/agents/coder-critic.md"
+    },
+    ".claude/agents/coder.md": {
+      "sha256": "140bf51e241cd25f5d8ad90014b974a978e1fa3be9b75a0b9f22c9a8bc6c7706",
+      "source": "framework/agents/coder.md"
+    },
+    ".claude/agents/data-engineer.md": {
+      "sha256": "6094eb44b34b1989b1cf62af092f452f9bbce2c9e0408383dcf486209279ecc5",
+      "source": "framework/agents/data-engineer.md"
+    },
+    ".claude/agents/domain-referee.md": {
+      "sha256": "9cb2bd75dd4821ca8f3519c5da8c564555c7ad9f03e255782e5c338693c9d145",
+      "source": "framework/agents/domain-referee.md"
+    },
+    ".claude/agents/editor.md": {
+      "sha256": "22a2fe33b7f31408e66413dd250802d3f28ea9bbdff24f4fb4baeb12b6d6fb05",
+      "source": "framework/agents/editor.md"
+    },
+    ".claude/agents/explainer.md": {
+      "sha256": "0c0aaa888c67a88e0ec2dfdc9c356b39e7b5ff4ea66c28b589499b1f131f95e9",
+      "source": "framework/agents/explainer.md"
+    },
+    ".claude/agents/explorer-critic.md": {
+      "sha256": "b53928669723025ac29bd3099855d99214da204f0f9fc04df60eb603b8950912",
+      "source": "framework/agents/explorer-critic.md"
+    },
+    ".claude/agents/explorer.md": {
+      "sha256": "9615a01e6f9bf8af7b16f3456b44b8aece96c4b3baa772d0317dbe5bdb1a966b",
+      "source": "framework/agents/explorer.md"
+    },
+    ".claude/agents/guide-writer.md": {
+      "sha256": "bdfda140b719d91c7023702820a7501032cd720cf7f0ece5253e34c7fbbe958f",
+      "source": "framework/agents/guide-writer.md"
+    },
+    ".claude/agents/librarian-critic.md": {
+      "sha256": "43ae3328b345dac57b8ac442cc98bfefbe1bb05e68afbbdd7dc066c644b90153",
+      "source": "framework/agents/librarian-critic.md"
+    },
+    ".claude/agents/librarian.md": {
+      "sha256": "1580f5cf19ca3f2e4181b963db7e417cdcecb6f3dc41612b0d086a92c5c62945",
+      "source": "framework/agents/librarian.md"
+    },
+    ".claude/agents/methods-referee.md": {
+      "sha256": "4a8b506a2c1fdf96181c88d1bf18ee266e5d410db15ccc8c00690526db809d18",
+      "source": "framework/agents/methods-referee.md"
+    },
+    ".claude/agents/orchestrator.md": {
+      "sha256": "6e65409044f9993e921c6ef62605c2b4367fd0d113cd84c6ef59e60bd6f4510f",
+      "source": "framework/agents/orchestrator.md"
+    },
+    ".claude/agents/storyteller-critic.md": {
+      "sha256": "3a8b2d7c568c07e2854172f17fe413f16a1bdcf952a1d54f89492e37cb4843b3",
+      "source": "framework/agents/storyteller-critic.md"
+    },
+    ".claude/agents/storyteller.md": {
+      "sha256": "d342668808633a538f0b6f1803c935c1dab123482ed5334057c10d7ee05f67c7",
+      "source": "framework/agents/storyteller.md"
+    },
+    ".claude/agents/strategist-critic.md": {
+      "sha256": "a6d28fe68d4ca0214cd348e2d8147412ef07ca5a64d25c2ad7eaab1220525280",
+      "source": "framework/agents/strategist-critic.md"
+    },
+    ".claude/agents/strategist.md": {
+      "sha256": "5a463584d89b7e9971bc92ac314629226a365270b81e4de2668214a8ce3e9c28",
+      "source": "framework/agents/strategist.md"
+    },
+    ".claude/agents/theorist-critic.md": {
+      "sha256": "c558fb89a93db2619c3be2531222d9907d1ecfaef6765ea9741da7b45d000bbb",
+      "source": "framework/agents/theorist-critic.md"
+    },
+    ".claude/agents/theorist.md": {
+      "sha256": "fcfd916911845e6cf3fb3cc587eeae8bf89e5181af29c0fcc42ff81e9583f50b",
+      "source": "framework/agents/theorist.md"
+    },
+    ".claude/agents/verifier.md": {
+      "sha256": "a59e7d1a0ba9f44d969dfdea3a841029be865a33a37c3d44f2e2589a002aa56f",
+      "source": "framework/agents/verifier.md"
+    },
+    ".claude/agents/writer-critic.md": {
+      "sha256": "b51fe60ad051a7cb04fd697ea38d44e2f57de522c134e64c28811e9a83e5dfe3",
+      "source": "framework/agents/writer-critic.md"
+    },
+    ".claude/agents/writer.md": {
+      "sha256": "0f6407e2bef5159600c8f2053f1f411867c51f366164e12e7b68563dd4fb830a",
+      "source": "framework/agents/writer.md"
+    },
+    ".claude/references/coding-standards-julia.md": {
+      "sha256": "96902af1af83228a5ff422497df791557327a0fecf92e34f7cbb1050112fb093",
+      "source": "framework/references/coding-standards-julia.md"
+    },
+    ".claude/references/coding-standards-python.md": {
+      "sha256": "0adc7fc6f5c5a048c8681da896890a80ac9ae29b090302086e5ed9b35f7c900c",
+      "source": "framework/references/coding-standards-python.md"
+    },
+    ".claude/references/coding-standards-r.md": {
+      "sha256": "6166f400f31cf33c6adb1f81b7a13628de1944a2e8b52c4a76dc0123836f1402",
+      "source": "framework/references/coding-standards-r.md"
+    },
+    ".claude/references/coding-standards-stata.md": {
+      "sha256": "e54668b59ccc48807cf0b83d70eac2d0fcc983af96d0e936f48674049aa858ca",
+      "source": "framework/references/coding-standards-stata.md"
+    },
+    ".claude/references/domain-profile.md": {
+      "sha256": "32a0d7270aa08362baf0ba1ead5bc001de4f4e4247a10bfc1a5a0c078cbcb40f",
+      "source": "framework/references/domain-profile.md"
+    },
+    ".claude/references/journal-profiles.md": {
+      "sha256": "426b9d4f963afffbcfbfc5277298a8b0d77002aa8a8eb07a2fd8cb09599672ee",
+      "source": "framework/references/journal-profiles.md"
+    },
+    ".claude/references/personal-style-guide.md": {
+      "sha256": "11242c96e9087a82342b400e0bb4b1478aba94279d77d07197b20f8707d6302f",
+      "source": "framework/references/personal-style-guide.md"
+    },
+    ".claude/rules/agents.md": {
+      "sha256": "6ba6f17e3b6d9e591c593ffdf0810898ecaa6743a2404d3d7458f603bd68c169",
+      "source": "framework/rules/agents.md"
+    },
+    ".claude/rules/content-invariants.md": {
+      "sha256": "9603c65cf6b55f3b2f446340666e1b9d062bf5b5e251849abd04a479f9a9e4d9",
+      "source": "framework/rules/content-invariants.md"
+    },
+    ".claude/rules/content-standards.md": {
+      "sha256": "d88e18c8e2805c6808c684f515edee6acb3691b506c55a1d8aa5a26b314e046e",
+      "source": "framework/rules/content-standards.md"
+    },
+    ".claude/rules/data-sourcing.md": {
+      "sha256": "e3f2939c294b8eaa81fd064cf861d768a4592089ed3d3832aaa2f6df73b641cd",
+      "source": "framework/rules/data-sourcing.md"
+    },
+    ".claude/rules/explorations.md": {
+      "sha256": "f78d61f14f954844b017776a83490702d75dfd1aba313fcbf3430ca936996599",
+      "source": "framework/rules/explorations.md"
+    },
+    ".claude/rules/html-dashboard.md": {
+      "sha256": "0c99e06a3be050c36fb5a8ae7286cd7685b1c8053c744f6b27bb12f8de8deb55",
+      "source": "framework/rules/html-dashboard.md"
+    },
+    ".claude/rules/language-policy.md": {
+      "sha256": "a5fa263950e4381624874321f2d4aaf5ba066598f6c34c293f66856c3b1c4e49",
+      "source": "framework/rules/language-policy.md"
+    },
+    ".claude/rules/lifecycle.md": {
+      "sha256": "54e452e2a938abd1f58e3bb829a0cbb28506fa39831e5f9f5cda9f835db5b411",
+      "source": "framework/rules/lifecycle.md"
+    },
+    ".claude/rules/logging.md": {
+      "sha256": "30ab7ad365912a75b79fdc8b3fb45268c0526e71cb10c16e5c55c96c3ee01059",
+      "source": "framework/rules/logging.md"
+    },
+    ".claude/rules/meta-governance.md": {
+      "sha256": "9f4fa35f5fe64214dbdbdaa0257bc78f72d693b6c2bb5c0486f40c1935551bd3",
+      "source": "framework/rules/meta-governance.md"
+    },
+    ".claude/rules/permissions.md": {
+      "sha256": "8cc46820a3a7eb432012e09f9aa777534cd343b5ed59bf7243ec5efb506b3ee9",
+      "source": "framework/rules/permissions.md"
+    },
+    ".claude/rules/quality.md": {
+      "sha256": "b429c7a40959156517fe8eaf8fbcb4fba43d971ab1ad65061d09bbdec099e0f4",
+      "source": "framework/rules/quality.md"
+    },
+    ".claude/rules/reference.md": {
+      "sha256": "ecb658a3361f3eb774fc5953bcfbf56b8511270b299a5a5b7f8ea599c77918a3",
+      "source": "framework/rules/reference.md"
+    },
+    ".claude/rules/revision.md": {
+      "sha256": "c060ea7ed4c03878d23d35f1f79acffc0c73d34863d7f384d0d602bf5222c4e5",
+      "source": "framework/rules/revision.md"
+    },
+    ".claude/rules/workflow.md": {
+      "sha256": "9c116694eb14d452507857959b5c154dfdcf7531313cef7c59ed111c6f0d6f1f",
+      "source": "framework/rules/workflow.md"
+    },
+    ".claude/rules/working-paper-format.md": {
+      "sha256": "bea7da076d94703c65af4c1c74fea59b476cb9bc5d796e184a149ec25c0387fa",
+      "source": "framework/rules/working-paper-format.md"
+    },
+    ".claude/skills/analyze/SKILL.md": {
+      "sha256": "b55b23b4378caa604882239cd6b6383aeb1484bf175e5c6cb31f97fa135795ce",
+      "source": "framework/skills/analyze/workflow.md"
+    },
+    ".claude/skills/analyze/config/replication-tolerances.json": {
+      "sha256": "dd719f709d31bfddc8c718a6a915541ecf5877737f25145250bc500d3956a4b0",
+      "source": "framework/skills/analyze/config/replication-tolerances.json"
+    },
+    ".claude/skills/analyze/gotchas.md": {
+      "sha256": "0b4f19abb4e0feba5829e2727fba7c08288e2028325f514e96ea713d5e1c8c41",
+      "source": "framework/skills/analyze/gotchas.md"
+    },
+    ".claude/skills/analyze/references/figure-standards.md": {
+      "sha256": "61bc90b8841b52a4b6d149353f821238a728b6ae3f67560e4a32a124a31db851",
+      "source": "framework/skills/analyze/references/figure-standards.md"
+    },
+    ".claude/skills/analyze/references/r-output.md": {
+      "sha256": "4688018bc0609e1d02ccfc78b665b8625941c1782a8344e5be8a1d00090fbd39",
+      "source": "framework/skills/analyze/references/r-output.md"
+    },
+    ".claude/skills/analyze/references/table-standards.md": {
+      "sha256": "b4bc1d7074d64f07143b6aa992f44d659fb30b0679e3aaca6585a41d34544669",
+      "source": "framework/skills/analyze/references/table-standards.md"
+    },
+    ".claude/skills/analyze/templates/paper-to-code-map.md": {
+      "sha256": "311cfc7de043fffea081c681404ef9479a658012071e2712da4974d989e8f83d",
+      "source": "framework/skills/analyze/templates/paper-to-code-map.md"
+    },
+    ".claude/skills/analyze/templates/pre-code-report.md": {
+      "sha256": "743db66990313b40237efea6edddad41f59771c18fdcb15ea0c28409dc4a7ac5",
+      "source": "framework/skills/analyze/templates/pre-code-report.md"
+    },
+    ".claude/skills/analyze/templates/python-script-structure.py": {
+      "sha256": "eae5f0bc3a12dda2a9ae5e7829faebb04b018b8714f5dd4245466d39e92888a1",
+      "source": "framework/skills/analyze/templates/python-script-structure.py"
+    },
+    ".claude/skills/analyze/templates/r-script-structure.R": {
+      "sha256": "07979edb1c4ce217d5841c1e1eda2751d443f1e3af32e4144fa02ba2a62fc507",
+      "source": "framework/skills/analyze/templates/r-script-structure.R"
+    },
+    ".claude/skills/analyze/templates/results-summary.md": {
+      "sha256": "3ba62eafc5e6eb66bd74125b62e5e0e54d62ee09fa6fe76bc2e81e27652b194d",
+      "source": "framework/skills/analyze/templates/results-summary.md"
+    },
+    ".claude/skills/analyze/templates/stata-script-structure.do": {
+      "sha256": "3afcb72a7bfe330c3ba32c176890702967a8509d94560116133fa87ef4c6a4d6",
+      "source": "framework/skills/analyze/templates/stata-script-structure.do"
+    },
+    ".claude/skills/careful/SKILL.md": {
+      "sha256": "d9b168d18fae092dbeb57a554c602dda9465bc94ac77d7cb5e52c17900405e5b",
+      "source": "framework/skills/careful/workflow.md"
+    },
+    ".claude/skills/careful/gotchas.md": {
+      "sha256": "e56b136f55cb6281e6cc1ce0ac7c3f464d58f948c0fdbd8671cca3a420c221eb",
+      "source": "framework/skills/careful/gotchas.md"
+    },
+    ".claude/skills/checkpoint/SKILL.md": {
+      "sha256": "dc42518b25d2cc16f2b633143c7a1abe81d205e3410caa7ff504e0322afd7fdd",
+      "source": "framework/skills/checkpoint/workflow.md"
+    },
+    ".claude/skills/checkpoint/gotchas.md": {
+      "sha256": "188191eb464434a38c734da511eee8e52730bb8caf12fde4600237c56a62a65a",
+      "source": "framework/skills/checkpoint/gotchas.md"
+    },
+    ".claude/skills/checkpoint/templates/memory-entry-types.md": {
+      "sha256": "df8d2c1c27753db5d3b725d4d402805fe667333b49059f834de9dfd1e337a4dd",
+      "source": "framework/skills/checkpoint/templates/memory-entry-types.md"
+    },
+    ".claude/skills/checkpoint/templates/research-journal-entry.md": {
+      "sha256": "8b29d60d8a2364c528482cf6f96756a997101cc3628dd6e03f13d3f8337f903f",
+      "source": "framework/skills/checkpoint/templates/research-journal-entry.md"
+    },
+    ".claude/skills/checkpoint/templates/session-report-entry.md": {
+      "sha256": "0444e3d683746606e2479f682fb6735bb42c1fa296e675e24dee986d5a9f31b3",
+      "source": "framework/skills/checkpoint/templates/session-report-entry.md"
+    },
+    ".claude/skills/coherence/SKILL.md": {
+      "sha256": "d21ac065084a04c7e3a422b80480fd5998f0fe265d8c3285c13b6ad16c685661",
+      "source": "framework/skills/coherence/workflow.md"
+    },
+    ".claude/skills/dashboard/SKILL.md": {
+      "sha256": "bb50623b7efb8d7a56b6c1376a9ef5d212bc9229a8b494c0c66c6342902452e4",
+      "source": "framework/skills/dashboard/workflow.md"
+    },
+    ".claude/skills/discover/SKILL.md": {
+      "sha256": "fda1d7a98fe9535dacea833d9403d474d004c93d1c6b39aca0f0c63cb7c4672e",
+      "source": "framework/skills/discover/workflow.md"
+    },
+    ".claude/skills/discover/gotchas.md": {
+      "sha256": "27ba9e34562509a87845e8866cd9b954e1a1f9dcd66f4a421d6a0b0c2941b9df",
+      "source": "framework/skills/discover/gotchas.md"
+    },
+    ".claude/skills/discover/references/pdf-processing.md": {
+      "sha256": "f938e017fd042217a77de2071bf4b3e27f3536e8b304a677e95f0ec9855bf7d2",
+      "source": "framework/skills/discover/references/pdf-processing.md"
+    },
+    ".claude/skills/discover/templates/data-assessment.md": {
+      "sha256": "6ad0133ea7b163edb03123df72dd4cf64886f1536e38b037d16c06e013fb3545",
+      "source": "framework/skills/discover/templates/data-assessment.md"
+    },
+    ".claude/skills/discover/templates/interview-flow.md": {
+      "sha256": "dfd1283960156aa193450b84425874889a8f8835517d4f63f6d76f7985264590",
+      "source": "framework/skills/discover/templates/interview-flow.md"
+    },
+    ".claude/skills/discover/templates/lit-review-entry.md": {
+      "sha256": "59f6551397ea2deaabedf712532d5253322a91db3255ee6827cbfa8df2d371f6",
+      "source": "framework/skills/discover/templates/lit-review-entry.md"
+    },
+    ".claude/skills/discover/templates/research-ideas.md": {
+      "sha256": "ce5d299734c453900e1462acdbf325840018a7f86f377db1dfe01b1b71608eab",
+      "source": "framework/skills/discover/templates/research-ideas.md"
+    },
+    ".claude/skills/discover/templates/research-spec.md": {
+      "sha256": "5bc67a889b1550961e42a6dc556024514dd331cd5901185f7b358b9990db82eb",
+      "source": "framework/skills/discover/templates/research-spec.md"
+    },
+    ".claude/skills/explain/SKILL.md": {
+      "sha256": "311a5cd156078571d0366c40277e8933c33198689a706382da5aaf3897d02a9f",
+      "source": "framework/skills/explain/workflow.md"
+    },
+    ".claude/skills/explain/references/evidence.md": {
+      "sha256": "4d3c2f5f532dd61e67e46ac4d5f88d1a8159f77f01f827d28283eaf96c3815f5",
+      "source": "framework/skills/explain/references/evidence.md"
+    },
+    ".claude/skills/explain/templates/explainer-doc.md": {
+      "sha256": "8ff248940696a6de0dec9c8f69a54e5ee40d6460b999812b5f2e96cbbfc21c1e",
+      "source": "framework/skills/explain/templates/explainer-doc.md"
+    },
+    ".claude/skills/freeze/SKILL.md": {
+      "sha256": "bfd2c38b8b0b7d04596bdf7a9b8fa5c0cc6f3a9de2c72f9aebc4858bca8eea1e",
+      "source": "framework/skills/freeze/workflow.md"
+    },
+    ".claude/skills/freeze/gotchas.md": {
+      "sha256": "55ecaff9af06ba1223677efff7f964c8ee3ff789f96a461e63c003d36e6d7ff7",
+      "source": "framework/skills/freeze/gotchas.md"
+    },
+    ".claude/skills/new-project/SKILL.md": {
+      "sha256": "4e7e70c5554e402d9fe13fe5b453bc5f6ed4cb151846505e4ee3e049a2100945",
+      "source": "framework/skills/new-project/workflow.md"
+    },
+    ".claude/skills/new-project/gotchas.md": {
+      "sha256": "74e5d6238d788b68b1716753154357ec19331ca53dc69265f6a5ab2174e4af90",
+      "source": "framework/skills/new-project/gotchas.md"
+    },
+    ".claude/skills/promote/SKILL.md": {
+      "sha256": "8c28cc9a0cdc4e72e8c9b4103cbd6acf808fc97aa9ddc9533465022aa87b933d",
+      "source": "framework/skills/promote/workflow.md"
+    },
+    ".claude/skills/promote/gotchas.md": {
+      "sha256": "25f4570a3d3131288f5721dc144fd256c5b10352a1f28f6db20fc7c526f87f07",
+      "source": "framework/skills/promote/gotchas.md"
+    },
+    ".claude/skills/review/SKILL.md": {
+      "sha256": "072e91dc5dd2f586434a0e37f61769ff50d155916a785d8163b5876ece9e13c9",
+      "source": "framework/skills/review/workflow.md"
+    },
+    ".claude/skills/review/config/scoring-rubrics.md": {
+      "sha256": "4f4d60e5dba4d7c1b8d05e46e34ac9fa5ebde7353767a59757f56e92e829c985",
+      "source": "framework/skills/review/config/scoring-rubrics.md"
+    },
+    ".claude/skills/review/gotchas.md": {
+      "sha256": "56971447dafd8dcf1a17a18c05b3e7daf732007a278d50e74ad9d975d4083b99",
+      "source": "framework/skills/review/gotchas.md"
+    },
+    ".claude/skills/review/references/r-code-checks.md": {
+      "sha256": "659b228a6240b5d2c0c29a6e11e3712866e0e916b790dd249d727b26c1eac7a6",
+      "source": "framework/skills/review/references/r-code-checks.md"
+    },
+    ".claude/skills/review/references/review-contract.md": {
+      "sha256": "4049902a8a7ec289b7b0dd5df4f7159441154d1b197621b8b88dcb08f3bc76ef",
+      "source": "framework/skills/review/references/review-contract.md"
+    },
+    ".claude/skills/review/templates/causal-audit-4-phases.md": {
+      "sha256": "5ed2840ceaeb078cc41fa1f49b436b13789987e52b44dddac16122e32915f29a",
+      "source": "framework/skills/review/templates/causal-audit-4-phases.md"
+    },
+    ".claude/skills/review/templates/code-review-16-categories.md": {
+      "sha256": "43e872628f794401543994abda8f7fe0e1f8896085391dc7d1895cc5800bc23b",
+      "source": "framework/skills/review/templates/code-review-16-categories.md"
+    },
+    ".claude/skills/review/templates/data-review-6-categories.md": {
+      "sha256": "bf0e40f4807e8c61786aaa6ab57dcc252e00a5a3064da5f630b25757b5434f1b",
+      "source": "framework/skills/review/templates/data-review-6-categories.md"
+    },
+    ".claude/skills/review/templates/disposition-pool.md": {
+      "sha256": "821429c78892c58c976f4d696f32f2a198677b8c3dadd7d6e833015096341946",
+      "source": "framework/skills/review/templates/disposition-pool.md"
+    },
+    ".claude/skills/review/templates/literature-review-6-categories.md": {
+      "sha256": "f53bd0cbe33a9fccebd0919351d2186347bf3cd7c861e05e5206d55819e5bc5c",
+      "source": "framework/skills/review/templates/literature-review-6-categories.md"
+    },
+    ".claude/skills/review/templates/manuscript-review-8-categories.md": {
+      "sha256": "7d4ed3f84df2b36bb04ffc610836be00098281b49d06754a8c8e9af92ac0f0f1",
+      "source": "framework/skills/review/templates/manuscript-review-8-categories.md"
+    },
+    ".claude/skills/review/templates/referee-report-template.md": {
+      "sha256": "92ea2a9647c66e5f7f482dc7b0ca28768102509dbde098237532d16752f97fe2",
+      "source": "framework/skills/review/templates/referee-report-template.md"
+    },
+    ".claude/skills/review/templates/talk-review-6-categories.md": {
+      "sha256": "ddd69886ec7b305741715f3a07394691a98fa4e761eb7fb8de7c55d9f11cc567",
+      "source": "framework/skills/review/templates/talk-review-6-categories.md"
+    },
+    ".claude/skills/review/templates/theory-review-4-phases.md": {
+      "sha256": "06dad489d7ec8d0073446d0bb6b3b199c02ac1f804ac094a9a78ed07c5f48216",
+      "source": "framework/skills/review/templates/theory-review-4-phases.md"
+    },
+    ".claude/skills/revise/SKILL.md": {
+      "sha256": "1675d6d378128cc5cd678329a1b02ed47458db494d10604a6dfda8329d33f833",
+      "source": "framework/skills/revise/workflow.md"
+    },
+    ".claude/skills/revise/gotchas.md": {
+      "sha256": "96c74ec92a5778f4772cb5cfffbd37979cf35952d4f96a0701bf024a886290b9",
+      "source": "framework/skills/revise/gotchas.md"
+    },
+    ".claude/skills/revise/templates/diplomatic-disagreement.md": {
+      "sha256": "a0f4455104bfd53f72e8248ab00b421ee3b5c3543d2b145db069bd31fc8fca25",
+      "source": "framework/skills/revise/templates/diplomatic-disagreement.md"
+    },
+    ".claude/skills/revise/templates/response-letter.tex": {
+      "sha256": "addbca047f56ff538d9deeafce48a63f0e5207ddee003def6ebc1173bc2c180e",
+      "source": "framework/skills/revise/templates/response-letter.tex"
+    },
+    ".claude/skills/revise/templates/response-tracker.md": {
+      "sha256": "fd68906c2365d8c575b2ef652b926869f1d58a26a491e867b220cd4319cff317",
+      "source": "framework/skills/revise/templates/response-tracker.md"
+    },
+    ".claude/skills/scaffold/SKILL.md": {
+      "sha256": "b487d47311534d02f78f7fcaca6a9a73a6bf87426b5a2e658077057842d111a1",
+      "source": "framework/skills/scaffold/workflow.md"
+    },
+    ".claude/skills/scaffold/gotchas.md": {
+      "sha256": "e26b2da130094b561e824836e8fcbd9cbd2cca449a987a3235d26defb2d53b18",
+      "source": "framework/skills/scaffold/gotchas.md"
+    },
+    ".claude/skills/strategize/SKILL.md": {
+      "sha256": "54cc1d9d88f2823d0cf395426b91c232504924cf53fe48400d6a20e0859e3410",
+      "source": "framework/skills/strategize/workflow.md"
+    },
+    ".claude/skills/strategize/gotchas.md": {
+      "sha256": "f4db93e73406ef693ab4b587c2449aa39ff976574cb959eb3c3f7708859d5e9c",
+      "source": "framework/skills/strategize/gotchas.md"
+    },
+    ".claude/skills/strategize/references/pap-interview-flow.md": {
+      "sha256": "b669b96feb061f383c6b33fa4da5acb175469e4331a83267afe585e81fbae939",
+      "source": "framework/skills/strategize/references/pap-interview-flow.md"
+    },
+    ".claude/skills/strategize/templates/decision-record.md": {
+      "sha256": "ffa0a245eef259f426682f0963f33d00dc3367a1dcfe08649ea503d4c2df0a7c",
+      "source": "framework/skills/strategize/templates/decision-record.md"
+    },
+    ".claude/skills/strategize/templates/design-checklists/descriptive.md": {
+      "sha256": "f3ef13b66189452ba1ab68f928055d335077c798f2d9e1b29226aa4c7617cc23",
+      "source": "framework/skills/strategize/templates/design-checklists/descriptive.md"
+    },
+    ".claude/skills/strategize/templates/design-checklists/did.md": {
+      "sha256": "8e5a0481db98fe414f63a6c1535610d4f9e6507dc49950c6f5ff4555ea488290",
+      "source": "framework/skills/strategize/templates/design-checklists/did.md"
+    },
+    ".claude/skills/strategize/templates/design-checklists/event-study.md": {
+      "sha256": "06e959739c3138c2b7f9906c24ec904bb0e305d422b49799a811b0a199ae3d7a",
+      "source": "framework/skills/strategize/templates/design-checklists/event-study.md"
+    },
+    ".claude/skills/strategize/templates/design-checklists/iv.md": {
+      "sha256": "3d3b110b069c3afea731ed558f385476615de10549d1bf191e602ecc46cb1a78",
+      "source": "framework/skills/strategize/templates/design-checklists/iv.md"
+    },
+    ".claude/skills/strategize/templates/design-checklists/rdd.md": {
+      "sha256": "9d13761b7138e1df9e4b1ec07be69861f8be8f500c0badf5fc571a1ab764b4ba",
+      "source": "framework/skills/strategize/templates/design-checklists/rdd.md"
+    },
+    ".claude/skills/strategize/templates/design-checklists/structural.md": {
+      "sha256": "7aeebe418d9862af9b1e6058b5adde6b0e662536f4a132be153b5c4f6b6b1a6b",
+      "source": "framework/skills/strategize/templates/design-checklists/structural.md"
+    },
+    ".claude/skills/strategize/templates/pap-templates/aea-rct.md": {
+      "sha256": "e638b32ee333a8aed6ce87ebe8d9b11f2f3962bcc0f994746b85613d52e8ed62",
+      "source": "framework/skills/strategize/templates/pap-templates/aea-rct.md"
+    },
+    ".claude/skills/strategize/templates/pap-templates/egap.md": {
+      "sha256": "31896980e5e6f45c4b0d93be178fcc9faef763757abca97d8521c51653efd700",
+      "source": "framework/skills/strategize/templates/pap-templates/egap.md"
+    },
+    ".claude/skills/strategize/templates/pap-templates/osf.md": {
+      "sha256": "d7cfb69c2430a6fe185d84ef18c65db47e6c55c7b8f76369a72626e25ee26126",
+      "source": "framework/skills/strategize/templates/pap-templates/osf.md"
+    },
+    ".claude/skills/strategize/templates/pre-strategy-report.md": {
+      "sha256": "8892b9a87ad27a3cc10c2fc0595aa0574e880a964fde7c01d7417d30774ba0f1",
+      "source": "framework/skills/strategize/templates/pre-strategy-report.md"
+    },
+    ".claude/skills/strategize/templates/robustness-plan.md": {
+      "sha256": "d618e8d9b2bde39030ae722d342dac3907bfe8471f56b004081d39212de86c61",
+      "source": "framework/skills/strategize/templates/robustness-plan.md"
+    },
+    ".claude/skills/strategize/templates/strategy-memo.md": {
+      "sha256": "ec3b692a1e5130dd717f85310608e0e2d9affe40c9a31834015f5945351a6274",
+      "source": "framework/skills/strategize/templates/strategy-memo.md"
+    },
+    ".claude/skills/strategize/templates/theory-memo.md": {
+      "sha256": "9fbc04d3d6be01c12617874329e5349872e1a0d29b6bc27b2faec717bf1edf4a",
+      "source": "framework/skills/strategize/templates/theory-memo.md"
+    },
+    ".claude/skills/submit/SKILL.md": {
+      "sha256": "82f55ad0eaf75503cbd750098e3b6ab5fa7b6ce8e1d97f7ada4ffd74ddcd03c8",
+      "source": "framework/skills/submit/workflow.md"
+    },
+    ".claude/skills/submit/gotchas.md": {
+      "sha256": "a7ce7599d118b28e09bf6c4231bc57e3cc9eeff5a2910fb3fe9b83cf4a515e5d",
+      "source": "framework/skills/submit/gotchas.md"
+    },
+    ".claude/skills/submit/templates/audit-10-checks.md": {
+      "sha256": "b24d28c98710d5fc6f656aac1f4b4be06b8a144a4ccb44cc88a593bbe56e5790",
+      "source": "framework/skills/submit/templates/audit-10-checks.md"
+    },
+    ".claude/skills/submit/templates/cover-letter.tex": {
+      "sha256": "8903cc629a474a5b373704f48946d2f89ebcd7206544d791c99db6fad0fa6c97",
+      "source": "framework/skills/submit/templates/cover-letter.tex"
+    },
+    ".claude/skills/submit/templates/replication-readme.md": {
+      "sha256": "a70df7f7715fb06fbf368e9d57e005afca56506f6c4ce1bdf75aff10c69b695a",
+      "source": "framework/skills/submit/templates/replication-readme.md"
+    },
+    ".claude/skills/submit/templates/submission-checklist.md": {
+      "sha256": "42ac0216c3144be915be14c06219b177aade03b32a0eb7ab9c9fa830d539c976",
+      "source": "framework/skills/submit/templates/submission-checklist.md"
+    },
+    ".claude/skills/talk/SKILL.md": {
+      "sha256": "d6c88a724e17eb2e84270d8bd0582dee9b89bf5795e192164ae30567d7e9b5da",
+      "source": "framework/skills/talk/workflow.md"
+    },
+    ".claude/skills/talk/gotchas.md": {
+      "sha256": "290e4101f13f704b8641da904b705780c26e9b1833061bb96b4f3db3a8b4b1f9",
+      "source": "framework/skills/talk/gotchas.md"
+    },
+    ".claude/skills/talk/references/slide-design-principles.md": {
+      "sha256": "c00f49a4c082015128644949d1603731ce7e1de549cb961ce89f29a4e44e9a47",
+      "source": "framework/skills/talk/references/slide-design-principles.md"
+    },
+    ".claude/skills/talk/templates/beamer-scaffold.tex": {
+      "sha256": "f82d48c61f2de41a6a526c5f1414a141eb736f5800a9ec63d3cc897fd63a2805",
+      "source": "framework/skills/talk/templates/beamer-scaffold.tex"
+    },
+    ".claude/skills/talk/templates/format-constraints.md": {
+      "sha256": "ce36c32f6059dcdbdb70688da962ad3ff3d7ebaf418f3d75de08845d3e0a88a6",
+      "source": "framework/skills/talk/templates/format-constraints.md"
+    },
+    ".claude/skills/talk/templates/narrative-arcs.md": {
+      "sha256": "fb01b7d65fc347706ba0b31c7044fd9a5ede644324f24e992499afcab8ba8305",
+      "source": "framework/skills/talk/templates/narrative-arcs.md"
+    },
+    ".claude/skills/talk/templates/quarto-scaffold.qmd": {
+      "sha256": "b877f35ef48ab886c52c31a32f2b889903e197eb9e3959dbcc0110ec7a79fb09",
+      "source": "framework/skills/talk/templates/quarto-scaffold.qmd"
+    },
+    ".claude/skills/tools/SKILL.md": {
+      "sha256": "159061a2e90dbaf0fc30c24e8728f39c405efee47ca3d299fda7bdda823ae7fc",
+      "source": "framework/skills/tools/workflow.md"
+    },
+    ".claude/skills/tools/gotchas.md": {
+      "sha256": "83cb522433f1181dfee8b2fae71d99d2499ef5174d8515180035b5d371a2cab5",
+      "source": "framework/skills/tools/gotchas.md"
+    },
+    ".claude/skills/write/SKILL.md": {
+      "sha256": "5fe584db28349407dcb641c78ca3bc09744ffb03a301b94691d72bf8c9ca01e4",
+      "source": "framework/skills/write/workflow.md"
+    },
+    ".claude/skills/write/gotchas.md": {
+      "sha256": "b2aca8552ae3906fdd1d49457c48ea3ca6779e65b0ee58cd35960411bfc48df2",
+      "source": "framework/skills/write/gotchas.md"
+    },
+    ".claude/skills/write/references/notation-protocol.md": {
+      "sha256": "d38aeab3b89982d988dfa0a348496c2e403aedd4e1d342398bb515e84dab99c2",
+      "source": "framework/skills/write/references/notation-protocol.md"
+    },
+    ".claude/skills/write/templates/claim-source-map.md": {
+      "sha256": "aa7137522ba7713b8ef14a1b37d49dc18156d4c61b2eeff4c022f6921573321d",
+      "source": "framework/skills/write/templates/claim-source-map.md"
+    },
+    ".claude/skills/write/templates/cleanup-patterns.md": {
+      "sha256": "78e6e6f69f93976d4d0777beb47237b0ce5f06933b26f581cbdedcc1435dd9d3",
+      "source": "framework/skills/write/templates/cleanup-patterns.md"
+    },
+    ".claude/skills/write/templates/drafting-gates.md": {
+      "sha256": "c5c65f92f4a4aef46d458ce1971d569f4375ee4de5d41728200cb560f43f218c",
+      "source": "framework/skills/write/templates/drafting-gates.md"
+    },
+    ".claude/skills/write/templates/paragraph-moves.md": {
+      "sha256": "178d4a3f5fe9f9637298aebc67e22f563025b4b237f319d08b027a5cab40f472",
+      "source": "framework/skills/write/templates/paragraph-moves.md"
+    },
+    ".claude/skills/write/templates/section-templates.md": {
+      "sha256": "f95467bcecf4a2f805c9c63b4ced23b43cd53cd79a30c7e5635812384afd4114",
+      "source": "framework/skills/write/templates/section-templates.md"
+    },
+    ".claude/skills/write/templates/style-extraction-protocol.md": {
+      "sha256": "0e4c3324cea790e3336f040eeae451554149d88190320187bdd2fcfd9649b830",
+      "source": "framework/skills/write/templates/style-extraction-protocol.md"
+    },
+    ".codex/agents/clo-coder-critic.toml": {
+      "sha256": "7bc12df7e0f1f044ed02009fcf7abc36574a93373b04266a86a79765ecb1f35b",
+      "source": "framework/agents/coder-critic.md"
+    },
+    ".codex/agents/clo-coder.toml": {
+      "sha256": "a8f6e1cb30f4722f36b34b5ef72f44650fbd7d7f12de3e12eb35926943eb4651",
+      "source": "framework/agents/coder.md"
+    },
+    ".codex/agents/clo-data-engineer.toml": {
+      "sha256": "1f739d83f11b2a0f86902e0c191b977b1439293e31da841c11a849543e4f1e3b",
+      "source": "framework/agents/data-engineer.md"
+    },
+    ".codex/agents/clo-domain-referee.toml": {
+      "sha256": "acd27f8fa78b95b40fb993e59eed92c44c4599daba1202d60298011073bcd4c3",
+      "source": "framework/agents/domain-referee.md"
+    },
+    ".codex/agents/clo-editor.toml": {
+      "sha256": "7c0ae43cc89783116f2a69815f6d461d9fa6e0f355fc4a16324c65375c52aa72",
+      "source": "framework/agents/editor.md"
+    },
+    ".codex/agents/clo-explainer.toml": {
+      "sha256": "dfc29e3cc3ac3f71ee552ac6e24d4f6b6cf40b292d4a5a4a4501d20ec902c554",
+      "source": "framework/agents/explainer.md"
+    },
+    ".codex/agents/clo-explorer-critic.toml": {
+      "sha256": "98579dc93dc28467c50e5f4e381e23ee9374f25b61ac1a79825d7494742085b2",
+      "source": "framework/agents/explorer-critic.md"
+    },
+    ".codex/agents/clo-explorer.toml": {
+      "sha256": "ef28ab4d54479a7bb867338376a59aadac01e7b24c5bb08e9d914a77d1309427",
+      "source": "framework/agents/explorer.md"
+    },
+    ".codex/agents/clo-guide-writer.toml": {
+      "sha256": "13cf82a800f9c053bfd3db31c15e1308180dc9ea9c01705be3797b0e52b3d42b",
+      "source": "framework/agents/guide-writer.md"
+    },
+    ".codex/agents/clo-librarian-critic.toml": {
+      "sha256": "82b4c11120a1b9ef491381fb8f7d2299d322e3d763a0302b84a0a710879a4584",
+      "source": "framework/agents/librarian-critic.md"
+    },
+    ".codex/agents/clo-librarian.toml": {
+      "sha256": "bca8eb90348afc48f27f7c655c2850ee7039e5471aa72d73d444bf2834b8fbc2",
+      "source": "framework/agents/librarian.md"
+    },
+    ".codex/agents/clo-methods-referee.toml": {
+      "sha256": "a1a79dfae1f26da86845ce8a0f3c2f7849e398fd4db59c281c27371c5fec8872",
+      "source": "framework/agents/methods-referee.md"
+    },
+    ".codex/agents/clo-orchestrator.toml": {
+      "sha256": "27fcde7acda0e90e3a85c4a54eaf9f0e8c2f9af537b82fad41b9ac6c431459e6",
+      "source": "framework/agents/orchestrator.md"
+    },
+    ".codex/agents/clo-storyteller-critic.toml": {
+      "sha256": "3a928e0a32461035e0dd8d7cb1fd8cba0c92c0d8d20d6f2b0ee82848e3432fbf",
+      "source": "framework/agents/storyteller-critic.md"
+    },
+    ".codex/agents/clo-storyteller.toml": {
+      "sha256": "51d36bf5836ffd22fbd270837afe22700504f516919b52a32b31e785f0e07c1a",
+      "source": "framework/agents/storyteller.md"
+    },
+    ".codex/agents/clo-strategist-critic.toml": {
+      "sha256": "bab6afc32a834627676aabd46525d2380e93a4e3282c9e87f23c476f7885fdee",
+      "source": "framework/agents/strategist-critic.md"
+    },
+    ".codex/agents/clo-strategist.toml": {
+      "sha256": "f46e900e361d5dff1504442841753df44e61eb9b3e560a6b67fafe93aa88988c",
+      "source": "framework/agents/strategist.md"
+    },
+    ".codex/agents/clo-theorist-critic.toml": {
+      "sha256": "5adbd5abda45ec95cd71e46a807d0b204021d2add3b9233232943cbb0e3e2ff2",
+      "source": "framework/agents/theorist-critic.md"
+    },
+    ".codex/agents/clo-theorist.toml": {
+      "sha256": "527eaa702f05af0c5711f6b7e185547f10176496571cde43307f74ef6a7f1df5",
+      "source": "framework/agents/theorist.md"
+    },
+    ".codex/agents/clo-verifier.toml": {
+      "sha256": "2e1851f31f149660ecdd8d3db29b1da997028306dfd5aa6f5d8553042f7b7a34",
+      "source": "framework/agents/verifier.md"
+    },
+    ".codex/agents/clo-writer-critic.toml": {
+      "sha256": "83ce54686bff165f3cd1ad77bb7560dcd4ad1b3692a8ed071b57f583ac6cc533",
+      "source": "framework/agents/writer-critic.md"
+    },
+    ".codex/agents/clo-writer.toml": {
+      "sha256": "a77047a77867513df6b1f0e583bbf5af7f36d670a06b31e712e540b772f014b0",
+      "source": "framework/agents/writer.md"
+    },
+    "AGENTS.md": {
+      "sha256": "330bf14dde4ce2479814bf4c046097e46104c973a3c5fda3c9f3a9b4e2da7583",
+      "source": "framework/adapters/codex-entry.md"
+    },
+    "CLAUDE.md": {
+      "sha256": "696c194552d22f9e01988e29e10a24e8b8f11ff645025c8af971193ea9c7876e",
+      "source": "framework/adapters/claude-entry.md"
+    }
+  },
+  "schema_version": 1,
+  "template_version": "26.11"
+}

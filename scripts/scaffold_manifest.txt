@@ -1,54 +1,32 @@
-# ==============================================================================
-# scaffold_manifest.txt — what new_research_project.sh copies into a new project
-# ==============================================================================
-# One path per line, relative to the clo-author repo root. Directories are
-# copied recursively. Blank lines and lines starting with '#' are ignored.
-# A line starting with '!' EXCLUDES that path (used to keep clo-author-only
-# pieces out of an otherwise-copied directory).
-#
-# Everything NOT listed here stays in clo-author only. In particular these are
-# clo-author development artifacts, not research-project framework, and are
-# deliberately excluded:
-#   README.md, CHANGELOG.md, MEMORY.md, SESSION_REPORT.md, guide/, docs/,
-#   quality_reports/demo/, quality_reports/plans/*, quality_reports/session_logs/*,
-#   scripts/new_research_project.sh, scripts/scaffold_manifest.txt
-# (Fresh MEMORY.md / SESSION_REPORT.md / README.md are generated per project.)
-#
-# Always excluded regardless of this list: .DS_Store, __pycache__, *.pyc,
-# .claude/settings.local.json, .claude/state/* (except *.example), .quarto/
-# ==============================================================================
-
-# --- Claude Code framework ---------------------------------------------------
-.claude
-!.claude/skills/scaffold          # clo-author-only: creates new projects from this repo
-CLAUDE.md
-
-# --- Repo plumbing -----------------------------------------------------------
-.gitignore
-.github
-
-# --- Paper skeleton (source of truth) ----------------------------------------
-manuscript
+# New-project seeds only; never owned or replaced by an upgrade.
+# One exact file per line. Missing files and directories are errors.
+# Framework/runtime/native defaults come from framework/distribution.json.
+# Local settings, mirror links, state, real datasets, corpus PDFs and arbitrary
+# files in these directories are not distributed.
 Bibliography_base.bib
-
-# --- Data / code / sandbox skeletons -----------------------------------------
-data
-scripts/python
-scripts/R
-scripts/stata
-scripts/generate_dashboard.py
-scripts/generate_html_report.py
-scripts/promote.py
-explorations
+manuscript/.gitkeep
+manuscript/latexmkrc
+manuscript/quarto/custom.scss
+manuscript/talks/.gitkeep
+manuscript/talks/latexmkrc
+manuscript/figures/.gitkeep
+manuscript/tables/.gitkeep
+manuscript/sections/.gitkeep
+manuscript/preambles/.gitkeep
+manuscript/replication/.gitkeep
+manuscript/supplementary/.gitkeep
+data/raw/.gitkeep
+data/cleaned/.gitkeep
+data/docs/.gitkeep
+scripts/python/.gitkeep
+scripts/R/.gitkeep
+scripts/stata/.gitkeep
+explorations/README.md
+explorations/ARCHIVE/.gitkeep
 reference/VERIFICATION.md
-reference/papers
-reference/slides
-reference/own-work/.gitkeep   # corpus PDFs stay in clo-author; projects get empty folder
-
-# --- Templates (session logs, quality reports, HTML design system) ------------
-templates
-
-# --- quality_reports: empty skeleton only (no clo-author dev history) ----------
+reference/papers/.gitkeep
+reference/slides/.gitkeep
+reference/own-work/.gitkeep
 quality_reports/plans/.gitkeep
 quality_reports/session_logs/.gitkeep
 quality_reports/merges/.gitkeep

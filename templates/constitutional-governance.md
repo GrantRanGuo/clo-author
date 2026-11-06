@@ -59,9 +59,9 @@ Enter plan mode for tasks requiring [YOUR THRESHOLD: e.g., >3 files, >30 minutes
 
 ### Article III: Quality Gate
 
-Nothing commits below [YOUR THRESHOLD: e.g., 80/100, all tests passing, peer review approval].
+Use `framework/rules/quality.md` for artifact readiness. Record explicit project overrides here; readiness alone never authorizes a commit.
 
-**Why this matters:** Technical debt accumulates exponentially below quality thresholds.
+**Why this matters:** Current evidence makes readiness assessable; a score without completed checks does not.
 
 **Your exceptions:** [e.g., WIP branches explicitly marked, exploratory work in sandbox folder, draft commits tagged as such]
 

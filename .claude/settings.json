@@ -1,80 +1,15 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "permissions": {
-    "allow": [
-      "Bash(git status *)",
-      "Bash(git diff *)",
-      "Bash(git log *)",
-      "Bash(git branch *)",
-      "Bash(git add *)",
-      "Bash(git commit *)",
-      "Bash(git push *)",
-      "Bash(git pull *)",
-      "Bash(git fetch *)",
-      "Bash(git checkout *)",
-      "Bash(git merge *)",
-      "Bash(git stash *)",
-      "Bash(gh pr *)",
-      "Bash(gh run *)",
-      "Bash(gh api *)",
-      "Bash(gh pr list *)",
-      "Bash(gh pr view *)",
-      "Bash(gh pr merge *)",
-      "Bash(gh pr create *)",
-      "Bash(gh repo *)",
-      "Bash(xelatex *)",
-      "Bash(TEXINPUTS=*)",
-      "Bash(BIBINPUTS=*)",
-      "Bash(latexmk *)",
-      "Bash(bibtex *)",
-      "Bash(biber *)",
-      "Bash(pdfinfo *)",
-      "Bash(pdf2svg *)",
-      "Bash(quarto render *)",
-      "Bash(Rscript *)",
-      "Bash(python3 *)",
-      "Bash(chmod *)",
-      "Bash(open *)",
-      "Bash(ls *)",
-      "Bash(wc *)",
-      "Bash(sort *)",
-      "Bash(for *)",
-      "Bash(gs *)",
-      "Bash(pdftk *)",
-      "Bash(mkdir *)",
-      "Bash(do if:*)",
-      "Bash(then echo:*)",
-      "Bash(fi)",
-      "Bash(find ~/Desktop -iname *ABDC* -o -iname *abdc*)",
-      "Edit(/.claude/skills/review/**)",
-      "Bash(mkdir -p .claude/references)",
-      "Bash(mv .claude/rules/journal-profiles.md .claude/references/journal-profiles.md)",
-      "Bash(echo \"meta-governance.md: 252 -> 20 lines \\(saved 232\\)\")",
-      "Bash(scripts/new_research_project.sh *)",
-      "Bash(rsync *)"
-    ]
-  },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/run_hook.py\" --host claude --handler guard",
             "timeout": 5
           }
-        ]
-      },
-      {
-        "matcher": "Edit|Write|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-guard.py",
-            "timeout": 5
-          }
-        ]
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|apply_patch|Bash|exec_command|shell|shell_command"
       }
     ],
     "PreCompact": [
@@ -82,19 +17,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-compact.py",
-            "timeout": 10
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/run_hook.py\" --host claude --handler lifecycle",
+            "timeout": 5
           }
         ]
       }
     ],
     "SessionStart": [
       {
-        "matcher": "compact|resume",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-compact-restore.py",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/run_hook.py\" --host claude --handler lifecycle",
             "timeout": 5
           }
         ]
@@ -102,12 +36,23 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-edit-lint.sh",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/run_hook.py\" --host claude --handler lint",
             "timeout": 10
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|apply_patch"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/run_hook.py\" --host claude --handler lifecycle",
+            "timeout": 3
           }
         ]
       }

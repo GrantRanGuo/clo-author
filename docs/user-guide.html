@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>User Guide – The Clo-Author</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -68,19 +71,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fdd259eaf9296a602f9f2594b91304b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-85b8f4e2746419073942e1bb34b59216.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b9862f91d0a1d344de8539a32e8a5ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-10a0879e8cb5ddd784eb9f3673ca8224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,10 +111,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-<meta name="mermaid-theme" content="neutral">
-<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -335,7 +333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/hugosantanna/clo-author"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/GrantRanGuo/clo-author"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -356,23 +354,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#a-typical-workflow" id="toc-a-typical-workflow" class="nav-link active" data-scroll-target="#a-typical-workflow">A Typical Workflow</a></li>
-  <li><a href="#your-first-review" id="toc-your-first-review" class="nav-link" data-scroll-target="#your-first-review">Your First Review</a></li>
-  <li><a href="#your-first-draft" id="toc-your-first-draft" class="nav-link" data-scroll-target="#your-first-draft">Your First Draft</a></li>
-  <li><a href="#running-the-full-pipeline" id="toc-running-the-full-pipeline" class="nav-link" data-scroll-target="#running-the-full-pipeline">Running the Full Pipeline</a></li>
-  <li><a href="#revising-after-referee-reports" id="toc-revising-after-referee-reports" class="nav-link" data-scroll-target="#revising-after-referee-reports">Revising After Referee Reports</a></li>
-  <li><a href="#creating-a-talk" id="toc-creating-a-talk" class="nav-link" data-scroll-target="#creating-a-talk">Creating a Talk</a></li>
-  <li><a href="#session-guards" id="toc-session-guards" class="nav-link" data-scroll-target="#session-guards">Session Guards</a></li>
-  <li><a href="#quality-gates" id="toc-quality-gates" class="nav-link" data-scroll-target="#quality-gates">Quality Gates</a></li>
-  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a>
-  <ul class="collapse">
-  <li><a href="#latex-wont-compile" id="toc-latex-wont-compile" class="nav-link" data-scroll-target="#latex-wont-compile">LaTeX Won’t Compile</a></li>
-  <li><a href="#hooks-not-firing" id="toc-hooks-not-firing" class="nav-link" data-scroll-target="#hooks-not-firing">Hooks Not Firing</a></li>
-  <li><a href="#claude-ignores-rules" id="toc-claude-ignores-rules" class="nav-link" data-scroll-target="#claude-ignores-rules">Claude Ignores Rules</a></li>
-  <li><a href="#context-lost-after-compaction" id="toc-context-lost-after-compaction" class="nav-link" data-scroll-target="#context-lost-after-compaction">Context Lost After Compaction</a></li>
-  <li><a href="#quality-score-too-low" id="toc-quality-score-too-low" class="nav-link" data-scroll-target="#quality-score-too-low">Quality Score Too Low</a></li>
-  </ul></li>
-  <li><a href="#sec-upgrading" id="toc-sec-upgrading" class="nav-link" data-scroll-target="#sec-upgrading">Upgrading</a></li>
+  <li><a href="#choose-the-next-task" id="toc-choose-the-next-task" class="nav-link active" data-scroll-target="#choose-the-next-task">Choose the next task</a></li>
+  <li><a href="#review-an-existing-draft" id="toc-review-an-existing-draft" class="nav-link" data-scroll-target="#review-an-existing-draft">Review an existing draft</a></li>
+  <li><a href="#draft-or-revise-prose" id="toc-draft-or-revise-prose" class="nav-link" data-scroll-target="#draft-or-revise-prose">Draft or revise prose</a></li>
+  <li><a href="#inspect-prepare-and-analyze-data" id="toc-inspect-prepare-and-analyze-data" class="nav-link" data-scroll-target="#inspect-prepare-and-analyze-data">Inspect, prepare, and analyze data</a></li>
+  <li><a href="#sec-promotion" id="toc-sec-promotion" class="nav-link" data-scroll-target="#sec-promotion">Put an approved result in the paper</a></li>
+  <li><a href="#coordinate-a-complete-project" id="toc-coordinate-a-complete-project" class="nav-link" data-scroll-target="#coordinate-a-complete-project">Coordinate a complete project</a></li>
+  <li><a href="#respond-to-referees" id="toc-respond-to-referees" class="nav-link" data-scroll-target="#respond-to-referees">Respond to referees</a></li>
+  <li><a href="#create-a-talk" id="toc-create-a-talk" class="nav-link" data-scroll-target="#create-a-talk">Create a talk</a></li>
+  <li><a href="#use-session-guards" id="toc-use-session-guards" class="nav-link" data-scroll-target="#use-session-guards">Use session guards</a></li>
+  <li><a href="#sec-handoff" id="toc-sec-handoff" class="nav-link" data-scroll-target="#sec-handoff">Save a handoff</a></li>
+  <li><a href="#interpret-readiness" id="toc-interpret-readiness" class="nav-link" data-scroll-target="#interpret-readiness">Interpret readiness</a></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
+  <li><a href="#sec-installing" id="toc-sec-installing" class="nav-link" data-scroll-target="#sec-installing">Install into a new or existing project</a></li>
+  <li><a href="#sec-upgrading" id="toc-sec-upgrading" class="nav-link" data-scroll-target="#sec-upgrading">Upgrade an existing project</a></li>
   </ul>
 </nav>
     </div>
@@ -383,7 +378,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">User Guide</h1>
-<p class="subtitle lead">Common workflows and what to expect</p>
+<p class="subtitle lead">Start from the artifact or question you already have</p>
 </div>
 
 
@@ -400,264 +395,203 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="a-typical-workflow" class="level2">
-<h2 class="anchored" data-anchor-id="a-typical-workflow">A Typical Workflow</h2>
-<p><strong>Every interaction follows the same loop: you describe, agents execute, critics score, you approve.</strong> Claude plans the work, dispatches specialized agents, and presents results for your sign-off. For complex tasks, it asks 3–5 clarifying questions before committing to a plan.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#f0eee6', 'primaryTextColor': '#141413', 'primaryBorderColor': '#d1cfc5', 'lineColor': '#d97757', 'secondaryColor': '#faf9f5', 'tertiaryColor': '#e6e3da', 'edgeLabelBackground': '#faf9f5', 'clusterBkg': '#f0eee6', 'clusterBorder': '#d1cfc5'}}}%%
-flowchart LR
-    D(Discovery&lt;br/&gt;Literature + Data):::phase1 --&gt; S(Strategy&lt;br/&gt;Identification Design):::phase2
-    S --&gt; E(Execution&lt;br/&gt;Code + Paper):::phase3
-    E --&gt; R(Review&lt;br/&gt;Simulated Peer Review):::phase4
-    R --&gt;|score &gt;= 95| SUB(Submission&lt;br/&gt;Package + Gate):::phase5
-
-    classDef phase1 fill:#f0eee6,stroke:#788c5d,color:#141413,stroke-width:2px
-    classDef phase2 fill:#f0eee6,stroke:#4d7c5a,color:#141413,stroke-width:2px
-    classDef phase3 fill:#f0eee6,stroke:#d97757,color:#141413,stroke-width:2px
-    classDef phase4 fill:#f0eee6,stroke:#b85c3e,color:#141413,stroke-width:2px
-    classDef phase5 fill:#f0eee6,stroke:#87867f,color:#141413,stroke-width:2px
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>You can enter at any stage. Each phase produces structured output saved to <code>quality_reports/</code>.</p>
-<hr>
-</section>
-<section id="your-first-review" class="level2">
-<h2 class="anchored" data-anchor-id="your-first-review">Your First Review</h2>
-<p><strong>Simulated peer review catches fatal problems before real referees do.</strong> One command dispatches two independent reviewers calibrated to your target journal.</p>
-<p><strong>What you type:</strong> <code>/review --peer JHR paper/main.tex</code></p>
-<p><strong>What happens behind the scenes:</strong> The editor does a desk review — checks scope, assigns each referee a disposition (Credibility, Policy, Skeptic, etc.) and pet peeves that shape their review personality. Two blind referees then review independently: a domain-referee (subject expertise) and a methods-referee (empirical methods). Neither sees the other’s report.</p>
-<p><strong>What you see:</strong> An editorial decision that classifies every concern as FATAL, ADDRESSABLE, or TASTE:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Editorial Decision --- Journal of Human Resources</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>**Decision:** Major Revisions</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">## Referee 1 (domain-referee) --- Disposition: Policy</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ADDRESSABLE: Missing discussion of policy implementation costs (Section 6)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ADDRESSABLE: Literature review omits Garcia &amp; Santos (2024) on same population</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>TASTE: Prefer confidence intervals over p-values</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Referee 2 (methods-referee) --- Disposition: Credibility</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>FATAL: Pre-trends test shows significant coefficient at t-2 (Figure 3)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ADDRESSABLE: Clustering at state level with 12 states --- use wild bootstrap</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ADDRESSABLE: No sensitivity analysis (Rambachan &amp; Roth 2023)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## Action Items</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MUST: Address pre-trends concern (fatal if unresolved)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MUST: Add wild bootstrap standard errors</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SHOULD: Add sensitivity bounds</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SHOULD: Cite Garcia &amp; Santos (2024)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>What to do next:</strong> Work through MUST items first. Use <code>/revise</code> to route each comment to the right agent — new analysis goes to the coder, clarifications go to the writer, disagreements get flagged for your review. For more on the peer review architecture (dispositions, pet peeves, journal calibration), see <a href="./agents.html#peer-review">Agents</a>.</p>
-<hr>
-</section>
-<section id="your-first-draft" class="level2">
-<h2 class="anchored" data-anchor-id="your-first-draft">Your First Draft</h2>
-<p><strong>What you type:</strong> <code>/write intro</code></p>
-<p><strong>What happens behind the scenes:</strong> Claude reads your paper type (reduced-form, structural, descriptive, or theory+empirics), your strategy memo, and any existing sections. The writer drafts using paragraph-level argument moves — each paragraph has one job:</p>
-<pre><code>Paragraph 1 [MOTIVATION]: Big question --- why this matters for policy
-Paragraph 2 [GAP]: What the literature hasn't answered
-Paragraph 3 [THIS PAPER]: "We estimate..." --- result preview with magnitude
-Paragraph 4 [IDENTIFICATION]: Source of variation, one-sentence design
-Paragraph 5 [PREVIEW]: Key finding with effect size
-Paragraph 6 [ROADMAP]: Section-by-section guide</code></pre>
-<p>A cleanup pass then strips 24 known AI writing patterns (hedging, filler phrases, over-signposting). The argument structure adapts to your paper type — reduced-form leads with identification and result, structural leads with the model and counterfactual, descriptive leads with the data innovation and key fact.</p>
-<p><strong>What you see:</strong> A LaTeX section file saved to <code>paper/sections/intro.tex</code>, plus a claim-source map linking every numerical claim to a specific script and output file.</p>
-<p><strong>What to do next:</strong> Review for accuracy and voice. If you have prior papers, run <code>/write style-guide [dir]</code> first to calibrate the writer to your voice. For all available sections and flags, see the <a href="./reference.html">Command Reference</a>.</p>
-<hr>
-</section>
-<section id="running-the-full-pipeline" class="level2">
-<h2 class="anchored" data-anchor-id="running-the-full-pipeline">Running the Full Pipeline</h2>
-<p><strong>What you type:</strong> <code>/new-project [topic]</code></p>
-<p><strong>What happens behind the scenes:</strong> The pipeline runs through all five phases, pausing for your approval at each transition:</p>
-<ol type="1">
-<li><strong>Discovery</strong> — librarian and explorer run in parallel, searching for literature and datasets. Their critics review coverage and feasibility. You see an annotated bibliography and ranked dataset list.</li>
-<li><strong>Strategy</strong> — the strategist classifies your paper type and designs the identification strategy. The strategist-critic runs a 4-phase adversarial review. You see a strategy memo with assumptions, pseudo-code, and a robustness plan.</li>
-<li><strong>Execution</strong> — the coder translates the strategy memo into numbered scripts; the writer drafts the manuscript from actual results. Both are reviewed by their paired critics. You see scripts, tables, figures, and LaTeX sections.</li>
-<li><strong>Review</strong> — the editor dispatches two blind referees. You see an editorial decision with classified concerns and action items.</li>
-<li><strong>Submission</strong> — the verifier runs a 10-check audit on the replication package. The final gate enforces score &gt;= 95 with all components &gt;= 80.</li>
-</ol>
-<p><strong>What you see:</strong> At each gate, a summary with scores and the next decision point. The pipeline never advances without your approval.</p>
-<p><strong>What to do next:</strong> Read the strategy memo carefully — it becomes the contract the coder implements. Review referee reports as you would real ones. For details on any phase, see the <a href="./reference.html">Command Reference</a>.</p>
-<hr>
-</section>
-<section id="revising-after-referee-reports" class="level2">
-<h2 class="anchored" data-anchor-id="revising-after-referee-reports">Revising After Referee Reports</h2>
-<p><strong>What you type:</strong> <code>/revise [referee-report.pdf]</code></p>
-<p><strong>What happens behind the scenes:</strong> Each referee comment is classified into one of five categories and routed to the appropriate agent:</p>
+<section id="choose-the-next-task" class="level2">
+<h2 class="anchored" data-anchor-id="choose-the-next-task">Choose the next task</h2>
+<p>Open your research project in Claude Code or Codex. Claude commands use <code>/name</code>; Codex uses <code>$name</code> or a request for the named workflow. The shared sources and research standards are the same.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 42%">
-<col style="width: 31%">
-<col style="width: 25%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Classification</th>
-<th>Routed to</th>
-<th>Example</th>
+<th>Starting point</th>
+<th>Useful request</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>NEW ANALYSIS</td>
-<td>Coder (flagged for your approval first)</td>
-<td>“Control for X” or “Show results by subgroup”</td>
+<td>An idea</td>
+<td><code>discover lit</code> or <code>discover data</code>, with the question and scope</td>
 </tr>
 <tr class="even">
-<td>CLARIFICATION</td>
-<td>Writer</td>
-<td>“Explain your exclusion restriction more clearly”</td>
+<td>Existing data</td>
+<td><code>analyze</code>, specifying inspection, cleaning, or the intended estimation</td>
 </tr>
 <tr class="odd">
-<td>REWRITE</td>
-<td>Writer</td>
-<td>“Restructure Section 4”</td>
+<td>A research design</td>
+<td><code>strategize</code> for assumptions, specification, and independent critique</td>
 </tr>
 <tr class="even">
-<td>DISAGREE</td>
-<td>You (mandatory review)</td>
-<td>“Your identification assumption is violated”</td>
+<td>A draft</td>
+<td><code>review</code> for findings, or <code>write</code> for requested revisions</td>
 </tr>
 <tr class="odd">
-<td>MINOR</td>
-<td>Writer</td>
-<td>Typos, formatting, citation additions</td>
+<td>A finished result</td>
+<td>Explicitly authorize its promotion, then draft its supported interpretation</td>
 </tr>
 </tbody>
 </table>
-<p><strong>What you see:</strong> A tracking document with counts and priorities, plus a draft point-by-point LaTeX response letter. DISAGREE items are always flagged — Claude never autonomously pushes back on referees.</p>
-<p><strong>What to do next:</strong> Review DISAGREE items and decide your response. Approve NEW ANALYSIS tasks before they execute. Run <code>/review --peer --r2</code> to simulate the next referee round with the same dispositions.</p>
-<hr>
+<p>A request for ordinary in-scope work authorizes that work. Nontrivial tasks receive a recorded plan; the assistant pauses where you explicitly ask or where a consequential missing decision is necessary. Existing authorization is not repeated at each phase. Actual native permissions remain in effect.</p>
 </section>
-<section id="creating-a-talk" class="level2">
-<h2 class="anchored" data-anchor-id="creating-a-talk">Creating a Talk</h2>
-<p><strong>A talk is not a paper read aloud — it is a narrative with a different arc.</strong> The storyteller agent builds format-aware slide decks that respect this distinction.</p>
-<p><strong>What you type:</strong> <code>/talk create seminar</code></p>
-<p><strong>What happens behind the scenes:</strong> The storyteller reads your paper and builds a slide deck in the specified format (seminar: 25–35 slides, 30–45 min). It applies format-specific narrative arcs — reduced-form talks lead with the policy question, structural talks build the model step by step, descriptive talks open with the data innovation. The storyteller-critic reviews for overflow, content fidelity, and narrative flow.</p>
-<p><strong>What you see:</strong> A Quarto RevealJS <code>.qmd</code> file in <code>paper/quarto/</code> with speaker notes on every slide, plus a critic review report. Talk scores are advisory — they do not block commits.</p>
-<p><strong>What to do next:</strong> Review the slides against your paper. Run <code>/talk audit</code> to catch text overflow and sizing issues. Run <code>/talk compile</code> to build the HTML presentation. For Beamer LaTeX output, add <code>--beamer</code> — that produces a <code>.tex</code> file in <code>paper/talks/</code> instead. For all format options, see the <a href="./reference.html">Command Reference</a>.</p>
-<hr>
+<section id="review-an-existing-draft" class="level2">
+<h2 class="anchored" data-anchor-id="review-an-existing-draft">Review an existing draft</h2>
+<pre class="text"><code>Claude: /review manuscript/main.tex --comprehensive
+Codex:  $review manuscript/main.tex --comprehensive</code></pre>
+<p>Expect a report identifying the actual scope, checks performed, findings, recomputation, and unavailable evidence. A full audit continues all independent applicable checks after a fatal finding. <code>--triage</code> requests a shorter first pass; <code>--remediation</code> verifies named fixes and affected dependencies.</p>
+<p>An assessment-only request preserves production sources. Critics can independently calculate in temporary locations and recommend fixes; request production repairs explicitly when desired. A missing dataset or compiler is reported as unavailable, not silently omitted from required readiness checks.</p>
+<p>For simulated peer review, use <code>review --peer [journal]</code>. The editor performs desk review, assigns independent domain and methods referees, and synthesizes their reports. <code>--peer --r2</code> revisits prior concerns; <code>--stress</code> asks for an adversarial assessment. These are research aids, not predictions of a real journal decision.</p>
 </section>
-<section id="session-guards" class="level2">
-<h2 class="anchored" data-anchor-id="session-guards">Session Guards</h2>
-<p><strong>Two commands protect you from expensive mistakes.</strong> Both are session-scoped — they reset when the conversation ends.</p>
-<p><code>/freeze paper/</code> locks a directory from edits for the rest of the session. Use it when you are reviewing code but jotting notes about the paper — the system will refuse to modify frozen paths, preventing accidental overwrites while your attention is elsewhere.</p>
-<p><code>/careful</code> activates confirmation prompts before every file write. Use it before working on a critical branch, during final pre-submission edits, or any time the cost of a wrong edit exceeds the cost of an extra confirmation step.</p>
-<p>Neither command persists across sessions. Start a new conversation and all guards are cleared.</p>
-<hr>
+<section id="draft-or-revise-prose" class="level2">
+<h2 class="anchored" data-anchor-id="draft-or-revise-prose">Draft or revise prose</h2>
+<pre class="text"><code>Claude: /write intro
+Codex:  $write intro</code></pre>
+<p>Specify the target, purpose, and constraints. The writer reads the relevant draft, profile, references, and evidence. If an optional personal style guide is missing, it uses a stated project or academic default. Exact style calibration requested from your papers needs the corresponding source material.</p>
+<p>Nonnumerical drafting and cleanup can proceed without unrelated tables or figures. Results prose needs the actual approved output used in its claims and a traceability entry. Missing results stay unresolved; the writer does not fill them from expectations. A section using only a table does not need an invented companion figure.</p>
+<p>Use <code>write humanize [file]</code> for a prose cleanup or <code>write style-guide [directory]</code> to extract supported voice guidance. Existing user-specified drafting checkpoints remain in effect; an already approved scope does not acquire a new approval after every paragraph.</p>
 </section>
-<section id="quality-gates" class="level2">
-<h2 class="anchored" data-anchor-id="quality-gates">Quality Gates</h2>
-<p>Three thresholds govern what actions the system allows:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 41%">
-<col style="width: 41%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Gate</th>
-<th>Score required</th>
-<th>What it means</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Commit</strong></td>
-<td>&gt;= 80</td>
-<td>Work can be committed to the repository</td>
-</tr>
-<tr class="even">
-<td><strong>PR</strong></td>
-<td>&gt;= 90</td>
-<td>Work can be opened as a pull request</td>
-</tr>
-<tr class="odd">
-<td><strong>Submission</strong></td>
-<td>&gt;= 95 + all components &gt;= 80</td>
-<td>Work can be submitted to a journal</td>
-</tr>
-</tbody>
-</table>
-<p>Scores are weighted aggregates of individual critic scores. Each critic starts at 100 and deducts for issues found. The system manages this automatically — you will rarely think about it unless a score drops below 80, which blocks commits until the flagged issues are fixed.</p>
-<p><strong>Recovering from a low score:</strong> Run <code>/review --all</code> to get a per-component breakdown. Fix critical issues first (they carry the largest deductions). Re-run the relevant review to update the score. For the full scoring formula and component weights, see <a href="./rules.html#sec-gates">Rules &amp; Invariants</a>.</p>
-<hr>
+<section id="inspect-prepare-and-analyze-data" class="level2">
+<h2 class="anchored" data-anchor-id="inspect-prepare-and-analyze-data">Inspect, prepare, and analyze data</h2>
+<p><code>analyze</code> follows the stated task. Inspection needs the input and question; specified cleaning needs its transformation rules; inference needs an accepted design or a sufficiently explicit authorized specification. Ambiguous treatment timing, estimands, or sample definitions need resolution before the dependent construction.</p>
+<p>The default division is Python for preparation and Stata for estimation, with Python or supplemental R for figures. The assistant discovers the real runner before execution. If Stata is unavailable, it can continue independent preparation but must report the estimate as unexecuted. It does not replace Stata with another language without applicable authorization.</p>
+<p>Existing raw inputs and data mirrors remain immutable. Register sources, preserve provenance and missingness semantics, and build cleaned data reproducibly. Computed results and logs live under <code>explorations/&lt;slug&gt;/output/</code>. Substantive construction and results receive independent review.</p>
+</section>
+<section id="sec-promotion" class="level2">
+<h2 class="anchored" data-anchor-id="sec-promotion">Put an approved result in the paper</h2>
+<p>The PI explicitly authorizes a specific result. For example:</p>
+<blockquote class="blockquote">
+<p>Promote <code>explorations/deposit-insurance/output/tables/main.tex</code> as <code>tables/main.tex</code> for the headline specification.</p>
+</blockquote>
+<p>The promotion skill uses <code>scripts/promote.py</code> to copy the artifact and record source paths, reason, and SHA-256 in <code>manuscript/PROMOTIONS.md</code>. The exploration output remains available. A score or a general “looks good” is not specific promotion authorization.</p>
+<p>Read-only checks are available directly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/promote.py verify <span class="at">--strict</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/promote.py list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Do not copy generated results directly into <code>manuscript/tables/</code> or <code>manuscript/figures/</code>, or hand-edit the ledger. If an operation is interrupted, inspect recovery records and verify hashes before continuing. <a href="./hooks.html">Hooks &amp; Automation</a> explains the controlled operation and enforcement limits.</p>
+</section>
+<section id="coordinate-a-complete-project" class="level2">
+<h2 class="anchored" data-anchor-id="coordinate-a-complete-project">Coordinate a complete project</h2>
+<p><code>new-project [topic]</code> links discovery, strategy, analysis, writing, review, and submission preparation. It uses existing evidence rather than requiring a restart from an interview. Independent work can proceed together when authorized and its inputs are ready; dependent analysis waits for its actual inputs.</p>
+<p>The role registry defines what each task requires. Verification runs before final aggregation. Required pending or failed checks block the dependent readiness decision; they do not prevent unrelated authorized preparation. The full pipeline does not itself authorize git commits, publication, external messages, or durable-memory writes.</p>
+</section>
+<section id="respond-to-referees" class="level2">
+<h2 class="anchored" data-anchor-id="respond-to-referees">Respond to referees</h2>
+<p><code>revise [report] [paper]</code> preserves the original reports, classifies concerns, builds a response tracker, and drafts a point-by-point letter. Already authorized analysis and text changes proceed. A changed research design or substantive disagreement requiring the PI’s judgment is surfaced with the concrete choice.</p>
+<p>Review the supported response and unresolved items before sending anything. Producing the letter does not authorize external delivery or journal submission.</p>
+</section>
+<section id="create-a-talk" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-talk">Create a talk</h2>
+<p>Use <code>talk create seminar</code> or specify the audience and duration. Quarto RevealJS is the default; add <code>--beamer</code> for Beamer. A supported approved outline can be used when a full paper is not yet available.</p>
+<p>The storyteller and critic check narrative, evidence fidelity, layout, and compilation. Quarto files live in <code>manuscript/quarto/</code>, Beamer sources in <code>manuscript/talks/</code>. Talk scores are advisory to the paper’s aggregate, but a requested talk is not complete while an applicable visual or compilation check remains unresolved.</p>
+</section>
+<section id="use-session-guards" class="level2">
+<h2 class="anchored" data-anchor-id="use-session-guards">Use session guards</h2>
+<p><code>freeze scripts/ quality_reports/</code> allows supported writes only within those directories. It does not freeze the named directories themselves. <code>careful</code> adds checks for recognized destructive commands; it does not ask permission before every write.</p>
+<p>Mechanical guards require enabled, trusted hooks and the actual hook-provided session identity. They survive compaction, expire after 24 hours, and clear when the matching SessionEnd event is delivered. Turning them off does not disable raw-data, mirror, promotion, or native protections. <a href="./hooks.html#session-guard">Guard examples and coverage</a>.</p>
+</section>
+<section id="sec-handoff" class="level2">
+<h2 class="anchored" data-anchor-id="sec-handoff">Save a handoff</h2>
+<p>Request <code>checkpoint</code> to save relevant project handoff records, including completed work, evidence, unresolved issues, and the next task. It appends to <code>SESSION_REPORT.md</code> and records relevant agent outcomes in the research journal without duplicating prior entries.</p>
+<p>Use <code>--dry-run</code> to preview without writing. <code>--scaffold-only</code> selects local project records. Durable host memory and an external Obsidian vault require explicit applicable authorization; an existing configuration file or <code>--auto</code> does not grant it.</p>
+<p>No fixed turn count requires a fresh session. Save useful context at natural boundaries. A bound plan or checkpoint can assist compaction recovery through the hooks, and the complete files remain available when the bounded excerpt is insufficient.</p>
+</section>
+<section id="interpret-readiness" class="level2">
+<h2 class="anchored" data-anchor-id="interpret-readiness">Interpret readiness</h2>
+<p>Readiness uses current evidence and the canonical policy in <code>framework/rules/quality.md</code>. Required components are pending, passed, failed, or substantively not applicable. A missing required review cannot be excluded to raise the score.</p>
+<p>Substantial artifact and reviewed commit readiness normally require applicable reviews at least 80; reviewed PR readiness requires 90; full submission requires an overall 95 and every applicable scored component at least 80, with all required checks passed. These criteria do not grant permission to take the corresponding action. Routine maintenance gets task-appropriate checks without inventing research scores.</p>
+<p>See <a href="./rules.html#sec-gates">Rules &amp; Invariants</a> for aggregation and examples of non-applicability.</p>
 </section>
 <section id="troubleshooting" class="level2">
 <h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
-<section id="latex-wont-compile" class="level3">
-<h3 class="anchored" data-anchor-id="latex-wont-compile">LaTeX Won’t Compile</h3>
-<p><strong>Symptom:</strong> <code>latexmk</code> or <code>xelatex</code> errors, missing packages.</p>
-<ol type="1">
-<li>Check you have XeLaTeX and latexmk installed: <code>which xelatex latexmk</code></li>
-<li><code>paper/latexmkrc</code> configures TEXINPUTS and BIBINPUTS automatically</li>
-<li>Missing package? Install via TeX Live: <code>tlmgr install [package]</code></li>
-<li>On Overleaf: set compiler to XeLaTeX via Menu &gt; Compiler (Overleaf reads <code>latexmkrc</code> automatically)</li>
-</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Native views are stale or customized</td>
+<td>Run <code>python3 scripts/sync_adapters.py --check</code>; preserve and reconcile reported customizations in shared sources</td>
+</tr>
+<tr class="even">
+<td>Expected rule is missing</td>
+<td>Claude: check its <code>paths:</code> scope. Codex: inspect the task-routing pointer in <code>AGENTS.md</code></td>
+</tr>
+<tr class="odd">
+<td>Role or Stata runner is absent</td>
+<td>Inspect the active host’s callable inventory; do not substitute an unrelated global role or claim unexecuted output</td>
+</tr>
+<tr class="even">
+<td>Hooks are not firing</td>
+<td>Review native settings, project/hook trust, Python availability, and actual event evidence</td>
+</tr>
+<tr class="odd">
+<td>Context after compaction is incomplete</td>
+<td>Read the current task’s saved plan and handoff; verify that explicit bound state matches this session</td>
+</tr>
+<tr class="even">
+<td>LaTeX fails</td>
+<td>Inspect the actual compiler log, relevant <code>latexmkrc</code>, and installed dependencies; an unavailable compiler is not a pass</td>
+</tr>
+</tbody>
+</table>
+<p>Repeated import of the migrated Claude setup can create duplicate unprefixed Codex roles. Preserve unexpected files and inspect native import provenance before cleanup. Maintain these package adapters through the renderer rather than another import.</p>
 </section>
-<section id="hooks-not-firing" class="level3">
-<h3 class="anchored" data-anchor-id="hooks-not-firing">Hooks Not Firing</h3>
-<p><strong>Symptom:</strong> No file protection or context survival.</p>
-<ol type="1">
-<li>Check hooks are configured in <code>.claude/settings.json</code></li>
-<li>Ensure Python 3 is available: <code>which python3</code></li>
-<li>Check hook file permissions: <code>ls -la .claude/hooks/</code></li>
-<li>Hook blocking an edit you want to make? See <a href="./hooks.html#protect-files">Hooks &amp; Automation</a> for how to customize protected patterns.</li>
-</ol>
-</section>
-<section id="claude-ignores-rules" class="level3">
-<h3 class="anchored" data-anchor-id="claude-ignores-rules">Claude Ignores Rules</h3>
-<p><strong>Symptom:</strong> Claude doesn’t follow conventions in <code>.claude/rules/</code>.</p>
-<ol type="1">
-<li>Rules use <code>paths:</code> frontmatter — check the path matches your files</li>
-<li>Too many rules? Claude follows ~150 instructions reliably. Consolidate.</li>
-<li>Try: “Read <code>.claude/rules/[rule].md</code> and follow it for this task”</li>
-</ol>
-</section>
-<section id="context-lost-after-compaction" class="level3">
-<h3 class="anchored" data-anchor-id="context-lost-after-compaction">Context Lost After Compaction</h3>
-<p><strong>Symptom:</strong> Claude forgets what you were working on.</p>
-<ol type="1">
-<li>Point Claude to the plan: “Read <code>quality_reports/plans/[latest].md</code>”</li>
-<li>Check session log: “Read <code>quality_reports/session_logs/[latest].md</code>”</li>
-<li>The <code>post-compact-restore.py</code> hook should print recovery info automatically. See <a href="./hooks.html#post-compact-restore">Hooks &amp; Automation</a> for details.</li>
-</ol>
-</section>
-<section id="quality-score-too-low" class="level3">
-<h3 class="anchored" data-anchor-id="quality-score-too-low">Quality Score Too Low</h3>
-<p><strong>Symptom:</strong> Score stuck below 80, can’t commit.</p>
-<ol type="1">
-<li>Run <code>/review --all</code> to get detailed issue breakdown</li>
-<li>Fix critical issues first (they cost the most points)</li>
-<li>Check per-component scores — one weak component can drag down the aggregate</li>
-</ol>
-<hr>
-</section>
+<section id="sec-installing" class="level2">
+<h2 class="anchored" data-anchor-id="sec-installing">Install into a new or existing project</h2>
+<p>Request <code>/tools install</code> in Claude or <code>$tools install</code> in Codex, naming a local clo-author source and the destination. The shared command detects creation, first-time adoption, supported legacy migration, or an ordinary update:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/apply_clo_author.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--stage</span> /tmp/clo-install-review</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/apply_clo_author.py apply <span class="at">--plan</span> /tmp/clo-install-review/plan.json <span class="at">--expect-sha256</span> REVIEWED_PLAN_HASH</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Review the staged files and diffs and resolve reported conflicts before using the printed digest to apply. Omit <code>--stage</code> for a read-only preview. Existing papers, data, scripts, local instructions, and host permissions remain project-owned. Installation adds narrowly marked package sections to existing root instructions and deduplicates missing hook commands while preserving disabled settings. <code>--hooks preserve</code> also preserves absent configurations; <code>--paper-ci</code> explicitly adds the optional paper workflow during adoption.</p>
+<p>Legacy overlaps require per-file resolutions. A <code>.claude/</code> directory alone is not evidence of clo-author ancestry, and corrupt claimed metadata cannot fall back to adoption. <code>status --project PATH</code> reports installation, adapter consistency, and configuration errors without executing hooks or claiming native trust. Keep the destination’s research layout; workflows using different data or manuscript paths still need configuration or review. The package’s <code>framework/distribution/INSTALLATION.md</code> contains the full command and migration reference.</p>
 </section>
 <section id="sec-upgrading" class="level2">
-<h2 class="anchored" data-anchor-id="sec-upgrading">Upgrading</h2>
-<p>Run <code>/tools upgrade</code> to upgrade your project to the latest clo-author version. It replaces <code>.claude/</code> and <code>templates/</code>, preserving your paper, scripts, data, bibliography, and CLAUDE.md.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Your files are safe.</strong> The upgrade only touches <code>.claude/</code> (the infrastructure) and <code>templates/</code>. Your paper, scripts, data, bibliography, and all research content are never modified or deleted.</p>
-</div>
-</div>
-<p><strong>Manual alternative:</strong> Download the <a href="https://github.com/hugosantanna/clo-author/releases">latest release</a>, delete your <code>.claude/</code> directory, and copy the new one in. Your CLAUDE.md stays yours — the infrastructure reads whatever paths you have there.</p>
+<h2 class="anchored" data-anchor-id="sec-upgrading">Upgrade an existing project</h2>
+<p>The installation command above also handles later updates. The compatible <code>upgrade_project.py</code> interface below is available for projects with a verified baseline. Use a local source checkout containing the update you intend to apply. The first command reads the source, project, and saved baseline without changing destination files:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Create an inspectable stage in a new directory outside both source and project:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--stage</span> /tmp/clo-upgrade-review</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read <code>plan.json</code> and its per-file base/local/incoming views. The comparison distinguishes unchanged managed files, local/custom content, and true conflicts. Resolve an affected managed path by rerunning <code>plan</code> into a new stage with the appropriate option:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--keep-local PATH</code></td>
+<td>Retain the project’s version</td>
+</tr>
+<tr class="even">
+<td><code>--take-upstream PATH</code></td>
+<td>Select incoming content for that exact managed path</td>
+</tr>
+<tr class="odd">
+<td><code>--resolve PATH=FILE</code></td>
+<td>Use reviewed merged contents saved in <code>FILE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Existing <code>PROJECT.md</code>, profiles, and native hook/settings files remain preserved even with these choices. A customized generated view must be reconciled into canonical source or explicitly replaced with <code>--take-upstream</code> for its exact path. Changed incoming hook definitions produce <code>configuration-review-required</code> actions while retaining the current configuration. Review those definitions through a separate native configuration change before relying on updated hooks.</p>
+<p>After resolving and reviewing the concrete plan, record its printed SHA-256. Apply requires that exact reviewed digest:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py apply <span class="at">--plan</span> /tmp/clo-upgrade-review/plan.json <span class="at">--expect-sha256</span> REVIEWED_PLAN_HASH</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Replace <code>REVIEWED_PLAN_HASH</code> with the digest recorded during review. If the plan changes, review the new plan; do not recompute a hash merely to bypass a mismatch. Apply checks that reviewed inputs still match, backs up changed files, and records recovery information. Retain the backup identifier. To request rollback:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py rollback <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--backup</span> BACKUP_ID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Rollback validates the recorded transaction and checks for later changes rather than blindly overwriting them. Its backup contains a journal and original files under <code>.clo-author/upgrades/&lt;BACKUP_ID&gt;/</code>. The cooperative lock at <code>.clo-author/upgrades/upgrade.lock</code> and stale-hash checks protect this tool’s update workflow, but cannot eliminate arbitrary external filesystem races.</p>
+<p>An absent baseline blocks automatic updates. A shared-source project without supported provenance can supply an exact supported old distribution by adding <code>--baseline /path/to/old-distribution</code> to the <code>plan</code> command. Supported pre-shared-source projects use the installation command’s <code>--mode migrate</code> path, which exposes overlaps and establishes the accepted incoming baseline after explicit resolution. Claimed baselines that are corrupt require repair; a version label alone cannot reconstruct their bytes.</p>
+<p>Keep <code>.clo-author.json</code> and <code>.clo-author/baseline/</code> in version control and when moving the project. Schema-3 provenance records actual source content, baseline versus installed file hashes and modes, instruction-block ownership, and dirty-source status (unknown when the source has no Git). Existing schema-2 projects remain upgradable. Stage, backup, session, and lock records are local state. New scaffolds exclude the template author’s mirror configuration, machine-specific settings, credentials, and sessions; upgrades preserve a destination project’s existing local connections without copying mirror contents.</p>
+<p>Regeneration (<code>sync_adapters.py</code>) updates native views from local shared sources. It does not fetch a release, establish an upstream baseline, or replace this reviewed upgrade process. Review changed hook code and any native trust request after an update before relying on enforcement.</p>
 
 
 </section>

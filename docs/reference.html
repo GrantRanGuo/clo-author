@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Command Reference – The Clo-Author</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -19,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -33,19 +71,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fdd259eaf9296a602f9f2594b91304b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-85b8f4e2746419073942e1bb34b59216.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b9862f91d0a1d344de8539a32e8a5ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-10a0879e8cb5ddd784eb9f3673ca8224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -296,7 +333,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/hugosantanna/clo-author"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/GrantRanGuo/clo-author"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -317,22 +354,39 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#quick-lookup" id="toc-quick-lookup" class="nav-link active" data-scroll-target="#quick-lookup">Quick Lookup</a></li>
-  <li><a href="#detailed-skill-reference" id="toc-detailed-skill-reference" class="nav-link" data-scroll-target="#detailed-skill-reference">Detailed Skill Reference</a>
+  <li><a href="#invocation-and-scope" id="toc-invocation-and-scope" class="nav-link active" data-scroll-target="#invocation-and-scope">Invocation and scope</a></li>
+  <li><a href="#quick-lookup" id="toc-quick-lookup" class="nav-link" data-scroll-target="#quick-lookup">Quick lookup</a></li>
+  <li><a href="#project-creation-and-upgrades" id="toc-project-creation-and-upgrades" class="nav-link" data-scroll-target="#project-creation-and-upgrades">Project creation and upgrades</a>
   <ul class="collapse">
-  <li><a href="#new-project" id="toc-new-project" class="nav-link" data-scroll-target="#new-project"><code>/new-project</code></a></li>
-  <li><a href="#discover" id="toc-discover" class="nav-link" data-scroll-target="#discover"><code>/discover</code></a></li>
-  <li><a href="#strategize" id="toc-strategize" class="nav-link" data-scroll-target="#strategize"><code>/strategize</code></a></li>
-  <li><a href="#analyze" id="toc-analyze" class="nav-link" data-scroll-target="#analyze"><code>/analyze</code></a></li>
-  <li><a href="#write" id="toc-write" class="nav-link" data-scroll-target="#write"><code>/write</code></a></li>
-  <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review"><code>/review</code></a></li>
-  <li><a href="#revise" id="toc-revise" class="nav-link" data-scroll-target="#revise"><code>/revise</code></a></li>
-  <li><a href="#talk" id="toc-talk" class="nav-link" data-scroll-target="#talk"><code>/talk</code></a></li>
-  <li><a href="#submit" id="toc-submit" class="nav-link" data-scroll-target="#submit"><code>/submit</code></a></li>
-  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools"><code>/tools</code></a></li>
-  <li><a href="#freeze" id="toc-freeze" class="nav-link" data-scroll-target="#freeze"><code>/freeze</code></a></li>
-  <li><a href="#careful" id="toc-careful" class="nav-link" data-scroll-target="#careful"><code>/careful</code></a></li>
-  <li><a href="#checkpoint" id="toc-checkpoint" class="nav-link" data-scroll-target="#checkpoint"><code>/checkpoint</code></a></li>
+  <li><a href="#scaffold" id="toc-scaffold" class="nav-link" data-scroll-target="#scaffold"><code>scaffold</code></a></li>
+  <li><a href="#new-project" id="toc-new-project" class="nav-link" data-scroll-target="#new-project"><code>new-project</code></a></li>
+  </ul></li>
+  <li><a href="#discovery-design-and-analysis" id="toc-discovery-design-and-analysis" class="nav-link" data-scroll-target="#discovery-design-and-analysis">Discovery, design, and analysis</a>
+  <ul class="collapse">
+  <li><a href="#discover" id="toc-discover" class="nav-link" data-scroll-target="#discover"><code>discover</code></a></li>
+  <li><a href="#strategize" id="toc-strategize" class="nav-link" data-scroll-target="#strategize"><code>strategize</code></a></li>
+  <li><a href="#analyze" id="toc-analyze" class="nav-link" data-scroll-target="#analyze"><code>analyze</code></a></li>
+  <li><a href="#promote" id="toc-promote" class="nav-link" data-scroll-target="#promote"><code>promote</code></a></li>
+  </ul></li>
+  <li><a href="#writing-and-review" id="toc-writing-and-review" class="nav-link" data-scroll-target="#writing-and-review">Writing and review</a>
+  <ul class="collapse">
+  <li><a href="#write" id="toc-write" class="nav-link" data-scroll-target="#write"><code>write</code></a></li>
+  <li><a href="#explain" id="toc-explain" class="nav-link" data-scroll-target="#explain"><code>explain</code></a></li>
+  <li><a href="#coherence" id="toc-coherence" class="nav-link" data-scroll-target="#coherence"><code>coherence</code></a></li>
+  <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review"><code>review</code></a></li>
+  <li><a href="#revise" id="toc-revise" class="nav-link" data-scroll-target="#revise"><code>revise</code></a></li>
+  </ul></li>
+  <li><a href="#talks-and-submission" id="toc-talks-and-submission" class="nav-link" data-scroll-target="#talks-and-submission">Talks and submission</a>
+  <ul class="collapse">
+  <li><a href="#talk" id="toc-talk" class="nav-link" data-scroll-target="#talk"><code>talk</code></a></li>
+  <li><a href="#submit" id="toc-submit" class="nav-link" data-scroll-target="#submit"><code>submit</code></a></li>
+  </ul></li>
+  <li><a href="#utilities-and-handoffs" id="toc-utilities-and-handoffs" class="nav-link" data-scroll-target="#utilities-and-handoffs">Utilities and handoffs</a>
+  <ul class="collapse">
+  <li><a href="#dashboard" id="toc-dashboard" class="nav-link" data-scroll-target="#dashboard"><code>dashboard</code></a></li>
+  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools"><code>tools</code></a></li>
+  <li><a href="#checkpoint" id="toc-checkpoint" class="nav-link" data-scroll-target="#checkpoint"><code>checkpoint</code></a></li>
+  <li><a href="#freeze-and-careful" id="toc-freeze-and-careful" class="nav-link" data-scroll-target="#freeze-and-careful"><code>freeze</code> and <code>careful</code></a></li>
   </ul></li>
   </ul>
 </nav>
@@ -344,7 +398,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Command Reference</h1>
-<p class="subtitle lead">Every command, what it dispatches, and what it produces</p>
+<p class="subtitle lead">Native invocation and the scope of each research workflow</p>
 </div>
 
 
@@ -361,1154 +415,431 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="quick-lookup" class="level1">
-<h1>Quick Lookup</h1>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 38%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Flags / Modes</th>
-<th>What It Does</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/new-project [topic]</code></td>
-<td>—</td>
-<td>Full orchestrated pipeline: idea to paper</td>
-</tr>
-<tr class="even">
-<td><code>/discover</code></td>
-<td><code>interview</code>, <code>lit</code>, <code>data</code>, <code>ideate</code></td>
-<td>Discovery phase: interview, literature, data, ideation</td>
-</tr>
-<tr class="odd">
-<td><code>/strategize</code></td>
-<td><code>strategy</code>, <code>pap</code>, <code>pap interactive</code>, <code>theory</code></td>
-<td>Empirical strategy, pre-analysis plan, or formal theory section</td>
-</tr>
-<tr class="even">
-<td><code>/analyze [dataset]</code></td>
-<td><code>--dual [langs]</code></td>
-<td>End-to-end data analysis (single or parallel language)</td>
-</tr>
-<tr class="odd">
-<td><code>/write [section]</code></td>
-<td><code>intro</code>, <code>strategy</code>, <code>results</code>, <code>conclusion</code>, <code>data</code>, <code>model</code>, <code>abstract</code>, <code>full</code>, <code>humanize</code>, <code>style-guide</code></td>
-<td>Draft sections, strip AI patterns, or extract personal voice</td>
-</tr>
-<tr class="even">
-<td><code>/review [file]</code></td>
-<td><code>--peer [journal]</code>, <code>--peer --r2</code>, <code>--stress [journal]</code>, <code>--methods</code>, <code>--theory</code>, <code>--proofread</code>, <code>--code</code>, <code>--replicate [lang]</code>, <code>--all</code></td>
-<td>Quality reviews (routes by target + flags)</td>
-</tr>
-<tr class="odd">
-<td><code>/revise [report]</code></td>
-<td>—</td>
-<td>R&amp;R cycle: classify + route referee comments</td>
-</tr>
-<tr class="even">
-<td><code>/talk</code></td>
-<td><code>create</code>, <code>audit</code>, <code>compile</code>; formats: <code>job-market</code>, <code>seminar</code>, <code>short</code>, <code>lightning</code>; <code>--beamer</code></td>
-<td>Presentations (Quarto RevealJS default, Beamer opt-in)</td>
-</tr>
-<tr class="odd">
-<td><code>/submit</code></td>
-<td><code>target</code>, <code>package</code>, <code>audit</code>, <code>final</code></td>
-<td>Submission pipeline</td>
-</tr>
-<tr class="even">
-<td><code>/tools</code></td>
-<td><code>commit</code>, <code>compile</code>, <code>validate-bib</code>, <code>lint</code>, <code>journal</code>, <code>context</code>, <code>deploy</code>, <code>learn</code>, <code>dashboard</code>, <code>upgrade</code></td>
-<td>Utilities</td>
-</tr>
-<tr class="odd">
-<td><code>/checkpoint</code></td>
-<td><code>--auto</code>, <code>--memory-only</code>, <code>--scaffold-only</code>, <code>--dry-run</code>, <code>--setup-obsidian</code></td>
-<td>Session handoff: memory + logs + Obsidian</td>
-</tr>
-<tr class="even">
-<td><code>/freeze [dirs]</code></td>
-<td><code>off</code></td>
-<td>Block edits outside specified directories for this session</td>
-</tr>
-<tr class="odd">
-<td><code>/careful</code></td>
-<td><code>off</code></td>
-<td>Block destructive bash commands for this session</td>
-</tr>
-</tbody>
-</table>
-<hr>
+<section id="invocation-and-scope" class="level1">
+<h1>Invocation and scope</h1>
+<p>Use <code>/name</code> in Claude Code and <code>$name</code> or a request for the named skill in Codex. Examples below show both where useful; slash notation is not a promise that every host accepts the same command syntax.</p>
+<p>The template has 18 skills. New research projects receive 17 because <code>scaffold</code> is template-only. Workflow sources live in <code>framework/skills/&lt;name&gt;/workflow.md</code>; native files are generated. Roles and tool connections must be available in the active host.</p>
+<p>An in-scope request authorizes its ordinary work. Explicit plan-only requests, consequential missing choices, changed scope, and protected actions still govern the dependent step. Required evidence is never fabricated to unblock a workflow.</p>
 </section>
-<section id="detailed-skill-reference" class="level1">
-<h1>Detailed Skill Reference</h1>
-<section id="new-project" class="level2">
-<h2 class="anchored" data-anchor-id="new-project"><code>/new-project</code></h2>
-<p><strong>Syntax:</strong> <code>/new-project [topic]</code> or <code>/new-project interactive</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Enter plan mode. Create the folder scaffold (<code>data/</code>, <code>scripts/</code>, <code>paper/</code>, <code>quality_reports/</code>). Draft a high-level plan and save it to <code>quality_reports/plans/</code>. Wait for user approval.</li>
-<li>Run <code>/discover interview</code> to produce the research specification and domain profile.</li>
-<li>Run <code>/discover lit</code> and <code>/discover data</code> in parallel — librarian and explorer agents search for literature and datasets.</li>
-<li>Run <code>/strategize</code> to design the identification strategy. If the paper type calls for formal theory, also run <code>/strategize theory</code>.</li>
-<li>Run <code>/analyze</code> and <code>/write</code> to implement the strategy in code and draft the manuscript.</li>
-<li>Run <code>/review --all</code> and <code>/review --peer</code> for quality scoring and simulated peer review.</li>
-<li>Optionally run <code>/submit</code> for journal targeting and replication packaging.</li>
-</ol>
-<p><strong>Modes / Flags:</strong> None. This skill is always orchestrated through the full pipeline.</p>
-<p><strong>Agents dispatched:</strong></p>
+<section id="quick-lookup" class="level1">
+<h1>Quick lookup</h1>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
-<col style="width: 38%">
-<col style="width: 28%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Phase</th>
-<th>Agents</th>
-<th>Gate</th>
+<th>Skill</th>
+<th>Modes or arguments</th>
+<th>Output</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Discovery</td>
-<td>Direct interview; librarian + librarian-critic; explorer + explorer-critic</td>
-<td>Research spec exists</td>
+<td><code>scaffold</code></td>
+<td>Project name and creation options</td>
+<td>New project with both host adapters</td>
 </tr>
 <tr class="even">
-<td>Strategy</td>
-<td>Strategist + strategist-critic; optionally theorist + theorist-critic</td>
-<td>Score &gt;= 80</td>
+<td><code>new-project</code></td>
+<td>Topic or <code>interactive</code></td>
+<td>Coordinated research pipeline</td>
 </tr>
 <tr class="odd">
-<td>Execution</td>
-<td>Data-engineer + coder + coder-critic; writer</td>
-<td>Score &gt;= 80</td>
+<td><code>discover</code></td>
+<td><code>interview</code>, <code>lit</code>, <code>data</code>, <code>ideate</code></td>
+<td>Specification, literature, data assessment, or ideas</td>
 </tr>
 <tr class="even">
-<td>Peer Review</td>
-<td>Editor + domain-referee + methods-referee; all critics in parallel</td>
-<td>Editorial decision</td>
+<td><code>strategize</code></td>
+<td><code>strategy</code>, <code>pap</code>, <code>pap interactive</code>, <code>theory</code></td>
+<td>Research design, PAP, or formal theory</td>
 </tr>
 <tr class="odd">
-<td>Submission</td>
-<td>Coder + verifier; orchestrator</td>
-<td>Score &gt;= 95, all components &gt;= 80</td>
+<td><code>analyze</code></td>
+<td>Dataset/goal; optional <code>--dual</code></td>
+<td>Inspected data, cleaned inputs, or reviewed analysis</td>
+</tr>
+<tr class="even">
+<td><code>promote</code></td>
+<td>Specific result; <code>verify</code>, <code>list</code>, <code>revoke</code></td>
+<td>PI-authorized manuscript promotion or ledger operation</td>
+</tr>
+<tr class="odd">
+<td><code>write</code></td>
+<td>Section, <code>full</code>, <code>humanize</code>, <code>style-guide</code></td>
+<td>Drafts, prose edits, voice guide</td>
+</tr>
+<tr class="even">
+<td><code>review</code></td>
+<td>Target and review-mode flags</td>
+<td>Independent findings and status</td>
+</tr>
+<tr class="odd">
+<td><code>explain</code></td>
+<td>Script path; <code>check &lt;record&gt; --script &lt;path&gt;</code></td>
+<td>Versioned explanation, evidence ledger, declared-file status</td>
+</tr>
+<tr class="even">
+<td><code>coherence</code></td>
+<td>Manuscript directory / source scope</td>
+<td>Advisory findings and explicit coverage</td>
+</tr>
+<tr class="odd">
+<td><code>revise</code></td>
+<td>Referee report and optional paper</td>
+<td>Response tracker, authorized revisions, draft letter</td>
+</tr>
+<tr class="even">
+<td><code>talk</code></td>
+<td><code>create</code>, <code>audit</code>, <code>compile</code>; format; <code>--beamer</code></td>
+<td>Quarto or Beamer talk</td>
+</tr>
+<tr class="odd">
+<td><code>submit</code></td>
+<td><code>target</code>, <code>package</code>, <code>audit</code>, <code>final</code></td>
+<td>Journal recommendations or readiness package</td>
+</tr>
+<tr class="even">
+<td><code>dashboard</code></td>
+<td><code>refresh</code>, <code>create</code>, <code>add-changelog TITLE</code></td>
+<td>Project dashboard</td>
+</tr>
+<tr class="odd">
+<td><code>tools</code></td>
+<td>Utility subcommand</td>
+<td>Requested maintenance operation</td>
+</tr>
+<tr class="even">
+<td><code>checkpoint</code></td>
+<td>Optional destination/preview flags</td>
+<td>Project handoff</td>
+</tr>
+<tr class="odd">
+<td><code>freeze</code></td>
+<td>Allowed directories or <code>off</code></td>
+<td>Session write restriction</td>
+</tr>
+<tr class="even">
+<td><code>careful</code></td>
+<td>Activate or <code>off</code></td>
+<td>Additional destructive-command check</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li><code>quality_reports/research_spec_[topic].md</code></li>
-<li><code>.claude/references/domain-profile.md</code></li>
-<li><code>quality_reports/strategy_memo_[topic].md</code></li>
-<li><code>scripts/R/</code> (analysis scripts)</li>
-<li><code>paper/sections/</code> (LaTeX drafts)</li>
-<li><code>quality_reports/reviews/</code> (referee reports)</li>
-</ul>
-<p><strong>What to do next:</strong> The pipeline pauses at each phase transition for your approval. Review the research spec, strategy memo, analysis results, and referee feedback at each gate before proceeding.</p>
-<hr>
 </section>
+<section id="project-creation-and-upgrades" class="level1">
+<h1>Project creation and upgrades</h1>
+<section id="scaffold" class="level2">
+<h2 class="anchored" data-anchor-id="scaffold"><code>scaffold</code></h2>
+<pre class="text"><code>Claude: /scaffold "Bank Runs and Deposit Insurance" --field Finance
+Codex:  $scaffold "Bank Runs and Deposit Insurance" --field Finance</code></pre>
+<p>The CLI is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/new_research_project.sh <span class="st">"Project Name"</span> <span class="at">--dest</span> <span class="st">"/path/to/parent"</span> <span class="at">--dry-run</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Options include <code>--field</code>, <code>--institution</code>, <code>--no-git</code>, <code>--git</code>, and <code>--github[=private|public]</code>. Default creation has no git initialization, commit, or publication. <code>--git</code> explicitly initializes and commits; <code>--github</code> explicitly publishes. There is no force overlay of an existing destination. Local state, secrets, and machine-specific settings are excluded.</p>
+<p>Use <code>bash scripts/new_research_project.sh --help</code> for the complete interface. <a href="./index.html">Quick Start</a> covers setup; the <a href="./user-guide.html#sec-upgrading">upgrade workflow</a> handles existing projects with a saved baseline, staged comparison, backup, and rollback.</p>
+</section>
+<section id="new-project" class="level2">
+<h2 class="anchored" data-anchor-id="new-project"><code>new-project</code></h2>
+<p><code>/new-project [topic]</code> or <code>$new-project [topic]</code> coordinates work from the current evidence: discovery, strategy, analysis, writing, review, and submission preparation. <code>interactive</code> requests a guided start.</p>
+<p>The workflow records a plan and uses the dependencies relevant to the requested output. Already supplied decisions are reused. Missing consequential design choices need the PI’s input; routine phase transitions do not repeat an approved plan’s permission request. This skill does not implicitly authorize publishing, committing, or promoting results.</p>
+</section>
+</section>
+<section id="discovery-design-and-analysis" class="level1">
+<h1>Discovery, design, and analysis</h1>
 <section id="discover" class="level2">
-<h2 class="anchored" data-anchor-id="discover"><code>/discover</code></h2>
-<p><strong>Syntax:</strong> <code>/discover [mode] [topic or query]</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Detect mode from arguments: <code>interview</code> (default), <code>lit</code>, <code>data</code>, or <code>ideate</code>.</li>
-<li>Read <code>.claude/references/domain-profile.md</code> for field calibration.</li>
-<li>Dispatch the appropriate agent(s).</li>
-<li>Run the paired critic (for <code>lit</code> and <code>data</code> modes).</li>
-<li>Save outputs to <code>quality_reports/</code>.</li>
-</ol>
-<p><strong>Modes / Flags:</strong></p>
+<h2 class="anchored" data-anchor-id="discover"><code>discover</code></h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>interview</code> (default)</td>
-<td>Structured 5–8 exchange conversation to formalize a research idea</td>
-</tr>
-<tr class="even">
-<td><code>lit [topic]</code></td>
-<td>Literature search with citation chains, proximity scores (1–5), and critic review</td>
-</tr>
-<tr class="odd">
-<td><code>data [question]</code></td>
-<td>Dataset discovery with feasibility grades (A/B/C/D) and 5-point critique</td>
-</tr>
-<tr class="even">
-<td><code>ideate [topic]</code></td>
-<td>Generate 3–5 ranked research questions with strategies</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 29%">
-<col style="width: 48%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Agents</th>
-<th>Output Path</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>interview</code></td>
-<td>Direct conversation (no agent dispatch)</td>
-<td><code>quality_reports/research_spec_[topic].md</code>, <code>.claude/references/domain-profile.md</code>, <code>quality_reports/decisions/discovery_[topic].md</code></td>
-</tr>
-<tr class="even">
-<td><code>lit</code></td>
-<td>Librarian + librarian-critic</td>
-<td><code>quality_reports/lit_review_[topic].md</code> + HTML report + BibTeX entries</td>
-</tr>
-<tr class="odd">
-<td><code>data</code></td>
-<td>Explorer + explorer-critic</td>
-<td><code>quality_reports/data_exploration_[topic].md</code></td>
-</tr>
-<tr class="even">
-<td><code>ideate</code></td>
-<td>Direct generation</td>
-<td><code>quality_reports/research_ideas_[topic].md</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li><strong>Interview:</strong> Research specification, domain profile (if still template), decision record documenting rejected alternatives.</li>
-<li><strong>Literature:</strong> Annotated bibliography with proximity scores, BibTeX entries, frontier map, interactive HTML report. Unverified citations marked <code>% UNVERIFIED</code>.</li>
-<li><strong>Data:</strong> Ranked dataset list with feasibility grades. Each dataset assessed on measurement validity, sample selection, external validity, identification compatibility, and known issues. Includes a rejection table for discarded datasets.</li>
-<li><strong>Ideation:</strong> 3–5 research questions ranked by feasibility and novelty, each with a candidate identification strategy.</li>
-</ul>
-<p><strong>What to do next:</strong> After <code>interview</code>, review the research spec and confirm it matches your vision. After <code>lit</code> or <code>data</code>, check coverage gaps flagged by the critic. Proceed to <code>/strategize</code> once discovery outputs exist.</p>
-<hr>
-</section>
-<section id="strategize" class="level2">
-<h2 class="anchored" data-anchor-id="strategize"><code>/strategize</code></h2>
-<p><strong>Syntax:</strong> <code>/strategize [mode] [question or spec path]</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Read discovery outputs (research spec, literature review, data assessment) and domain profile.</li>
-<li>Output a mandatory Pre-Strategy Report (or Pre-Theory Report) proving inputs were loaded.</li>
-<li>Dispatch the creator agent (Strategist or Theorist).</li>
-<li>Dispatch the paired critic for adversarial review (4 sequential phases, early-stop on critical gaps).</li>
-<li>Iterate up to 3 rounds if critical issues found.</li>
-<li>Save the memo, review, and decision record.</li>
-</ol>
-<p><strong>Modes / Flags:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>strategy</code> (default)</td>
-<td>Design identification strategy for any of the 4 paper types</td>
-</tr>
-<tr class="even">
-<td><code>pap [spec]</code></td>
-<td>Draft pre-analysis plan in AEA/OSF/EGAP format</td>
-</tr>
-<tr class="odd">
-<td><code>pap interactive</code></td>
-<td>Guided 6-question PAP interview, then draft</td>
-</tr>
-<tr class="even">
-<td><code>theory [target]</code></td>
-<td>Formal theory section: assumptions, theorems, proofs</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 29%">
-<col style="width: 48%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Agents</th>
-<th>Output Path</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>strategy</code></td>
-<td>Strategist + strategist-critic</td>
-<td><code>quality_reports/strategy_memo_[topic].md</code>, <code>quality_reports/strategy_memo_[topic]_review.md</code>, <code>quality_reports/decisions/strategy_[topic].md</code></td>
-</tr>
-<tr class="even">
-<td><code>pap</code></td>
-<td>Strategist (PAP mode); optionally strategist-critic</td>
-<td><code>quality_reports/pre_analysis_plan_[topic].md</code></td>
-</tr>
-<tr class="odd">
-<td><code>theory</code></td>
-<td>Theorist + theorist-critic</td>
-<td><code>quality_reports/theory/[topic]/theory_memo.md</code>, <code>assumptions.tex</code>, <code>results.tex</code>, <code>proofs.tex</code>, <code>notation_glossary.md</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li><strong>Strategy:</strong> Strategy memo (design choice, estimand, assumptions, pseudo-code, robustness plan, falsification tests, top 5 referee objections). Decision record with rejected alternatives and invalidation conditions. HTML report.</li>
-<li><strong>PAP:</strong> Full pre-analysis plan with 10 standard sections. Platform-adapted for AEA/OSF/EGAP. ASSUMED placeholders flagged with a pre-registration checklist. Adapted for observational studies when applicable.</li>
-<li><strong>Theory:</strong> Theory memo, LaTeX files for assumptions/results/proofs, notation glossary. Decision record linking each theorem to its empirical claim. Theorist-critic score contributes 20% to weighted aggregate when present.</li>
-</ul>
-<p><strong>What to do next:</strong> Review the strategy memo carefully — it becomes the contract the Coder implements. Confirm the identification strategy, assumptions, and robustness plan. For theory mode, verify proof correctness and assumption minimality before proceeding.</p>
-<hr>
-</section>
-<section id="analyze" class="level2">
-<h2 class="anchored" data-anchor-id="analyze"><code>/analyze</code></h2>
-<p><strong>Syntax:</strong> <code>/analyze [dataset path or goal]</code> or <code>/analyze --dual r,python</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Output a mandatory Pre-Code Report proving the strategy memo, domain profile, and naming map were loaded.</li>
-<li>If raw data provided, dispatch Data-engineer for cleaning, variable construction, and summary statistics.</li>
-<li>Dispatch Coder for the main specification, robustness checks, and publication-ready output.</li>
-<li>Dispatch coder-critic for the full 12-category review.</li>
-<li>Iterate up to 3 rounds on critical or major issues.</li>
-<li>Present results summary with estimates, scripts, outputs, and code review score.</li>
-</ol>
-<p><strong>Modes / Flags:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>default</td>
-<td>Single-language analysis (R by default, or as declared in <code>CLAUDE.md</code>)</td>
-</tr>
-<tr class="even">
-<td><code>--dual [lang1,lang2]</code></td>
-<td>Parallel analysis in two languages with cross-language comparison</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 29%">
-<col style="width: 48%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Agents</th>
-<th>Output Path</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>default</td>
-<td>Data-engineer + Coder + coder-critic</td>
-<td><code>scripts/R/</code>, <code>paper/tables/</code>, <code>paper/figures/</code>, <code>quality_reports/results_summary.md</code></td>
-</tr>
-<tr class="even">
-<td><code>--dual</code></td>
-<td>Data-engineer + 2 Coders (parallel) + 2 coder-critics + comparison</td>
-<td>Same as above for both languages + <code>quality_reports/cross_language_comparison.md</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li>Numbered scripts in <code>scripts/R/</code> (or language-appropriate directory) following the standard layout: <code>00_master</code>, <code>01_setup</code>, <code>02_data_preparation</code>, <code>03_descriptive</code>, <code>04_estimation</code>, <code>05_robustness</code>, <code>06_figures</code>, <code>07_tables</code>.</li>
-<li>Publication-ready tables (<code>.tex</code>) in <code>paper/tables/</code>. Bare <code>tabular</code> environments only — no <code>\begin{table}</code> wrappers.</li>
-<li>Publication-ready figures (<code>.pdf</code>) in <code>paper/figures/</code>. No titles inside figures.</li>
-<li><code>results_summary.md</code> with all point estimates, standard errors, sample sizes, and anomaly flags. This is the mandatory handoff artifact to the Writer.</li>
-<li><code>.rds</code> files for every computed object (model fits, cleaned data, summary statistics).</li>
-<li>Code review report in <code>quality_reports/</code>.</li>
-</ul>
-<p><strong>What to do next:</strong> Read <code>results_summary.md</code> to understand the findings. Check that estimates align with your expectations. Review the code review report for any unresolved issues. Proceed to <code>/write</code> to draft the paper.</p>
-<hr>
-</section>
-<section id="write" class="level2">
-<h2 class="anchored" data-anchor-id="write"><code>/write</code></h2>
-<p><strong>Syntax:</strong> <code>/write [section or mode] [file path]</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Read all available context: existing draft, research spec, strategy memo, domain profile, bibliography, generated tables and figures, <code>results_summary.md</code>.</li>
-<li>Detect paper type (reduced-form, structural, theory+empirics, descriptive) from the strategy memo.</li>
-<li>Load personal style guide from <code>.claude/references/personal-style-guide.md</code> if it exists.</li>
-<li>Dispatch Writer with type-specific section templates and paragraph-level argument moves.</li>
-<li>Run cleanup pass to strip AI writing patterns.</li>
-<li>Present through drafting gates, pausing for approval.</li>
-</ol>
-<p><strong>Modes / Flags:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>intro</code></td>
-<td>Introduction with type-specific moves (preview, result, contribution)</td>
-</tr>
-<tr class="even">
-<td><code>strategy</code></td>
-<td>Empirical strategy (reduced-form), model + estimation (structural), or model + tests (theory+empirics)</td>
-</tr>
-<tr class="odd">
-<td><code>results</code></td>
-<td>Results narration adapted to output type (tables, event studies, counterfactuals)</td>
-</tr>
-<tr class="even">
-<td><code>conclusion</code></td>
-<td>Conclusion with type-appropriate ending</td>
-</tr>
-<tr class="odd">
-<td><code>data</code></td>
-<td>Data section (expanded for descriptive papers)</td>
-</tr>
-<tr class="even">
-<td><code>model</code></td>
-<td>Model section (structural or theory+empirics only)</td>
-</tr>
-<tr class="odd">
-<td><code>abstract</code></td>
-<td>Abstract, 100–150 words (requires other sections first)</td>
-</tr>
-<tr class="even">
-<td><code>full</code></td>
-<td>All sections in sequence with 3 drafting gates</td>
-</tr>
-<tr class="odd">
-<td><code>humanize [file]</code></td>
-<td>Strip 24 AI writing patterns without rewriting content</td>
-</tr>
-<tr class="even">
-<td><code>style-guide [dir]</code></td>
-<td>One-shot extraction of personal voice from prior papers</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 23%">
-<col style="width: 26%">
+<col style="width: 50%">
 <col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Mode</th>
-<th>Agent</th>
-<th>Output Path</th>
+<th>Task</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>[section]</code> / <code>full</code></td>
-<td>Writer</td>
-<td><code>paper/sections/[section].tex</code></td>
+<td><code>interview [topic]</code></td>
+<td>Formalize a research question and known constraints</td>
 </tr>
 <tr class="even">
-<td><code>humanize</code></td>
-<td>Writer (cleanup mode)</td>
-<td>Edited file in place</td>
+<td><code>lit [topic]</code></td>
+<td>Literature search with librarian and independent coverage review</td>
 </tr>
 <tr class="odd">
-<td><code>style-guide</code></td>
-<td>Writer (style-extraction mode)</td>
-<td><code>.claude/references/personal-style-guide.md</code></td>
+<td><code>data [question]</code></td>
+<td>Source discovery with measurement, access, and feasibility critique</td>
+</tr>
+<tr class="even">
+<td><code>ideate [topic]</code></td>
+<td>Develop research questions against available evidence</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li>LaTeX section files in <code>paper/sections/</code>.</li>
-<li>Claim-source map in <code>quality_reports/claim_source_map_[project].md</code> linking every numerical claim to its source table, figure, or computation.</li>
-<li>Personal style guide (for <code>style-guide</code> mode) documenting sentence-length distribution, passive-voice frequency, lexicon patterns, and citation conventions.</li>
-</ul>
-<p><strong>What to do next:</strong> Review each drafted section for accuracy and voice. The Writer uses TBD placeholders for missing results — fill these in or re-run after <code>/analyze</code> completes. Run <code>/review --proofread</code> for manuscript polish, or <code>/review --peer</code> for simulated peer review.</p>
-<hr>
+<p>If no mode is named, infer it from the request; an explicit literature request need not start with an unrelated interview. Read <code>framework/references/domain-profile.md</code> when it helps the task. Save evidence and reports under <code>quality_reports/</code>, with verified bibliographic details and source registrations where applicable.</p>
 </section>
-<section id="review" class="level2">
-<h2 class="anchored" data-anchor-id="review"><code>/review</code></h2>
-<p><strong>Syntax:</strong> <code>/review [file path or --flag] [journal]</code></p>
-<p>The most polymorphic skill in the system. Routing depends on file type and flags.</p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Detect review mode from arguments: auto-detect by file extension, or use explicit flag.</li>
-<li>Dispatch the appropriate critic agent(s).</li>
-<li>Run mechanical lint (for code reviews) before the judgment review.</li>
-<li>Produce scored reports. Critics never edit files — they produce reports only.</li>
-<li>Save reports to <code>quality_reports/</code> with HTML versions and dashboard refresh.</li>
-</ol>
-<p><strong>Modes / Flags:</strong></p>
+<section id="strategize" class="level2">
+<h2 class="anchored" data-anchor-id="strategize"><code>strategize</code></h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Flag</th>
-<th>Description</th>
+<th>Mode</th>
+<th>Task</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><em>(auto <code>.tex</code> paper)</em></td>
-<td>Comprehensive review: writer-critic + strategist-critic + verifier in parallel</td>
+<td><code>strategy [question]</code></td>
+<td>Design with estimand, assumptions, specification, threats, robustness</td>
 </tr>
 <tr class="even">
-<td><em>(auto <code>.R</code>/<code>.py</code>/<code>.jl</code>)</em></td>
-<td>Code review: coder-critic standalone (categories 4–12)</td>
+<td><code>pap [specification]</code></td>
+<td>Pre-analysis plan from supplied choices</td>
 </tr>
 <tr class="odd">
-<td><em>(auto <code>.tex</code> in <code>talks/</code>)</em></td>
-<td>Talk review: storyteller-critic</td>
+<td><code>pap interactive</code></td>
+<td>Elicit the consequential choices needed for a PAP</td>
+</tr>
+<tr class="even">
+<td><code>theory [target]</code></td>
+<td>Assumptions, formal results, proofs, notation</td>
+</tr>
+</tbody>
+</table>
+<p>Strategist/theorist work receives its paired independent review. Theory needs the stated mathematical question and assumptions, plus a strategy memo only when it supports that strategy. Full reviews complete independent checks after a critical finding; invalid proofs remain unproven. Review-cycle counts trigger diagnosis, not automatic acceptance or a repeated authorization request.</p>
+</section>
+<section id="analyze" class="level2">
+<h2 class="anchored" data-anchor-id="analyze"><code>analyze</code></h2>
+<pre class="text"><code>Claude: /analyze inspect data/cleaned/panel.dta
+Codex:  $analyze inspect data/cleaned/panel.dta</code></pre>
+<p>Specify whether the task is inspection, cleaning, implementation of an exact specification, or a broader empirical analysis. Prerequisites follow that scope. Inspection need not create a strategy memo; inferential construction needs an accepted design or sufficiently explicit authorized specification.</p>
+<p>Python prepares data, Stata supplies default estimation, and Python or R produces figures. Julia is used on request. <code>--dual [lang1,lang2]</code> requests a scoped cross-language comparison; it does not silently replace the project’s source of estimates. If the required Stata runner is unavailable, execution remains unavailable while independent preparation can continue.</p>
+<p>Substantive construction and results receive coder-critic review. Save computed tables, figures, logs, and reusable objects under <code>explorations/&lt;slug&gt;/output/</code>; use task-appropriate serialization rather than requiring R files for Python/Stata work. A results summary reports actual estimates, uncertainty, sample sizes, provenance, and execution limits. It may request promotion but does not copy results into manuscript folders directly.</p>
+</section>
+<section id="promote" class="level2">
+<h2 class="anchored" data-anchor-id="promote"><code>promote</code></h2>
+<p>Promotion requires the PI’s explicit instruction for the specific result. The helper executes that operation, records its source and hash, and preserves the original exploration output:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/promote.py add explorations/study/output/tables/main.tex <span class="at">--as</span> tables/main.tex <span class="at">--reason</span> <span class="st">"PI authorized this result"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/promote.py verify <span class="at">--strict</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/promote.py list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Invoke the same workflow with <code>/promote</code> in Claude or <code>$promote</code> in Codex. Read-only verification/listing is distinct from promotion or revocation. A score, general encouragement, or <code>--reason</code> value is not authorization. See <code>python3 scripts/promote.py --help</code> and the <a href="./user-guide.html#sec-promotion">promotion guide</a>.</p>
+</section>
+</section>
+<section id="writing-and-review" class="level1">
+<h1>Writing and review</h1>
+<section id="write" class="level2">
+<h2 class="anchored" data-anchor-id="write"><code>write</code></h2>
+<p>Section modes include <code>intro</code>, <code>strategy</code>, <code>results</code>, <code>conclusion</code>, <code>data</code>, <code>model</code>, and <code>abstract</code>. <code>full</code> requests the applicable sections; <code>humanize [file]</code> requests prose cleanup; <code>style-guide [directory]</code> extracts supported voice guidance from supplied work.</p>
+<p>The writer loads the context needed for that task. Optional voice material can use a stated default. Numerical claims need their actual approved evidence and claim-source entries. Neither both a table and a figure nor a separate style guide is a universal prerequisite. Nonnumerical work can proceed independently of missing results.</p>
+<p>Outputs are the requested manuscript files and relevant traceability records. Preserve explicit drafting checkpoints; do not add approval after every section inside an already approved scope.</p>
+</section>
+<section id="explain" class="level2">
+<h2 class="anchored" data-anchor-id="explain"><code>explain</code></h2>
+<p>Use <code>/explain scripts/stata/main.do</code> or <code>$explain scripts/stata/main.do</code>, or ask “Explain why these regressions use different samples.” The workflow explains consequential code choices against the available specification, with observed sample/measurement counts, separate model samples, and explicit unknowns. It supports Python, Stata, R, and non-sample scripts. It does not run automatically after analysis.</p>
+<p>Each request saves a new explanation and evidence record under <code>quality_reports/explainers/</code>. Script identity uses its full project-relative path. The helper hashes only the script, copied explanation, and declared helper/configuration/specification/input/log/output evidence; existing provenance records can be used with an explicit underlying-input coverage gap. No analysis reruns or source instrumentation follow from an explanation request.</p>
+<p>To check a saved record, run <code>python3 scripts/explainer_status.py check &lt;record&gt; --script &lt;path&gt; --json</code>. <code>UNCHANGED</code> describes recorded bytes only; <code>STALE</code> identifies changed artifacts; <code>INCOMPLETE</code> retains missing evidence and declared unknowns. Completed advisory checks return 0 even with findings; invalid input or record-read failures return 2, while unavailable declared artifacts remain <code>INCOMPLETE</code>. These states do not verify original execution, full dependency coverage, correctness, or readiness. There are no quizzes or new submission gates. See <code>framework/skills/explain/references/evidence.md</code> for capture syntax and limits.</p>
+</section>
+<section id="coherence" class="level2">
+<h2 class="anchored" data-anchor-id="coherence"><code>coherence</code></h2>
+<p>Use <code>/coherence</code> or <code>$coherence</code> for advisory LaTeX source diagnostics. The default is <code>manuscript/main.tex</code>; use <code>--paper</code> and <code>--main</code> for another layout. <code>python3 scripts/paper_coherence.py --json</code> reports reference/citation/input checks, table parsing coverage, and signed numerical candidates. <code>python3 scripts/style_metrics.py manuscript/ --json</code> prints approximate English prose counts from canonical word lists.</p>
+<p>Reports distinguish checked candidates from partial or absent coverage. Numbers without an explicit table reference and unsupported table syntax remain unverified. Percent conversion requires an explicit <code>--proportion-table LABEL</code> unit declaration; mixed-unit tables require manual review. Optional house-style checks do not redefine local invariants. Findings, counts, and zero exit codes are advisory evidence, not a score, compilation result, provenance audit, or readiness gate. See <code>framework/skills/coherence/workflow.md</code> for all supported flags and report paths.</p>
+</section>
+<section id="review" class="level2">
+<h2 class="anchored" data-anchor-id="review"><code>review</code></h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Flag or scope</th>
+<th>Review</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--comprehensive [target]</code></td>
+<td>Complete all independent applicable checks</td>
+</tr>
+<tr class="even">
+<td><code>--triage [target]</code></td>
+<td>Narrow first-pass assessment with explicit limits</td>
+</tr>
+<tr class="odd">
+<td><code>--remediation [target]</code></td>
+<td>Verify named fixes and affected dependencies</td>
+</tr>
+<tr class="even">
+<td><code>--methods [target]</code></td>
+<td>Identification, measurement, estimation, inference</td>
+</tr>
+<tr class="odd">
+<td><code>--theory [target]</code></td>
+<td>Formal statements, assumptions, proofs, citations</td>
+</tr>
+<tr class="even">
+<td><code>--proofread [target]</code></td>
+<td>Manuscript structure, prose, evidence, and format</td>
+</tr>
+<tr class="odd">
+<td><code>--code [target]</code></td>
+<td>Code/construction review, including Stata where used</td>
 </tr>
 <tr class="even">
 <td><code>--peer [journal]</code></td>
-<td>Full simulated peer review: editor desk review, referee dispatch, editorial decision</td>
+<td>Simulated desk review, independent referees, editorial synthesis</td>
 </tr>
 <tr class="odd">
 <td><code>--peer --r2 [journal]</code></td>
-<td>R&amp;R round 2: same referees remember prior reports</td>
+<td>Remediation round using previous referee concerns</td>
 </tr>
 <tr class="even">
 <td><code>--stress [journal]</code></td>
-<td>Hostile stress test: adversarial dispositions, double critical pet peeves</td>
+<td>Adversarial stress review</td>
 </tr>
 <tr class="odd">
-<td><code>--methods [file]</code></td>
-<td>Causal audit only: strategist-critic 4-phase review</td>
+<td><code>--replicate [language]</code></td>
+<td>Requested independent implementation and output comparison</td>
 </tr>
 <tr class="even">
-<td><code>--theory [file]</code></td>
-<td>Proof audit only: theorist-critic 4-phase review (logical validity, assumption minimality, citations, linkage)</td>
-</tr>
-<tr class="odd">
-<td><code>--proofread [file]</code></td>
-<td>Manuscript polish only: writer-critic 6-category review</td>
-</tr>
-<tr class="even">
-<td><code>--code [file]</code></td>
-<td>Code review only: coder-critic categories 4–12 (no strategy comparison)</td>
-</tr>
-<tr class="odd">
-<td><code>--replicate [lang]</code></td>
-<td>Cross-language replication: re-implement in target language, compare outputs</td>
-</tr>
-<tr class="even">
-<td><code>--all</code></td>
-<td>All critics in parallel + weighted aggregate score</td>
+<td><code>--all [target]</code></td>
+<td>All applicable checks within the named scope</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Flag combinations:</strong> <code>--peer</code> and <code>--r2</code> combine (for R&amp;R second round). <code>--peer</code> and <code>--stress</code> are mutually exclusive — <code>--stress</code> replaces the peer flow with adversarial dispositions. All other flags are standalone and do not combine.</p>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 29%">
-<col style="width: 48%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Flag</th>
-<th>Agents</th>
-<th>Output Path</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><em>(auto <code>.tex</code>)</em></td>
-<td>writer-critic + strategist-critic + verifier</td>
-<td><code>quality_reports/</code></td>
-</tr>
-<tr class="even">
-<td><em>(auto code)</em></td>
-<td>coder-critic</td>
-<td><code>quality_reports/[file]_code_review.md</code></td>
-</tr>
-<tr class="odd">
-<td><code>--peer</code></td>
-<td>Editor + domain-referee + methods-referee (3 sequential phases)</td>
-<td><code>quality_reports/reviews/YYYY-MM-DD_desk_review.md</code>, <code>_referee_domain.md</code>, <code>_referee_methods.md</code>, <code>_editorial_decision.md</code></td>
-</tr>
-<tr class="even">
-<td><code>--peer --r2</code></td>
-<td>Same referees (reload dispositions from round 1)</td>
-<td><code>quality_reports/reviews/</code> with <code>_r2</code> suffix</td>
-</tr>
-<tr class="odd">
-<td><code>--stress</code></td>
-<td>Editor + 2 adversarial referees (SKEPTIC disposition, 2 critical pet peeves each)</td>
-<td><code>quality_reports/reviews/</code></td>
-</tr>
-<tr class="even">
-<td><code>--methods</code></td>
-<td>strategist-critic</td>
-<td><code>quality_reports/[file]_strategy_review.md</code></td>
-</tr>
-<tr class="odd">
-<td><code>--theory</code></td>
-<td>theorist-critic</td>
-<td><code>quality_reports/theory_[topic]_review.md</code></td>
-</tr>
-<tr class="even">
-<td><code>--proofread</code></td>
-<td>writer-critic</td>
-<td><code>quality_reports/[file]_proofread_report.md</code></td>
-</tr>
-<tr class="odd">
-<td><code>--code</code></td>
-<td>coder-critic</td>
-<td><code>quality_reports/[file]_code_review.md</code></td>
-</tr>
-<tr class="even">
-<td><code>--replicate</code></td>
-<td>Coder (replication) + coder-critic</td>
-<td>Replicated script + comparison report</td>
-</tr>
-<tr class="odd">
-<td><code>--all</code></td>
-<td>All critics in parallel (theorist-critic included when theory section exists)</td>
-<td><code>quality_reports/</code> + weighted aggregate score</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Peer review details:</strong> The editor reads the paper and decides DESK REJECT or SEND TO REFEREES. If sent, the editor assigns each referee a disposition (STRUCTURAL, CREDIBILITY, MEASUREMENT, POLICY, THEORY, or SKEPTIC) plus one critical and one constructive pet peeve from the journal’s referee pool. Both referees review independently and blind. Every major comment must include “what would change my mind.” The editor then classifies each concern as FATAL, ADDRESSABLE, or TASTE and produces an editorial decision: Accept / Minor Revisions / Major Revisions / Reject. When a journal name is provided, the entire flow calibrates to that journal’s profile.</p>
-<p><strong>R&amp;R rounds:</strong> Round 2 skips desk review. Same referees check whether each prior concern was resolved, partially resolved, or not addressed. Round 3 (max) allows Accept, Minor, or Reject only.</p>
-<p><strong>Scoring:</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Blocking?</th>
-<th>Gate</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Comprehensive</td>
-<td>Yes</td>
-<td>80 commit, 90 PR</td>
-</tr>
-<tr class="even">
-<td>Peer Review</td>
-<td>Yes</td>
-<td>Editorial decision</td>
-</tr>
-<tr class="odd">
-<td>Stress Test</td>
-<td>Advisory</td>
-<td>Non-blocking</td>
-</tr>
-<tr class="even">
-<td>Code Review</td>
-<td>Yes</td>
-<td>80 commit</td>
-</tr>
-<tr class="odd">
-<td>Causal Audit</td>
-<td>Yes</td>
-<td>80 commit</td>
-</tr>
-<tr class="even">
-<td>Proofread</td>
-<td>Yes (paper), advisory (talks)</td>
-<td>80 commit</td>
-</tr>
-</tbody>
-</table>
-<p><strong>What to do next:</strong> Read the reports. For peer review, address MUST items first, then SHOULD items. For code review, fix critical and major issues, then re-run. For <code>--all</code>, check which components are below 80 and focus there.</p>
-<hr>
+<p>The request, target, and explicit flags determine routing. A Markdown extension alone does not make a README a manuscript. Reports state inspected artifacts, recomputation, limitations, findings, and evidence status. Full audits continue after fatal findings; required checks cannot be removed from readiness merely because they were unavailable.</p>
+<p>Critics preserve production sources while using temporary recomputation where authorized. A review request does not authorize repair of the assessed artifact. Blindness is reported only when context isolation supports it; remediation may use prior reports.</p>
 </section>
 <section id="revise" class="level2">
-<h2 class="anchored" data-anchor-id="revise"><code>/revise</code></h2>
-<p><strong>Syntax:</strong> <code>/revise [referee-report-path] [paper-path]</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Read the referee report(s) and the current paper.</li>
-<li>Classify every referee comment into one of 5 categories.</li>
-<li>Build a tracking document with counts and priorities.</li>
-<li>Dispatch agents for routable items (Writer for text changes, flag Coder tasks for user approval).</li>
-<li>Draft a point-by-point LaTeX response letter.</li>
-<li>Flag all DISAGREE items for mandatory user review.</li>
-</ol>
-<p><strong>Modes / Flags:</strong> None. This skill handles real R&amp;R responses (not simulated reviews — use <code>/review --peer</code> for that).</p>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 44%">
-<col style="width: 32%">
-<col style="width: 23%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Classification</th>
-<th>Routed To</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>NEW ANALYSIS</td>
-<td>Coder (flagged for user approval first)</td>
-<td>Create analysis task</td>
-</tr>
-<tr class="even">
-<td>CLARIFICATION</td>
-<td>Writer</td>
-<td>Draft rewritten section</td>
-</tr>
-<tr class="odd">
-<td>REWRITE</td>
-<td>Writer</td>
-<td>Structural revision</td>
-</tr>
-<tr class="even">
-<td>DISAGREE</td>
-<td>User (mandatory)</td>
-<td>Diplomatic pushback drafted, flagged for review</td>
-</tr>
-<tr class="odd">
-<td>MINOR</td>
-<td>Writer</td>
-<td>Fix directly</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li><code>quality_reports/referee_response_tracker.md</code> — summary counts, action items by priority (HIGH/MEDIUM/FLAGGED/LOW)</li>
-<li><code>quality_reports/referee_response_[journal]_[date].tex</code> — LaTeX response letter with referee quotes, color-coded responses, page references</li>
-<li>Revised section files in <code>paper/sections/</code> (for CLARIFICATION and REWRITE items)</li>
-</ul>
-<p><strong>What to do next:</strong> Review all DISAGREE items — these require your judgment. Approve NEW ANALYSIS tasks before they execute. Check the response letter tone matches your voice. Proceed to <code>/review --peer --r2</code> to simulate the next referee round.</p>
-<hr>
+<h2 class="anchored" data-anchor-id="revise"><code>revise</code></h2>
+<p>Classify referee concerns as NEW ANALYSIS, CLARIFICATION, REWRITE, DISAGREE, or MINOR. Preserve the reports, make a response tracker, route authorized work, and draft a point-by-point letter.</p>
+<p>Existing explicit authorization covers its specified analysis and text changes. Changed estimands, substantive disagreement with a referee, or other consequential missing choices need the PI’s decision. A revision request does not authorize sending a letter or submitting the paper.</p>
 </section>
+</section>
+<section id="talks-and-submission" class="level1">
+<h1>Talks and submission</h1>
 <section id="talk" class="level2">
-<h2 class="anchored" data-anchor-id="talk"><code>/talk</code></h2>
-<p><strong>Syntax:</strong> <code>/talk [mode] [format] [--beamer] [file]</code></p>
-<p>Quarto RevealJS is the default output format. Beamer is available via <code>--beamer</code> for departments or conferences that require PDF slides.</p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Parse mode (<code>create</code>, <code>audit</code>, <code>compile</code>) and format (<code>job-market</code>, <code>seminar</code>, <code>short</code>, <code>lightning</code>).</li>
-<li>For <code>create</code>: read the paper, extract key content, dispatch Storyteller to build the slide file, then dispatch storyteller-critic for review.</li>
-<li>For <code>audit</code>: run visual quality checks on existing slides.</li>
-<li>For <code>compile</code>: run <code>quarto render</code> (default) or <code>latexmk</code> (Beamer).</li>
-</ol>
-<p><strong>Modes / Flags:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>create job-market</code></td>
-<td>40–50 slides, 45–60 min, full story (Quarto RevealJS)</td>
-</tr>
-<tr class="even">
-<td><code>create seminar</code></td>
-<td>25–35 slides, 30–45 min, motivation + main result + robustness</td>
-</tr>
-<tr class="odd">
-<td><code>create short</code></td>
-<td>10–15 slides, 15 min, question + method + key result</td>
-</tr>
-<tr class="even">
-<td><code>create lightning</code></td>
-<td>3–5 slides, 5 min, hook + one result + so-what</td>
-</tr>
-<tr class="odd">
-<td><code>create [format] --beamer</code></td>
-<td>Beamer LaTeX instead of Quarto RevealJS</td>
-</tr>
-<tr class="even">
-<td><code>audit [file]</code></td>
-<td>Visual layout check (overflow, fonts, sizing)</td>
-</tr>
-<tr class="odd">
-<td><code>compile [file]</code></td>
-<td>Quarto or XeLaTeX compilation</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 29%">
-<col style="width: 48%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Agents</th>
-<th>Output Path</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>create</code></td>
-<td>Storyteller + storyteller-critic</td>
-<td><code>paper/quarto/[format]_talk.qmd</code></td>
-</tr>
-<tr class="even">
-<td><code>create --beamer</code></td>
-<td>Storyteller + storyteller-critic</td>
-<td><code>paper/talks/[format]_talk.tex</code></td>
-</tr>
-<tr class="odd">
-<td><code>audit</code></td>
-<td>Visual checks (no agent dispatch)</td>
-<td>Advisory report</td>
-</tr>
-<tr class="even">
-<td><code>compile</code></td>
-<td>Compilation only</td>
-<td>Compiled HTML or PDF</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li>Quarto <code>.qmd</code> (default) or Beamer <code>.tex</code> file.</li>
-<li>Storyteller-critic review in <code>quality_reports/[format]_talk_review.md</code>.</li>
-<li>Talk scores are <strong>advisory</strong> (non-blocking).</li>
-</ul>
-<p><strong>What to do next:</strong> Review the generated slides against your paper. Check that all claims are traceable to the manuscript. Run <code>/talk audit</code> to catch overflow and sizing issues. Compile with <code>/talk compile</code>.</p>
-<hr>
+<h2 class="anchored" data-anchor-id="talk"><code>talk</code></h2>
+<p><code>create</code>, <code>audit</code>, and <code>compile</code> operate on Quarto RevealJS by default; <code>--beamer</code> selects Beamer. Formats include <code>job-market</code>, <code>seminar</code>, <code>short</code>, and <code>lightning</code>. Use a supplied duration/audience; infer a reasonable format when it does not change the substantive task.</p>
+<p>The storyteller uses the paper or a supported approved outline; the paired critic checks narrative, visual layout, evidence fidelity, and compilation. Quarto sources live in <code>manuscript/quarto/</code>; Beamer sources in <code>manuscript/talks/</code>. Talk review is advisory to the paper’s aggregate but still governs completion of the requested talk.</p>
 </section>
 <section id="submit" class="level2">
-<h2 class="anchored" data-anchor-id="submit"><code>/submit</code></h2>
-<p><strong>Syntax:</strong> <code>/submit [mode] [journal]</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Detect mode from arguments: <code>target</code>, <code>package</code>, <code>audit</code>, or <code>final</code>.</li>
-<li>For <code>target</code>: analyze contribution and recommend journals.</li>
-<li>For <code>package</code>: build AEA-compliant replication package with master script and documentation.</li>
-<li>For <code>audit</code>: run 10-point replication verification.</li>
-<li>For <code>final</code>: run comprehensive review + replication audit + score gate enforcement.</li>
-</ol>
-<p><strong>Modes / Flags:</strong></p>
+<h2 class="anchored" data-anchor-id="submit"><code>submit</code></h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Mode</th>
-<th>Description</th>
+<th>Task</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>target</code></td>
-<td>Rank 3 journals by contribution fit, methodology fit, audience, desk rejection risk</td>
+<td>Journal-fit recommendations with current source checks</td>
 </tr>
 <tr class="even">
 <td><code>package</code></td>
-<td>Build replication package: master script, README, data docs, codebook</td>
+<td>Replication files, master run order, README, provenance</td>
 </tr>
 <tr class="odd">
 <td><code>audit</code></td>
-<td>10-check verification of replication package</td>
+<td>Verify the actual replication package and record unavailable checks</td>
 </tr>
 <tr class="even">
 <td><code>final [journal]</code></td>
-<td>Full gate: score &gt;= 95, all components &gt;= 80. Produces cover letter or blocks with issues</td>
+<td>Required reviews, verification, readiness report, submission materials</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Agents dispatched:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 29%">
-<col style="width: 48%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mode</th>
-<th>Agents</th>
-<th>Output Path</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>target</code></td>
-<td>Orchestrator (journal selection)</td>
-<td><code>quality_reports/journal_recommendations_[date].md</code></td>
-</tr>
-<tr class="even">
-<td><code>package</code></td>
-<td>Coder + Verifier</td>
-<td><code>paper/replication/</code></td>
-</tr>
-<tr class="odd">
-<td><code>audit</code></td>
-<td>Verifier (10 checks)</td>
-<td>Pass/fail audit report</td>
-</tr>
-<tr class="even">
-<td><code>final</code></td>
-<td>All agents + gate enforcement</td>
-<td><code>quality_reports/quality_gate_[date].md</code> + HTML report</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li><strong>Target:</strong> Ranked journal list with rationale.</li>
-<li><strong>Package:</strong> Master script, README, data documentation, codebook in <code>paper/replication/</code>.</li>
-<li><strong>Audit:</strong> Pass/fail on 10 checks (master script runs, tables reproduce, figures reproduce, README complete, data docs present, numbered script order, dependencies listed, runtime documented, output paths match, no hardcoded paths).</li>
-<li><strong>Final:</strong> Quality gate report. If PASS: cover letter draft + submission checklist. If FAIL: blocking issues listed.</li>
-</ul>
-<p><strong>What to do next:</strong> For <code>target</code>, pick a journal and confirm before proceeding. For <code>package</code>, run <code>audit</code> to verify completeness. For <code>final</code>, if it passes, review the cover letter draft and submit. If it fails, fix blocking issues and re-run.</p>
-<hr>
+<p>Final readiness follows <code>framework/rules/quality.md</code>: required current checks, overall at least 95, and every applicable scored component at least 80. A pending or failed component blocks readiness. Preparation can continue independently where authorized. Actual deposit, publication, and messages require applicable authorization.</p>
+</section>
+</section>
+<section id="utilities-and-handoffs" class="level1">
+<h1>Utilities and handoffs</h1>
+<section id="dashboard" class="level2">
+<h2 class="anchored" data-anchor-id="dashboard"><code>dashboard</code></h2>
+<p>Request creation or refresh of <code>project_dashboard.html</code>. The view summarizes project files and recorded status; it is not evidence that the underlying analysis ran. The Python generator is also available directly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/generate_dashboard.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="tools" class="level2">
-<h2 class="anchored" data-anchor-id="tools"><code>/tools</code></h2>
-<p><strong>Syntax:</strong> <code>/tools [subcommand] [args]</code></p>
-<p>Each subcommand is lightweight — no multi-agent orchestration.</p>
-<p><strong>Subcommands:</strong></p>
+<h2 class="anchored" data-anchor-id="tools"><code>tools</code></h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 48%">
-<col style="width: 52%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Subcommand</th>
-<th>Description</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>commit [message]</code></td>
-<td>Stage changes, create commit. Notes quality score if available. Never stages <code>.env</code> or credentials.</td>
+<td>Commit the relevant authorized changes after applicable checks</td>
 </tr>
 <tr class="even">
 <td><code>compile [file]</code></td>
-<td>LaTeX compilation via latexmk. Routes to <code>paper/</code> or <code>paper/talks/</code> based on file location.</td>
+<td>Compile the specified paper or talk</td>
 </tr>
 <tr class="odd">
 <td><code>validate-bib</code></td>
-<td>Cross-reference all <code>\cite{}</code> keys against <code>Bibliography_base.bib</code>. Reports missing, unused, and duplicate entries.</td>
+<td>Check citation keys and verification records</td>
 </tr>
 <tr class="even">
-<td><code>lint [file\|dir]</code></td>
-<td>Grep-based mechanical linting for R/Python/Julia against prohibited patterns. Catches <code>setwd()</code>, absolute paths, missing seed, <code>T</code>/<code>F</code> literals, <code>sapply()</code>, and more. Severity-graded (HIGH/MEDIUM/LOW). Always advisory.</td>
+<td><code>lint [file\|directory]</code></td>
+<td>Advisory manual R/Python/Julia checks</td>
 </tr>
 <tr class="odd">
 <td><code>journal</code></td>
-<td>Regenerate the research journal timeline from quality reports and git history.</td>
+<td>Project timeline from relevant reports and git evidence</td>
 </tr>
 <tr class="even">
 <td><code>context</code></td>
-<td>Show current context usage and session health. Check whether auto-compact is approaching.</td>
+<td>Actual host-visible context information and recovery pointers</td>
 </tr>
 <tr class="odd">
-<td><code>dashboard [--open]</code></td>
-<td>Regenerate the project dashboard HTML. Opens in browser by default.</td>
+<td><code>dashboard</code></td>
+<td>Refresh the project overview</td>
+</tr>
+<tr class="even">
+<td><code>learn</code></td>
+<td>Evidence-backed reusable guidance under memory/policy authorization</td>
+</tr>
+<tr class="odd">
+<td><code>upgrade</code></td>
+<td>Plan, stage, and apply the reviewed customization-preserving update</td>
 </tr>
 <tr class="even">
 <td><code>deploy</code></td>
-<td>Render Quarto guide site and publish to GitHub Pages.</td>
-</tr>
-<tr class="odd">
-<td><code>learn</code></td>
-<td>Extract reusable knowledge from the current session into auto-memory.</td>
-</tr>
-<tr class="even">
-<td><code>upgrade</code></td>
-<td>Upgrade <code>.claude/</code> to the latest clo-author release. Preserves domain profile, custom journal profiles, and settings. Does not touch <code>paper/</code>, <code>scripts/</code>, <code>data/</code>, or any user content.</td>
+<td>Explicitly requested guide publication; separate from local rendering</td>
 </tr>
 </tbody>
 </table>
-<p><strong>What to do next:</strong> Run <code>validate-bib</code> before commits to catch broken citations. Run <code>lint</code> before <code>/review --code</code> to clear mechanical violations. Run <code>dashboard</code> after any significant work to refresh the project overview.</p>
-<hr>
-</section>
-<section id="freeze" class="level2">
-<h2 class="anchored" data-anchor-id="freeze"><code>/freeze</code></h2>
-<p><strong>Syntax:</strong> <code>/freeze [dirs]</code> or <code>/freeze off</code></p>
-<p>Session-scoped edit guard. Blocks Write and Edit operations on files outside the specified directories.</p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Parse directory arguments from the command.</li>
-<li>Write guard configuration to <code>.claude/state/session-guards.json</code>.</li>
-<li>The <code>session-guard.py</code> PreToolUse hook enforces the restriction on every subsequent Edit or Write.</li>
-<li>Confirm what is frozen and what remains editable.</li>
-</ol>
-<p><strong>Examples:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 52%">
-<col style="width: 47%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/freeze paper/</code></td>
-<td>Only allow edits in <code>paper/</code></td>
-</tr>
-<tr class="even">
-<td><code>/freeze scripts/ data/</code></td>
-<td>Only allow edits in <code>scripts/</code> and <code>data/</code></td>
-</tr>
-<tr class="odd">
-<td><code>/freeze off</code></td>
-<td>Deactivate — all paths editable again</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Behavior:</strong></p>
-<ul>
-<li><code>.claude/</code> is always editable regardless of freeze scope (we cannot freeze ourselves out of configuration changes)</li>
-<li>Paths are relative to the project root</li>
-<li>Session-scoped — resets when the conversation ends</li>
-<li>Only blocks Claude’s Edit and Write tools, not the user’s editor</li>
-</ul>
-<p><strong>When to use:</strong> During focused writing sessions (freeze everything except <code>paper/</code>), during code review (freeze everything except notes), or when editing data pipelines (freeze <code>paper/</code> to prevent accidental manuscript changes).</p>
-<hr>
-</section>
-<section id="careful" class="level2">
-<h2 class="anchored" data-anchor-id="careful"><code>/careful</code></h2>
-<p><strong>Syntax:</strong> <code>/careful</code> or <code>/careful off</code></p>
-<p>Session-scoped destructive command guard. Blocks Bash commands matching dangerous patterns before they execute.</p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Write guard configuration to <code>.claude/state/session-guards.json</code>.</li>
-<li>The <code>session-guard.py</code> PreToolUse hook tests every Bash command against destructive patterns.</li>
-<li>Matching commands are blocked with an explanation.</li>
-</ol>
-<p><strong>Blocked patterns:</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Pattern</th>
-<th>What It Catches</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>rm -rf</code> / <code>rm -r</code></td>
-<td>Recursive force delete</td>
-</tr>
-<tr class="even">
-<td><code>git reset --hard</code></td>
-<td>Discard all uncommitted changes</td>
-</tr>
-<tr class="odd">
-<td><code>git push --force</code> / <code>-f</code></td>
-<td>Overwrite remote history</td>
-</tr>
-<tr class="even">
-<td><code>git clean -f</code></td>
-<td>Delete untracked files</td>
-</tr>
-<tr class="odd">
-<td><code>git checkout -- .</code></td>
-<td>Discard all working tree changes</td>
-</tr>
-<tr class="even">
-<td><code>git branch -D</code></td>
-<td>Force-delete branch</td>
-</tr>
-<tr class="odd">
-<td><code>DROP TABLE</code> / <code>DROP DATABASE</code></td>
-<td>SQL destruction</td>
-</tr>
-<tr class="even">
-<td><code>chmod 777</code></td>
-<td>Overly permissive permissions</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Behavior:</strong></p>
-<ul>
-<li>Session-scoped — resets when the conversation ends</li>
-<li>Only blocks Claude’s Bash tool, not the user’s terminal</li>
-<li>Non-destructive commands pass through without delay</li>
-<li><code>rm</code> without <code>-rf</code> (single file deletion) is still allowed</li>
-</ul>
-<p><strong>When to use:</strong> Before deadlines, on critical branches, or whenever an extra safety net is worth the occasional blocked command. The cost is near-zero — the hook only fires on Bash calls, and pattern matching takes microseconds.</p>
-<hr>
+<p>Use the staged upgrade CLI described in <a href="./user-guide.html#sec-upgrading">Upgrading</a>. It does not delete and replace host directories or infer a source from an author’s machine path. Commit, push, merge, and publication are separate authorized actions.</p>
 </section>
 <section id="checkpoint" class="level2">
-<h2 class="anchored" data-anchor-id="checkpoint"><code>/checkpoint</code></h2>
-<p><strong>Syntax:</strong> <code>/checkpoint [--flag]</code></p>
-<p><strong>What happens:</strong></p>
-<ol type="1">
-<li>Gather context: run <code>git log</code>, <code>git diff</code>, scan today’s plans and session logs.</li>
-<li>Detect Obsidian configuration (<code>.claude/state/obsidian-config.md</code>).</li>
-<li>Draft a compact checkpoint summary: what happened, memory updates, scaffold updates, Obsidian updates.</li>
-<li>Present for user confirmation (one prompt, not five).</li>
-<li>Save to all targets in parallel: auto-memory, SESSION_REPORT, research journal, Obsidian (if configured), dashboard refresh.</li>
-<li>Confirm what was saved.</li>
-</ol>
-<p><strong>Flags:</strong></p>
+<h2 class="anchored" data-anchor-id="checkpoint"><code>checkpoint</code></h2>
+<p>A checkpoint request saves the relevant <code>SESSION_REPORT.md</code> entry and research journal outcomes. Durable memory and external vault writes are separate destinations governed by the current host and explicit applicable authorization.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 42%">
-<col style="width: 57%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1519,36 +850,32 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>--auto</code></td>
-<td>Skip user confirmation, save immediately</td>
+<td>Save already-authorized destinations directly</td>
 </tr>
 <tr class="even">
 <td><code>--memory-only</code></td>
-<td>Only update Claude Code auto-memory</td>
+<td>Request only the host-permitted memory update</td>
 </tr>
 <tr class="odd">
 <td><code>--scaffold-only</code></td>
-<td>Memory + SESSION_REPORT + research journal, skip Obsidian</td>
+<td>Save local project records only</td>
 </tr>
 <tr class="even">
 <td><code>--dry-run</code></td>
-<td>Show what would be saved without saving</td>
+<td>Preview entries and destinations without writing</td>
 </tr>
 <tr class="odd">
 <td><code>--setup-obsidian</code></td>
-<td>Walk through creating <code>.claude/state/obsidian-config.md</code> from the example template</td>
+<td>Prepare local configuration; do not sync the vault</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Agents dispatched:</strong> None. This is a direct operation with no agent dispatch.</p>
-<p><strong>Output artifacts:</strong></p>
-<ul>
-<li><code>~/.claude/projects/.../memory/</code> — auto-memory files for future conversations.</li>
-<li><code>SESSION_REPORT.md</code> (project root) — append-only session log entry.</li>
-<li><code>quality_reports/research_journal.md</code> — agent-invocation trail (only if agent work happened).</li>
-<li>Obsidian vault updates (only if configured): project-note journal entry, dashboard row, daily journal.</li>
-<li>Refreshed <code>project_dashboard.html</code>.</li>
-</ul>
-<p><strong>What to do next:</strong> Run this before <code>/compact</code>, before ending a session, or whenever the user says “checkpoint,” “save progress,” or “wrap up.” The next session reads these artifacts to resume context.</p>
+<p>A configured vault or <code>--auto</code> does not authorize every destination. A dashboard refresh is included only when requested or already part of the authorized deliverables.</p>
+</section>
+<section id="freeze-and-careful" class="level2">
+<h2 class="anchored" data-anchor-id="freeze-and-careful"><code>freeze</code> and <code>careful</code></h2>
+<p><code>freeze DIR [DIR ...]</code> restricts supported writes to the listed directories; <code>freeze off</code> removes that extra restriction. <code>careful</code> blocks recognized destructive commands; <code>careful off</code> removes that extra check. Neither deactivation disables existing raw-data, mirror, promotion, or native protections.</p>
+<p>Mechanical activation uses the actual hook-provided host/session identity. State is isolated by project, host, and session, survives compaction, expires after 24 hours, and clears on the matching delivered SessionEnd event. Hooks must be enabled and trusted; arbitrary programs and unknown tools remain outside complete coverage. <a href="./hooks.html#session-guard">Hooks &amp; Automation</a> gives examples and limitations.</p>
 
 
 </section>

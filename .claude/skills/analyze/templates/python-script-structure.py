@@ -4,16 +4,15 @@ Purpose: [one sentence]
 Project: [Project Name]
 Paper: [Author (Year)], Section [X]
 Inputs: [data/cleaned/analysis_data.parquet]
-Outputs: [explorations/<slug>/output/tables/reg_main.tex, .../figures/event_study.pdf]
+Outputs: [data/cleaned/analysis_data.parquet, explorations/<slug>/output/...]
 """
 
 # --- Packages ----------------------------------------------------------------
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
-# import pyfixest as pf          # Panel data with fixed effects
-# import linearmodels as lm      # IV, panel models
+# Estimation normally runs in the Stata stage; add Python estimators only for
+# a requested cross-check or documented deviation from language-policy.md.
 # import matplotlib.pyplot as plt
 # import seaborn as sns
 # [add project-specific packages]
@@ -30,11 +29,10 @@ for d in (TABLE_DIR, FIGURE_DIR, OBJECT_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 # --- Seed --------------------------------------------------------------------
-# Single seed per script. SEED defined in 01_setup.py; override here only if
-# this script needs an independent stream (document why).
+# Keep this seed block only when stochastic operations are used. Use this
+# generator explicitly; record the seed and algorithm settings in the output.
 SEED = 12345
-np.random.seed(SEED)
-# If using sklearn: from sklearn.utils import check_random_state; rng = check_random_state(SEED)
+rng = np.random.default_rng(SEED)
 
 # --- Paper-to-Code Naming Map -----------------------------------------------
 # (Include in 01_setup.py; reference here for quick lookup)
@@ -51,14 +49,16 @@ df = pd.read_parquet(ROOT / "data" / "cleaned" / "analysis_data.parquet")
 print(f"Observations: {len(df)}")
 print(f"Variables: {df.shape[1]}")
 
-# --- Analysis ----------------------------------------------------------------
-# [Main analysis code here]
+# --- Preparation or Specified Analysis ----------------------------------------
+# [Validate keys, joins, missingness, sample counts, and variable construction]
+# [Preserve source provenance and record consequential construction decisions]
 
-# --- Save Intermediate Objects -----------------------------------------------
-# Pickle for all computed objects (models, DataFrames, statistics)
-# import pickle
-# with open(ROOT / "scripts" / "python" / "output" / "model_fit.pkl", "wb") as f:
-#     pickle.dump(model_fit, f)
+# --- Save Reusable Artifacts --------------------------------------------------
+# Choose formats for the downstream consumer; do not serialize every temporary
+# variable. Save reusable cleaned data to data/cleaned and computed objects here.
+# diagnostics.to_csv(OBJECT_DIR / "construction_checks.csv", index=False)
+# figure_data.to_parquet(OBJECT_DIR / "figure_data.parquet", index=False)
+# For Stata handoff, export .dta and verify schema/precision after Stata import.
 
 # --- Export Tables -----------------------------------------------------------
 # Export bare tabular (no \begin{table} wrapper) -- INV-13

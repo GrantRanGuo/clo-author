@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Customization – The Clo-Author</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -68,19 +71,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fdd259eaf9296a602f9f2594b91304b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-85b8f4e2746419073942e1bb34b59216.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b9862f91d0a1d344de8539a32e8a5ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-10a0879e8cb5ddd784eb9f3673ca8224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,35 +112,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -360,7 +333,7 @@ window.Quarto = {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/hugosantanna/clo-author"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/GrantRanGuo/clo-author"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -381,52 +354,17 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-claude-md" id="toc-sec-claude-md" class="nav-link active" data-scroll-target="#sec-claude-md">CLAUDE.md — The Project Constitution</a>
-  <ul class="collapse">
-  <li><a href="#what-goes-in-it" id="toc-what-goes-in-it" class="nav-link" data-scroll-target="#what-goes-in-it">What goes in it</a></li>
-  <li><a href="#what-does-not-go-in-it" id="toc-what-does-not-go-in-it" class="nav-link" data-scroll-target="#what-does-not-go-in-it">What does not go in it</a></li>
-  <li><a href="#filling-the-template" id="toc-filling-the-template" class="nav-link" data-scroll-target="#filling-the-template">Filling the template</a></li>
-  </ul></li>
-  <li><a href="#sec-domain-profile" id="toc-sec-domain-profile" class="nav-link" data-scroll-target="#sec-domain-profile">Domain Profile</a>
-  <ul class="collapse">
-  <li><a href="#section-walkthrough" id="toc-section-walkthrough" class="nav-link" data-scroll-target="#section-walkthrough">Section walkthrough</a></li>
-  </ul></li>
-  <li><a href="#sec-journal-profiles" id="toc-sec-journal-profiles" class="nav-link" data-scroll-target="#sec-journal-profiles">Journal Profiles</a>
-  <ul class="collapse">
-  <li><a href="#anatomy-of-a-profile-entry" id="toc-anatomy-of-a-profile-entry" class="nav-link" data-scroll-target="#anatomy-of-a-profile-entry">Anatomy of a profile entry</a></li>
-  <li><a href="#pre-populated-journals" id="toc-pre-populated-journals" class="nav-link" data-scroll-target="#pre-populated-journals">Pre-populated journals</a></li>
-  <li><a href="#adding-a-custom-journal" id="toc-adding-a-custom-journal" class="nav-link" data-scroll-target="#adding-a-custom-journal">Adding a custom journal</a></li>
-  </ul></li>
-  <li><a href="#sec-style-guide" id="toc-sec-style-guide" class="nav-link" data-scroll-target="#sec-style-guide">Personal Style Guide</a>
-  <ul class="collapse">
-  <li><a href="#how-to-create-it" id="toc-how-to-create-it" class="nav-link" data-scroll-target="#how-to-create-it">How to create it</a></li>
-  <li><a href="#what-it-extracts" id="toc-what-it-extracts" class="nav-link" data-scroll-target="#what-it-extracts">What it extracts</a></li>
-  <li><a href="#how-the-writer-uses-it" id="toc-how-the-writer-uses-it" class="nav-link" data-scroll-target="#how-the-writer-uses-it">How the Writer uses it</a></li>
-  <li><a href="#when-to-re-run" id="toc-when-to-re-run" class="nav-link" data-scroll-target="#when-to-re-run">When to re-run</a></li>
-  </ul></li>
-  <li><a href="#sec-coding-standards" id="toc-sec-coding-standards" class="nav-link" data-scroll-target="#sec-coding-standards">Coding Standards</a></li>
-  <li><a href="#sec-new-agent" id="toc-sec-new-agent" class="nav-link" data-scroll-target="#sec-new-agent">Adding a New Agent</a></li>
-  <li><a href="#sec-new-skill" id="toc-sec-new-skill" class="nav-link" data-scroll-target="#sec-new-skill">Adding a New Skill</a>
-  <ul class="collapse">
-  <li><a href="#the-steps" id="toc-the-steps" class="nav-link" data-scroll-target="#the-steps">The steps</a></li>
-  <li><a href="#the-three-level-loading-rule" id="toc-the-three-level-loading-rule" class="nav-link" data-scroll-target="#the-three-level-loading-rule">The three-level loading rule</a></li>
-  <li><a href="#example-a-minimal-custom-skill" id="toc-example-a-minimal-custom-skill" class="nav-link" data-scroll-target="#example-a-minimal-custom-skill">Example: a minimal custom skill</a></li>
-  <li><a href="#when-not-to-create-a-skill" id="toc-when-not-to-create-a-skill" class="nav-link" data-scroll-target="#when-not-to-create-a-skill">When NOT to create a skill</a></li>
-  </ul></li>
-  <li><a href="#sec-exploration" id="toc-sec-exploration" class="nav-link" data-scroll-target="#sec-exploration">Exploration Workflow</a>
-  <ul class="collapse">
-  <li><a href="#folder-structure" id="toc-folder-structure" class="nav-link" data-scroll-target="#folder-structure">Folder structure</a></li>
-  <li><a href="#fast-track-vs.-plan-first" id="toc-fast-track-vs.-plan-first" class="nav-link" data-scroll-target="#fast-track-vs.-plan-first">Fast-track vs.&nbsp;plan-first</a></li>
-  <li><a href="#graduation-checklist" id="toc-graduation-checklist" class="nav-link" data-scroll-target="#graduation-checklist">Graduation checklist</a></li>
-  <li><a href="#kill-switch" id="toc-kill-switch" class="nav-link" data-scroll-target="#kill-switch">Kill switch</a></li>
-  </ul></li>
-  <li><a href="#sec-memory" id="toc-sec-memory" class="nav-link" data-scroll-target="#sec-memory">Memory and Context</a>
-  <ul class="collapse">
-  <li><a href="#auto-memory" id="toc-auto-memory" class="nav-link" data-scroll-target="#auto-memory">Auto-memory</a></li>
-  <li><a href="#session-logging" id="toc-session-logging" class="nav-link" data-scroll-target="#session-logging">Session logging</a></li>
-  <li><a href="#compaction-discipline" id="toc-compaction-discipline" class="nav-link" data-scroll-target="#compaction-discipline">Compaction discipline</a></li>
-  <li><a href="#the-checkpoint-skill" id="toc-the-checkpoint-skill" class="nav-link" data-scroll-target="#the-checkpoint-skill">The <code>/checkpoint</code> skill</a></li>
-  </ul></li>
+  <li><a href="#sec-claude-md" id="toc-sec-claude-md" class="nav-link active" data-scroll-target="#sec-claude-md">Project facts and entrypoints</a></li>
+  <li><a href="#sec-domain-profile" id="toc-sec-domain-profile" class="nav-link" data-scroll-target="#sec-domain-profile">Domain profile</a></li>
+  <li><a href="#sec-journal-profiles" id="toc-sec-journal-profiles" class="nav-link" data-scroll-target="#sec-journal-profiles">Journal profiles</a></li>
+  <li><a href="#sec-style-guide" id="toc-sec-style-guide" class="nav-link" data-scroll-target="#sec-style-guide">Personal style guide</a></li>
+  <li><a href="#sec-coding-standards" id="toc-sec-coding-standards" class="nav-link" data-scroll-target="#sec-coding-standards">Language and coding conventions</a></li>
+  <li><a href="#sec-new-agent" id="toc-sec-new-agent" class="nav-link" data-scroll-target="#sec-new-agent">Add or customize a role</a></li>
+  <li><a href="#sec-new-skill" id="toc-sec-new-skill" class="nav-link" data-scroll-target="#sec-new-skill">Add or customize a skill</a></li>
+  <li><a href="#rules-and-loading" id="toc-rules-and-loading" class="nav-link" data-scroll-target="#rules-and-loading">Rules and loading</a></li>
+  <li><a href="#sec-exploration" id="toc-sec-exploration" class="nav-link" data-scroll-target="#sec-exploration">Exploration and promotion</a></li>
+  <li><a href="#sec-memory" id="toc-sec-memory" class="nav-link" data-scroll-target="#sec-memory">Memory, local state, and recovery</a></li>
+  <li><a href="#preserve-customizations-during-updates" id="toc-preserve-customizations-during-updates" class="nav-link" data-scroll-target="#preserve-customizations-during-updates">Preserve customizations during updates</a></li>
   </ul>
 </nav>
     </div>
@@ -437,7 +375,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Customization</h1>
-<p class="subtitle lead">Configuring clo-author for your project, field, and voice</p>
+<p class="subtitle lead">Edit shared inputs and preserve local research choices</p>
 </div>
 
 
@@ -454,492 +392,171 @@ window.Quarto = {
 </header>
 
 
-<p>Eight configuration files control how the system behaves. This page walks through each one — what it does, what to put in it, and how agents use it.</p>
-<hr>
+<p>Edit the shared source that owns a setting, then regenerate its native views. <strong><code>CLAUDE.md</code> and <code>AGENTS.md</code> are generated entrypoints</strong>; project facts and reusable guidance belong in their source files.</p>
 <section id="sec-claude-md" class="level1">
-<h1>CLAUDE.md — The Project Constitution</h1>
-<p><code>CLAUDE.md</code> sits at the project root and loads at the start of every session. It is the single highest-priority file — Claude reads it before anything else. Keep it lean: 100–150 lines of short directives and pointers.</p>
-<section id="what-goes-in-it" class="level2">
-<h2 class="anchored" data-anchor-id="what-goes-in-it">What goes in it</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Section</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Project metadata</td>
-<td>Name, institution, field, branch</td>
-</tr>
-<tr class="even">
-<td>Core principles</td>
-<td>5–6 bullets (plan-first, quality gates, worker-critic pairs)</td>
-</tr>
-<tr class="odd">
-<td>Folder structure</td>
-<td>Where data, scripts, paper, and reports live</td>
-</tr>
-<tr class="even">
-<td>Compilation commands</td>
-<td><code>latexmk</code> invocations for paper and talks</td>
-</tr>
-<tr class="odd">
-<td>Quality thresholds</td>
-<td>Commit (80), PR (90), submission (95)</td>
-</tr>
-<tr class="even">
-<td>Skills quick reference</td>
-<td>Table of 10 slash commands</td>
-</tr>
-<tr class="odd">
-<td>Beamer environments</td>
-<td>Custom environments for your talk preamble</td>
-</tr>
-<tr class="even">
-<td>Output organization</td>
-<td><code>by-script</code> (default) or <code>by-purpose</code></td>
-</tr>
-<tr class="odd">
-<td>Current project state</td>
-<td>Status of paper, data, replication, talk</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="what-does-not-go-in-it" class="level2">
-<h2 class="anchored" data-anchor-id="what-does-not-go-in-it">What does not go in it</h2>
-<p>Detailed rules, agent definitions, coding standards, table formatting — those live in <code>.claude/rules/</code> and <code>.claude/references/</code>. If CLAUDE.md exceeds ~150 lines, Claude starts ignoring instructions silently.</p>
-</section>
-<section id="filling-the-template" class="level2">
-<h2 class="anchored" data-anchor-id="filling-the-template">Filling the template</h2>
-<p>The template ships with bracketed placeholders. Replace each one:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>**Project:** <span class="co">[</span><span class="ot">YOUR PROJECT NAME</span><span class="co">]</span>         # e.g., "Minimum Wage and Employment"</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>**Institution:** <span class="co">[</span><span class="ot">YOUR INSTITUTION</span><span class="co">]</span>       # e.g., "Vanderbilt University"</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>**Field:** <span class="co">[</span><span class="ot">YOUR FIELD</span><span class="co">]</span>                   # e.g., "Labor Economics"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The Beamer environments table and current project state table follow the same pattern — replace the bracketed entries with your own values. Delete rows you do not use.</p>
-<hr>
-</section>
+<h1>Project facts and entrypoints</h1>
+<p><code>PROJECT.md</code> holds the project name, institution, field, branch, output organization, and project-state placeholders. For example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>**Project:** Bank Runs and Deposit Insurance</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>**Institution:** Example University</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>**Field:** Finance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Replace placeholders with known facts. Keep task evidence and long research histories in the relevant reports instead of expanding the root entrypoints. The shared contract and adapter templates generate the rest of those entrypoints.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/sync_adapters.py <span class="at">--check</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/sync_adapters.py <span class="at">--write</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A changed generated file is a customization conflict, not an invitation to discard it. Compare it with its source, move intended shared changes into the source, and reconcile the view. Do not delete a local customization or edit ownership hashes to make a warning disappear.</p>
+<p>Host system/developer instructions and enforced permissions govern execution. Within them, the current user’s request takes precedence over package defaults; project customizations override generated defaults. Neither entrypoint is the highest authority above the host or user.</p>
 </section>
 <section id="sec-domain-profile" class="level1">
-<h1>Domain Profile</h1>
-<p>The domain profile (<code>.claude/references/domain-profile.md</code>) calibrates every agent to your research field. Economics is the default. The same template works for finance, accounting, marketing, or management — you fill in different journals, data sources, and conventions.</p>
-<p>Two ways to populate it:</p>
-<ol type="1">
-<li><strong><code>/discover interview [topic]</code></strong> — generates it from a guided conversation</li>
-<li><strong>Manual editing</strong> — fill the template sections directly</li>
-</ol>
-<section id="section-walkthrough" class="level2">
-<h2 class="anchored" data-anchor-id="section-walkthrough">Section walkthrough</h2>
-<p><strong>Field.</strong> Primary subfield and adjacent subfields whose methods and journals overlap.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>**Primary:** Labor Economics</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>**Adjacent subfields:** Public Finance, Education, Development</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Target Journals.</strong> Ranked by tier. The Orchestrator uses this for journal selection; the Librarian prioritizes these in searches.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tier <span class="pp">|</span> Journals <span class="pp">|</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|----------|</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Top-5 <span class="pp">|</span> AER, Econometrica, JPE, QJE, REStud <span class="pp">|</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Top field <span class="pp">|</span> JHR, JLE, AEJ:Applied <span class="pp">|</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Strong field <span class="pp">|</span> RESTAT, JPubE, JDE <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Common Data Sources.</strong> What the Explorer looks for first, and what the explorer-critic knows the quirks of.</p>
-<p><strong>Common Identification Strategies.</strong> What the Strategist considers first. Each row names a strategy, a typical application, and the key assumption to defend.</p>
-<p><strong>Field Conventions.</strong> Norms the Coder and Writer follow — clustering level, functional form for costs, whether to report LPM alongside logit, whether welfare analysis is expected.</p>
-<p><strong>Notation Conventions.</strong> Symbol-meaning pairs the Writer enforces. Include anti-patterns to prevent — for example, “Don’t use <span class="math inline">\(y\)</span> without subscripts.”</p>
-<p><strong>Seminal References.</strong> Papers the Librarian ensures are cited when relevant. Keep this to 5–15 entries — the landmark papers in your area.</p>
-<p><strong>Theoretical Foundational References.</strong> Anchor references for the Theorist agent when building or reviewing a formal theory section. Only needed for papers with a theory section (econometric methods, structural, theory+empirics). Leave empty to fall back on the generic econometric theory defaults baked into the theorist agent.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Topic <span class="pp">|</span> Anchor references <span class="pp">|</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------|------------------|</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> DiD with staggered adoption <span class="pp">|</span> Callaway &amp; Sant'Anna (2021); Sant'Anna &amp; Zhao (2020) <span class="pp">|</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Semiparametric efficiency <span class="pp">|</span> Newey (1990, 1994); Bickel et al. (1993) <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Paper Author Team.</strong> Surnames and topics they are foundational on. The theorist-critic uses this to calibrate respect — if you are among the reference literature on a topic, the critic avoids lecturing you on your own contributions.</p>
-<p><strong>Field-Specific Referee Concerns.</strong> Common objections the domain-referee and methods-referee should watch for. Examples: “Selection into treatment,” “External validity — Medicaid population is not general population.”</p>
-<p><strong>Quality Tolerance Thresholds.</strong> Numerical precision standards for cross-language replication and simulation checks.</p>
-<hr>
-</section>
+<h1>Domain profile</h1>
+<p><code>framework/references/domain-profile.md</code> calibrates literature, data, design, writing, and review to the research field. Populate it manually or use the discover interview mode:</p>
+<pre class="text"><code>Claude: /discover interview deposit insurance
+Codex:  $discover interview deposit insurance</code></pre>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profile section</th>
+<th>Useful content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Field and adjacent subfields</td>
+<td>The research audience and relevant neighboring literatures</td>
+</tr>
+<tr class="even">
+<td>Target journals</td>
+<td>Plausible outlets and the intended contribution standard</td>
+</tr>
+<tr class="odd">
+<td>Data sources and field conventions</td>
+<td>Available sources, measurement concerns, and established project choices</td>
+</tr>
+<tr class="even">
+<td>Strategies and notation</td>
+<td>Candidate designs, assumptions to defend, and symbol definitions</td>
+</tr>
+<tr class="odd">
+<td>References and referee concerns</td>
+<td>Verified foundational work and known substantive objections</td>
+</tr>
+</tbody>
+</table>
+<p>Formal theory projects can add theoretical anchors and author-team context. These help calibration without reducing proof or citation standards. Missing optional profile fields do not block unrelated tasks; a consequential missing design or data-access choice still needs resolution.</p>
 </section>
 <section id="sec-journal-profiles" class="level1">
-<h1>Journal Profiles</h1>
-<p>The journal profiles file (<code>.claude/references/journal-profiles.md</code>) calibrates the Editor, domain-referee, and methods-referee when you run <code>/review --peer [journal]</code>.</p>
-<section id="anatomy-of-a-profile-entry" class="level2">
-<h2 class="anchored" data-anchor-id="anatomy-of-a-profile-entry">Anatomy of a profile entry</h2>
-<p>Each profile is a structured block of plain-language fields. Here is the AER entry:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### American Economic Review (AER)</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>**Focus:** All fields of economics --- the broadest audience</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>**Bar:** Must interest economists outside your subfield. Big question,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        clean execution, clear contribution.</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>**Domain referee adjusts:** Contribution must be broad. Literature</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        positioning against the *general* frontier, not just subfield.</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>**Methods referee adjusts:** Identification must be convincing to</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        non-specialists. Clean, transparent design preferred over</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        technically complex one.</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>**Typical concerns:** "Why should economists outside this field care?"</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        "Is the contribution big enough for AER?"</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>**Referee pool:** CREDIBILITY (high), POLICY (medium), STRUCTURAL (medium),</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        MEASUREMENT (low), THEORY (low), SKEPTIC (low)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>**Table format:** No significance stars. Standard errors in parentheses.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The <strong>Referee pool</strong> weights determine which dispositions the simulated editor draws when selecting referees. The two referees always get different dispositions. Six dispositions exist: STRUCTURAL, CREDIBILITY, MEASUREMENT, POLICY, THEORY, SKEPTIC. See <a href="./agents.html">Agents</a> for how the editor uses these.</p>
-</section>
-<section id="pre-populated-journals" class="level2">
-<h2 class="anchored" data-anchor-id="pre-populated-journals">Pre-populated journals</h2>
-<p>30 journals ship with profiles across five fields:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 41%">
-<col style="width: 58%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Field</th>
-<th>Journals</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Economics</td>
-<td>AER, Econometrica, JPE, QJE, REStud, AEJ:Applied, AEJ:Policy, JHR, JHE, RAND, JPubE, JLE, JDE, RESTAT, AER:Insights</td>
-</tr>
-<tr class="even">
-<td>Finance</td>
-<td>JF, JFE, RFS, JFQA</td>
-</tr>
-<tr class="odd">
-<td>Accounting</td>
-<td>JAR, JAE, TAR, CAR</td>
-</tr>
-<tr class="even">
-<td>Marketing</td>
-<td>JMR, Marketing Science, JCR</td>
-</tr>
-<tr class="odd">
-<td>Management</td>
-<td>Management Science, SMJ, ASQ</td>
-</tr>
-</tbody>
-</table>
-<p>For journals not in the list, referees adapt using the journal name plus your domain profile. This still works — it is just less precise.</p>
-</section>
-<section id="adding-a-custom-journal" class="level2">
-<h2 class="anchored" data-anchor-id="adding-a-custom-journal">Adding a custom journal</h2>
-<p>Copy the template at the bottom of <code>journal-profiles.md</code> and fill in the fields:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Journal Name] ([Abbreviation])</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>**Focus:** <span class="co">[</span><span class="ot">fields and topics covered</span><span class="co">]</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>**Bar:** <span class="co">[</span><span class="ot">what it takes to publish here</span><span class="co">]</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>**Domain referee adjusts:** <span class="co">[</span><span class="ot">what domain reviewers prioritize</span><span class="co">]</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>**Methods referee adjusts:** <span class="co">[</span><span class="ot">rigor expectations, required checks</span><span class="co">]</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>**Typical concerns:** <span class="co">[</span><span class="ot">common referee questions</span><span class="co">]</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>**Referee pool:** <span class="co">[</span><span class="ot">disposition</span><span class="co">]</span> (high/medium/low) for each of the six</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>**Table format:** <span class="co">[</span><span class="ot">optional --- only if the journal deviates from default</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The <strong>Table format</strong> field is optional. The default is standard economics conventions (significance stars, standard errors in parentheses, booktabs). Include it only for journals with explicit style deviations — like AEA journals, which prohibit significance stars.</p>
-<hr>
-</section>
+<h1>Journal profiles</h1>
+<p><code>framework/references/journal-profiles.md</code> provides field and journal guidance for simulated editorial review. Existing profiles describe contribution expectations, domain/methods priorities, referee dispositions, and table conventions. These are working guidance, not a journal’s current official rules.</p>
+<p>Use the profile template in that file when adding an outlet. Verify current submission and style requirements from the journal before final preparation. An explicit applicable journal requirement can override package formatting defaults; evidence integrity and supported claims remain required.</p>
+<p>An added or customized journal profile is project content to preserve during upgrades. Do not replace the whole file to obtain a new package default.</p>
 </section>
 <section id="sec-style-guide" class="level1">
-<h1>Personal Style Guide</h1>
-<p>The personal style guide (<code>.claude/references/personal-style-guide.md</code>) encodes your writing voice so the Writer agent drafts text that sounds like you, not like a generic academic.</p>
-<section id="how-to-create-it" class="level2">
-<h2 class="anchored" data-anchor-id="how-to-create-it">How to create it</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/write</span> style-guide <span class="pp">[</span><span class="ss">paper</span><span class="pp">-</span><span class="ss">dir</span><span class="pp">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Point it at a directory containing one or more of your published papers (LaTeX source). The skill analyzes sentence patterns, paragraph architecture, lexicon, hedging patterns, and tone — then writes the guide.</p>
+<h1>Personal style guide</h1>
+<p><code>framework/references/personal-style-guide.md</code> records the author’s voice from actual supplied work. Request extraction using:</p>
+<pre class="text"><code>Claude: /write style-guide reference/own-work/
+Codex:  $write style-guide reference/own-work/</code></pre>
+<p>The skill uses supported source material to describe paragraph moves, sentence patterns, lexicon, citation style, and warranted hedging. It distinguishes observed examples from inferences; it should not invent measurements or edited-out phrases.</p>
+<p>The writer loads a relevant, populated guide when available. If optional voice material is absent, it uses a stated project or academic default and continues ordinary drafting or prose cleanup. Exact voice calibration requested by the user needs the corresponding examples. Style never supplies missing results, valid citations, or proof.</p>
 </section>
-<section id="what-it-extracts" class="level2">
-<h2 class="anchored" data-anchor-id="what-it-extracts">What it extracts</h2>
+<section id="sec-coding-standards" class="level1">
+<h1>Language and coding conventions</h1>
+<p><code>framework/rules/language-policy.md</code> assigns languages by task:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 37%">
-<col style="width: 62%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Category</th>
-<th>What it measures</th>
+<th>Task</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Sentence patterns</td>
-<td>Median length, passive voice frequency, first-person usage, em dash frequency</td>
-</tr>
-<tr class="even">
-<td>Paragraph architecture</td>
-<td>Typical opening moves, closing moves, openings the author avoids</td>
-</tr>
-<tr class="odd">
-<td>Section architecture</td>
-<td>How the author structures intros, empirical strategy, results, conclusions</td>
-</tr>
-<tr class="even">
-<td>Lexicon</td>
-<td>Words the author uses freely, words the author avoids</td>
-</tr>
-<tr class="odd">
-<td>Hedging</td>
-<td>When the author hedges (“suggests,” “consistent with”) vs.&nbsp;makes flat declaratives</td>
-</tr>
-<tr class="even">
-<td>Citation conventions</td>
-<td>Textual vs.&nbsp;parenthetical ratio, papers cited per claim</td>
-</tr>
-<tr class="odd">
-<td>Tone markers</td>
-<td>Confidence level, humor, self-deprecation patterns</td>
-</tr>
-<tr class="even">
-<td>Anti-patterns</td>
-<td>Things the author has demonstrably edited out of prior drafts</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="how-the-writer-uses-it" class="level2">
-<h2 class="anchored" data-anchor-id="how-the-writer-uses-it">How the Writer uses it</h2>
-<p>The style guide is a voice target. The Writer loads it at invocation and calibrates sentence length, word choice, paragraph openings, and hedging to match. It overrides the generic academic voice but never overrides content invariants (INV-1 through INV-21).</p>
-</section>
-<section id="when-to-re-run" class="level2">
-<h2 class="anchored" data-anchor-id="when-to-re-run">When to re-run</h2>
-<p>Re-run <code>/write style-guide</code> after publishing a new paper that represents a shift in your writing voice. The guide should reflect your current style, not your dissertation.</p>
-<hr>
-</section>
-</section>
-<section id="sec-coding-standards" class="level1">
-<h1>Coding Standards</h1>
-<p>Three language-specific files live in <code>.claude/references/</code>:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>File</th>
-<th>Language</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>coding-standards-r.md</code></td>
-<td>R (&gt;= 4.3.0)</td>
-</tr>
-<tr class="even">
-<td><code>coding-standards-python.md</code></td>
+<td>Cleaning, merges, variable construction</td>
 <td>Python</td>
 </tr>
+<tr class="even">
+<td>Regression and estimation</td>
+<td>Stata through an available authorized runner</td>
+</tr>
 <tr class="odd">
-<td><code>coding-standards-julia.md</code></td>
-<td>Julia</td>
+<td>Figures</td>
+<td>Python or supplemental R</td>
+</tr>
+<tr class="even">
+<td>Source-specific fetching</td>
+<td>R when its tooling serves the source</td>
+</tr>
+<tr class="odd">
+<td>Simulation and pipeline glue</td>
+<td>Python; Julia on request</td>
 </tr>
 </tbody>
 </table>
-<p>Each file specifies:</p>
-<ul>
-<li><strong>Runtime version</strong> and dependency management (<code>renv</code>, <code>venv</code>, <code>Project.toml</code>)</li>
-<li><strong>Core package stack</strong> — e.g., R uses <code>data.table</code>, <code>fixest</code>, <code>modelsummary</code>, <code>ggplot2</code>, <code>here</code>, <code>future.apply</code></li>
-<li><strong>Prohibited packages</strong> — e.g., <code>stargazer</code> (use <code>modelsummary</code>), <code>plyr</code> (use <code>data.table</code>), <code>reshape2</code> (use <code>data.table::melt</code>)</li>
-<li><strong>Naming conventions</strong> — files, functions, variables, constants</li>
-<li><strong>Prohibited patterns</strong> — <code>setwd()</code>, <code>rm(list = ls())</code>, <code>T</code>/<code>F</code> instead of <code>TRUE</code>/<code>FALSE</code>, <code>sapply()</code> instead of <code>vapply()</code>, <code>attach()</code>/<code>detach()</code>, <code>&lt;&lt;-</code></li>
-</ul>
-<p>The Coder agent reads the relevant standards file before writing any code. The coder-critic checks compliance and deducts points for violations. CLAUDE.md declares the project language; if none is declared, the default is R.</p>
-<hr>
+<p>Language references are <code>framework/references/coding-standards-{python,stata,r,julia}.md</code>. Load only the standards relevant to the task. A project customization can specify a justified deviation; an unavailable Stata runner does not silently authorize replacing Stata as the source of estimates.</p>
+<p>Record dependencies separately from analytical scripts. Use reproducible paths and explicit stochastic settings. Save cleaned data in <code>data/cleaned/</code> and computed results in <code>explorations/&lt;slug&gt;/output/</code>; preserve original data and source provenance.</p>
 </section>
 <section id="sec-new-agent" class="level1">
-<h1>Adding a New Agent</h1>
-<p>Two files, two steps.</p>
-<p><strong>Step 1.</strong> Create <code>.claude/agents/[name].md</code> following the pattern of existing agent files. The agent file defines identity, voice, and constraints — not operational knowledge. If the agent is paired with a skill, move checklists, templates, and rubrics into the skill’s <code>templates/</code> folder. The agent file keeps only: who it is, how it reasons, and what rules it follows.</p>
-<p><strong>Step 2.</strong> Add an entry to <code>.claude/rules/permissions.md</code> with all required fields:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## [agent-name]</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PHASE:** <span class="co">[</span><span class="ot">Discovery/Strategy/Execution/Peer Review/Presentation/Submission</span><span class="co">]</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PARALLEL_GROUP:** <span class="co">[</span><span class="ot">group name</span><span class="co">]</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**REQUIRES:** <span class="co">[</span><span class="ot">what must exist before this agent runs</span><span class="co">]</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PRODUCES:** <span class="co">[</span><span class="ot">output paths and required files</span><span class="co">]</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**CRITIC:** <span class="co">[</span><span class="ot">paired critic name, or None</span><span class="co">]</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**ESCALATION_TARGET:** <span class="co">[</span><span class="ot">who handles 3-strike failures</span><span class="co">]</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**QUALITY_WEIGHT:** <span class="co">[</span><span class="ot">percentage of overall score, or Advisory</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>No other files need to change. The Orchestrator reads <code>permissions.md</code> to discover available agents, their dependencies, and their dispatch rules.</p>
-<hr>
+<h1>Add or customize a role</h1>
+<ol type="1">
+<li>Write the role contract in <code>framework/agents/&lt;role&gt;.md</code>: task, reasoning responsibilities, production/review ownership, and resource pointers.</li>
+<li>Add its native metadata to <code>framework/manifest.json</code>, following an existing role with comparable capabilities.</li>
+<li>Add or revise the role’s dependencies and pair in <code>framework/rules/permissions.md</code>. Change <code>quality.md</code> only if the role introduces an intended scoring component.</li>
+<li>Run the adapter checker and renderer, then verify discovery and behavior in the intended hosts.</li>
+</ol>
+<p>The renderer produces <code>.claude/agents/&lt;role&gt;.md</code> and the prefixed Codex role. Keep model settings inherited unless the user requests an override. Role instructions do not grant tools or OS permissions; verify actual availability and disclose fallback limits.</p>
+<p>Do not add a creator to the same artifact’s independent review or broaden a critic’s ownership to production edits. Substantial additions need task-appropriate independent review and examples of the intended behavior.</p>
 </section>
 <section id="sec-new-skill" class="level1">
-<h1>Adding a New Skill</h1>
-<p>A skill earns its own folder when a workflow pattern recurs across projects and carries specific templates, gotchas, or configuration that no single agent should own. The test: if the same checklist or template would be copy-pasted into multiple agent files, it belongs in a skill folder.</p>
-<section id="the-steps" class="level2">
-<h2 class="anchored" data-anchor-id="the-steps">The steps</h2>
-<p><strong>1. Create the folder.</strong> <code>.claude/skills/[name]/</code> with at minimum two files: <code>SKILL.md</code> and <code>gotchas.md</code>.</p>
-<p><strong>2. Write <code>SKILL.md</code> with frontmatter.</strong> The frontmatter is Level 1 metadata — always loaded, always visible in the skill index. Keep it under 100 tokens.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">skill-name</span><span class="kw">]</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">One sentence. What does this skill do?</span><span class="kw">]</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">argument-hint</span><span class="kw">:</span><span class="at"> </span><span class="st">"[modes and arguments the user can pass]"</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">allowed-tools</span><span class="kw">:</span><span class="at"> Read,Write,Edit,Bash,Grep,Glob</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">user-invocable</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The body of SKILL.md is Level 2 — loaded only when the user invokes the command. It contains workflow steps, dispatch logic, mode routing, and a Bundled Resources table that tells agents which templates to read.</p>
-<p><strong>3. Create <code>gotchas.md</code>.</strong> Seed it with known failure points — even two or three lines to start. This file accumulates over time as real pipeline runs surface edge cases. It is the fastest-appreciating asset in the folder.</p>
-<p><strong>4. Create <code>templates/</code>.</strong> Reusable artifacts the agent loads during execution. A strategy skill carries memo templates and checklist structures. A review skill carries scoring rubrics and report templates. A write skill carries paragraph-move patterns and section templates. Each template is a separate file — the agent reads only what it needs.</p>
-<p><strong>5. Optionally: <code>references/</code> and <code>config/</code>.</strong> References hold domain material the agent consults (notation protocols, interview flows, design checklists). Config holds machine-readable settings (scoring weights, disposition pools, threshold mappings).</p>
-<p><strong>6. Wire it.</strong> In SKILL.md’s dispatch section, tell agents which templates to read. The agent’s own file says “read the templates provided by the invoking skill” — it does not hardcode template paths.</p>
-</section>
-<section id="the-three-level-loading-rule" class="level2">
-<h2 class="anchored" data-anchor-id="the-three-level-loading-rule">The three-level loading rule</h2>
-<p>This constraint keeps context budgets predictable:</p>
-<ul>
-<li><strong>Level 1 (frontmatter):</strong> Loaded always, even when the skill is not triggered. Under 100 tokens. Name, description, argument-hint.</li>
-<li><strong>Level 2 (SKILL.md body):</strong> Loaded when the user invokes the skill. Under 5k tokens. Workflow, routing, dispatch.</li>
-<li><strong>Level 3 (bundled files):</strong> Loaded on demand by agents during execution. No token limit. Templates, gotchas, references, config.</li>
-</ul>
-<p>The budget discipline matters. If SKILL.md exceeds 5k tokens, split operational detail into templates. If frontmatter exceeds 100 tokens, the skill index bloats and the system pays the cost on every session — even sessions that never invoke the skill.</p>
-</section>
-<section id="example-a-minimal-custom-skill" class="level2">
-<h2 class="anchored" data-anchor-id="example-a-minimal-custom-skill">Example: a minimal custom skill</h2>
-<p>A <code>/data-diary</code> skill that logs data decisions as the project evolves:</p>
-<pre><code>data-diary/
-├── SKILL.md
+<h1>Add or customize a skill</h1>
+<p>A reusable workflow belongs under <code>framework/skills/&lt;name&gt;/</code>, with its description and native metadata in <code>framework/manifest.json</code>:</p>
+<pre class="text"><code>framework/skills/data-diary/
+├── workflow.md
 ├── gotchas.md
 └── templates/
     └── diary-entry.md</code></pre>
-<p>The <code>SKILL.md</code> frontmatter:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> data-diary</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Log data decisions --- variable constructions, sample restrictions, merge choices --- with rationale and alternatives considered.</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">argument-hint</span><span class="kw">:</span><span class="at"> </span><span class="st">"[decision summary]"</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">allowed-tools</span><span class="kw">:</span><span class="at"> Read,Write,Edit</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">user-invocable</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The body dispatches no agent — it appends a structured entry to <code>quality_reports/data_diary.md</code> using the template in <code>templates/diary-entry.md</code>. The gotchas file warns: “Don’t log trivial renames. Log decisions where a different choice would change results.”</p>
+<p><code>workflow.md</code> defines scope, useful defaults, actions, and evidence needed for completion. Supporting templates and references load on demand. Known failure modes belong in <code>gotchas.md</code> when they add information rather than repeat the workflow.</p>
+<p>Use a concise description that distinguishes this workflow from neighboring skills. Write clear triggers and a concrete outcome. Reference the shared authorization, dependency, and quality owners instead of copying their full text into each skill.</p>
+<p>For example, a data-diary skill could append a requested construction decision, its rationale, and rejected alternatives to a project report. It need not dispatch an agent or require a research score for a simple log entry. Logging a decision is separate from authorizing the underlying empirical change.</p>
+<p>Run <code>sync_adapters.py --write</code> to create native <code>SKILL.md</code> files, then check both native metadata and an applicable behavioral example. Custom native skills that are intentionally host-specific should use distinct names and remain outside managed outputs; they do not automatically gain an equivalent on the other host.</p>
 </section>
-<section id="when-not-to-create-a-skill" class="level2">
-<h2 class="anchored" data-anchor-id="when-not-to-create-a-skill">When NOT to create a skill</h2>
-<p>Not every workflow needs a folder. A one-off task with no templates, no gotchas, no reusable structure is just a task — handle it with an existing skill or directly. The threshold: if we would benefit from the same structure on the next project, it deserves a skill folder. If it is project-specific and unlikely to recur, it does not.</p>
-<hr>
-</section>
+<section id="rules-and-loading" class="level1">
+<h1>Rules and loading</h1>
+<p>Edit shared policies in <code>framework/rules/</code>. Preserve applicable Claude <code>paths:</code> scopes. For Codex, add a clear relevant pointer to the root contract’s task-routing table where needed. A folder named <code>rules</code> is not automatically loaded by Codex.</p>
+<p>Keep always-loaded guidance limited to authority, safeguards, and routing. Load a skill’s relevant workflow and resources for the task rather than every source and exported duplicate. There is no package promise that a particular line count guarantees model compliance.</p>
 </section>
 <section id="sec-exploration" class="level1">
-<h1>Exploration Workflow</h1>
-<p>The <code>explorations/</code> folder is a structured sandbox for experimental work. All experimental code goes here first — never directly into production folders.</p>
-<section id="folder-structure" class="level2">
-<h2 class="anchored" data-anchor-id="folder-structure">Folder structure</h2>
-<pre><code>explorations/
-├── ACTIVE_PROJECTS.md
-├── [project-name]/
-│   ├── README.md           # Goal, hypotheses, status
-│   ├── R/                  # Code iterations (_v1, _v2)
-│   ├── scripts/            # Test scripts
-│   ├── output/             # Results
-│   └── SESSION_LOG.md      # Progress notes
-└── ARCHIVE/
-    ├── completed_[name]/   # Graduated to production
-    └── abandoned_[name]/   # Documented why stopped</code></pre>
-</section>
-<section id="fast-track-vs.-plan-first" class="level2">
-<h2 class="anchored" data-anchor-id="fast-track-vs.-plan-first">Fast-track vs.&nbsp;plan-first</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Question</th>
-<th>Answer</th>
-<th>Workflow</th>
-<th>Quality threshold</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Will this ship?</td>
-<td>Yes</td>
-<td>Plan-first</td>
-<td>80/100</td>
-</tr>
-<tr class="even">
-<td>Am I testing an idea?</td>
-<td>Yes</td>
-<td>Fast-track</td>
-<td>60/100</td>
-</tr>
-<tr class="odd">
-<td>Does this improve the project?</td>
-<td>No</td>
-<td>Do not build it</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<p>Fast-track explorations skip the planning step. The only requirements: code runs, results are correct, and the goal is documented in the README.</p>
-</section>
-<section id="graduation-checklist" class="level2">
-<h2 class="anchored" data-anchor-id="graduation-checklist">Graduation checklist</h2>
-<p>To move an exploration into production (<code>scripts/R/</code>, <code>paper/tables/</code>, etc.):</p>
-<ul class="task-list">
-<li><label><input type="checkbox">Quality score &gt;= 80</label></li>
-<li><label><input type="checkbox">All tests pass</label></li>
-<li><label><input type="checkbox">Results replicate within tolerance</label></li>
-<li><label><input type="checkbox">Code is clear without deep context</label></li>
-<li><label><input type="checkbox">README explains approach and findings</label></li>
-</ul>
-<p>After graduation, the exploration folder moves to <code>ARCHIVE/completed_[name]/</code>.</p>
-</section>
-<section id="kill-switch" class="level2">
-<h2 class="anchored" data-anchor-id="kill-switch">Kill switch</h2>
-<p>Abandon at any point. Move the folder to <code>ARCHIVE/abandoned_[name]/</code> with a brief note explaining what was attempted and why it stopped. No guilt — exploration is inherently uncertain.</p>
-<hr>
-</section>
+<h1>Exploration and promotion</h1>
+<p><code>explorations/&lt;slug&gt;/</code> keeps the question, scripts or script pointers, notes, and generated output together. Start with task-sized planning and verification. The canonical quality policy determines which substantial results need independent review; exploratory status does not excuse incorrect data handling or unsupported claims.</p>
+<pre class="text"><code>explorations/
+└── deposit-insurance/
+    ├── README.md
+    ├── scripts/
+    └── output/
+        ├── tables/
+        ├── figures/
+        └── objects/</code></pre>
+<p>The PI explicitly authorizes each result entering the manuscript. The promotion helper records source paths and hashes; a score alone does not authorize it. Keep recorded source paths available after promotion. Archiving must preserve that traceability; do not move or delete an active source merely because the exploration is complete.</p>
 </section>
 <section id="sec-memory" class="level1">
-<h1>Memory and Context</h1>
-<section id="auto-memory" class="level2">
-<h2 class="anchored" data-anchor-id="auto-memory">Auto-memory</h2>
-<p>Claude Code’s built-in memory system saves corrections and preferences automatically. When you correct Claude (“that’s UAB, not Emory”), it stores the correction in <code>.claude/projects/.../memory/MEMORY.md</code> and applies it in future sessions. You can also explicitly ask Claude to remember or forget something.</p>
+<h1>Memory, local state, and recovery</h1>
+<p>A checkpoint request saves relevant local handoff records in <code>SESSION_REPORT.md</code> and, when agent work occurred, <code>quality_reports/research_journal.md</code>. Preserve prior entries and link detailed evidence rather than duplicating entire reports.</p>
+<p>Durable host memory follows the host’s real mechanism and explicit applicable authorization. Do not assume a Claude memory path exists in Codex. An existing Obsidian configuration at <code>.claude/state/obsidian-config.md</code> identifies a destination but does not authorize writing to the vault. Request those destinations separately when needed.</p>
+<p>Hook/session state lives under <code>.clo-author/state/</code>. Existing local mirror and Obsidian configuration stays local; a new scaffold does not copy it from the template author. Upgrading an existing project preserves its configuration and research data.</p>
+<p>Keep a concise task handoff at useful boundaries. There is no mandatory five-to-ten-turn restart or phase-boundary compaction. Bound document excerpts can help the current session recover, but the saved plan and evidence remain the full record. See <a href="./hooks.html#pre-compact">Hooks &amp; Automation</a>.</p>
 </section>
-<section id="session-logging" class="level2">
-<h2 class="anchored" data-anchor-id="session-logging">Session logging</h2>
-<p>Two append-only logs track project state across sessions:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 17%">
-<col style="width: 34%">
-<col style="width: 48%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Log</th>
-<th>Location</th>
-<th>Updated when</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Session report</td>
-<td><code>SESSION_REPORT.md</code></td>
-<td>End of session or before context compaction</td>
-</tr>
-<tr class="even">
-<td>Research journal</td>
-<td><code>quality_reports/research_journal.md</code></td>
-<td>After any agent completes work</td>
-</tr>
-</tbody>
-</table>
-<p>The session report records operations, decisions, results, and commits. The research journal records agent invocations, scores, and phase transitions — it is the shared context that lets agents understand what other agents have done.</p>
-</section>
-<section id="compaction-discipline" class="level2">
-<h2 class="anchored" data-anchor-id="compaction-discipline">Compaction discipline</h2>
-<p>Context windows fill up. When they do, Claude auto-compacts by summarizing the conversation. You lose detail. The countermeasure:</p>
-<ol type="1">
-<li><strong>Run <code>/checkpoint</code> before natural stopping points.</strong> It saves state to memory, SESSION_REPORT.md, and the research journal.</li>
-<li><strong>Prefer manual <code>/compact</code> over letting auto-compression surprise you.</strong> You control what gets summarized.</li>
-<li><strong>Aim for 5–10 turn focused sessions.</strong> Long sessions drift.</li>
-<li><strong>Start fresh between phases.</strong> Do not carry discovery residue into execution.</li>
-</ol>
-<p>After compaction or a new session, Claude reads the most recent checkpoint artifacts, CLAUDE.md, the latest plan, and recent git history to reconstruct context.</p>
-</section>
-<section id="the-checkpoint-skill" class="level2">
-<h2 class="anchored" data-anchor-id="the-checkpoint-skill">The <code>/checkpoint</code> skill</h2>
-<p>Run <code>/checkpoint</code> before ending a session or compacting. It captures:</p>
-<ul>
-<li>Auto-memory updates (corrections, project state, references)</li>
-<li>Session report entry (operations, decisions, results)</li>
-<li>Research journal entry (agent, phase, score, verdict)</li>
-<li>Obsidian project note (optional — if <code>.claude/state/obsidian-config.md</code> is configured)</li>
-</ul>
-<p>For details on hooks that fire during compaction and session start, see <a href="./hooks.html">Hooks</a>.</p>
+<section id="preserve-customizations-during-updates" class="level1">
+<h1>Preserve customizations during updates</h1>
+<p>Use the <a href="./user-guide.html#sec-upgrading">staged upgrade workflow</a>. The comparison distinguishes unchanged managed content, local/custom content, and true conflicts using saved baseline bytes. Preserve <code>.clo-author.json</code> and <code>.clo-author/baseline/</code> with the project. Per-file choices are <code>--keep-local PATH</code>, <code>--take-upstream PATH</code>, and <code>--resolve PATH=FILE</code> when planning. Existing project facts, profiles, and native hook/settings files remain preserved even with those options. Custom generated views must be reconciled into canonical sources or explicitly replaced at their exact native path.</p>
+<p>For projects adopted through the installer, text outside the <code>clo-author:begin</code> / <code>clo-author:end</code> markers in <code>AGENTS.md</code> and <code>CLAUDE.md</code> is project-owned. Regeneration and updates preserve those bytes. Edit canonical package sources to change the text inside the markers; editing or deleting a managed block produces a conflict. Schema-3 metadata and the generated registry record that ownership.</p>
+<p>If baseline provenance is missing, provide an exact supported old distribution with <code>--baseline</code> for a shared-source project. Supported pre-shared-source projects use <code>apply_clo_author.py plan --mode migrate</code> with explicit per-file resolutions; see <a href="./user-guide.html#sec-installing">installation</a>. Unknown content is not disposable. Changed incoming hook definitions require separate configuration review while the current settings remain in place.</p>
+<p>Native settings, hook trust, and permissions are separate from generated guidance. Never resolve an upgrade conflict by replacing an entire <code>.claude/</code>, <code>.codex/</code>, or <code>.agents/</code> directory.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

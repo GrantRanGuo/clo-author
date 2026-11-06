@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Quick Start – The Clo-Author</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -68,19 +71,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fdd259eaf9296a602f9f2594b91304b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-85b8f4e2746419073942e1bb34b59216.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b9862f91d0a1d344de8539a32e8a5ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-10a0879e8cb5ddd784eb9f3673ca8224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -331,7 +333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/hugosantanna/clo-author"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/GrantRanGuo/clo-author"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -352,13 +354,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-to-expect" id="toc-what-to-expect" class="nav-link active" data-scroll-target="#what-to-expect">What to Expect</a></li>
-  <li><a href="#step-1-fork-clone" id="toc-step-1-fork-clone" class="nav-link" data-scroll-target="#step-1-fork-clone">Step 1: Fork &amp; Clone</a></li>
-  <li><a href="#step-2-start-claude-code" id="toc-step-2-start-claude-code" class="nav-link" data-scroll-target="#step-2-start-claude-code">Step 2: Start Claude Code</a></li>
-  <li><a href="#step-3-paste-the-starter-prompt" id="toc-step-3-paste-the-starter-prompt" class="nav-link" data-scroll-target="#step-3-paste-the-starter-prompt">Step 3: Paste the Starter Prompt</a></li>
-  <li><a href="#step-4-start-working" id="toc-step-4-start-working" class="nav-link" data-scroll-target="#step-4-start-working">Step 4: Start Working</a></li>
-  <li><a href="#guide-navigation" id="toc-guide-navigation" class="nav-link" data-scroll-target="#guide-navigation">Guide Navigation</a></li>
-  <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites">Prerequisites</a></li>
+  <li><a href="#create-the-project" id="toc-create-the-project" class="nav-link active" data-scroll-target="#create-the-project">1. Create the project</a></li>
+  <li><a href="#open-your-chosen-host" id="toc-open-your-chosen-host" class="nav-link" data-scroll-target="#open-your-chosen-host">2. Open your chosen host</a></li>
+  <li><a href="#set-project-facts" id="toc-set-project-facts" class="nav-link" data-scroll-target="#set-project-facts">3. Set project facts</a></li>
+  <li><a href="#request-the-next-research-task" id="toc-request-the-next-research-task" class="nav-link" data-scroll-target="#request-the-next-research-task">4. Request the next research task</a></li>
+  <li><a href="#where-to-go-next" id="toc-where-to-go-next" class="nav-link" data-scroll-target="#where-to-go-next">Where to go next</a></li>
+  <li><a href="#requirements-and-support-baseline" id="toc-requirements-and-support-baseline" class="nav-link" data-scroll-target="#requirements-and-support-baseline">Requirements and support baseline</a></li>
   <li><a href="#origin" id="toc-origin" class="nav-link" data-scroll-target="#origin">Origin</a></li>
   </ul>
 </nav>
@@ -370,7 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Quick Start</h1>
-<p class="subtitle lead">Get running in 5 minutes</p>
+<p class="subtitle lead">One research framework for Claude Code and Codex</p>
 </div>
 
 
@@ -387,202 +388,166 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Research papers have a production function: identify, estimate, write, submit.</strong> This scaffold automates each stage with specialized agents that create, review, and gate-check every artifact before it advances. One <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> configuration handles the full pipeline — from literature review to journal submission.</p>
-<p>Works for empirical economics out of the box. Adapts to labor, public, health, development, trade, IO, and other applied fields by customizing the domain profile and journal profiles.</p>
-<section id="what-to-expect" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-expect">What to Expect</h2>
-<p>When you run a command, Claude enters plan mode, dispatches specialized agents, scores output against quality gates, and presents results for your approval. This is not autocomplete — it is an orchestrated pipeline where every artifact is created by one agent and reviewed by another before advancing.</p>
-<p><strong>The pipeline at a glance:</strong></p>
-<ol type="1">
-<li><strong>Discovery</strong> — literature search and data assessment, producing an annotated bibliography and ranked dataset list.</li>
-<li><strong>Strategy</strong> — identification design, producing a strategy memo with assumptions, pseudo-code, and robustness plan.</li>
-<li><strong>Execution</strong> — analysis code and paper manuscript, producing scripts, tables, figures, and LaTeX sections.</li>
-<li><strong>Review</strong> — simulated peer review, producing scored referee reports and an editorial decision.</li>
-<li><strong>Submission</strong> — replication packaging and quality gate enforcement (aggregate score &gt;= 95, all components &gt;= 80).</li>
-</ol>
-<p>You can enter at any stage. Each phase produces structured output saved to <code>quality_reports/</code>.</p>
-<hr>
+<p>Create a separate research folder from the template, open it in your chosen host, and start with the task you need. <strong>Claude Code and Codex share the same research contracts</strong>, while each receives its native entrypoint, skills, roles, and hooks.</p>
+<p>The framework is built for empirical economics and adaptable through project, domain, journal, and voice profiles. It includes literature discovery, Python data preparation, Stata estimation, writing, independent review, and submission preparation. Existing drafts and datasets can enter at the relevant stage.</p>
+<section id="create-the-project" class="level2">
+<h2 class="anchored" data-anchor-id="create-the-project">1. Create the project</h2>
+<p>From a local clo-author template checkout:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/new_research_project.sh <span class="st">"Bank Runs and Deposit Insurance"</span> <span class="at">--field</span> Finance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The default destination is a new sibling folder. To choose a parent or preview the operation:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/new_research_project.sh <span class="st">"Bank Runs and Deposit Insurance"</span> <span class="at">--dest</span> <span class="st">"/path/to/Research Projects"</span> <span class="at">--dry-run</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A dry run creates no destination files. Remove <code>--dry-run</code> to create the project. The default creates neither a git repository nor a remote repository. Add <code>--git</code> only when you want git initialization and an initial commit; <code>--github=private</code> or <code>--github=public</code> explicitly requests GitHub publication. The destination must be new: use the <a href="./user-guide.html#sec-upgrading">upgrade workflow</a> for an existing project.</p>
+<p>The <code>scaffold</code> skill runs this workflow as <code>/scaffold</code> in Claude or <code>$scaffold</code> in Codex. It is available in the template only.</p>
 </section>
-<section id="step-1-fork-clone" class="level2">
-<h2 class="anchored" data-anchor-id="step-1-fork-clone">Step 1: Fork &amp; Clone</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo fork hugosantanna/clo-author <span class="at">--clone</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> clo-author</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="open-your-chosen-host" class="level2">
+<h2 class="anchored" data-anchor-id="open-your-chosen-host">2. Open your chosen host</h2>
+<p>Open the new project directory in Claude Code or Codex. The native paths are:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Host</th>
+<th>Entry instructions</th>
+<th>Skills</th>
+<th>Research roles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claude Code</td>
+<td><code>CLAUDE.md</code></td>
+<td><code>.claude/skills/</code>, invoked with <code>/name</code></td>
+<td><code>.claude/agents/</code></td>
+</tr>
+<tr class="even">
+<td>Codex</td>
+<td><code>AGENTS.md</code></td>
+<td><code>.agents/skills/</code>, invoked with <code>$name</code></td>
+<td><code>.codex/agents/clo-*.toml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Roles preserve your configured model and reasoning settings. The package verifies the available tools and roles before using them; it cannot create a missing MCP connection from an instruction file.</p>
+<p>Review the native project settings and hook commands before trusting them. In Codex, use <code>/hooks</code> to inspect project hooks. <strong>Copied hooks are not proof of active protection.</strong> Setup, supported write operations, and coverage limits are explained in <a href="./hooks.html">Hooks &amp; Automation</a>.</p>
 </section>
-<section id="step-2-start-claude-code" class="level2">
-<h2 class="anchored" data-anchor-id="step-2-start-claude-code">Step 2: Start Claude Code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Using VS Code? Open the Claude Code panel instead. Everything works the same.</p>
-</section>
-<section id="step-3-paste-the-starter-prompt" class="level2">
-<h2 class="anchored" data-anchor-id="step-3-paste-the-starter-prompt">Step 3: Paste the Starter Prompt</h2>
-<p>Fill in the <strong>bolded placeholders</strong> with your project details:</p>
+<section id="set-project-facts" class="level2">
+<h2 class="anchored" data-anchor-id="set-project-facts">3. Set project facts</h2>
+<p>Start with:</p>
 <blockquote class="blockquote">
-<p>I am starting a new empirical research project in <strong>[YOUR FIELD]</strong> on <strong>[YOUR TOPIC]</strong>. Read CLAUDE.md and help me set up the project structure. Start with <code>/discover lit [YOUR TOPIC]</code>.</p>
+<p>Read PROJECT.md. Help me set up this project on [TOPIC] in [FIELD]. Use the existing project conventions.</p>
 </blockquote>
-<p>Claude reads the configuration, fills in your project details, and begins planning — it will present a plan for your approval before doing anything.</p>
+<p>Edit <code>PROJECT.md</code> for project facts and <code>framework/references/domain-profile.md</code> for field-specific guidance. The discover interview mode can help populate these inputs.</p>
+<pre class="text"><code>Claude: /discover interview bank runs
+Codex:  $discover interview bank runs</code></pre>
+<p>Regenerate the host views after source changes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/sync_adapters.py <span class="at">--check</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/sync_adapters.py <span class="at">--write</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The renderer reports customized native files instead of replacing them. See <a href="./customization.html">Customization</a> for what to edit and how to preserve local guidance.</p>
 </section>
-<section id="step-4-start-working" class="level2">
-<h2 class="anchored" data-anchor-id="step-4-start-working">Step 4: Start Working</h2>
-<p>Once setup is done, describe what you need:</p>
-<ul>
-<li>“Review my paper” — checks identification strategy, code, writing, and LaTeX in parallel</li>
-<li><code>/review --methods paper/main.tex</code> — validates your causal design assumptions, clustering, and inference</li>
-<li><code>/analyze Data/cleaned/survey.csv</code> — cleans data, runs your specification, produces tables and figures</li>
-<li><code>/new-project health insurance</code> — walks you through the full pipeline from literature review to submission</li>
-</ul>
-<div class="callout callout-style-default callout-tip callout-titled" title="Just Want to Try 2 Commands?">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Just Want to Try 2 Commands?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Already have a paper? <code>/review paper/main.tex</code> runs writer-critic, strategist-critic, and the verifier. Want to draft a section? <code>/write intro</code> produces a structured first draft adapted to your paper type. Everything else is optional — explore when you’re ready.</p>
-</div>
-</div>
-<hr>
+<section id="request-the-next-research-task" class="level2">
+<h2 class="anchored" data-anchor-id="request-the-next-research-task">4. Request the next research task</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Need</th>
+<th>Claude example</th>
+<th>Codex example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Find relevant papers</td>
+<td><code>/discover lit deposit insurance</code></td>
+<td><code>$discover lit deposit insurance</code></td>
+</tr>
+<tr class="even">
+<td>Inspect existing data</td>
+<td><code>/analyze inspect data/cleaned/panel.dta</code></td>
+<td><code>$analyze inspect data/cleaned/panel.dta</code></td>
+</tr>
+<tr class="odd">
+<td>Review a draft</td>
+<td><code>/review manuscript/main.tex</code></td>
+<td><code>$review manuscript/main.tex</code></td>
+</tr>
+<tr class="even">
+<td>Draft an introduction</td>
+<td><code>/write intro</code></td>
+<td><code>$write intro</code></td>
+</tr>
+<tr class="odd">
+<td>Coordinate a full project</td>
+<td><code>/new-project bank runs</code></td>
+<td><code>$new-project bank runs</code></td>
+</tr>
+</tbody>
+</table>
+<p>An in-scope request authorizes its ordinary work. Nontrivial tasks receive a recorded plan, with a pause when you request one or when a consequential missing choice needs your decision. The workflow does not add another approval at every phase. Required result evidence, citation checks, independent review, promotion authorization, and native permissions remain in effect.</p>
+<p>An assessment-only request produces findings and recommended fixes. Request repairs explicitly when you want production changes too.</p>
 </section>
-<section id="guide-navigation" class="level2">
-<h2 class="anchored" data-anchor-id="guide-navigation">Guide Navigation</h2>
+<section id="where-to-go-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-go-next">Where to go next</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Page</th>
-<th>What you will find</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><a href="./user-guide.html">User Guide</a></td>
-<td>Common workflows: first review, first draft, full pipeline, R&amp;R, talks</td>
+<td>Reviews, drafts, analysis, talks, handoffs, upgrades</td>
+</tr>
+<tr class="even">
+<td><a href="./reference.html">Command Reference</a></td>
+<td>All 18 template skills and their modes</td>
+</tr>
+<tr class="odd">
+<td><a href="./architecture.html">Architecture</a></td>
+<td>Shared sources, native adapters, state, and dependencies</td>
 </tr>
 <tr class="even">
 <td><a href="./agents.html">Agents</a></td>
-<td>What each of the 19 agents does, checks, and assumes</td>
+<td>22 roles, ownership, and independent review</td>
 </tr>
 <tr class="odd">
 <td><a href="./rules.html">Rules &amp; Invariants</a></td>
-<td>The 22 content invariants, severity gradient, and quality gates</td>
+<td>Evidence safeguards and readiness states</td>
 </tr>
 <tr class="even">
 <td><a href="./hooks.html">Hooks &amp; Automation</a></td>
-<td>Event-driven scripts: file protection, linting, context survival</td>
-</tr>
-<tr class="odd">
-<td><a href="./reference.html">Command Reference</a></td>
-<td>Every command, its flags, agents dispatched, and output artifacts</td>
-</tr>
-<tr class="even">
-<td><a href="./architecture.html">Architecture</a></td>
-<td>Dependency graph, scoring formula, lifecycle validation</td>
+<td>Trust, session guards, lifecycle, and coverage limits</td>
 </tr>
 <tr class="odd">
 <td><a href="./customization.html">Customization</a></td>
-<td>Adapting the scaffold to your field, journal, and preferences</td>
+<td>Project facts, profiles, local skills, and source edits</td>
+</tr>
+<tr class="even">
+<td><a href="./changelog.html">What’s New</a></td>
+<td>Current migration note and preserved release history</td>
 </tr>
 </tbody>
 </table>
-<hr>
-<div class="callout callout-style-default callout-note callout-titled" title="Day 1 Checklist">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Day 1 Checklist
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<ul class="task-list">
-<li><label><input type="checkbox">Fork the repo and clone it locally</label></li>
-<li><label><input type="checkbox">Run <code>claude</code> in the project directory</label></li>
-<li><label><input type="checkbox">Paste the starter prompt (fill in your project details)</label></li>
-<li><label><input type="checkbox">Wait for Claude to customize <code>CLAUDE.md</code> for your project</label></li>
-<li><label><input type="checkbox">Approve the configuration plan</label></li>
-<li><label><input type="checkbox">Ask Claude to do something: “Review my paper” or <code>/discover lit [topic]</code></label></li>
-<li><label><input type="checkbox">Approve the task plan, watch it work, review the output</label></li>
-</ul>
-<p>That’s it. Everything else — agents, hooks, rules — runs automatically in the background.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Optional: Manual Setup
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>If you prefer to configure things yourself instead of letting Claude handle it:</p>
-<p><strong>Customize CLAUDE.md</strong> — Open <code>CLAUDE.md</code> and replace all <code>[BRACKETED PLACEHOLDERS]</code>:</p>
-<ol type="1">
-<li><strong>Project name and institution</strong></li>
-<li><strong>Folder structure</strong> (adjust to your layout)</li>
-<li><strong>Current project state</strong> (your papers and analyses)</li>
-</ol>
-<p><strong>Fill in the domain profile</strong> — Run <code>/discover</code> (interactive interview) or manually edit <code>.claude/references/domain-profile.md</code>:</p>
-<ol type="1">
-<li><strong>Your field</strong> and adjacent subfields</li>
-<li><strong>Target journals</strong> ranked by tier</li>
-<li><strong>Common data sources</strong> and identification strategies</li>
-<li><strong>Field conventions</strong> and seminal references</li>
-</ol>
-<p><strong>Configure permissions</strong> — Review <code>.claude/settings.json</code>. The template includes permissions for git, LaTeX, R, and utility scripts.</p>
-<p><strong>Test it:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/tools</span> compile paper/main.tex</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/review</span> <span class="at">--proofread</span> paper/main.tex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</div>
 </section>
-<section id="prerequisites" class="level2">
-<h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Tool</th>
-<th>Required For</th>
-<th>Install</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a></td>
-<td>Everything</td>
-<td><code>npm install -g @anthropic-ai/claude-code</code></td>
-</tr>
-<tr class="even">
-<td>XeLaTeX</td>
-<td>Paper compilation</td>
-<td><a href="https://tug.org/texlive/">TeX Live</a> or <a href="https://tug.org/mactex/">MacTeX</a></td>
-</tr>
-<tr class="odd">
-<td>R</td>
-<td>Analysis &amp; figures</td>
-<td><a href="https://www.r-project.org/">r-project.org</a></td>
-</tr>
-<tr class="even">
-<td><a href="https://cli.github.com/">gh CLI</a></td>
-<td>GitHub integration</td>
-<td><code>brew install gh</code> (macOS)</td>
-</tr>
-</tbody>
-</table>
-<p>Optional: Python, Julia (multi-language analysis), <a href="https://quarto.org">Quarto</a> (web slides).</p>
+<section id="requirements-and-support-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="requirements-and-support-baseline">Requirements and support baseline</h2>
+<p>Python 3.9+ and a POSIX filesystem support the scaffold, upgrade, and hook utilities. The corresponding tasks additionally need LaTeX/latexmk, a licensed Stata runner, R, Julia, or Quarto. Git and <code>gh</code> are only needed for explicitly requested git/GitHub setup. Verify actual tools before starting a dependent execution step.</p>
+<p>Representative native hook calls were observed on Codex CLI 0.153.4 and Claude Code 2.1.263 on September 8, 2026. Coverage depends on the host, version and event. <a href="./hooks.html">Hook configuration and diagnostics</a></p>
 </section>
 <section id="origin" class="level2">
 <h2 class="anchored" data-anchor-id="origin">Origin</h2>
-<p>Maintained by <a href="https://hsantanna.org">Hugo Sant’Anna</a>. MIT License — fork it, customize it, make it yours.</p>
+<p>Created by <a href="https://hsantanna.org">Hugo Sant’Anna</a> at UAB; this fork is maintained by Grant Ran Guo. Current guidance is authored in this checkout; an already published upstream site may describe an earlier release.</p>
 
 
 </section>

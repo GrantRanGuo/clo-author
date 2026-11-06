@@ -1,230 +1,209 @@
 # Clo-Author
 
-[![Version](https://img.shields.io/github/v/release/hugosantanna/clo-author?style=flat-square&color=b44dff&label=version)](CHANGELOG.md)
+[Fork version 26.11 · November 6, 2026](CHANGELOG.md)
 
-A Claude Code scaffold for empirical economics research. Literature review to journal submission, with 18 agents that review each other's work.
+A research scaffold for **Claude Code and Codex**: literature search, data preparation, estimation, writing, independent review, and submission preparation. Both hosts use the same editable research guidance in `framework/` and project facts in `PROJECT.md`.
 
-Guide: [hugosantanna.github.io/clo-author](https://hugosantanna.github.io/clo-author/)
+The package contains 22 research roles and 18 skills; new research projects receive 17 skills because `scaffold` belongs to the template. Claude uses `/name`; Codex uses `$name` or a request for the named skill. Codex roles use the `clo-` prefix and inherit the active model and reasoning settings.
 
----
+Current documentation source: [`guide/`](guide/). The [published upstream guide](https://hugosantanna.github.io/clo-author/) may describe an earlier release.
 
-## To Get Started
+## Start a research project
 
-This repository is the **master template**. Each research project lives in its own folder, created from here.
-
-### Start a new research project
-
-From this repo (in a terminal, or `/scaffold` inside Claude Code):
+Keep this repository as the template. From its root:
 
 ```bash
-scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --field Finance
-# → creates ../Bank Runs and Deposit Insurance/  (sibling of clo-author)
-#   copies the framework, fills in CLAUDE.md, git init + initial commit
-# options: --dest DIR  --institution X  --github[=private|public]  --no-git  --dry-run  --force
+bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --field Finance
 ```
 
-What gets copied is governed by [`scripts/scaffold_manifest.txt`](scripts/scaffold_manifest.txt) — edit that file, not the script, to change the template. Each new project records its source commit in `.clo-author.json`, and `/tools upgrade` can later refresh its `.claude/` from here.
-
-Then open the new folder in Claude Code (terminal, VS Code, or JetBrains) and say:
-
-```
-I am starting a research project on [YOUR TOPIC]. Read CLAUDE.md and help me set up.
-```
-
-Claude reads the config, plans the approach, you approve, it runs.
-
-### Maintain the template
+This creates a new sibling folder with both host adapters and the research skeleton. The default performs **no git initialization, commit, or publication**. The destination must be new; the installation workflow below also accepts existing projects.
 
 ```bash
-git fetch upstream                          # hugosantanna/clo-author (fetch-only)
-git log --oneline main..upstream/main       # see what changed there
-git cherry-pick <sha>                       # pull selected commits into this fork
+# Preview without creating the destination
+bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --field Finance --dry-run
+
+# Choose the parent directory
+bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --dest "/path/to/Research Projects"
+
+# Explicitly initialize git and make the initial commit
+bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --git
+
+# Explicitly create and publish a GitHub repository
+bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --github=private
 ```
 
----
+Other options: `--institution TEXT`, `--no-git`, and `--github=public`. See `bash scripts/new_research_project.sh --help` for the complete interface. There is no force-overlay option. The scaffold skill is `/scaffold` in Claude and `$scaffold` in Codex.
 
-## Setup
+Open the new folder in either host and request:
 
-1. Fill in `CLAUDE.md` — replace `[BRACKETED PLACEHOLDERS]` with your project details
-2. Fill in `.claude/references/domain-profile.md` — your field, journals, data, methods. Or run `/discover interview` to do it interactively.
-3. Languages are assigned by task (`language-policy.md`): Python for data prep, Stata for regressions (via Stata MCP), R as supplement for fetching and ggplot2 figures. Override per project if needed.
+> Read PROJECT.md. Help me set up a research project on [TOPIC], using the existing project conventions.
 
-**Other fields:** Economics by default. Adapts to labor, public, health, development, trade, IO, and other applied fields by customizing the domain profile and journal profiles.
-
----
-
-## Commands
-
-15 skills, each with modes:
-
-| Skill | What It Does |
-|-------|-------------|
-| `/scaffold` | Create a new research-project folder from this template (clo-author only) |
-| `/new-project` | Full pipeline: idea to paper |
-| `/discover` | Literature search, data discovery, research interviews |
-| `/strategize` | Identification strategy, pre-analysis plan, formal theory |
-| `/analyze` | Data analysis (R, Python, Julia) → outputs to `explorations/`, ends with a Promotion Request |
-| `/promote` | **PI only:** move a result from `explorations/` into `manuscript/` (copy + sha256 ledger) |
-| `/write` | Draft paper sections with humanizer pass |
-| `/review` | Quality review — routes by target (paper, code, peer) |
-| `/revise` | R&R cycle: classify referee comments and route fixes |
-| `/talk` | Presentations (Quarto RevealJS or Beamer) |
-| `/submit` | Journal targeting, replication package, final gate |
-| `/tools` | Utilities: commit, compile, validate-bib, journal, deploy |
-| `/checkpoint` | Session handoff: saves progress to memory + Obsidian |
-| `/freeze` | Lock directories from accidental edits |
-| `/careful` | Block destructive shell commands |
-
----
-
-## Agents
-
-18 agents in worker-critic pairs. Critics can't edit files. Creators can't score themselves. If they disagree after 3 rounds, it escalates.
-
-| Phase | Worker | Critic |
-|-------|--------|--------|
-| Discovery | Librarian | librarian-critic |
-| Discovery | Explorer | explorer-critic |
-| Strategy | Strategist | strategist-critic |
-| Strategy | Theorist | theorist-critic |
-| Execution | Coder | coder-critic |
-| Execution | Data-engineer | coder-critic |
-| Paper | Writer | writer-critic |
-| Peer Review | Editor + domain-referee + methods-referee | — |
-| Presentation | Storyteller | storyteller-critic |
-| Infrastructure | Orchestrator, Verifier | — |
-
----
-
-## Peer Review
-
-`/review --peer [journal]` simulates a full journal submission:
-
-1. Editor desk review — novelty check via web search, decides desk reject or send out
-2. Two blind referees with intellectual dispositions (Structuralist, Credibility, Measurement, Policy, Theory, Skeptic) weighted by journal culture
-3. Independent scored reports — every major comment includes "what would change my mind"
-4. Editorial decision — FATAL / ADDRESSABLE / TASTE classification, MUST / SHOULD / MAY action items
-
-Additional modes:
-- `--stress` — adversarial referees for pre-submission battle testing
-- `--r2` — R&R second round with referee memory
-- Max 3 rounds, then the editor's patience runs out
-
-30 journal profiles across economics and adjacent fields.
-
----
-
-## HTML Dashboard
-
-One command generates a self-contained HTML dashboard of your entire project — sections, data, scripts, quality scores, review history. No server, no dependencies. Double-click to open.
+Fill in `PROJECT.md` and `framework/references/domain-profile.md`, or use the discover skill's interview mode. Regenerate the native views after source edits:
 
 ```bash
-python3 scripts/generate_dashboard.py
+python3 scripts/sync_adapters.py --check
+python3 scripts/sync_adapters.py --write
 ```
 
-Detail reports drill down into individual components:
+Review and trust the project configuration and hooks through the active host. In Codex, `/hooks` shows the project hooks for review. Copied hook files alone do not establish active protection. Run `python3 scripts/hook_status.py` to inspect project declarations and recent outcomes for each host and session. See [hook setup and coverage](framework/runtime/README.md).
+
+## What to edit
+
+| Editable input | Purpose |
+|---|---|
+| `PROJECT.md` | Project name, institution, field, output organization, and project state |
+| `framework/CONTRACT.md` and `framework/rules/` | Shared authorization, evidence, workflow, and quality guidance |
+| `framework/references/` | Domain, journal, voice, and language conventions |
+| `framework/skills/`, `framework/agents/`, `framework/manifest.json` | Shared workflows, role contracts, and native metadata |
+| Native hook/settings files and local configuration | Host-specific execution controls; maintained separately from adapter generation |
+
+`CLAUDE.md`, `AGENTS.md`, `.claude/{skills,agents,rules,references}/`, `.agents/skills/`, and `.codex/agents/` are generated views. The renderer reports customized outputs as conflicts instead of overwriting them. Preserve and reconcile customizations into the shared sources. [Source map and ownership](framework/README.md).
+
+Claude loads applicable path-scoped rules. Codex loads the relevant canonical rules through `AGENTS.md`'s task-routing table. Neither host should read every rule or duplicate an already loaded exported body. Model names in examples do not override your configured model.
+
+## Research workflows
+
+| Skill | Purpose |
+|---|---|
+| `new-project` | Coordinate the research pipeline from an idea |
+| `discover` | Research interview, literature search, data discovery, ideation |
+| `strategize` | Identification strategy, pre-analysis plan, formal theory |
+| `analyze` | Inspect data, implement specified cleaning, or run reviewed analysis |
+| `promote` | Execute the PI-authorized promotion of a specific result; verify or list the ledger |
+| `write` | Draft sections, revise prose, or extract a supported voice guide |
+| `review` | Comprehensive audit, triage, remediation check, or simulated peer review |
+| `explain` | Explain a selected research script with sample/measurement evidence and bounded freshness checks |
+| `coherence` | Advisory LaTeX links, numerical candidates, and English prose counts |
+| `revise` | Classify referee comments and implement authorized revisions |
+| `talk` | Create, audit, and compile Quarto RevealJS or Beamer talks |
+| `submit` | Journal targeting, replication packaging, audit, and final readiness |
+| `dashboard` | Generate an overview or a separate preview while preserving existing dashboards |
+| `tools` | Compile, validate citations, lint, commit, and other explicit maintenance tasks |
+| `checkpoint` | Save local project handoff records; memory/vault writes need separate authorization |
+| `freeze` / `careful` | Restrict writes to named directories / add destructive-command checks |
+| `scaffold` | Create a new project from the template |
+
+Languages follow the task: **Python preparation, Stata estimation, Python or supplemental R figures**, and Julia on request. Discover the actual Stata runner before execution; a missing tool is reported at that step. A do-file alone is not a completed estimate. See [language policy](framework/rules/language-policy.md).
+
+An ordinary in-scope request authorizes the work it asks for. An approved plan does not require new approval at every phase. Consequential missing research choices, explicit pauses, changed scope, and protected actions still control dependent work. An assessment-only request authorizes investigation and reporting; it does not authorize production repairs.
+
+Run `python3 scripts/generate_dashboard.py` for a self-contained dashboard. Open the printed path. When an existing page differs, the CLI creates a sibling preview. The quality-gate detail command uses the same preservation and status rules. Both report missing evidence as unknown. The data inventory skips the mirror and symbolic links.
+
+For advisory LaTeX checks, use `/coherence` in Claude or `$coherence` in Codex. Direct commands and coverage limits are in the [canonical workflow](framework/skills/coherence/workflow.md). These checks never edit manuscript sources or determine readiness.
+
+## Independent review and readiness
+
+Research producers have paired critics; critics investigate and may recompute in temporary locations while preserving production sources. Creators do not give themselves independent scores. Comprehensive audits finish all independent applicable checks even after a fatal finding. Three unsuccessful rounds trigger diagnosis, not an automatic request to repeat an approval.
+
+| Readiness stage | Requirement |
+|---|---|
+| Substantial research artifact or reviewed commit candidate | Applicable reviews at least 80; required checks complete; no blocking finding |
+| Reviewed PR candidate | Applicable reviews at least 90 and relevant verification passed |
+| Full research submission | Weighted overall at least 95; every applicable scored component at least 80; all required reviews and verification passed |
+
+Required missing or stale evidence stays **pending**. A failed component blocks readiness regardless of the aggregate; only justified non-applicability permits exclusion. A score grants no permission to commit, push, publish, or promote. Small maintenance changes receive task-appropriate checks without a manufactured research score. [Canonical quality policy](framework/rules/quality.md).
+
+## Results and promotion
+
+All computed tables, figures, and objects go to `explorations/<slug>/output/`. Existing raw inputs and configured data mirrors remain immutable. Research files and source registrations make the analysis reproducible.
+
+After the PI explicitly authorizes a particular result:
 
 ```bash
-python3 scripts/generate_html_report.py peer-review [files...]
-python3 scripts/generate_html_report.py code-audit [files...]
-python3 scripts/generate_html_report.py strategy [files...]
-python3 scripts/generate_html_report.py quality-gate [files...]
-python3 scripts/generate_html_report.py literature [files...]
+python3 scripts/promote.py add explorations/main-analysis/output/tables/reg_main.tex --as tables/reg_main.tex --script scripts/stata/04_estimation.do --reason "PI authorized this headline result"
+python3 scripts/promote.py verify --strict
+python3 scripts/promote.py list
 ```
 
-Self-contained HTML with dark mode, collapsible sections, and print support. Works on `file://`.
+Promotion copies the result and records its source and SHA-256 in `manuscript/PROMOTIONS.md`. Producers otherwise present a promotion request. Direct writes into manuscript result folders or manual ledger edits are prohibited. Trusted hooks check supported operations; native sandbox and filesystem controls cover the limits described in [the runtime contract](framework/runtime/README.md).
 
----
+## Project layout
 
-## Quality Gates
-
-Weighted aggregate scoring across all components:
-
-| Score | Gate |
-|-------|------|
-| 80 | Commit allowed |
-| 90 | PR allowed |
-| 95 | Submission allowed (all components >= 80) |
-
-Nothing ships below 80.
-
----
-
-## Project Structure
-
-```
+```text
 your-project/
-├── CLAUDE.md                    # Project config (fill in placeholders)
-├── .claude/                     # Agents, skills, rules, hooks
-├── manuscript/                  # LaTeX manuscript (source of truth)
-│   ├── main.tex
-│   ├── sections/
-│   ├── PROMOTIONS.md            # ledger of PI-promoted results
-│   ├── figures/                 # promoted only
-│   ├── tables/                  # promoted only
-│   ├── talks/
-│   └── replication/
-├── explorations/                # The record: ALL analysis output, kept forever
-│   └── <slug>/output/{tables,figures,objects}/
-├── reference/                   # Cited-paper PDFs (<bibkey>.pdf) + verification ledger
-├── data/                        # Raw and cleaned datasets (+ docs/ codebooks)
-├── scripts/                     # Analysis code (R, Python, Julia)
-├── quality_reports/             # Reviews, scores, plans, traces
-└── templates/html/              # HTML report design system
+├── PROJECT.md                   # Editable project facts
+├── framework/                   # Shared sources, profiles, and runtime
+├── CLAUDE.md                    # Generated Claude entrypoint
+├── AGENTS.md                    # Generated Codex entrypoint
+├── .claude/                     # Claude native views, hooks, and settings
+├── .agents/skills/              # Codex skills
+├── .codex/                      # Prefixed Codex roles and native hooks
+├── manuscript/                  # Paper, talks, promoted results, replication
+│   └── PROMOTIONS.md            # Result provenance ledger
+├── explorations/<slug>/output/  # Computed research results
+├── data/                        # Registered raw inputs, cleaned data, docs
+├── scripts/                     # Python, Stata, and optional R/Julia code
+├── reference/                   # Source PDFs and verification records
+├── quality_reports/             # Reviews, plans, and research handoffs
+└── templates/                   # Reusable manuscript and report resources
 ```
 
----
+The scaffold records schema-3 provenance in `.clo-author.json` and portable content-addressed assets under `.clo-author/baseline/`. Provenance distinguishes baseline and installed file hashes and modes, records actual source content and Git commit when available, and reports whether the source checkout was dirty (unknown without Git). Existing schema-2 projects remain upgradable. A commit hash alone does not describe uncommitted template changes. Local sessions, credentials, mirror connections, and machine-specific settings are excluded from new-project copying. The manifest in [`scripts/scaffold_manifest.txt`](scripts/scaffold_manifest.txt) controls the research skeleton.
 
-## Explorations → Manuscript: the Promotion Gate
+## Apply the package to a project
 
-**Explorations are the record; the manuscript is the claim.** Every table and figure an agent produces
-lands in `explorations/<slug>/output/` and stays there. Only the PI moves a result into the paper:
-
-```
-/promote explorations/main-analysis/output/tables/reg_main.tex --script scripts/R/04_estimation.R --reason "headline spec"
-/promote verify      # ledger <-> files <-> sources (sha256); fails on tampering or unledgered files
-/promote list        # what is in the paper, from where, and why
-```
-
-Promotion copies the file into `manuscript/tables|figures/` and appends a row (date, source, script,
-commit, SHA-256, reason) to `manuscript/PROMOTIONS.md`. Hooks block agents from writing into those folders
-by any other route; the verifier fails submission if the ledger and the folders disagree.
-Rule: [`.claude/rules/explorations.md`](.claude/rules/explorations.md).
-
----
-
-## Prerequisites
-
-| Tool | Install |
-|------|---------|
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | `npm install -g @anthropic-ai/claude-code` |
-| XeLaTeX | [TeX Live](https://tug.org/texlive/) or [MacTeX](https://tug.org/mactex/) |
-| R | [r-project.org](https://www.r-project.org/) |
-
-Optional: Python, Julia, [Quarto](https://quarto.org), [gh CLI](https://cli.github.com/).
-
----
-
-## Upgrading
-
-The upgrade only touches `.claude/` (infrastructure). Your paper, scripts, data, and bibliography are never modified.
+Use one local command for a new folder, an existing research project, a supported older Claude installation, or a project with a saved upgrade baseline. In Claude, request `/tools install`; in Codex, request `$tools install`. Select the source checkout and destination explicitly:
 
 ```bash
-# Download latest, replace .claude/, done
+python3 /path/to/clo-author/scripts/apply_clo_author.py plan --source /path/to/clo-author --project "/path/to/Research Project" --stage /tmp/clo-install-review
+python3 /path/to/clo-author/scripts/apply_clo_author.py apply --plan /tmp/clo-install-review/plan.json --expect-sha256 REVIEWED_PLAN_HASH
 ```
 
-Or use `/tools upgrade` from within Claude Code.
+Review the staged files, diffs, and any conflicts before applying with the printed plan digest. Omit `--stage` for a read-only preview. Existing research stays in place; adoption adds managed instruction sections, preserves local text and configuration, and records an update baseline. It adds no paper CI unless requested. Legacy instruction overlaps require explicit per-file resolution. Installation does not remap research paths or establish native hook trust.
 
----
+See the [installation reference](framework/distribution/INSTALLATION.md) for mode detection, hook choices, supported historical layouts, status, and rollback. The same command handles later updates; the compatible `upgrade_project.py` interface below remains available for verified baselines.
 
-## This is a Scaffold
+## Upgrade an existing project
 
-Every output needs human review. Claude plans and executes; you decide what ships. The peer review catches structural issues but doesn't replicate actual referee expertise. Quality scores flag problems but don't measure publishability. The writer produces drafts, not final prose.
+Use a reviewed local source checkout. Planning without `--stage` is read-only:
 
----
+```bash
+python3 /path/to/clo-author/scripts/upgrade_project.py plan --source /path/to/clo-author --project "/path/to/Research Project"
+```
+
+Stage an inspectable plan in a new directory outside both the source and destination project:
+
+```bash
+python3 /path/to/clo-author/scripts/upgrade_project.py plan --source /path/to/clo-author --project "/path/to/Research Project" --stage /tmp/clo-upgrade-review
+```
+
+Review `plan.json` and the per-file base/local/incoming views. Unchanged managed files can advance; local/custom files are preserved; true conflicts require a resolution. Rerun `plan` with a new stage directory and the relevant per-file options:
+
+| Plan option | Resolution |
+|---|---|
+| `--keep-local PATH` | Keep this project file |
+| `--take-upstream PATH` | Explicitly select the incoming managed file |
+| `--resolve PATH=FILE` | Supply the reviewed merged contents from `FILE` |
+
+Existing `PROJECT.md`, profiles, and native hook/settings configurations remain preserved even with these options. A customized generated view must be reconciled into its canonical source or explicitly replaced with `--take-upstream` for that exact native path. Changed incoming hook definitions are reported as `configuration-review-required`; existing configuration is retained for a separate native review.
+
+Unknown baselines fail closed. Shared-source projects without supported provenance can supply an exact supported old distribution using `--baseline PATH`. For a supported pre-shared-source layout, use `apply_clo_author.py plan --mode migrate` and resolve its reported overlaps. Migration records the accepted incoming baseline without inventing old ownership. Corrupt claimed metadata requires repair; it never silently becomes adoption.
+
+Record the plan SHA-256 printed during review. Apply requires that reviewed digest; do not recalculate it from a changed plan to bypass a mismatch.
+
+```bash
+python3 /path/to/clo-author/scripts/upgrade_project.py apply --plan /tmp/clo-upgrade-review/plan.json --expect-sha256 REVIEWED_PLAN_HASH
+python3 /path/to/clo-author/scripts/upgrade_project.py rollback --project "/path/to/Research Project" --backup BACKUP_ID
+```
+
+Apply validates the reviewed inputs, backs up changes, and records recovery information. Rollback restores the backed-up state while guarding against later edits. Project facts, domain/style/journal customizations, native settings, research files, and local state are preserved; inspect conflict and preservation reports before applying. Do not delete and replace an entire host directory.
+
+Keep `.clo-author.json` and `.clo-author/baseline/` with the project in version control and when moving it. Backups under `.clo-author/upgrades/<BACKUP_ID>/` and the lock at `.clo-author/upgrades/upgrade.lock` are local recovery state. The tool's lock coordinates its writers; it cannot make arbitrary external edits race-free. Adapter regeneration updates local views; it does not fetch an upstream release or substitute for a reviewed upgrade.
+
+Codex’s native importer can create extra unprefixed roles alongside the package’s `clo-*` roles. If duplicates appear, preserve their contents and inspect the native import history before resolving drift. Automatic import preferences are user-owned. [Adapter ownership](framework/README.md)
+
+## Requirements and verification
+
+Python 3.9+ and a POSIX filesystem are required for scaffold, upgrade, and hook utilities. Python 3.9 is an upstream end-of-life compatibility floor; use a maintained Python release for new environments. Use Claude Code or Codex with the native capabilities needed for your task. LaTeX/latexmk, Stata and its runner, R, Julia, and Quarto are needed only for the corresponding research or rendering work. Git is needed for explicit git setup; `gh` and an authenticated account are needed for explicit GitHub publication.
+
+During the September migration, representative native hook calls were observed with Codex CLI 0.153.4 and Claude Code 2.1.263. Separate checks exercised Codex role selection and model inheritance, and a later Stata MCP check exported a synthetic table. Each observation applies to the host and operation tested. [Runtime coverage](framework/runtime/README.md)
+
+Run the adapter check and the framework suite from a release checkout to verify both host exports, project installation and disposable fixtures locally. [Framework test instructions](tests/README.md)
+
+This scaffold supports research judgment; scores do not measure publishability and simulated referees do not replace expert review.
 
 ## Origin
 
-Forked from [hugosantanna/clo-author](https://github.com/hugosantanna/clo-author), created and maintained by [Hugo Sant'Anna](https://hsantanna.org) at UAB. This fork is maintained by Grant Ran Guo as a personal research template; selected upstream changes are cherry-picked in.
+Forked from [hugosantanna/clo-author](https://github.com/hugosantanna/clo-author), created by [Hugo Sant'Anna](https://hsantanna.org) at UAB. This fork is maintained by Grant Ran Guo as a personal research template. Review and integrate upstream changes in the template before using the project upgrader.
 
 MIT License.

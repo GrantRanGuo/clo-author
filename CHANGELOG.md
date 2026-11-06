@@ -6,6 +6,27 @@ All notable changes to the Clo-Author are documented here.
 
 ---
 
+## 26.11 — November 6, 2026
+
+This fork release brings the Claude Code and Codex adapters into the same versioned package. Both hosts read guidance generated from `framework/` and project facts from `PROJECT.md`. The template offers 22 research roles and 18 skills per host. New research projects receive 17 skills because project creation stays in the template.
+
+### Changes researchers will see
+
+- **Dashboards preserve existing work.** On first use, the generator creates the main page. If a later rendering differs, it writes a separate preview and prints the path to open. A matching page is reused. The overview and quality-gate detail page display recorded decisions, blockers and missing scores. A report with 99/100 can still show **BLOCKED**. The data panel reports file counts and flags incomplete coverage.
+- **Script explanations can be checked later.** Use `/explain` in Claude or `$explain` in Codex to explain a selected research script. An explanation can record sample changes, model-specific counts, and gaps in the available evidence. The optional helper saves a version and checks the files it declares. A missing log leaves the original execution unverified.
+- **Hook outcomes are inspectable.** Run `python3 scripts/hook_status.py` to see the project’s declarations and recent recorded actions, skips, denials and errors by host. Receipts omit commands and document contents. Where receipts are missing, dispatch is reported as unknown. Native hook loading and trust still require evidence from the host.
+- **Manuscript checks are advisory.** The coherence workflow examines LaTeX references, citations, and selected numbers in prose and tables. The style tool flags measurable patterns in English prose. Both report coverage for human review. PDF-reading guidance supports direct page ranges.
+
+### Installation and scope
+
+For an existing project, preview the update with `python3 scripts/apply_clo_author.py plan --source . --project /path/to/project` from the release checkout. Review the proposed files and conflicts before applying. The installer records the baseline, preserves project customizations, and supports rollback. The raw-data protections and requirement for PI authorization to promote a result continue to apply. [Installation guide](framework/distribution/INSTALLATION.md)
+
+The adapter check passed for both hosts. All 243 framework tests passed on macOS with Python 3.13.13, using disposable inputs in a sandbox that blocked networking and access to the live research projects, including the data mirror. [How to run the checks](tests/README.md)
+
+These four changes selectively adapt ideas from upstream release 26.09 at `142c9f7`. The table-to-script dashboard view, packaged-template link checker, and first-round referee packet helper remain open for a later development stage. [Upstream source attribution](framework/third_party/clo-author/provenance.json)
+
+---
+
 ## [26.05] — May 2026
 
 ### HTML Report Pipeline

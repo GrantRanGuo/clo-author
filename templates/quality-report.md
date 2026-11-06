@@ -1,21 +1,15 @@
-# Quality Report: Merge to Main -- [Date]
+# Quality Report: [Task] — [Date]
 
-## Summary
-[1-2 sentences: what was merged and why]
+## Outcome
+[What changed and why; current completion/readiness status. Claim a commit or merge only if it occurred.]
 
-## Files Modified
-| File | Type | Quality Score |
-|------|------|---|
-| `path/to/file` | [Code/Slides/Config] | [N]/100 |
+## Artifacts and Evidence
+| Artifact / revision | Applicable check | State | Evidence |
+|---|---|---|---|
+| [Path/hash] | [Task-specific check or independent review] | passed / failed / pending / not_applicable | [Report/log and reason for exclusions] |
 
 ## Verification
-- [ ] Compilation/execution succeeds
-- [ ] Tolerance checks PASS (if applicable)
-- [ ] Tests pass (if applicable)
-- [ ] Quality gates >= 80
+[Commands and observed results, affected checks, unresolved limits. Use framework/rules/quality.md for any applicable research gate; do not invent a score for routine maintenance.]
 
-## Status
-MERGED
-
-## Notes
-[Any learnings or follow-ups]
+## Remaining Work
+[Required pending items and their dependencies, or none.]

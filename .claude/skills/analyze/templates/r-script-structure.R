@@ -16,8 +16,8 @@ library(ggplot2)
 # [add project-specific packages]
 
 # --- Seed --------------------------------------------------------------------
-# Single seed per script. SEED defined in 01_setup.R; override here only if
-# this script needs an independent stream (document why).
+# Keep this seed block only when stochastic operations are used. Record the
+# seed and algorithm settings; equal seeds do not match draws across languages.
 set.seed(12345L)
 
 # --- Paths -------------------------------------------------------------------
@@ -45,14 +45,15 @@ message("Variables: ", ncol(df))
 
 # --- Analysis ----------------------------------------------------------------
 # [Main analysis code here]
-# Use fixest::feols() for panel regressions
-# Use modelsummary() for table export
+# Estimation normally runs in Stata; R estimation needs a documented deviation
+# or an explicit cross-language comparison. Keep only packages used by this task.
+# Use the installed table export interface and inspect the resulting fragment.
 # Use ggplot2 for figures
 
 # --- Save Intermediate Objects -----------------------------------------------
-# saveRDS() for ALL computed objects (models, data frames, statistics)
-# saveRDS(model_fit, here("scripts", "R", "output", "model_fit.rds"))
-# saveRDS(main_results, here("scripts", "R", "output", "main_results.rds"))
+# Save objects needed for reproduction or handoff, not every temporary variable.
+# saveRDS(model_fit, file.path(EXPL, "objects", "model_fit.rds"))
+# saveRDS(main_results, file.path(EXPL, "objects", "main_results.rds"))
 
 # --- Export Tables -----------------------------------------------------------
 # Export bare tabular (no \begin{table} wrapper) -- INV-13

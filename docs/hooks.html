@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Hooks &amp; Automation – The Clo-Author</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -68,19 +71,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fdd259eaf9296a602f9f2594b91304b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-85b8f4e2746419073942e1bb34b59216.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b9862f91d0a1d344de8539a32e8a5ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-10a0879e8cb5ddd784eb9f3673ca8224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -331,7 +333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/hugosantanna/clo-author"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/GrantRanGuo/clo-author"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -352,80 +354,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-hooks-work" id="toc-how-hooks-work" class="nav-link active" data-scroll-target="#how-hooks-work">How Hooks Work</a>
+  <li><a href="#how-hooks-work" id="toc-how-hooks-work" class="nav-link active" data-scroll-target="#how-hooks-work">How hooks work</a>
   <ul class="collapse">
-  <li><a href="#event-types" id="toc-event-types" class="nav-link" data-scroll-target="#event-types">Event Types</a></li>
-  <li><a href="#exit-code-semantics" id="toc-exit-code-semantics" class="nav-link" data-scroll-target="#exit-code-semantics">Exit Code Semantics</a></li>
-  <li><a href="#configuration" id="toc-configuration" class="nav-link" data-scroll-target="#configuration">Configuration</a></li>
+  <li><a href="#native-setup" id="toc-native-setup" class="nav-link" data-scroll-target="#native-setup">Native setup</a></li>
+  <li><a href="#events-and-outcomes" id="toc-events-and-outcomes" class="nav-link" data-scroll-target="#events-and-outcomes">Events and outcomes</a></li>
+  <li><a href="#inspect-hook-activity" id="toc-inspect-hook-activity" class="nav-link" data-scroll-target="#inspect-hook-activity">Inspect hook activity</a></li>
   </ul></li>
-  <li><a href="#the-seven-hooks" id="toc-the-seven-hooks" class="nav-link" data-scroll-target="#the-seven-hooks">The Seven Hooks</a>
+  <li><a href="#protect-files" id="toc-protect-files" class="nav-link" data-scroll-target="#protect-files">Always-on path protection</a>
   <ul class="collapse">
-  <li><a href="#protect-files" id="toc-protect-files" class="nav-link" data-scroll-target="#protect-files">1. protect-files.sh</a>
+  <li><a href="#controlled-ingestion-and-promotion" id="toc-controlled-ingestion-and-promotion" class="nav-link" data-scroll-target="#controlled-ingestion-and-promotion">Controlled ingestion and promotion</a></li>
+  </ul></li>
+  <li><a href="#session-guard" id="toc-session-guard" class="nav-link" data-scroll-target="#session-guard">Session guards</a>
   <ul class="collapse">
-  <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link" data-scroll-target="#what-it-does">What it does</a></li>
-  <li><a href="#protected-patterns-default" id="toc-protected-patterns-default" class="nav-link" data-scroll-target="#protected-patterns-default">Protected patterns (default)</a></li>
-  <li><a href="#how-it-works" id="toc-how-it-works" class="nav-link" data-scroll-target="#how-it-works">How it works</a></li>
-  <li><a href="#exit-behavior" id="toc-exit-behavior" class="nav-link" data-scroll-target="#exit-behavior">Exit behavior</a></li>
-  <li><a href="#customizing" id="toc-customizing" class="nav-link" data-scroll-target="#customizing">Customizing</a></li>
+  <li><a href="#identity-and-expiry" id="toc-identity-and-expiry" class="nav-link" data-scroll-target="#identity-and-expiry">Identity and expiry</a></li>
   </ul></li>
-  <li><a href="#session-guard" id="toc-session-guard" class="nav-link" data-scroll-target="#session-guard">2. session-guard.py</a>
+  <li><a href="#post-edit-lint" id="toc-post-edit-lint" class="nav-link" data-scroll-target="#post-edit-lint">Lint and manual checks</a>
   <ul class="collapse">
-  <li><a href="#what-it-does-1" id="toc-what-it-does-1" class="nav-link" data-scroll-target="#what-it-does-1">What it does</a></li>
-  <li><a href="#guard-state" id="toc-guard-state" class="nav-link" data-scroll-target="#guard-state">Guard state</a></li>
-  <li><a href="#freeze-logic" id="toc-freeze-logic" class="nav-link" data-scroll-target="#freeze-logic">Freeze logic</a></li>
-  <li><a href="#careful-logic" id="toc-careful-logic" class="nav-link" data-scroll-target="#careful-logic">Careful logic</a></li>
-  <li><a href="#exit-behavior-1" id="toc-exit-behavior-1" class="nav-link" data-scroll-target="#exit-behavior-1">Exit behavior</a></li>
-  <li><a href="#activating-and-deactivating" id="toc-activating-and-deactivating" class="nav-link" data-scroll-target="#activating-and-deactivating">Activating and deactivating</a></li>
+  <li><a href="#lint-scripts" id="toc-lint-scripts" class="nav-link" data-scroll-target="#lint-scripts">Manual compatibility linter</a></li>
   </ul></li>
-  <li><a href="#post-edit-lint" id="toc-post-edit-lint" class="nav-link" data-scroll-target="#post-edit-lint">3. post-edit-lint.sh</a>
+  <li><a href="#pre-compact" id="toc-pre-compact" class="nav-link" data-scroll-target="#pre-compact">Compaction and recovery</a>
   <ul class="collapse">
-  <li><a href="#what-it-does-2" id="toc-what-it-does-2" class="nav-link" data-scroll-target="#what-it-does-2">What it does</a></li>
-  <li><a href="#how-it-works-1" id="toc-how-it-works-1" class="nav-link" data-scroll-target="#how-it-works-1">How it works</a></li>
-  <li><a href="#exit-behavior-2" id="toc-exit-behavior-2" class="nav-link" data-scroll-target="#exit-behavior-2">Exit behavior</a></li>
+  <li><a href="#post-compact-restore" id="toc-post-compact-restore" class="nav-link" data-scroll-target="#post-compact-restore">Restore behavior</a></li>
   </ul></li>
-  <li><a href="#lint-scripts" id="toc-lint-scripts" class="nav-link" data-scroll-target="#lint-scripts">4. lint-scripts.sh</a>
+  <li><a href="#custom-hooks-and-native-settings" id="toc-custom-hooks-and-native-settings" class="nav-link" data-scroll-target="#custom-hooks-and-native-settings">Custom hooks and native settings</a>
   <ul class="collapse">
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#what-it-checks" id="toc-what-it-checks" class="nav-link" data-scroll-target="#what-it-checks">What it checks</a></li>
-  <li><a href="#output-format" id="toc-output-format" class="nav-link" data-scroll-target="#output-format">Output format</a></li>
-  <li><a href="#exit-behavior-3" id="toc-exit-behavior-3" class="nav-link" data-scroll-target="#exit-behavior-3">Exit behavior</a></li>
+  <li><a href="#post-merge" id="toc-post-merge" class="nav-link" data-scroll-target="#post-merge">Git reminder</a></li>
   </ul></li>
-  <li><a href="#pre-compact" id="toc-pre-compact" class="nav-link" data-scroll-target="#pre-compact">5. pre-compact.py</a>
-  <ul class="collapse">
-  <li><a href="#what-it-does-3" id="toc-what-it-does-3" class="nav-link" data-scroll-target="#what-it-does-3">What it does</a></li>
-  <li><a href="#what-it-captures" id="toc-what-it-captures" class="nav-link" data-scroll-target="#what-it-captures">What it captures</a></li>
-  <li><a href="#where-it-saves" id="toc-where-it-saves" class="nav-link" data-scroll-target="#where-it-saves">Where it saves</a></li>
-  <li><a href="#side-effects" id="toc-side-effects" class="nav-link" data-scroll-target="#side-effects">Side effects</a></li>
-  <li><a href="#exit-behavior-4" id="toc-exit-behavior-4" class="nav-link" data-scroll-target="#exit-behavior-4">Exit behavior</a></li>
-  </ul></li>
-  <li><a href="#post-compact-restore" id="toc-post-compact-restore" class="nav-link" data-scroll-target="#post-compact-restore">6. post-compact-restore.py</a>
-  <ul class="collapse">
-  <li><a href="#what-it-does-4" id="toc-what-it-does-4" class="nav-link" data-scroll-target="#what-it-does-4">What it does</a></li>
-  <li><a href="#how-it-works-2" id="toc-how-it-works-2" class="nav-link" data-scroll-target="#how-it-works-2">How it works</a></li>
-  <li><a href="#recovery-actions-printed" id="toc-recovery-actions-printed" class="nav-link" data-scroll-target="#recovery-actions-printed">Recovery actions printed</a></li>
-  <li><a href="#exit-behavior-5" id="toc-exit-behavior-5" class="nav-link" data-scroll-target="#exit-behavior-5">Exit behavior</a></li>
-  <li><a href="#why-the-pair-exists" id="toc-why-the-pair-exists" class="nav-link" data-scroll-target="#why-the-pair-exists">Why the pair exists</a></li>
-  </ul></li>
-  <li><a href="#post-merge" id="toc-post-merge" class="nav-link" data-scroll-target="#post-merge">7. post-merge.sh</a>
-  <ul class="collapse">
-  <li><a href="#what-it-does-5" id="toc-what-it-does-5" class="nav-link" data-scroll-target="#what-it-does-5">What it does</a></li>
-  <li><a href="#how-it-works-3" id="toc-how-it-works-3" class="nav-link" data-scroll-target="#how-it-works-3">How it works</a></li>
-  <li><a href="#why-it-exists" id="toc-why-it-exists" class="nav-link" data-scroll-target="#why-it-exists">Why it exists</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#settings-configuration" id="toc-settings-configuration" class="nav-link" data-scroll-target="#settings-configuration">Settings Configuration</a>
-  <ul class="collapse">
-  <li><a href="#structure-breakdown" id="toc-structure-breakdown" class="nav-link" data-scroll-target="#structure-breakdown">Structure breakdown</a></li>
-  <li><a href="#matcher-behavior" id="toc-matcher-behavior" class="nav-link" data-scroll-target="#matcher-behavior">Matcher behavior</a></li>
-  </ul></li>
-  <li><a href="#adding-a-custom-hook" id="toc-adding-a-custom-hook" class="nav-link" data-scroll-target="#adding-a-custom-hook">Adding a Custom Hook</a>
-  <ul class="collapse">
-  <li><a href="#step-1-write-the-script" id="toc-step-1-write-the-script" class="nav-link" data-scroll-target="#step-1-write-the-script">Step 1: Write the script</a></li>
-  <li><a href="#step-2-write-the-logic" id="toc-step-2-write-the-logic" class="nav-link" data-scroll-target="#step-2-write-the-logic">Step 2: Write the logic</a></li>
-  <li><a href="#step-3-register-in-settings.json" id="toc-step-3-register-in-settings.json" class="nav-link" data-scroll-target="#step-3-register-in-settings.json">Step 3: Register in settings.json</a></li>
-  <li><a href="#step-4-test" id="toc-step-4-test" class="nav-link" data-scroll-target="#step-4-test">Step 4: Test</a></li>
-  <li><a href="#example-pre-commit-quality-check" id="toc-example-pre-commit-quality-check" class="nav-link" data-scroll-target="#example-pre-commit-quality-check">Example: Pre-commit quality check</a></li>
-  </ul></li>
+  <li><a href="#coverage-limits-and-observed-support" id="toc-coverage-limits-and-observed-support" class="nav-link" data-scroll-target="#coverage-limits-and-observed-support">Coverage limits and observed support</a></li>
   </ul>
 </nav>
     </div>
@@ -436,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Hooks &amp; Automation</h1>
-<p class="subtitle lead">Event-driven scripts that run automatically</p>
+<p class="subtitle lead">Shared checks, native trust, and explicit coverage limits</p>
 </div>
 
 
@@ -454,830 +409,206 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <section id="how-hooks-work" class="level1">
-<h1>How Hooks Work</h1>
-<p>Claude Code fires <strong>hooks</strong> on specific events — before a tool runs, after a file is edited, before context gets compacted. Scripts in <code>.claude/hooks/</code> register for these events and execute automatically when they fire. You never call them directly.</p>
-<p>Hooks serve two purposes: <strong>guardrails</strong> (blocking operations that would damage the project) and <strong>automation</strong> (running checks or capturing state without manual intervention).</p>
-<section id="event-types" class="level2">
-<h2 class="anchored" data-anchor-id="event-types">Event Types</h2>
+<h1>How hooks work</h1>
+<p>Both hosts call the same standard-library Python runtime through <code>scripts/run_hook.py</code>. Claude’s native configuration is <code>.claude/settings.json</code>; Codex’s is <code>.codex/hooks.json</code>. The host delivers event JSON, the adapter normalizes it, and the shared handler applies the relevant checks.</p>
+<p>These hooks <strong>supplement the host sandbox and user authorization</strong>. A copied file or a passing parser test does not establish that the active host enabled, trusted, or executed it. The canonical implementation and operating contract live in <code>framework/runtime/</code> and <code>framework/runtime/README.md</code>.</p>
+<section id="native-setup" class="level2">
+<h2 class="anchored" data-anchor-id="native-setup">Native setup</h2>
+<ol type="1">
+<li>Open the actual project directory and inspect its native hook commands and shared runtime.</li>
+<li>Review and trust the project configuration through the active host. In Codex, <code>/hooks</code> shows hooks needing review. Do not edit trust stores or enable trust-bypass settings.</li>
+<li>Use a disposable, authorized file operation to check actual host dispatch. Inspect the host’s hook output; do not infer execution from a state file alone.</li>
+<li>After hook or runtime updates, review the changed code and any trust request before relying on protection.</li>
+</ol>
+<p>Claude resolves the project through <code>CLAUDE_PROJECT_DIR</code>. Codex commands find the nearest ancestor containing <code>framework/manifest.json</code> and <code>PROJECT.md</code> from the session working directory. Neither requires a fixed checkout path or a Git repository. Python 3.9+ and a POSIX filesystem are required.</p>
+</section>
+<section id="events-and-outcomes" class="level2">
+<h2 class="anchored" data-anchor-id="events-and-outcomes">Events and outcomes</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 33%">
-<col style="width: 26%">
-<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Event</th>
-<th>When It Fires</th>
-<th>Blocking?</th>
-<th>Use Case</th>
+<th>Shared behavior</th>
+<th style="text-align: right;">Configured timeout</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>PreToolUse</code></td>
-<td>Before Claude calls a tool (Edit, Write, Bash, etc.)</td>
-<td>Yes — exit 2 blocks the tool call</td>
-<td>Protect files from accidental edits</td>
+<td>Path protection, active freeze scope, and careful command checks</td>
+<td style="text-align: right;">5 seconds</td>
 </tr>
 <tr class="even">
 <td><code>PostToolUse</code></td>
-<td>After a tool call completes</td>
-<td>No — advisory only</td>
-<td>Lint code after edits</td>
+<td>Bounded, advisory lint from actual edited-file targets</td>
+<td style="text-align: right;">10 seconds</td>
 </tr>
 <tr class="odd">
 <td><code>PreCompact</code></td>
-<td>Before context compaction</td>
-<td>Yes — exit 2 shows a message</td>
-<td>Capture session state before memory loss</td>
+<td>Capture excerpts from explicitly bound plan/checkpoint documents</td>
+<td style="text-align: right;">5 seconds</td>
 </tr>
 <tr class="even">
 <td><code>SessionStart</code></td>
-<td>When a new session begins (including after compaction)</td>
-<td>No — advisory only</td>
-<td>Restore context from prior session</td>
+<td>Print session identity; restore matching bound state on compact/resume</td>
+<td style="text-align: right;">5 seconds</td>
+</tr>
+<tr class="odd">
+<td><code>SessionEnd</code></td>
+<td>Clear the ending session’s state</td>
+<td style="text-align: right;">3 seconds</td>
 </tr>
 </tbody>
 </table>
+<p>A <code>PreToolUse</code> denial exits <strong>2</strong> with a bounded stderr reason on both hosts. A success is silent and grants no extra host permission. Lint is advisory; lifecycle errors do not block tools or Stop events. Other matching hooks may run concurrently, so the package does not rely on their ordering. A host can skip disabled, untrusted, unavailable, or timed-out hooks.</p>
 </section>
-<section id="exit-code-semantics" class="level2">
-<h2 class="anchored" data-anchor-id="exit-code-semantics">Exit Code Semantics</h2>
-<p>Every hook communicates its result through its exit code:</p>
-<ul>
-<li><strong>Exit 0</strong> — pass. The operation proceeds (or the advisory message is silent).</li>
-<li><strong>Exit 2</strong> — block or message. For <code>PreToolUse</code>, this <strong>blocks</strong> the tool call and shows the hook’s stderr as an error message. For <code>PreCompact</code>, this shows the hook’s stdout as a visible message in the transcript but does not prevent compaction.</li>
-</ul>
-<p>Any other exit code is treated as a hook failure and ignored.</p>
-</section>
-<section id="configuration" class="level2">
-<h2 class="anchored" data-anchor-id="configuration">Configuration</h2>
-<p>Hooks are registered in <code>.claude/settings.json</code> under the <code>hooks</code> key. Each event type maps to an array of hook groups, where each group has:</p>
-<ul>
-<li><strong><code>matcher</code></strong> — a regex pattern for filtering. For <code>PreToolUse</code> and <code>PostToolUse</code>, it matches tool names (e.g., <code>"Edit|Write"</code>). For <code>SessionStart</code>, it matches session types (e.g., <code>"compact|resume"</code>). Omit the matcher to fire on every event of that type.</li>
-<li><strong><code>hooks</code></strong> — an array of hook definitions, each with <code>type</code>, <code>command</code>, and <code>timeout</code> (in seconds).</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"hooks"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"PreToolUse"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"matcher"</span><span class="fu">:</span> <span class="st">"Edit|Write"</span><span class="fu">,</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>          <span class="fu">{</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"</span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/protect-files.sh"</span><span class="fu">,</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">5</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The environment variable <code>$CLAUDE_PROJECT_DIR</code> resolves to the project root at runtime. Always use it in hook commands so paths stay portable.</p>
-<hr>
+<section id="inspect-hook-activity" class="level2">
+<h2 class="anchored" data-anchor-id="inspect-hook-activity">Inspect hook activity</h2>
+<p>Run <code>python3 scripts/hook_status.py</code> from the project root to see which hooks each adapter declares and which outcomes reached its shared runner. To inspect one session, use the identity printed at SessionStart:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/hook_status.py <span class="at">--host</span> codex <span class="at">--session</span> ACTUAL_HOOK_SESSION_ID <span class="at">--hours</span> 2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>--host claude</code> for a Claude session and <code>--json</code> for structured output. Read the latest outcome and counts for each event. A guard receipt marked <code>denied</code> shows that the runner returned a denial. A skipped lint hook can mean there was no eligible script. A startup receipt by itself leaves tool-event exposure unknown. When a completed file-tool receipt has a matching tool-use ID, the report can identify whether an earlier guard receipt is present in the same session and window.</p>
+<p>An empty or unreadable store leaves runtime coverage unknown. Project declarations and local receipts provide separate evidence from native trust and host settings. The runtime guide in <code>framework/runtime/README.md</code> describes retained fields, private storage, rotation, and the limits of correlation.</p>
 </section>
 </section>
-<section id="the-seven-hooks" class="level1">
-<h1>The Seven Hooks</h1>
-<section id="protect-files" class="level2">
-<h2 class="anchored" data-anchor-id="protect-files">1. protect-files.sh</h2>
-<p><strong>Event:</strong> <code>PreToolUse</code> (matcher: <code>Edit|Write</code>) | <strong>Timeout:</strong> 5s | <strong>Blocking:</strong> Yes</p>
-<section id="what-it-does" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-does">What it does</h3>
-<p>Some files should never be touched by an agent. Strategy memos after approval, referee reports from real journals, the hook configuration itself — these are inputs or infrastructure, not outputs. This hook enforces that boundary.</p>
-<p>When Claude attempts an Edit or Write operation, the hook extracts the target file path from the tool input, checks the filename against a list of protected patterns, and blocks the operation if there is a match.</p>
-</section>
-<section id="protected-patterns-default" class="level3">
-<h3 class="anchored" data-anchor-id="protected-patterns-default">Protected patterns (default)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">PROTECTED_PATTERNS</span><span class="op">=</span><span class="va">(</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"settings.json"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"strategy-memo-*.md"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"referee-report-*.md"</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"quality-score-*.json"</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="va">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>These defaults protect:</p>
-<ul>
-<li><strong><code>settings.json</code></strong> — the hook configuration itself. Accidental edits here could disable all hooks.</li>
-<li><strong><code>strategy-memo-*.md</code></strong> — approved strategy memos. The strategist-critic scores these; Claude should not modify them after approval.</li>
-<li><strong><code>referee-report-*.md</code></strong> — real referee reports. These are external inputs that Claude classifies and responds to, never rewrites.</li>
-<li><strong><code>quality-score-*.json</code></strong> — critic scores. Separation of powers: creators cannot edit their own scores.</li>
-</ul>
-</section>
-<section id="how-it-works" class="level3">
-<h3 class="anchored" data-anchor-id="how-it-works">How it works</h3>
-<ol type="1">
-<li>Reads the tool input JSON from stdin</li>
-<li>Extracts the <code>file_path</code> from the tool’s input parameters</li>
-<li>Compares the basename against each protected pattern using bash glob matching</li>
-<li>If a pattern matches, prints an error message to stderr and exits with code 2 (blocking the edit)</li>
-<li>If no pattern matches, exits with code 0 (allowing the edit)</li>
-</ol>
-</section>
-<section id="exit-behavior" class="level3">
-<h3 class="anchored" data-anchor-id="exit-behavior">Exit behavior</h3>
-<ul>
-<li><strong>Exit 0</strong> — file is not protected, edit proceeds</li>
-<li><strong>Exit 2</strong> — file is protected, edit is blocked with the message: <code>"Protected file: &lt;filename&gt;. Edit manually or remove protection in .claude/hooks/protect-files.sh"</code></li>
-</ul>
-</section>
-<section id="customizing" class="level3">
-<h3 class="anchored" data-anchor-id="customizing">Customizing</h3>
-<p>Add or remove entries in the <code>PROTECTED_PATTERNS</code> array. The matching uses bash glob syntax on the <strong>basename</strong> only (not the full path), so <code>"*.bib"</code> would protect all <code>.bib</code> files regardless of directory.</p>
-<p>For path-specific protection, replace the basename check with a full-path match:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Protect a specific file by full path</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="st">"</span><span class="va">$FILE</span><span class="st">"</span> <span class="ot">==</span> <span class="pp">*</span>/paper/main.tex <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Protected: main.tex. Edit manually."</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 2</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-</section>
-</section>
-<section id="session-guard" class="level2">
-<h2 class="anchored" data-anchor-id="session-guard">2. session-guard.py</h2>
-<p><strong>Event:</strong> <code>PreToolUse</code> (matcher: <code>Edit|Write|Bash</code>) | <strong>Timeout:</strong> 5s | <strong>Blocking:</strong> Yes</p>
-<section id="what-it-does-1" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-does-1">What it does</h3>
-<p>Two guards in one hook, both session-scoped and both opt-in. When neither guard is active, the hook reads a single JSON file, finds nothing, and exits — zero overhead in the common case.</p>
-<p><strong>Freeze</strong> locks edits to a set of allowed directories. Invoke <code>/freeze paper/</code> and every Write or Edit targeting a file outside <code>paper/</code> gets blocked. The <code>.claude/</code> directory is always exempt (we cannot freeze ourselves out of configuration changes).</p>
-<p><strong>Careful</strong> blocks destructive Bash commands. Invoke <code>/careful</code> and patterns like <code>rm -rf</code>, <code>git reset --hard</code>, and <code>git push --force</code> are intercepted before they execute. Non-destructive Bash commands pass through untouched.</p>
-</section>
-<section id="guard-state" class="level3">
-<h3 class="anchored" data-anchor-id="guard-state">Guard state</h3>
-<p>Both guards read from a single file: <code>.claude/state/session-guards.json</code>. The <code>/freeze</code> and <code>/careful</code> skills write this file; the hook only reads it.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"freeze"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"active"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"allowed_paths"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"paper/"</span><span class="ot">,</span> <span class="st">"scripts/"</span><span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"activated_at"</span><span class="fu">:</span> <span class="st">"2026-05-09T14:30:00"</span><span class="fu">,</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"reason"</span><span class="fu">:</span> <span class="st">"User invoked /freeze"</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"careful"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"active"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"activated_at"</span><span class="fu">:</span> <span class="st">"2026-05-09T14:30:00"</span><span class="fu">,</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"reason"</span><span class="fu">:</span> <span class="st">"User invoked /careful"</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="freeze-logic" class="level3">
-<h3 class="anchored" data-anchor-id="freeze-logic">Freeze logic</h3>
-<p>When <code>freeze.active</code> is <code>true</code> and the tool is Edit or Write:</p>
-<ol type="1">
-<li>Extract the target <code>file_path</code> from tool input</li>
-<li>If the path is inside <code>.claude/</code>, allow (always editable)</li>
-<li>Check against each entry in <code>allowed_paths</code> (resolved relative to project root)</li>
-<li>If the file matches an allowed path prefix, allow</li>
-<li>Otherwise, block with: <code>"FREEZE ACTIVE: Edit blocked. File '&lt;name&gt;' is outside allowed paths: [&lt;paths&gt;]. Run /freeze off to deactivate."</code></li>
-</ol>
-</section>
-<section id="careful-logic" class="level3">
-<h3 class="anchored" data-anchor-id="careful-logic">Careful logic</h3>
-<p>When <code>careful.active</code> is <code>true</code> and the tool is Bash:</p>
-<ol type="1">
-<li>Extract the <code>command</code> string from tool input</li>
-<li>Test against a list of destructive regex patterns:</li>
-</ol>
+<section id="protect-files" class="level1">
+<h1>Always-on path protection</h1>
+<p>The guard checks supported write targets against protected research paths and basenames:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Pattern</th>
-<th>What It Catches</th>
+<th>Target</th>
+<th>Protection</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>rm -(r\|f\|rf\|fr)</code></td>
-<td>Recursive/force delete</td>
+<td>Configured data mirrors and existing raw inputs</td>
+<td>Prevent changes to source evidence</td>
 </tr>
 <tr class="even">
-<td><code>git reset --hard</code></td>
-<td>Discard all uncommitted changes</td>
+<td><code>manuscript/tables/</code>, <code>manuscript/figures/</code>, <code>manuscript/PROMOTIONS.md</code></td>
+<td>Require the controlled, PI-authorized promotion operation</td>
 </tr>
 <tr class="odd">
-<td><code>git push --force</code> / <code>git push -f</code></td>
-<td>Overwrite remote history</td>
+<td><code>settings.json</code></td>
+<td>Protect native configuration with that basename</td>
 </tr>
 <tr class="even">
-<td><code>git clean -f</code></td>
-<td>Delete untracked files</td>
-</tr>
-<tr class="odd">
-<td><code>git checkout -- .</code></td>
-<td>Discard all working tree changes</td>
-</tr>
-<tr class="even">
-<td><code>git branch -D</code></td>
-<td>Force-delete branch</td>
-</tr>
-<tr class="odd">
-<td><code>DROP TABLE</code> / <code>DROP DATABASE</code></td>
-<td>SQL destruction</td>
-</tr>
-<tr class="even">
-<td><code>chmod 777</code></td>
-<td>Overly permissive permissions</td>
+<td><code>strategy-memo-*.md</code>, <code>referee-report-*.md</code>, <code>quality-score-*.json</code></td>
+<td>Protect matching named inputs/reports</td>
 </tr>
 </tbody>
 </table>
-<ol start="3" type="1">
-<li>If any pattern matches, block with: <code>"CAREFUL MODE: Blocked '&lt;description&gt;'. Run /careful off to deactivate, or rephrase the command."</code></li>
-<li>If no pattern matches, allow</li>
-</ol>
+<p>Reading protected files is allowed. The basename checks are literal glob patterns; they do not establish that every memo/report is approved or that every settings file has the same name. Policy, review ownership, and native permissions still apply beyond those patterns.</p>
+<p>Claude file operations include Edit, Write, MultiEdit, and NotebookEdit. Codex patch checks cover add, update, delete, move, and multiple targets. The runtime checks lexical and resolved paths, component containment, symlink escapes, and case aliases on case-insensitive volumes. Malformed known write payloads are rejected.</p>
+<p>Common recognized shell writes include copy/move, removal, redirection, directory creation, links, <code>rsync</code>, permission changes, and a limited set of literal Python writes. Moving a protected source or recursively mutating an ancestor is also checked.</p>
+<section id="controlled-ingestion-and-promotion" class="level2">
+<h2 class="anchored" data-anchor-id="controlled-ingestion-and-promotion">Controlled ingestion and promotion</h2>
+<p>The exact project’s <code>scripts/ingest_raw.py</code> can register a new raw input without overwriting an existing one. The exact project’s <code>scripts/promote.py</code> can perform a validated promotion or revocation after the PI authorizes that specific operation. Their operation descriptors limit the exception to the intended targets. Mirror protection and freeze continue to apply.</p>
+<p>A comment naming a script, an unrelated script with the same name, or a shell chain confers no exception. A CLI flag or explanation does not establish PI authorization. See <a href="./user-guide.html#sec-promotion">the promotion workflow</a>.</p>
+<p>The target and ledger update is recoverable after normal failures but is not atomic across process termination or an OS crash. After interruption, inspect retained recovery records and verify hashes before proceeding.</p>
 </section>
-<section id="exit-behavior-1" class="level3">
-<h3 class="anchored" data-anchor-id="exit-behavior-1">Exit behavior</h3>
-<p>The hook always exits 0. Blocking is communicated through stdout JSON (<code>{"decision": "block", "reason": "..."}</code>) rather than exit codes — this is the newer Claude Code hook protocol for Python hooks.</p>
 </section>
-<section id="activating-and-deactivating" class="level3">
-<h3 class="anchored" data-anchor-id="activating-and-deactivating">Activating and deactivating</h3>
+<section id="session-guard" class="level1">
+<h1>Session guards</h1>
+<p><code>freeze</code> restricts writes to the directories you name. It does <strong>not</strong> freeze those named directories themselves:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 52%">
-<col style="width: 47%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Command</th>
+<th>Claude</th>
+<th>Codex</th>
 <th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>/freeze paper/</code></td>
-<td>Only allow edits in <code>paper/</code></td>
+<td><code>/freeze manuscript/</code></td>
+<td><code>$freeze manuscript/</code></td>
+<td>Allow supported writes only within <code>manuscript/</code></td>
 </tr>
 <tr class="even">
-<td><code>/freeze scripts/ data/</code></td>
-<td>Only allow edits in <code>scripts/</code> and <code>data/</code></td>
+<td><code>/freeze scripts/ quality_reports/</code></td>
+<td><code>$freeze scripts/ quality_reports/</code></td>
+<td>Allow supported writes only within those two directories</td>
 </tr>
 <tr class="odd">
 <td><code>/freeze off</code></td>
-<td>Deactivate freeze</td>
+<td><code>$freeze off</code></td>
+<td>Remove the session’s extra directory restriction</td>
 </tr>
 <tr class="even">
 <td><code>/careful</code></td>
-<td>Block destructive commands</td>
+<td><code>$careful</code></td>
+<td>Block recognized destructive shell commands</td>
 </tr>
 <tr class="odd">
 <td><code>/careful off</code></td>
-<td>Deactivate careful mode</td>
+<td><code>$careful off</code></td>
+<td>Remove the session’s extra destructive-command check</td>
 </tr>
 </tbody>
 </table>
-<p>Both guards are session-scoped. They reset when the conversation ends.</p>
-<hr>
+<p>Freeze has no general exemption for <code>.claude/</code>, <code>.codex/</code>, or <code>.agents/</code>. It also checks recognized shell destinations and controlled promotion/ingestion targets. Read operations remain available. Turning freeze or careful off does not remove research-path protection or native permissions.</p>
+<p>Careful recognizes common recursive/forced deletion, Git hard reset/forced push/clean/branch deletion, broad working-tree restoration, <code>chmod 777</code>, and literal destructive SQL passed to supported clients. It does not request confirmation before every write and is not a general SQL or shell interpreter.</p>
+<section id="identity-and-expiry" class="level2">
+<h2 class="anchored" data-anchor-id="identity-and-expiry">Identity and expiry</h2>
+<p>State lives in <code>.clo-author/state/&lt;host&gt;/&lt;sha256(session_id)&gt;.json</code>. The controller requires the <strong>actual hook-provided host/session identity</strong>. Codex child events may use their parent’s hook identity; substituting the child task ID would address the wrong state.</p>
+<p>Guards survive compaction, expire 24 hours after activation, and clear when the host delivers the matching SessionEnd event. Delayed or absent SessionEnd delivery is why expiry remains necessary. Corrupt active state is reported. Old project-wide guard files are preserved but ignored.</p>
+<p>If hook identity or loading is unavailable, the assistant still follows your requested restriction as policy, but reports mechanical activation as unavailable. Session state is local and is excluded from scaffolding and version control.</p>
 </section>
 </section>
-<section id="post-edit-lint" class="level2">
-<h2 class="anchored" data-anchor-id="post-edit-lint">3. post-edit-lint.sh</h2>
-<p><strong>Event:</strong> <code>PostToolUse</code> (matcher: <code>Edit|Write</code>) | <strong>Timeout:</strong> 10s | <strong>Blocking:</strong> No (advisory)</p>
-<section id="what-it-does-2" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-does-2">What it does</h3>
-<p>The coder-critic catches prohibited patterns, but it runs later in the pipeline. This hook gives Claude immediate feedback on violations — <code>setwd()</code>, missing <code>set.seed()</code>, <code>sapply()</code> — so it can fix them in the same editing pass rather than waiting for a review cycle.</p>
-</section>
-<section id="how-it-works-1" class="level3">
-<h3 class="anchored" data-anchor-id="how-it-works-1">How it works</h3>
-<ol type="1">
-<li>Reads the edited file path from the <code>CLAUDE_TOOL_ARG_FILE_PATH</code> environment variable (set by Claude Code)</li>
-<li>Filters by extension — only runs on <code>.R</code>, <code>.py</code>, and <code>.jl</code> files</li>
-<li>Skips files inside <code>.claude/</code> (hooks, agents, and other configuration scripts should not be linted as analysis code)</li>
-<li>Delegates to <code>lint-scripts.sh</code> for the actual analysis</li>
-</ol>
-</section>
-<section id="exit-behavior-2" class="level3">
-<h3 class="anchored" data-anchor-id="exit-behavior-2">Exit behavior</h3>
-<p>Always exits 0. Lint findings appear in Claude’s context as advisory information — they inform the agent but do not block the edit.</p>
-<hr>
-</section>
-</section>
+<section id="post-edit-lint" class="level1">
+<h1>Lint and manual checks</h1>
+<p>Automatic post-edit lint uses actual event paths, recognizes Python, R, Julia, and Stata <code>.do</code> files, and returns at most five advisory findings. It reads source text; it never executes edited research code.</p>
 <section id="lint-scripts" class="level2">
-<h2 class="anchored" data-anchor-id="lint-scripts">4. lint-scripts.sh</h2>
-<p><strong>Not a hook itself</strong> — this is the linter that <code>post-edit-lint.sh</code> calls. It can also be run standalone via <code>/tools lint</code>.</p>
-<section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lint-scripts.sh</span> <span class="op">&lt;</span>file<span class="op">&gt;</span>       <span class="co"># Lint a single file</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lint-scripts.sh</span> <span class="op">&lt;</span>dir<span class="op">&gt;</span>        <span class="co"># Lint all scripts in a directory (recursive)</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">lint-scripts.sh</span>              <span class="co"># Lint scripts/ in the current project</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="what-it-checks" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-checks">What it checks</h3>
-<p>The linter is a grep-based static analyzer organized by language. Every check maps to a specific rule from the coding standards.</p>
-<section id="common-checks-all-languages" class="level4">
-<h4 class="anchored" data-anchor-id="common-checks-all-languages">Common checks (all languages)</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 40%">
-<col style="width: 36%">
-<col style="width: 24%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Severity</th>
-<th>Pattern</th>
-<th>Rule</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HIGH</td>
-<td>Absolute paths (<code>/Users/</code>, <code>/home/</code>, <code>C:\\</code>)</td>
-<td>INV-16: all paths relative via <code>here()</code> or equivalent</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="r-specific-checks" class="level4">
-<h4 class="anchored" data-anchor-id="r-specific-checks">R-specific checks</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 28%">
-<col style="width: 40%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Severity</th>
-<th>Pattern</th>
-<th>Replacement</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HIGH</td>
-<td><code>setwd()</code></td>
-<td><code>here()</code></td>
-</tr>
-<tr class="even">
-<td>HIGH</td>
-<td><code>install.packages()</code></td>
-<td><code>renv</code></td>
-</tr>
-<tr class="odd">
-<td>HIGH</td>
-<td>Stochastic code without <code>set.seed()</code></td>
-<td>Add <code>set.seed()</code> at top</td>
-</tr>
-<tr class="even">
-<td>MEDIUM</td>
-<td><code>rm(list = ls())</code></td>
-<td>Restart R</td>
-</tr>
-<tr class="odd">
-<td>MEDIUM</td>
-<td><code>T</code>/<code>F</code> literals</td>
-<td><code>TRUE</code>/<code>FALSE</code></td>
-</tr>
-<tr class="even">
-<td>MEDIUM</td>
-<td><code>sapply()</code></td>
-<td><code>vapply()</code> or <code>lapply()</code></td>
-</tr>
-<tr class="odd">
-<td>MEDIUM</td>
-<td><code>attach()</code>/<code>detach()</code></td>
-<td>Explicit references</td>
-</tr>
-<tr class="even">
-<td>MEDIUM</td>
-<td><code>&lt;&lt;-</code> global assignment</td>
-<td>Pass through arguments</td>
-</tr>
-<tr class="odd">
-<td>MEDIUM</td>
-<td><code>set.seed()</code> after line 30</td>
-<td>Move to top of script</td>
-</tr>
-<tr class="even">
-<td>MEDIUM</td>
-<td><code>library(stargazer)</code></td>
-<td><code>modelsummary</code> or <code>fixest::etable</code></td>
-</tr>
-<tr class="odd">
-<td>MEDIUM</td>
-<td><code>library(plyr)</code></td>
-<td><code>data.table</code></td>
-</tr>
-<tr class="even">
-<td>LOW</td>
-<td><code>require()</code></td>
-<td><code>library()</code></td>
-</tr>
-<tr class="odd">
-<td>LOW</td>
-<td><code>library()</code> after line 30</td>
-<td>Load packages at top</td>
-</tr>
-<tr class="even">
-<td>LOW</td>
-<td><code>print()</code> for status</td>
-<td><code>message()</code></td>
-</tr>
-<tr class="odd">
-<td>LOW</td>
-<td><code>1:length()</code>, <code>1:nrow()</code></td>
-<td><code>seq_len()</code> or <code>seq_along()</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="python-specific-checks" class="level4">
-<h4 class="anchored" data-anchor-id="python-specific-checks">Python-specific checks</h4>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Severity</th>
-<th>Pattern</th>
-<th>Replacement</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HIGH</td>
-<td><code>os.chdir()</code></td>
-<td><code>pathlib.Path</code></td>
-</tr>
-<tr class="even">
-<td>HIGH</td>
-<td><code>pip install</code> in scripts</td>
-<td><code>requirements.txt</code></td>
-</tr>
-<tr class="odd">
-<td>HIGH</td>
-<td>Stochastic code without seed</td>
-<td><code>np.random.default_rng(SEED)</code></td>
-</tr>
-<tr class="even">
-<td>MEDIUM</td>
-<td><code>from X import *</code></td>
-<td>Explicit imports</td>
-</tr>
-<tr class="odd">
-<td>MEDIUM</td>
-<td><code>np.random.seed()</code></td>
-<td><code>np.random.default_rng(seed)</code></td>
-</tr>
-<tr class="even">
-<td>MEDIUM</td>
-<td>Bare <code>except:</code></td>
-<td>Catch specific exceptions</td>
-</tr>
-<tr class="odd">
-<td>LOW</td>
-<td>Import after line 30</td>
-<td>Put imports at top</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="julia-specific-checks" class="level4">
-<h4 class="anchored" data-anchor-id="julia-specific-checks">Julia-specific checks</h4>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Severity</th>
-<th>Pattern</th>
-<th>Replacement</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HIGH</td>
-<td><code>cd()</code></td>
-<td><code>joinpath(@__DIR__, ...)</code></td>
-</tr>
-<tr class="even">
-<td>HIGH</td>
-<td>Stochastic code without seed</td>
-<td><code>MersenneTwister(SEED)</code></td>
-</tr>
-<tr class="odd">
-<td>MEDIUM</td>
-<td><code>eval</code>/<code>@eval</code> at runtime</td>
-<td>Multiple dispatch</td>
-</tr>
-<tr class="even">
-<td>LOW</td>
-<td><code>using</code>/<code>import</code> after line 30</td>
-<td>Put at top</td>
-</tr>
-</tbody>
-</table>
+<h2 class="anchored" data-anchor-id="lint-scripts">Manual compatibility linter</h2>
+<p>The compatibility command remains available for broader manual R/Python/Julia checks:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> .claude/hooks/lint-scripts.sh scripts/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is also exposed by the tools skill’s lint subcommand. Static findings can identify risky paths, missing stochastic seeds, in-script package installation, or other known patterns. They are not proof of correct estimation, identification, or reproducibility. The manual compatibility linter’s language coverage differs from automatic post-edit lint.</p>
 </section>
 </section>
-<section id="output-format" class="level3">
-<h3 class="anchored" data-anchor-id="output-format">Output format</h3>
-<pre><code>=== LINT REPORT ===
-
-scripts/R/04_estimation.R (3 issues):
-  [HIGH] Line 12: setwd() -- use here() instead
-  [MEDIUM] Line 45: sapply() -- use vapply() or lapply()
-  [LOW] Line 67: print() -- use message() for status output
-
---- Summary ---
-Files scanned: 1
-Total issues:  3 (HIGH: 1, MEDIUM: 1, LOW: 1)
-Status: 3 issue(s) found -- review before committing</code></pre>
-</section>
-<section id="exit-behavior-3" class="level3">
-<h3 class="anchored" data-anchor-id="exit-behavior-3">Exit behavior</h3>
-<p>Always exits 0, even when issues are found. The linter is advisory — it reports problems but never blocks operations. The coder-critic uses these findings to inform its scoring.</p>
-<hr>
-</section>
-</section>
-<section id="pre-compact" class="level2">
-<h2 class="anchored" data-anchor-id="pre-compact">5. pre-compact.py</h2>
-<p><strong>Event:</strong> <code>PreCompact</code> | <strong>Timeout:</strong> 10s | <strong>Blocking:</strong> No (message only)</p>
-<section id="what-it-does-3" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-does-3">What it does</h3>
-<p>Compaction is the single biggest source of context loss in long sessions. This hook captures the current state before context compaction destroys it — the active plan, recent decisions, and a timestamp — so <code>post-compact-restore.py</code> can bring it back afterward.</p>
-</section>
-<section id="what-it-captures" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-captures">What it captures</h3>
-<ol type="1">
-<li><strong>Active plan</strong> — finds the most recent non-completed plan in <code>quality_reports/plans/</code>, extracts its status (draft/approved/in-progress) and the first unchecked task</li>
-<li><strong>Recent decisions</strong> — scans the most recent session log for decision markers (lines containing “Decision:”, “Decided:”, “Chose:”, or bullet points) and captures the last 3</li>
-<li><strong>Compaction timestamp</strong> — records when compaction occurred</li>
-</ol>
-</section>
-<section id="where-it-saves" class="level3">
-<h3 class="anchored" data-anchor-id="where-it-saves">Where it saves</h3>
-<p>State is written to a JSON file at <code>~/.claude/sessions/&lt;project-hash&gt;/pre-compact-state.json</code>, where <code>&lt;project-hash&gt;</code> is an MD5 hash of the project directory. This location is outside the project tree, so it does not clutter the repository.</p>
-</section>
-<section id="side-effects" class="level3">
-<h3 class="anchored" data-anchor-id="side-effects">Side effects</h3>
-<ul>
-<li>Appends a compaction note to the most recent session log in <code>quality_reports/session_logs/</code>, documenting when compaction happened</li>
-<li>Prints a context survival checklist to the transcript as a reminder:</li>
-</ul>
-<pre><code>Context Survival Checklist:
-  [ ] Active plan saved to quality_reports/plans/
-  [ ] SESSION_REPORT.md updated
-  [ ] Open questions documented</code></pre>
-</section>
-<section id="exit-behavior-4" class="level3">
-<h3 class="anchored" data-anchor-id="exit-behavior-4">Exit behavior</h3>
-<p>Always exits 2, which makes the message visible in the transcript. This is intentional — the checklist serves as a reminder to run <code>/checkpoint</code> before compaction if you have not already.</p>
-<hr>
-</section>
-</section>
+<section id="pre-compact" class="level1">
+<h1>Compaction and recovery</h1>
+<p>Bind the current task’s specific documents when useful:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/session_guards.py <span class="at">--host</span> codex <span class="at">--session</span> ACTUAL_ID bind-plan quality_reports/plans/my-plan.md</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/session_guards.py <span class="at">--host</span> codex <span class="at">--session</span> ACTUAL_ID bind-checkpoint quality_reports/my-handoff.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>claude</code> as the host for Claude and substitute the identity supplied by that session’s hook. PreCompact captures bounded excerpts only from those explicit documents. It does not select the newest plan from another task, append to an arbitrary log, or write host memory.</p>
 <section id="post-compact-restore" class="level2">
-<h2 class="anchored" data-anchor-id="post-compact-restore">6. post-compact-restore.py</h2>
-<p><strong>Event:</strong> <code>SessionStart</code> (matcher: <code>compact|resume</code>) | <strong>Timeout:</strong> 5s | <strong>Blocking:</strong> No (advisory)</p>
-<section id="what-it-does-4" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-does-4">What it does</h3>
-<p>Restores context after compaction by reading the state saved by <code>pre-compact.py</code> and printing it into the new session. Claude resumes with immediate awareness of the active plan, the current task, and the last three decisions made before compaction.</p>
-</section>
-<section id="how-it-works-2" class="level3">
-<h3 class="anchored" data-anchor-id="how-it-works-2">How it works</h3>
-<ol type="1">
-<li>Checks the session type — only runs when the session type is <code>"compact"</code> (not on fresh starts)</li>
-<li>Reads and deletes the <code>pre-compact-state.json</code> file (one-time consumption)</li>
-<li>Independently finds the most recent plan and session log (as a fallback if the state file is missing)</li>
-<li>Prints a restoration message with:
-<ul>
-<li>Pre-compaction state (plan path, current task, recent decisions)</li>
-<li>Active plan file and status</li>
-<li>Session log location</li>
-<li>Recovery action steps</li>
-</ul></li>
-</ol>
-</section>
-<section id="recovery-actions-printed" class="level3">
-<h3 class="anchored" data-anchor-id="recovery-actions-printed">Recovery actions printed</h3>
-<pre><code>Recovery Actions:
-  1. Read the active plan to understand current objectives
-  2. Check git status/diff for uncommitted changes
-  3. Continue from where you left off</code></pre>
-</section>
-<section id="exit-behavior-5" class="level3">
-<h3 class="anchored" data-anchor-id="exit-behavior-5">Exit behavior</h3>
-<p>Always exits 0. The restoration message appears in Claude’s context as informational output.</p>
-</section>
-<section id="why-the-pair-exists" class="level3">
-<h3 class="anchored" data-anchor-id="why-the-pair-exists">Why the pair exists</h3>
-<p>Without these hooks, Claude resumes after compaction with no memory of the active plan, current task, or recent decisions. The pre-compact/post-compact pair ensures continuity — the first hook captures state, the second restores it.</p>
-<hr>
+<h2 class="anchored" data-anchor-id="post-compact-restore">Restore behavior</h2>
+<p>SessionStart restores bound excerpts only for the same unexpired identity and <code>source=compact|resume</code>. It identifies the two bound files before excerpts, caps total output at 2,500 characters, and marks truncation. The saved files remain the full record if more detail is needed.</p>
+<p>A requested checkpoint saves the relevant project records without another generic confirmation. Durable host memory and external vault updates are separately authorized destinations. See <a href="./user-guide.html#sec-handoff">handoffs</a>.</p>
 </section>
 </section>
+<section id="custom-hooks-and-native-settings" class="level1">
+<h1>Custom hooks and native settings</h1>
+<p>Native settings and hook configurations are outside the adapter renderer’s ownership. Preserve existing user hooks and permissions when updating package guidance. Add a custom hook through the active host’s documented configuration format, with the actual event payload and tool names; do not copy a Claude-only environment variable into Codex code.</p>
+<p>Use fixtures for allowed and denied cases, then separately verify native dispatch. Keep diagnostic output bounded, use exit 2 only for intended PreToolUse denials, and make cosmetic lint advisory. A protected configuration edit may require the user’s editor or the native host’s permission flow; do not remove safeguards as a workaround.</p>
 <section id="post-merge" class="level2">
-<h2 class="anchored" data-anchor-id="post-merge">7. post-merge.sh</h2>
-<p><strong>Event:</strong> Git post-merge (not a Claude Code hook) | <strong>Timeout:</strong> N/A | <strong>Blocking:</strong> No</p>
-<section id="what-it-does-5" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-does-5">What it does</h3>
-<p>A standard Git hook (not a Claude Code hook) that prints a reminder after any <code>git merge</code> or <code>git pull</code> to update the session report.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=== SESSION MERGED TO MAIN ==="</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">""</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Remember to append a summary to SESSION_REPORT.md if you haven't already."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="how-it-works-3" class="level3">
-<h3 class="anchored" data-anchor-id="how-it-works-3">How it works</h3>
-<p>Git hooks live in <code>.git/hooks/</code> by default, but this script is stored in <code>.claude/hooks/</code> alongside the Claude Code hooks for organizational convenience. To activate it, symlink or copy it to <code>.git/hooks/post-merge</code>.</p>
-</section>
-<section id="why-it-exists" class="level3">
-<h3 class="anchored" data-anchor-id="why-it-exists">Why it exists</h3>
-<p>Merges to main are significant project events that should be logged. This hook is a simple reminder — it does not enforce logging, just nudges.</p>
-<hr>
+<h2 class="anchored" data-anchor-id="post-merge">Git reminder</h2>
+<p>The legacy <code>post-merge.sh</code> compatibility script is a Git reminder, not one of these five host event handlers, and is not automatically installed as a Git hook.</p>
 </section>
 </section>
-</section>
-<section id="settings-configuration" class="level1">
-<h1>Settings Configuration</h1>
-<p>The full hooks section of <code>.claude/settings.json</code> for this project:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"hooks"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"PreToolUse"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"matcher"</span><span class="fu">:</span> <span class="st">"Edit|Write"</span><span class="fu">,</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>          <span class="fu">{</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"</span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/protect-files.sh"</span><span class="fu">,</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">5</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"matcher"</span><span class="fu">:</span> <span class="st">"Edit|Write|Bash"</span><span class="fu">,</span></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>          <span class="fu">{</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"python3 </span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/session-guard.py"</span><span class="fu">,</span></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">5</span></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span></span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"PostToolUse"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"matcher"</span><span class="fu">:</span> <span class="st">"Edit|Write"</span><span class="fu">,</span></span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>          <span class="fu">{</span></span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"</span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/post-edit-lint.sh"</span><span class="fu">,</span></span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">10</span></span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span></span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span></span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"PreCompact"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>          <span class="fu">{</span></span>
-<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"python3 </span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/pre-compact.py"</span><span class="fu">,</span></span>
-<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">10</span></span>
-<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span></span>
-<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span></span>
-<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
-<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"SessionStart"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
-<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"matcher"</span><span class="fu">:</span> <span class="st">"compact|resume"</span><span class="fu">,</span></span>
-<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>          <span class="fu">{</span></span>
-<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"python3 </span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/post-compact-restore.py"</span><span class="fu">,</span></span>
-<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">5</span></span>
-<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span></span>
-<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span></span>
-<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
-<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
-<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
-<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="structure-breakdown" class="level3">
-<h3 class="anchored" data-anchor-id="structure-breakdown">Structure breakdown</h3>
-<ul>
-<li><strong>Top-level keys</strong> are event names: <code>PreToolUse</code>, <code>PostToolUse</code>, <code>PreCompact</code>, <code>SessionStart</code>.</li>
-<li>Each event maps to an <strong>array of hook groups</strong>. Multiple groups on the same event fire sequentially.</li>
-<li>Each group has an optional <strong><code>matcher</code></strong> (regex) and a required <strong><code>hooks</code></strong> array.</li>
-<li>Each hook in the array specifies:
-<ul>
-<li><code>type</code> — always <code>"command"</code> for shell/Python scripts</li>
-<li><code>command</code> — the script to execute, quoted to handle spaces in paths</li>
-<li><code>timeout</code> — maximum execution time in seconds; the hook is killed if it exceeds this</li>
-</ul></li>
-</ul>
-</section>
-<section id="matcher-behavior" class="level3">
-<h3 class="anchored" data-anchor-id="matcher-behavior">Matcher behavior</h3>
-<ul>
-<li><strong><code>PreToolUse</code> / <code>PostToolUse</code></strong>: the matcher tests against the tool name (<code>Edit</code>, <code>Write</code>, <code>Bash</code>, etc.). <code>"Edit|Write"</code> matches either tool. <code>"Edit|Write|Bash"</code> matches all three.</li>
-<li><strong><code>SessionStart</code></strong>: the matcher tests against the session type. <code>"compact|resume"</code> fires only after compaction or session resumption, not on fresh starts.</li>
-<li><strong><code>PreCompact</code></strong>: no matcher needed — there is only one compaction event.</li>
-<li><strong>Omitting the matcher</strong> means the hook fires on every event of that type.</li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="adding-a-custom-hook" class="level1">
-<h1>Adding a Custom Hook</h1>
-<section id="step-1-write-the-script" class="level2">
-<h2 class="anchored" data-anchor-id="step-1-write-the-script">Step 1: Write the script</h2>
-<p>Create a new file in <code>.claude/hooks/</code>. Make it executable.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> .claude/hooks/my-custom-hook.sh</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x .claude/hooks/my-custom-hook.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="step-2-write-the-logic" class="level2">
-<h2 class="anchored" data-anchor-id="step-2-write-the-logic">Step 2: Write the logic</h2>
-<p>The script receives the tool input as JSON on stdin (for <code>PreToolUse</code> and <code>PostToolUse</code>). For <code>PostToolUse</code>, the edited file path is also available in <code>$CLAUDE_TOOL_ARG_FILE_PATH</code>.</p>
-<p>Here is an example hook that warns when a LaTeX file is edited without compiling:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># warn-latex-compile.sh --- Advisory reminder after LaTeX edits</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="va">FILE</span><span class="op">=</span><span class="st">"</span><span class="va">${CLAUDE_TOOL_ARG_FILE_PATH</span><span class="op">:-</span><span class="va">}</span><span class="st">"</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">[[</span> <span class="ot">-z</span> <span class="st">"</span><span class="va">$FILE</span><span class="st">"</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">exit</span> 0</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Only fire on .tex files</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> <span class="st">"</span><span class="va">$FILE</span><span class="st">"</span> <span class="kw">in</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="pp">*</span><span class="ss">.tex</span><span class="kw">)</span> <span class="cf">;;</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="pp">*</span><span class="kw">)</span> <span class="bu">exit</span> 0 <span class="cf">;;</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="cf">esac</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"LaTeX file edited: </span><span class="va">$FILE</span><span class="st">"</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Remember to compile with: cd paper &amp;&amp; latexmk main.tex"</span></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span> 0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="step-3-register-in-settings.json" class="level2">
-<h2 class="anchored" data-anchor-id="step-3-register-in-settings.json">Step 3: Register in settings.json</h2>
-<p>Add an entry under the appropriate event type:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"PostToolUse"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"matcher"</span><span class="fu">:</span> <span class="st">"Edit|Write"</span><span class="fu">,</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"</span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/warn-latex-compile.sh"</span><span class="fu">,</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">5</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>settings.json</code> is a protected file by default. Edit it manually — the <code>protect-files.sh</code> hook will block Claude from modifying it.</p>
-</div>
-</div>
-</section>
-<section id="step-4-test" class="level2">
-<h2 class="anchored" data-anchor-id="step-4-test">Step 4: Test</h2>
-<p>The simplest test is to trigger the event. For a <code>PostToolUse</code> hook on <code>Edit|Write</code>, just ask Claude to edit a file matching your hook’s filter. Watch for the hook’s output in the transcript.</p>
-<p>For standalone testing of the script itself:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'{"tool_name": "Edit", "tool_input": {"file_path": "paper/main.tex"}}'</span> <span class="dt">\</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="va">CLAUDE_PROJECT_DIR</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">"</span> <span class="ex">.claude/hooks/my-custom-hook.sh</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Exit code: </span><span class="va">$?</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="example-pre-commit-quality-check" class="level2">
-<h2 class="anchored" data-anchor-id="example-pre-commit-quality-check">Example: Pre-commit quality check</h2>
-<p>A hook that runs the linter before every <code>git commit</code> command:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># pre-commit-lint.sh --- Lint all staged R/Python/Julia files before commit</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="va">INPUT</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span><span class="va">)</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="va">TOOL</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$INPUT</span><span class="st">"</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> <span class="st">'.tool_name'</span><span class="va">)</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="va">COMMAND</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$INPUT</span><span class="st">"</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> <span class="st">'.tool_input.command // empty'</span><span class="va">)</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Only fire on Bash tool calls that are git commits</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="kw">[[</span> <span class="st">"</span><span class="va">$TOOL</span><span class="st">"</span> <span class="ot">!=</span> <span class="st">"Bash"</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">exit</span> 0</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="kw">[[</span> <span class="st">"</span><span class="va">$COMMAND</span><span class="st">"</span> <span class="ot">!=</span> git<span class="dt">\ </span>commit<span class="pp">*</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">exit</span> 0</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Find staged script files</span></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="va">STAGED</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--name-only</span> <span class="at">--diff-filter</span><span class="op">=</span>ACM <span class="dt">\</span></span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'\.(R|py|jl)$'</span> <span class="kw">||</span> <span class="fu">true</span><span class="va">)</span></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-n</span> <span class="st">"</span><span class="va">$STAGED</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Linting staged scripts before commit..."</span></span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> f <span class="kw">in</span> <span class="va">$STAGED</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">$CLAUDE_PROJECT_DIR</span><span class="st">"</span><span class="ex">/.claude/hooks/lint-scripts.sh</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span></span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">done</span></span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
-<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span> 0  <span class="co"># Advisory only --- change to exit 2 to block on lint failures</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Register it under <code>PreToolUse</code> with matcher <code>"Bash"</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"matcher"</span><span class="fu">:</span> <span class="st">"Bash"</span><span class="fu">,</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"hooks"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"command"</span><span class="fu">,</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"</span><span class="ch">\"</span><span class="st">$CLAUDE_PROJECT_DIR</span><span class="ch">\"</span><span class="st">/.claude/hooks/pre-commit-lint.sh"</span><span class="fu">,</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">15</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="coverage-limits-and-observed-support" class="level1">
+<h1>Coverage limits and observed support</h1>
+<p>The shell recognizer does not evaluate arbitrary programs, expansions, aliases/functions, opaque <code>bash -c</code>, interactive <code>write_stdin</code>, child processes, remote programs, or writes through tools the host does not dispatch to hooks. Hard links and concurrent adversarial filesystem replacement are outside its complete protection. Use the native sandbox, read-only mounts, and OS permissions for those boundaries.</p>
+<p>On 2026-09-08, core allowed/denied writes, startup, and advisory lint were observed in Codex CLI 0.153.4 and Claude Code 2.1.263. Codex PreCompact dispatch was also observed. Native compaction/resume restore and SessionEnd were not observed in those short smokes; fixture coverage is the evidence for their implementation. These versions and outcomes are an observed baseline, not guarantees for every release.</p>
+<p>The package documents event coverage and local diagnostics in <code>framework/runtime/README.md</code>. The host documentation describes how each host dispatches hooks. <a href="https://learn.chatgpt.com/docs/hooks">Codex</a> · <a href="https://code.claude.com/docs/en/hooks">Claude Code</a></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

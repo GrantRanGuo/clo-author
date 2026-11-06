@@ -1,0 +1,10 @@
+{
+  "scope": "Original schema-2 runtime and manifests captured immediately before this approved feature. Tests combine these with current remaining assets to exercise format migration; this is not a full historical release.",
+  "sha256": {
+    "scripts/framework_package.py": "c8d35f32209c882f126b7f7dcd23dcf0984b3f9dff6a06e1e840bbb73ce208c6",
+    "scripts/upgrade_project.py": "c1047dbcb8d358ccd67495604730d8e0e22f6d246ef8a54323316bce5dd07bb2",
+    "scripts/sync_adapters.py": "3480743f00b8f592840d76c691da3e66db0578965008c94ef8f3176c1974f767",
+    "framework/distribution.json": "1dcd9d4d1b9f545655a42667d583984940cff0dd06492e7303c1ef2a09b1594c",
+    "framework/manifest.json": "53f5f25aeb0546d257c628bcf5e0a125f3d50c9ae9811187e1b8e18d802f1067"
+  }
+}

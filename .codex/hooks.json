@@ -1,0 +1,61 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'from pathlib import Path; import runpy,sys; p=Path.cwd().resolve(); r=next((x for x in (p,*p.parents) if (x/\"framework/manifest.json\").is_file() and (x/\"PROJECT.md\").is_file()), None); r is not None or (print(\"clo-author: hook project root unavailable\",file=sys.stderr),sys.exit(2)); sys.argv=[str(r/\"scripts/run_hook.py\"),\"--host\",\"codex\",\"--handler\",\"guard\"]; runpy.run_path(sys.argv[0],run_name=\"__main__\")'",
+            "timeout": 5
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|apply_patch|Bash|exec_command|shell|shell_command"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'from pathlib import Path; import runpy,sys; p=Path.cwd().resolve(); r=next((x for x in (p,*p.parents) if (x/\"framework/manifest.json\").is_file() and (x/\"PROJECT.md\").is_file()), None); r is not None or (print(\"clo-author: hook project root unavailable\",file=sys.stderr),sys.exit(0)); sys.argv=[str(r/\"scripts/run_hook.py\"),\"--host\",\"codex\",\"--handler\",\"lint\"]; runpy.run_path(sys.argv[0],run_name=\"__main__\")'",
+            "timeout": 10
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|apply_patch"
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'from pathlib import Path; import runpy,sys; p=Path.cwd().resolve(); r=next((x for x in (p,*p.parents) if (x/\"framework/manifest.json\").is_file() and (x/\"PROJECT.md\").is_file()), None); r is not None or (print(\"clo-author: hook project root unavailable\",file=sys.stderr),sys.exit(0)); sys.argv=[str(r/\"scripts/run_hook.py\"),\"--host\",\"codex\",\"--handler\",\"lifecycle\"]; runpy.run_path(sys.argv[0],run_name=\"__main__\")'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'from pathlib import Path; import runpy,sys; p=Path.cwd().resolve(); r=next((x for x in (p,*p.parents) if (x/\"framework/manifest.json\").is_file() and (x/\"PROJECT.md\").is_file()), None); r is not None or (print(\"clo-author: hook project root unavailable\",file=sys.stderr),sys.exit(0)); sys.argv=[str(r/\"scripts/run_hook.py\"),\"--host\",\"codex\",\"--handler\",\"lifecycle\"]; runpy.run_path(sys.argv[0],run_name=\"__main__\")'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'from pathlib import Path; import runpy,sys; p=Path.cwd().resolve(); r=next((x for x in (p,*p.parents) if (x/\"framework/manifest.json\").is_file() and (x/\"PROJECT.md\").is_file()), None); r is not None or (print(\"clo-author: hook project root unavailable\",file=sys.stderr),sys.exit(0)); sys.argv=[str(r/\"scripts/run_hook.py\"),\"--host\",\"codex\",\"--handler\",\"lifecycle\"]; runpy.run_path(sys.argv[0],run_name=\"__main__\")'",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

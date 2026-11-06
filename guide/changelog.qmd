@@ -7,6 +7,42 @@ subtitle: "Release History"
 
 ---
 
+# 26.11 — November 6, 2026 {#r2611}
+
+This fork release packages both host adapters with four selective adaptations from upstream 26.09. The template provides 22 roles and 18 skills per host. New research projects receive 17 skills because the scaffold workflow stays in the template.
+
+## Dashboards in 26.11 {#existing-dashboards}
+
+Generate the dashboard and open the path it prints. If the main page already exists and the content has changed, the generator writes a separate preview. Both the dashboard and quality-gate report distinguish pending, failed and blocked work. Data inventory counts carry their own coverage labels.
+
+## Script explanations {#explainer-2026-11}
+
+Use `/explain` in Claude or `$explain` in Codex to document a script’s sample decisions and model-specific counts. A saved explanation can be checked against the exact files it declares. With no supporting run log, execution remains unverified.
+
+## Hook diagnostics and manuscript checks
+
+`python3 scripts/hook_status.py` reports the actions, skips, denials and errors recorded by each host. Missing receipts leave dispatch unknown. The coherence and English prose checks report findings for human review. PDF guidance supports direct page ranges. [Hooks](hooks.qmd) · [Workflow reference](reference.qmd)
+
+Existing projects can preview a versioned update with the local installer before applying it. [Project setup and upgrades](user-guide.qmd)
+
+---
+
+# September 2026 migration — Claude Code and Codex {#migration-2026-09}
+
+*Migration history incorporated into fork release 26.11.*
+
+The current package keeps Claude Code support and adds native Codex adapters over one editable `framework/` source tree. `PROJECT.md` owns project facts; the renderer generates both entrypoints, skills, and role views while reporting local divergence.
+
+- **Native hosts:** Claude `/name` and Codex `$name` invocation, 21 roles with prefixed Codex names, configured model/effort inheritance, and task-scoped guidance loading.
+- **Research contracts:** Consolidated authorization, dependencies, review states, and readiness; comprehensive audits continue independent checks after fatal findings. Required evidence, raw-data protection, citation checks, and PI-authorized promotion remain in force.
+- **Hook runtime:** Shared guarded operations, explicit session identity and expiry, advisory lint, and bounded recovery of bound documents. Trust and actual host dispatch are distinct from parser fixtures; coverage limits are documented.
+- **Distribution:** New projects carry both adapters and source provenance. Creation defaults to no git or publication. Staged, baseline-aware upgrades preserve project customizations and provide backup/rollback instead of whole-directory replacement.
+- **Guide:** Setup, architecture, hooks, customization, and workflow pages describe the shared-source design. The hooks guide distinguishes native observations from fixture checks.
+
+The dated entries below are preserved as release history. They describe the rules and interfaces at those dates, including behaviors superseded by the current migration. Use the current guide and canonical sources for operating instructions.
+
+---
+
 # 26.05 --- May 2026 {#r2605}
 
 ## HTML Report Pipeline
@@ -232,7 +268,7 @@ Writer-critic deductions adjusted accordingly --- recommended items are reported
 - "works autonomously" → removed
 - "Realistic Peer Review" → "Simulated Peer Review"
 - "calibrated referee pools" → "configured referee pools"
-- Added [Limitations](../README.md) section
+- Added a “Limitations” section to the README
 
 ---
 

@@ -1,0 +1,3 @@
+# Test-only parsers; framework runtime utilities remain standard library Python.
+PyYAML==6.0.3
+tomli==2.2.1; python_version < "3.11"

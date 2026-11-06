@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>What’s New – The Clo-Author</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -33,19 +36,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fdd259eaf9296a602f9f2594b91304b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-85b8f4e2746419073942e1bb34b59216.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b9862f91d0a1d344de8539a32e8a5ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-10a0879e8cb5ddd784eb9f3673ca8224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -296,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/hugosantanna/clo-author"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/GrantRanGuo/clo-author"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -317,7 +319,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#r2605" id="toc-r2605" class="nav-link active" data-scroll-target="#r2605">26.05 — May 2026</a>
+  <li><a href="#r2611" id="toc-r2611" class="nav-link active" data-scroll-target="#r2611">26.11 — November 6, 2026</a>
+  <ul class="collapse">
+  <li><a href="#existing-dashboards" id="toc-existing-dashboards" class="nav-link" data-scroll-target="#existing-dashboards">Dashboards in 26.11</a></li>
+  <li><a href="#explainer-2026-11" id="toc-explainer-2026-11" class="nav-link" data-scroll-target="#explainer-2026-11">Script explanations</a></li>
+  <li><a href="#hook-diagnostics-and-manuscript-checks" id="toc-hook-diagnostics-and-manuscript-checks" class="nav-link" data-scroll-target="#hook-diagnostics-and-manuscript-checks">Hook diagnostics and manuscript checks</a></li>
+  </ul></li>
+  <li><a href="#migration-2026-09" id="toc-migration-2026-09" class="nav-link" data-scroll-target="#migration-2026-09">September 2026 migration — Claude Code and Codex</a></li>
+  <li><a href="#r2605" id="toc-r2605" class="nav-link" data-scroll-target="#r2605">26.05 — May 2026</a>
   <ul class="collapse">
   <li><a href="#html-report-pipeline" id="toc-html-report-pipeline" class="nav-link" data-scroll-target="#html-report-pipeline">HTML Report Pipeline</a></li>
   <li><a href="#mas-evolution-v2" id="toc-mas-evolution-v2" class="nav-link" data-scroll-target="#mas-evolution-v2">MAS Evolution v2</a></li>
@@ -393,6 +402,38 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Versioning:</strong> CalVer (YY.MM) — one version per month maximum. Git commits provide granularity within a release.</p>
 <hr>
+<section id="r2611" class="level1">
+<h1>26.11 — November 6, 2026</h1>
+<p>This fork release packages both host adapters with four selective adaptations from upstream 26.09. The template provides 22 roles and 18 skills per host. New research projects receive 17 skills because the scaffold workflow stays in the template.</p>
+<section id="existing-dashboards" class="level2">
+<h2 class="anchored" data-anchor-id="existing-dashboards">Dashboards in 26.11</h2>
+<p>Generate the dashboard and open the path it prints. If the main page already exists and the content has changed, the generator writes a separate preview. Both the dashboard and quality-gate report distinguish pending, failed and blocked work. Data inventory counts carry their own coverage labels.</p>
+</section>
+<section id="explainer-2026-11" class="level2">
+<h2 class="anchored" data-anchor-id="explainer-2026-11">Script explanations</h2>
+<p>Use <code>/explain</code> in Claude or <code>$explain</code> in Codex to document a script’s sample decisions and model-specific counts. A saved explanation can be checked against the exact files it declares. With no supporting run log, execution remains unverified.</p>
+</section>
+<section id="hook-diagnostics-and-manuscript-checks" class="level2">
+<h2 class="anchored" data-anchor-id="hook-diagnostics-and-manuscript-checks">Hook diagnostics and manuscript checks</h2>
+<p><code>python3 scripts/hook_status.py</code> reports the actions, skips, denials and errors recorded by each host. Missing receipts leave dispatch unknown. The coherence and English prose checks report findings for human review. PDF guidance supports direct page ranges. <a href="./hooks.html">Hooks</a> · <a href="./reference.html">Workflow reference</a></p>
+<p>Existing projects can preview a versioned update with the local installer before applying it. <a href="./user-guide.html">Project setup and upgrades</a></p>
+<hr>
+</section>
+</section>
+<section id="migration-2026-09" class="level1">
+<h1>September 2026 migration — Claude Code and Codex</h1>
+<p><em>Migration history incorporated into fork release 26.11.</em></p>
+<p>The current package keeps Claude Code support and adds native Codex adapters over one editable <code>framework/</code> source tree. <code>PROJECT.md</code> owns project facts; the renderer generates both entrypoints, skills, and role views while reporting local divergence.</p>
+<ul>
+<li><strong>Native hosts:</strong> Claude <code>/name</code> and Codex <code>$name</code> invocation, 21 roles with prefixed Codex names, configured model/effort inheritance, and task-scoped guidance loading.</li>
+<li><strong>Research contracts:</strong> Consolidated authorization, dependencies, review states, and readiness; comprehensive audits continue independent checks after fatal findings. Required evidence, raw-data protection, citation checks, and PI-authorized promotion remain in force.</li>
+<li><strong>Hook runtime:</strong> Shared guarded operations, explicit session identity and expiry, advisory lint, and bounded recovery of bound documents. Trust and actual host dispatch are distinct from parser fixtures; coverage limits are documented.</li>
+<li><strong>Distribution:</strong> New projects carry both adapters and source provenance. Creation defaults to no git or publication. Staged, baseline-aware upgrades preserve project customizations and provide backup/rollback instead of whole-directory replacement.</li>
+<li><strong>Guide:</strong> Setup, architecture, hooks, customization, and workflow pages describe the shared-source design. The hooks guide distinguishes native observations from fixture checks.</li>
+</ul>
+<p>The dated entries below are preserved as release history. They describe the rules and interfaces at those dates, including behaviors superseded by the current migration. Use the current guide and canonical sources for operating instructions.</p>
+<hr>
+</section>
 <section id="r2605" class="level1">
 <h1>26.05 — May 2026</h1>
 <section id="html-report-pipeline" class="level2">
@@ -654,7 +695,7 @@ ul.task-list li input[type="checkbox"] {
 <li>“works autonomously” → removed</li>
 <li>“Realistic Peer Review” → “Simulated Peer Review”</li>
 <li>“calibrated referee pools” → “configured referee pools”</li>
-<li>Added <a href="../README.md">Limitations</a> section</li>
+<li>Added a “Limitations” section to the README</li>
 </ul>
 <hr>
 </section>

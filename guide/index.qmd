@@ -1,135 +1,98 @@
 ---
 title: "Quick Start"
-subtitle: "Get running in 5 minutes"
+subtitle: "One research framework for Claude Code and Codex"
 ---
 
-**Research papers have a production function: identify, estimate, write, submit.** This scaffold automates each stage with specialized agents that create, review, and gate-check every artifact before it advances. One [Claude Code](https://docs.anthropic.com/en/docs/claude-code) configuration handles the full pipeline --- from literature review to journal submission.
+Create a separate research folder from the template, open it in your chosen host, and start with the task you need. **Claude Code and Codex share the same research contracts**, while each receives its native entrypoint, skills, roles, and hooks.
 
-Works for empirical economics out of the box. Adapts to labor, public, health, development, trade, IO, and other applied fields by customizing the domain profile and journal profiles.
+The framework is built for empirical economics and adaptable through project, domain, journal, and voice profiles. It includes literature discovery, Python data preparation, Stata estimation, writing, independent review, and submission preparation. Existing drafts and datasets can enter at the relevant stage.
 
-## What to Expect
+## 1. Create the project
 
-When you run a command, Claude enters plan mode, dispatches specialized agents, scores output against quality gates, and presents results for your approval. This is not autocomplete --- it is an orchestrated pipeline where every artifact is created by one agent and reviewed by another before advancing.
-
-**The pipeline at a glance:**
-
-1. **Discovery** --- literature search and data assessment, producing an annotated bibliography and ranked dataset list.
-2. **Strategy** --- identification design, producing a strategy memo with assumptions, pseudo-code, and robustness plan.
-3. **Execution** --- analysis code and paper manuscript, producing scripts, tables, figures, and LaTeX sections.
-4. **Review** --- simulated peer review, producing scored referee reports and an editorial decision.
-5. **Submission** --- replication packaging and quality gate enforcement (aggregate score >= 95, all components >= 80).
-
-You can enter at any stage. Each phase produces structured output saved to `quality_reports/`.
-
----
-
-## Step 1: Fork & Clone
+From a local clo-author template checkout:
 
 ```bash
-gh repo fork hugosantanna/clo-author --clone
-cd clo-author
+bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --field Finance
 ```
 
-## Step 2: Start Claude Code
+The default destination is a new sibling folder. To choose a parent or preview the operation:
 
 ```bash
-claude
+bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --dest "/path/to/Research Projects" --dry-run
 ```
 
-Using VS Code? Open the Claude Code panel instead. Everything works the same.
+A dry run creates no destination files. Remove `--dry-run` to create the project. The default creates neither a git repository nor a remote repository. Add `--git` only when you want git initialization and an initial commit; `--github=private` or `--github=public` explicitly requests GitHub publication. The destination must be new: use the [upgrade workflow](user-guide.qmd#sec-upgrading) for an existing project.
 
-## Step 3: Paste the Starter Prompt
+The `scaffold` skill runs this workflow as `/scaffold` in Claude or `$scaffold` in Codex. It is available in the template only.
 
-Fill in the **bolded placeholders** with your project details:
+## 2. Open your chosen host
 
-> I am starting a new empirical research project in **[YOUR FIELD]** on **[YOUR TOPIC]**.
-> Read CLAUDE.md and help me set up the project structure.
-> Start with `/discover lit [YOUR TOPIC]`.
+Open the new project directory in Claude Code or Codex. The native paths are:
 
-Claude reads the configuration, fills in your project details, and begins planning --- it will present a plan for your approval before doing anything.
+| Host | Entry instructions | Skills | Research roles |
+|---|---|---|---|
+| Claude Code | `CLAUDE.md` | `.claude/skills/`, invoked with `/name` | `.claude/agents/` |
+| Codex | `AGENTS.md` | `.agents/skills/`, invoked with `$name` | `.codex/agents/clo-*.toml` |
 
-## Step 4: Start Working
+Roles preserve your configured model and reasoning settings. The package verifies the available tools and roles before using them; it cannot create a missing MCP connection from an instruction file.
 
-Once setup is done, describe what you need:
+Review the native project settings and hook commands before trusting them. In Codex, use `/hooks` to inspect project hooks. **Copied hooks are not proof of active protection.** Setup, supported write operations, and coverage limits are explained in [Hooks & Automation](hooks.qmd).
 
-- "Review my paper" --- checks identification strategy, code, writing, and LaTeX in parallel
-- `/review --methods manuscript/main.tex` --- validates your causal design assumptions, clustering, and inference
-- `/analyze Data/cleaned/survey.csv` --- cleans data, runs your specification, produces tables and figures
-- `/new-project health insurance` --- walks you through the full pipeline from literature review to submission
+## 3. Set project facts
 
-::: {.callout-tip title="Just Want to Try 2 Commands?"}
-Already have a paper? `/review manuscript/main.tex` runs writer-critic, strategist-critic, and the verifier.
-Want to draft a section? `/write intro` produces a structured first draft adapted to your paper type.
-Everything else is optional --- explore when you're ready.
-:::
+Start with:
 
----
+> Read PROJECT.md. Help me set up this project on [TOPIC] in [FIELD]. Use the existing project conventions.
 
-## Guide Navigation
+Edit `PROJECT.md` for project facts and `framework/references/domain-profile.md` for field-specific guidance. The discover interview mode can help populate these inputs.
 
-| Page | What you will find |
-|------|--------------------|
-| [User Guide](user-guide.qmd) | Common workflows: first review, first draft, full pipeline, R&R, talks |
-| [Agents](agents.qmd) | What each of the 19 agents does, checks, and assumes |
-| [Rules & Invariants](rules.qmd) | The 22 content invariants, severity gradient, and quality gates |
-| [Hooks & Automation](hooks.qmd) | Event-driven scripts: file protection, linting, context survival |
-| [Command Reference](reference.qmd) | Every command, its flags, agents dispatched, and output artifacts |
-| [Architecture](architecture.qmd) | Dependency graph, scoring formula, lifecycle validation |
-| [Customization](customization.qmd) | Adapting the scaffold to your field, journal, and preferences |
+```text
+Claude: /discover interview bank runs
+Codex:  $discover interview bank runs
+```
 
----
-
-::: {.callout-note collapse="true" title="Day 1 Checklist"}
-- [ ] Fork the repo and clone it locally
-- [ ] Run `claude` in the project directory
-- [ ] Paste the starter prompt (fill in your project details)
-- [ ] Wait for Claude to customize `CLAUDE.md` for your project
-- [ ] Approve the configuration plan
-- [ ] Ask Claude to do something: "Review my paper" or `/discover lit [topic]`
-- [ ] Approve the task plan, watch it work, review the output
-
-That's it. Everything else --- agents, hooks, rules --- runs automatically in the background.
-:::
-
-::: {.callout-note collapse="true"}
-## Optional: Manual Setup
-
-If you prefer to configure things yourself instead of letting Claude handle it:
-
-**Customize CLAUDE.md** --- Open `CLAUDE.md` and replace all `[BRACKETED PLACEHOLDERS]`:
-
-1. **Project name and institution**
-2. **Folder structure** (adjust to your layout)
-3. **Current project state** (your papers and analyses)
-
-**Fill in the domain profile** --- Run `/discover` (interactive interview) or manually edit `.claude/references/domain-profile.md`:
-
-1. **Your field** and adjacent subfields
-2. **Target journals** ranked by tier
-3. **Common data sources** and identification strategies
-4. **Field conventions** and seminal references
-
-**Configure permissions** --- Review `.claude/settings.json`. The template includes permissions for git, LaTeX, R, and utility scripts.
-
-**Test it:**
+Regenerate the host views after source changes:
 
 ```bash
-/tools compile manuscript/main.tex
-/review --proofread manuscript/main.tex
+python3 scripts/sync_adapters.py --check
+python3 scripts/sync_adapters.py --write
 ```
-:::
 
-## Prerequisites
+The renderer reports customized native files instead of replacing them. See [Customization](customization.qmd) for what to edit and how to preserve local guidance.
 
-| Tool | Required For | Install |
-|------|-------------|---------|
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Everything | `npm install -g @anthropic-ai/claude-code` |
-| XeLaTeX | Paper compilation | [TeX Live](https://tug.org/texlive/) or [MacTeX](https://tug.org/mactex/) |
-| R | Analysis & figures | [r-project.org](https://www.r-project.org/) |
-| [gh CLI](https://cli.github.com/) | GitHub integration | `brew install gh` (macOS) |
+## 4. Request the next research task
 
-Optional: Python, Julia (multi-language analysis), [Quarto](https://quarto.org) (web slides).
+| Need | Claude example | Codex example |
+|---|---|---|
+| Find relevant papers | `/discover lit deposit insurance` | `$discover lit deposit insurance` |
+| Inspect existing data | `/analyze inspect data/cleaned/panel.dta` | `$analyze inspect data/cleaned/panel.dta` |
+| Review a draft | `/review manuscript/main.tex` | `$review manuscript/main.tex` |
+| Draft an introduction | `/write intro` | `$write intro` |
+| Coordinate a full project | `/new-project bank runs` | `$new-project bank runs` |
+
+An in-scope request authorizes its ordinary work. Nontrivial tasks receive a recorded plan, with a pause when you request one or when a consequential missing choice needs your decision. The workflow does not add another approval at every phase. Required result evidence, citation checks, independent review, promotion authorization, and native permissions remain in effect.
+
+An assessment-only request produces findings and recommended fixes. Request repairs explicitly when you want production changes too.
+
+## Where to go next
+
+| Page | Purpose |
+|---|---|
+| [User Guide](user-guide.qmd) | Reviews, drafts, analysis, talks, handoffs, upgrades |
+| [Command Reference](reference.qmd) | All 18 template skills and their modes |
+| [Architecture](architecture.qmd) | Shared sources, native adapters, state, and dependencies |
+| [Agents](agents.qmd) | 22 roles, ownership, and independent review |
+| [Rules & Invariants](rules.qmd) | Evidence safeguards and readiness states |
+| [Hooks & Automation](hooks.qmd) | Trust, session guards, lifecycle, and coverage limits |
+| [Customization](customization.qmd) | Project facts, profiles, local skills, and source edits |
+| [What's New](changelog.qmd) | Current migration note and preserved release history |
+
+## Requirements and support baseline
+
+Python 3.9+ and a POSIX filesystem support the scaffold, upgrade, and hook utilities. The corresponding tasks additionally need LaTeX/latexmk, a licensed Stata runner, R, Julia, or Quarto. Git and `gh` are only needed for explicitly requested git/GitHub setup. Verify actual tools before starting a dependent execution step.
+
+Representative native hook calls were observed on Codex CLI 0.153.4 and Claude Code 2.1.263 on September 8, 2026. Coverage depends on the host, version and event. [Hook configuration and diagnostics](hooks.qmd)
 
 ## Origin
 
-Maintained by [Hugo Sant'Anna](https://hsantanna.org). MIT License --- fork it, customize it, make it yours.
+Created by [Hugo Sant'Anna](https://hsantanna.org) at UAB; this fork is maintained by Grant Ran Guo. Current guidance is authored in this checkout; an already published upstream site may describe an earlier release.

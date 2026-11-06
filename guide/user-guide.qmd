@@ -1,221 +1,179 @@
 ---
 title: "User Guide"
-subtitle: "Common workflows and what to expect"
+subtitle: "Start from the artifact or question you already have"
 ---
 
-## A Typical Workflow
+## Choose the next task
 
-**Every interaction follows the same loop: you describe, agents execute, critics score, you approve.** Claude plans the work, dispatches specialized agents, and presents results for your sign-off. For complex tasks, it asks 3--5 clarifying questions before committing to a plan.
+Open your research project in Claude Code or Codex. Claude commands use `/name`; Codex uses `$name` or a request for the named workflow. The shared sources and research standards are the same.
 
-```{mermaid}
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#f0eee6', 'primaryTextColor': '#141413', 'primaryBorderColor': '#d1cfc5', 'lineColor': '#d97757', 'secondaryColor': '#faf9f5', 'tertiaryColor': '#e6e3da', 'edgeLabelBackground': '#faf9f5', 'clusterBkg': '#f0eee6', 'clusterBorder': '#d1cfc5'}}}%%
-flowchart LR
-    D(Discovery<br/>Literature + Data):::phase1 --> S(Strategy<br/>Identification Design):::phase2
-    S --> E(Execution<br/>Code + Paper):::phase3
-    E --> R(Review<br/>Simulated Peer Review):::phase4
-    R -->|score >= 95| SUB(Submission<br/>Package + Gate):::phase5
+| Starting point | Useful request |
+|---|---|
+| An idea | `discover lit` or `discover data`, with the question and scope |
+| Existing data | `analyze`, specifying inspection, cleaning, or the intended estimation |
+| A research design | `strategize` for assumptions, specification, and independent critique |
+| A draft | `review` for findings, or `write` for requested revisions |
+| A finished result | Explicitly authorize its promotion, then draft its supported interpretation |
 
-    classDef phase1 fill:#f0eee6,stroke:#788c5d,color:#141413,stroke-width:2px
-    classDef phase2 fill:#f0eee6,stroke:#4d7c5a,color:#141413,stroke-width:2px
-    classDef phase3 fill:#f0eee6,stroke:#d97757,color:#141413,stroke-width:2px
-    classDef phase4 fill:#f0eee6,stroke:#b85c3e,color:#141413,stroke-width:2px
-    classDef phase5 fill:#f0eee6,stroke:#87867f,color:#141413,stroke-width:2px
+A request for ordinary in-scope work authorizes that work. Nontrivial tasks receive a recorded plan; the assistant pauses where you explicitly ask or where a consequential missing decision is necessary. Existing authorization is not repeated at each phase. Actual native permissions remain in effect.
+
+## Review an existing draft
+
+```text
+Claude: /review manuscript/main.tex --comprehensive
+Codex:  $review manuscript/main.tex --comprehensive
 ```
 
-You can enter at any stage. Each phase produces structured output saved to `quality_reports/`.
+Expect a report identifying the actual scope, checks performed, findings, recomputation, and unavailable evidence. A full audit continues all independent applicable checks after a fatal finding. `--triage` requests a shorter first pass; `--remediation` verifies named fixes and affected dependencies.
 
----
+An assessment-only request preserves production sources. Critics can independently calculate in temporary locations and recommend fixes; request production repairs explicitly when desired. A missing dataset or compiler is reported as unavailable, not silently omitted from required readiness checks.
 
-## Your First Review
+For simulated peer review, use `review --peer [journal]`. The editor performs desk review, assigns independent domain and methods referees, and synthesizes their reports. `--peer --r2` revisits prior concerns; `--stress` asks for an adversarial assessment. These are research aids, not predictions of a real journal decision.
 
-**Simulated peer review catches fatal problems before real referees do.** One command dispatches two independent reviewers calibrated to your target journal.
+## Draft or revise prose
 
-**What you type:** `/review --peer JHR manuscript/main.tex`
-
-**What happens behind the scenes:** The editor does a desk review --- checks scope, assigns each referee a disposition (Credibility, Policy, Skeptic, etc.) and pet peeves that shape their review personality. Two blind referees then review independently: a domain-referee (subject expertise) and a methods-referee (empirical methods). Neither sees the other's report.
-
-**What you see:** An editorial decision that classifies every concern as FATAL, ADDRESSABLE, or TASTE:
-
-```markdown
-# Editorial Decision --- Journal of Human Resources
-**Decision:** Major Revisions
-
-## Referee 1 (domain-referee) --- Disposition: Policy
-- ADDRESSABLE: Missing discussion of policy implementation costs (Section 6)
-- ADDRESSABLE: Literature review omits Garcia & Santos (2024) on same population
-- TASTE: Prefer confidence intervals over p-values
-
-## Referee 2 (methods-referee) --- Disposition: Credibility
-- FATAL: Pre-trends test shows significant coefficient at t-2 (Figure 3)
-- ADDRESSABLE: Clustering at state level with 12 states --- use wild bootstrap
-- ADDRESSABLE: No sensitivity analysis (Rambachan & Roth 2023)
-
-## Action Items
-- MUST: Address pre-trends concern (fatal if unresolved)
-- MUST: Add wild bootstrap standard errors
-- SHOULD: Add sensitivity bounds
-- SHOULD: Cite Garcia & Santos (2024)
+```text
+Claude: /write intro
+Codex:  $write intro
 ```
 
-**What to do next:** Work through MUST items first. Use `/revise` to route each comment to the right agent --- new analysis goes to the coder, clarifications go to the writer, disagreements get flagged for your review. For more on the peer review architecture (dispositions, pet peeves, journal calibration), see [Agents](agents.qmd#peer-review).
+Specify the target, purpose, and constraints. The writer reads the relevant draft, profile, references, and evidence. If an optional personal style guide is missing, it uses a stated project or academic default. Exact style calibration requested from your papers needs the corresponding source material.
 
----
+Nonnumerical drafting and cleanup can proceed without unrelated tables or figures. Results prose needs the actual approved output used in its claims and a traceability entry. Missing results stay unresolved; the writer does not fill them from expectations. A section using only a table does not need an invented companion figure.
 
-## Your First Draft
+Use `write humanize [file]` for a prose cleanup or `write style-guide [directory]` to extract supported voice guidance. Existing user-specified drafting checkpoints remain in effect; an already approved scope does not acquire a new approval after every paragraph.
 
-**What you type:** `/write intro`
+## Inspect, prepare, and analyze data
 
-**What happens behind the scenes:** Claude reads your paper type (reduced-form, structural, descriptive, or theory+empirics), your strategy memo, and any existing sections. The writer drafts using paragraph-level argument moves --- each paragraph has one job:
+`analyze` follows the stated task. Inspection needs the input and question; specified cleaning needs its transformation rules; inference needs an accepted design or a sufficiently explicit authorized specification. Ambiguous treatment timing, estimands, or sample definitions need resolution before the dependent construction.
 
+The default division is Python for preparation and Stata for estimation, with Python or supplemental R for figures. The assistant discovers the real runner before execution. If Stata is unavailable, it can continue independent preparation but must report the estimate as unexecuted. It does not replace Stata with another language without applicable authorization.
+
+Existing raw inputs and data mirrors remain immutable. Register sources, preserve provenance and missingness semantics, and build cleaned data reproducibly. Computed results and logs live under `explorations/<slug>/output/`. Substantive construction and results receive independent review.
+
+## Put an approved result in the paper {#sec-promotion}
+
+The PI explicitly authorizes a specific result. For example:
+
+> Promote `explorations/deposit-insurance/output/tables/main.tex` as `tables/main.tex` for the headline specification.
+
+The promotion skill uses `scripts/promote.py` to copy the artifact and record source paths, reason, and SHA-256 in `manuscript/PROMOTIONS.md`. The exploration output remains available. A score or a general “looks good” is not specific promotion authorization.
+
+Read-only checks are available directly:
+
+```bash
+python3 scripts/promote.py verify --strict
+python3 scripts/promote.py list
 ```
-Paragraph 1 [MOTIVATION]: Big question --- why this matters for policy
-Paragraph 2 [GAP]: What the literature hasn't answered
-Paragraph 3 [THIS PAPER]: "We estimate..." --- result preview with magnitude
-Paragraph 4 [IDENTIFICATION]: Source of variation, one-sentence design
-Paragraph 5 [PREVIEW]: Key finding with effect size
-Paragraph 6 [ROADMAP]: Section-by-section guide
-```
 
-A cleanup pass then strips 24 known AI writing patterns (hedging, filler phrases, over-signposting). The argument structure adapts to your paper type --- reduced-form leads with identification and result, structural leads with the model and counterfactual, descriptive leads with the data innovation and key fact.
+Do not copy generated results directly into `manuscript/tables/` or `manuscript/figures/`, or hand-edit the ledger. If an operation is interrupted, inspect recovery records and verify hashes before continuing. [Hooks & Automation](hooks.qmd) explains the controlled operation and enforcement limits.
 
-**What you see:** A LaTeX section file saved to `manuscript/sections/intro.tex`, plus a claim-source map linking every numerical claim to a specific script and output file.
+## Coordinate a complete project
 
-**What to do next:** Review for accuracy and voice. If you have prior papers, run `/write style-guide [dir]` first to calibrate the writer to your voice. For all available sections and flags, see the [Command Reference](reference.qmd).
+`new-project [topic]` links discovery, strategy, analysis, writing, review, and submission preparation. It uses existing evidence rather than requiring a restart from an interview. Independent work can proceed together when authorized and its inputs are ready; dependent analysis waits for its actual inputs.
 
----
+The role registry defines what each task requires. Verification runs before final aggregation. Required pending or failed checks block the dependent readiness decision; they do not prevent unrelated authorized preparation. The full pipeline does not itself authorize git commits, publication, external messages, or durable-memory writes.
 
-## Running the Full Pipeline
+## Respond to referees
 
-**What you type:** `/new-project [topic]`
+`revise [report] [paper]` preserves the original reports, classifies concerns, builds a response tracker, and drafts a point-by-point letter. Already authorized analysis and text changes proceed. A changed research design or substantive disagreement requiring the PI's judgment is surfaced with the concrete choice.
 
-**What happens behind the scenes:** The pipeline runs through all five phases, pausing for your approval at each transition:
+Review the supported response and unresolved items before sending anything. Producing the letter does not authorize external delivery or journal submission.
 
-1. **Discovery** --- librarian and explorer run in parallel, searching for literature and datasets. Their critics review coverage and feasibility. You see an annotated bibliography and ranked dataset list.
-2. **Strategy** --- the strategist classifies your paper type and designs the identification strategy. The strategist-critic runs a 4-phase adversarial review. You see a strategy memo with assumptions, pseudo-code, and a robustness plan.
-3. **Execution** --- the coder translates the strategy memo into numbered scripts; the writer drafts the manuscript from actual results. Both are reviewed by their paired critics. You see scripts, tables, figures, and LaTeX sections.
-4. **Review** --- the editor dispatches two blind referees. You see an editorial decision with classified concerns and action items.
-5. **Submission** --- the verifier runs a 10-check audit on the replication package. The final gate enforces score >= 95 with all components >= 80.
+## Create a talk
 
-**What you see:** At each gate, a summary with scores and the next decision point. The pipeline never advances without your approval.
+Use `talk create seminar` or specify the audience and duration. Quarto RevealJS is the default; add `--beamer` for Beamer. A supported approved outline can be used when a full paper is not yet available.
 
-**What to do next:** Read the strategy memo carefully --- it becomes the contract the coder implements. Review referee reports as you would real ones. For details on any phase, see the [Command Reference](reference.qmd).
+The storyteller and critic check narrative, evidence fidelity, layout, and compilation. Quarto files live in `manuscript/quarto/`, Beamer sources in `manuscript/talks/`. Talk scores are advisory to the paper's aggregate, but a requested talk is not complete while an applicable visual or compilation check remains unresolved.
 
----
+## Use session guards
 
-## Revising After Referee Reports
+`freeze scripts/ quality_reports/` allows supported writes only within those directories. It does not freeze the named directories themselves. `careful` adds checks for recognized destructive commands; it does not ask permission before every write.
 
-**What you type:** `/revise [referee-report.pdf]`
+Mechanical guards require enabled, trusted hooks and the actual hook-provided session identity. They survive compaction, expire after 24 hours, and clear when the matching SessionEnd event is delivered. Turning them off does not disable raw-data, mirror, promotion, or native protections. [Guard examples and coverage](hooks.qmd#session-guard).
 
-**What happens behind the scenes:** Each referee comment is classified into one of five categories and routed to the appropriate agent:
+## Save a handoff {#sec-handoff}
 
-| Classification | Routed to | Example |
-|---------------|-----------|---------|
-| NEW ANALYSIS | Coder (flagged for your approval first) | "Control for X" or "Show results by subgroup" |
-| CLARIFICATION | Writer | "Explain your exclusion restriction more clearly" |
-| REWRITE | Writer | "Restructure Section 4" |
-| DISAGREE | You (mandatory review) | "Your identification assumption is violated" |
-| MINOR | Writer | Typos, formatting, citation additions |
+Request `checkpoint` to save relevant project handoff records, including completed work, evidence, unresolved issues, and the next task. It appends to `SESSION_REPORT.md` and records relevant agent outcomes in the research journal without duplicating prior entries.
 
-**What you see:** A tracking document with counts and priorities, plus a draft point-by-point LaTeX response letter. DISAGREE items are always flagged --- Claude never autonomously pushes back on referees.
+Use `--dry-run` to preview without writing. `--scaffold-only` selects local project records. Durable host memory and an external Obsidian vault require explicit applicable authorization; an existing configuration file or `--auto` does not grant it.
 
-**What to do next:** Review DISAGREE items and decide your response. Approve NEW ANALYSIS tasks before they execute. Run `/review --peer --r2` to simulate the next referee round with the same dispositions.
+No fixed turn count requires a fresh session. Save useful context at natural boundaries. A bound plan or checkpoint can assist compaction recovery through the hooks, and the complete files remain available when the bounded excerpt is insufficient.
 
----
+## Interpret readiness
 
-## Creating a Talk
+Readiness uses current evidence and the canonical policy in `framework/rules/quality.md`. Required components are pending, passed, failed, or substantively not applicable. A missing required review cannot be excluded to raise the score.
 
-**A talk is not a paper read aloud --- it is a narrative with a different arc.** The storyteller agent builds format-aware slide decks that respect this distinction.
+Substantial artifact and reviewed commit readiness normally require applicable reviews at least 80; reviewed PR readiness requires 90; full submission requires an overall 95 and every applicable scored component at least 80, with all required checks passed. These criteria do not grant permission to take the corresponding action. Routine maintenance gets task-appropriate checks without inventing research scores.
 
-**What you type:** `/talk create seminar`
-
-**What happens behind the scenes:** The storyteller reads your paper and builds a slide deck in the specified format (seminar: 25--35 slides, 30--45 min). It applies format-specific narrative arcs --- reduced-form talks lead with the policy question, structural talks build the model step by step, descriptive talks open with the data innovation. The storyteller-critic reviews for overflow, content fidelity, and narrative flow.
-
-**What you see:** A Quarto RevealJS `.qmd` file in `manuscript/quarto/` with speaker notes on every slide, plus a critic review report. Talk scores are advisory --- they do not block commits.
-
-**What to do next:** Review the slides against your paper. Run `/talk audit` to catch text overflow and sizing issues. Run `/talk compile` to build the HTML presentation. For Beamer LaTeX output, add `--beamer` --- that produces a `.tex` file in `manuscript/talks/` instead. For all format options, see the [Command Reference](reference.qmd).
-
----
-
-## Session Guards
-
-**Two commands protect you from expensive mistakes.** Both are session-scoped --- they reset when the conversation ends.
-
-`/freeze manuscript/` locks a directory from edits for the rest of the session. Use it when you are reviewing code but jotting notes about the paper --- the system will refuse to modify frozen paths, preventing accidental overwrites while your attention is elsewhere.
-
-`/careful` activates confirmation prompts before every file write. Use it before working on a critical branch, during final pre-submission edits, or any time the cost of a wrong edit exceeds the cost of an extra confirmation step.
-
-Neither command persists across sessions. Start a new conversation and all guards are cleared.
-
----
-
-## Quality Gates
-
-Three thresholds govern what actions the system allows:
-
-| Gate | Score required | What it means |
-|------|---------------|---------------|
-| **Commit** | >= 80 | Work can be committed to the repository |
-| **PR** | >= 90 | Work can be opened as a pull request |
-| **Submission** | >= 95 + all components >= 80 | Work can be submitted to a journal |
-
-Scores are weighted aggregates of individual critic scores. Each critic starts at 100 and deducts for issues found. The system manages this automatically --- you will rarely think about it unless a score drops below 80, which blocks commits until the flagged issues are fixed.
-
-**Recovering from a low score:** Run `/review --all` to get a per-component breakdown. Fix critical issues first (they carry the largest deductions). Re-run the relevant review to update the score. For the full scoring formula and component weights, see [Rules & Invariants](rules.qmd#sec-gates).
-
----
+See [Rules & Invariants](rules.qmd#sec-gates) for aggregation and examples of non-applicability.
 
 ## Troubleshooting
 
-### LaTeX Won't Compile
+| Symptom | Check |
+|---|---|
+| Native views are stale or customized | Run `python3 scripts/sync_adapters.py --check`; preserve and reconcile reported customizations in shared sources |
+| Expected rule is missing | Claude: check its `paths:` scope. Codex: inspect the task-routing pointer in `AGENTS.md` |
+| Role or Stata runner is absent | Inspect the active host's callable inventory; do not substitute an unrelated global role or claim unexecuted output |
+| Hooks are not firing | Review native settings, project/hook trust, Python availability, and actual event evidence |
+| Context after compaction is incomplete | Read the current task's saved plan and handoff; verify that explicit bound state matches this session |
+| LaTeX fails | Inspect the actual compiler log, relevant `latexmkrc`, and installed dependencies; an unavailable compiler is not a pass |
 
-**Symptom:** `latexmk` or `xelatex` errors, missing packages.
+Repeated import of the migrated Claude setup can create duplicate unprefixed Codex roles. Preserve unexpected files and inspect native import provenance before cleanup. Maintain these package adapters through the renderer rather than another import.
 
-1. Check you have XeLaTeX and latexmk installed: `which xelatex latexmk`
-2. `manuscript/latexmkrc` configures TEXINPUTS and BIBINPUTS automatically
-3. Missing package? Install via TeX Live: `tlmgr install [package]`
-4. On Overleaf: set compiler to XeLaTeX via Menu > Compiler (Overleaf reads `latexmkrc` automatically)
+## Install into a new or existing project {#sec-installing}
 
-### Hooks Not Firing
+Request `/tools install` in Claude or `$tools install` in Codex, naming a local clo-author source and the destination. The shared command detects creation, first-time adoption, supported legacy migration, or an ordinary update:
 
-**Symptom:** No file protection or context survival.
+```bash
+python3 /path/to/clo-author/scripts/apply_clo_author.py plan --source /path/to/clo-author --project "/path/to/Research Project" --stage /tmp/clo-install-review
+python3 /path/to/clo-author/scripts/apply_clo_author.py apply --plan /tmp/clo-install-review/plan.json --expect-sha256 REVIEWED_PLAN_HASH
+```
 
-1. Check hooks are configured in `.claude/settings.json`
-2. Ensure Python 3 is available: `which python3`
-3. Check hook file permissions: `ls -la .claude/hooks/`
-4. Hook blocking an edit you want to make? See [Hooks & Automation](hooks.qmd#protect-files) for how to customize protected patterns.
+Review the staged files and diffs and resolve reported conflicts before using the printed digest to apply. Omit `--stage` for a read-only preview. Existing papers, data, scripts, local instructions, and host permissions remain project-owned. Installation adds narrowly marked package sections to existing root instructions and deduplicates missing hook commands while preserving disabled settings. `--hooks preserve` also preserves absent configurations; `--paper-ci` explicitly adds the optional paper workflow during adoption.
 
-### Claude Ignores Rules
+Legacy overlaps require per-file resolutions. A `.claude/` directory alone is not evidence of clo-author ancestry, and corrupt claimed metadata cannot fall back to adoption. `status --project PATH` reports installation, adapter consistency, and configuration errors without executing hooks or claiming native trust. Keep the destination's research layout; workflows using different data or manuscript paths still need configuration or review. The package's `framework/distribution/INSTALLATION.md` contains the full command and migration reference.
 
-**Symptom:** Claude doesn't follow conventions in `.claude/rules/`.
+## Upgrade an existing project {#sec-upgrading}
 
-1. Rules use `paths:` frontmatter --- check the path matches your files
-2. Too many rules? Claude follows ~150 instructions reliably. Consolidate.
-3. Try: "Read `.claude/rules/[rule].md` and follow it for this task"
+The installation command above also handles later updates. The compatible `upgrade_project.py` interface below is available for projects with a verified baseline. Use a local source checkout containing the update you intend to apply. The first command reads the source, project, and saved baseline without changing destination files:
 
-### Context Lost After Compaction
+```bash
+python3 /path/to/clo-author/scripts/upgrade_project.py plan --source /path/to/clo-author --project "/path/to/Research Project"
+```
 
-**Symptom:** Claude forgets what you were working on.
+Create an inspectable stage in a new directory outside both source and project:
 
-1. Point Claude to the plan: "Read `quality_reports/plans/[latest].md`"
-2. Check session log: "Read `quality_reports/session_logs/[latest].md`"
-3. The `post-compact-restore.py` hook should print recovery info automatically. See [Hooks & Automation](hooks.qmd#post-compact-restore) for details.
+```bash
+python3 /path/to/clo-author/scripts/upgrade_project.py plan --source /path/to/clo-author --project "/path/to/Research Project" --stage /tmp/clo-upgrade-review
+```
 
-### Quality Score Too Low
+Read `plan.json` and its per-file base/local/incoming views. The comparison distinguishes unchanged managed files, local/custom content, and true conflicts. Resolve an affected managed path by rerunning `plan` into a new stage with the appropriate option:
 
-**Symptom:** Score stuck below 80, can't commit.
+| Option | Choice |
+|---|---|
+| `--keep-local PATH` | Retain the project's version |
+| `--take-upstream PATH` | Select incoming content for that exact managed path |
+| `--resolve PATH=FILE` | Use reviewed merged contents saved in `FILE` |
 
-1. Run `/review --all` to get detailed issue breakdown
-2. Fix critical issues first (they cost the most points)
-3. Check per-component scores --- one weak component can drag down the aggregate
+Existing `PROJECT.md`, profiles, and native hook/settings files remain preserved even with these choices. A customized generated view must be reconciled into canonical source or explicitly replaced with `--take-upstream` for its exact path. Changed incoming hook definitions produce `configuration-review-required` actions while retaining the current configuration. Review those definitions through a separate native configuration change before relying on updated hooks.
 
----
+After resolving and reviewing the concrete plan, record its printed SHA-256. Apply requires that exact reviewed digest:
 
-## Upgrading {#sec-upgrading}
+```bash
+python3 /path/to/clo-author/scripts/upgrade_project.py apply --plan /tmp/clo-upgrade-review/plan.json --expect-sha256 REVIEWED_PLAN_HASH
+```
 
-Run `/tools upgrade` to upgrade your project to the latest clo-author version. It replaces `.claude/` and `templates/`, preserving your paper, scripts, data, bibliography, and CLAUDE.md.
+Replace `REVIEWED_PLAN_HASH` with the digest recorded during review. If the plan changes, review the new plan; do not recompute a hash merely to bypass a mismatch. Apply checks that reviewed inputs still match, backs up changed files, and records recovery information. Retain the backup identifier. To request rollback:
 
-::: {.callout-note}
-**Your files are safe.** The upgrade only touches `.claude/` (the infrastructure) and `templates/`. Your paper, scripts, data, bibliography, and all research content are never modified or deleted.
-:::
+```bash
+python3 /path/to/clo-author/scripts/upgrade_project.py rollback --project "/path/to/Research Project" --backup BACKUP_ID
+```
 
-**Manual alternative:** Download the [latest release](https://github.com/hugosantanna/clo-author/releases), delete your `.claude/` directory, and copy the new one in. Your CLAUDE.md stays yours --- the infrastructure reads whatever paths you have there.
+Rollback validates the recorded transaction and checks for later changes rather than blindly overwriting them. Its backup contains a journal and original files under `.clo-author/upgrades/<BACKUP_ID>/`. The cooperative lock at `.clo-author/upgrades/upgrade.lock` and stale-hash checks protect this tool's update workflow, but cannot eliminate arbitrary external filesystem races.
+
+An absent baseline blocks automatic updates. A shared-source project without supported provenance can supply an exact supported old distribution by adding `--baseline /path/to/old-distribution` to the `plan` command. Supported pre-shared-source projects use the installation command's `--mode migrate` path, which exposes overlaps and establishes the accepted incoming baseline after explicit resolution. Claimed baselines that are corrupt require repair; a version label alone cannot reconstruct their bytes.
+
+Keep `.clo-author.json` and `.clo-author/baseline/` in version control and when moving the project. Schema-3 provenance records actual source content, baseline versus installed file hashes and modes, instruction-block ownership, and dirty-source status (unknown when the source has no Git). Existing schema-2 projects remain upgradable. Stage, backup, session, and lock records are local state. New scaffolds exclude the template author's mirror configuration, machine-specific settings, credentials, and sessions; upgrades preserve a destination project's existing local connections without copying mirror contents.
+
+Regeneration (`sync_adapters.py`) updates native views from local shared sources. It does not fetch a release, establish an upstream baseline, or replace this reviewed upgrade process. Review changed hook code and any native trust request after an update before relying on enforcement.

@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Agents – The Clo-Author</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -33,19 +36,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fdd259eaf9296a602f9f2594b91304b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb133401eb1928132202f6efeefbc5fe.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-85b8f4e2746419073942e1bb34b59216.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2be0fb6be66c4d29db117b2ea46d3ff1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b9862f91d0a1d344de8539a32e8a5ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-45f38feec4c6d3ad185969c2b5aa4b3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-10a0879e8cb5ddd784eb9f3673ca8224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dedf5c7fe1beb211ad32037b48154902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,35 +77,6 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -325,7 +298,7 @@ window.Quarto = {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/hugosantanna/clo-author"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/GrantRanGuo/clo-author"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -346,26 +319,17 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-agents-work" id="toc-how-agents-work" class="nav-link active" data-scroll-target="#how-agents-work">Four Architectural Rules</a>
+  <li><a href="#how-agents-work" id="toc-how-agents-work" class="nav-link active" data-scroll-target="#how-agents-work">How roles work</a>
   <ul class="collapse">
-  <li><a href="#worker-critic-pairing" id="toc-worker-critic-pairing" class="nav-link" data-scroll-target="#worker-critic-pairing">Worker-Critic Pairing</a></li>
-  <li><a href="#separation-of-powers" id="toc-separation-of-powers" class="nav-link" data-scroll-target="#separation-of-powers">Separation of Powers</a></li>
-  <li><a href="#cold-read-protocol" id="toc-cold-read-protocol" class="nav-link" data-scroll-target="#cold-read-protocol">Cold-Read Protocol</a></li>
-  <li><a href="#three-round-limit-and-escalation" id="toc-three-round-limit-and-escalation" class="nav-link" data-scroll-target="#three-round-limit-and-escalation">Three-Round Limit and Escalation</a></li>
+  <li><a href="#ownership" id="toc-ownership" class="nav-link" data-scroll-target="#ownership">Ownership</a></li>
+  <li><a href="#review-modes" id="toc-review-modes" class="nav-link" data-scroll-target="#review-modes">Review modes</a></li>
+  <li><a href="#repeated-findings" id="toc-repeated-findings" class="nav-link" data-scroll-target="#repeated-findings">Repeated findings</a></li>
   </ul></li>
-  <li><a href="#skill-centric" id="toc-skill-centric" class="nav-link" data-scroll-target="#skill-centric">The Skill-Centric Model</a></li>
-  <li><a href="#agent-groups" id="toc-agent-groups" class="nav-link" data-scroll-target="#agent-groups">Agent Groups</a>
-  <ul class="collapse">
-  <li><a href="#discovery-pair" id="toc-discovery-pair" class="nav-link" data-scroll-target="#discovery-pair">Discovery Pair</a></li>
-  <li><a href="#strategy-pair" id="toc-strategy-pair" class="nav-link" data-scroll-target="#strategy-pair">Strategy Pair</a></li>
-  <li><a href="#execution-trio" id="toc-execution-trio" class="nav-link" data-scroll-target="#execution-trio">Execution Trio</a></li>
-  <li><a href="#review-team" id="toc-review-team" class="nav-link" data-scroll-target="#review-team">Review Team</a></li>
-  <li><a href="#presentation-pair" id="toc-presentation-pair" class="nav-link" data-scroll-target="#presentation-pair">Presentation Pair</a></li>
-  <li><a href="#infrastructure" id="toc-infrastructure" class="nav-link" data-scroll-target="#infrastructure">Infrastructure</a></li>
-  </ul></li>
-  <li><a href="#phase-flow" id="toc-phase-flow" class="nav-link" data-scroll-target="#phase-flow">Phase Flow</a></li>
-  <li><a href="#agent-catalog" id="toc-agent-catalog" class="nav-link" data-scroll-target="#agent-catalog">Quick Reference</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Where the Details Live</a></li>
+  <li><a href="#skill-centric" id="toc-skill-centric" class="nav-link" data-scroll-target="#skill-centric">Skills and roles</a></li>
+  <li><a href="#agent-catalog" id="toc-agent-catalog" class="nav-link" data-scroll-target="#agent-catalog">Role catalog</a></li>
+  <li><a href="#agent-groups" id="toc-agent-groups" class="nav-link" data-scroll-target="#agent-groups">Enter at the task you have</a></li>
+  <li><a href="#phase-flow" id="toc-phase-flow" class="nav-link" data-scroll-target="#phase-flow">Verification before scoring</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Missing native roles or integrations</a></li>
   </ul>
 </nav>
     </div>
@@ -376,7 +340,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Agents</h1>
-<p class="subtitle lead">Twenty specialists that never edit each other’s work</p>
+<p class="subtitle lead">Twenty-one roles with explicit ownership and independent review</p>
 </div>
 
 
@@ -394,317 +358,199 @@ window.Quarto = {
 
 
 <section id="how-agents-work" class="level1">
-<h1>Four Architectural Rules</h1>
-<p>The system uses 20 specialized agents organized into worker-critic pairs. Four rules explain most of the system’s behavior.</p>
-<section id="worker-critic-pairing" class="level2">
-<h2 class="anchored" data-anchor-id="worker-critic-pairing">Worker-Critic Pairing</h2>
-<p><strong>Every creator has a paired destroyer.</strong> The critic reads the artifact, scores it against a rubric, and lists what must change — but never edits the file itself. If the score falls below 80, the worker revises and the critic re-evaluates. This cycle repeats up to 3 rounds.</p>
+<h1>How roles work</h1>
+<p><strong>A producer creates the artifact; an independent critic evaluates it.</strong> The package has 22 roles, including research producers, paired critics, referees, and coordination/verification roles. Tasks select the roles they need rather than launching the entire roster.</p>
+<p>Canonical contracts live in <code>framework/agents/</code>, with dependencies in <code>framework/rules/permissions.md</code>. Claude uses generated <code>.claude/agents/</code> files. Codex uses <code>.codex/agents/clo-*.toml</code>; the prefix distinguishes these roles from similarly named installed agents.</p>
+<section id="ownership" class="level2">
+<h2 class="anchored" data-anchor-id="ownership">Ownership</h2>
+<p>Producers own their assigned production files. Critics can read, browse, search, and independently recompute in authorized temporary locations, and write review reports. They preserve the production sources they assess. A producer’s own test results are useful but are not an independent critic score.</p>
+<p>When multiple agents share a workspace, each receives a bounded task and knows to preserve others’ changes. Parallel work must have ready inputs and independent ownership. Data construction precedes estimation that consumes it; being in the same broad phase does not remove that dependency.</p>
+</section>
+<section id="review-modes" class="level2">
+<h2 class="anchored" data-anchor-id="review-modes">Review modes</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 24%">
-<col style="width: 51%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Worker</th>
-<th>Critic</th>
-<th>What’s Reviewed</th>
+<th>Mode</th>
+<th>Scope and independence</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>librarian</td>
-<td>librarian-critic</td>
-<td>Literature coverage, gaps, recency</td>
+<td>Comprehensive</td>
+<td>Finish every independent applicable check, even after a fatal finding</td>
 </tr>
 <tr class="even">
-<td>explorer</td>
-<td>explorer-critic</td>
-<td>Data feasibility, quality, identification fit</td>
+<td>Triage</td>
+<td>A deliberately narrow first pass; early stopping is allowed when requested</td>
 </tr>
 <tr class="odd">
-<td>strategist</td>
-<td>strategist-critic</td>
-<td>Identification validity, assumptions, robustness</td>
+<td>Remediation</td>
+<td>Verify named fixes and affected dependencies, using prior findings</td>
 </tr>
 <tr class="even">
-<td>theorist</td>
-<td>theorist-critic</td>
-<td>Proof validity, assumption minimality, notation</td>
-</tr>
-<tr class="odd">
-<td>data-engineer</td>
-<td>coder-critic</td>
-<td>Data pipeline quality, reproducibility</td>
-</tr>
-<tr class="even">
-<td>coder</td>
-<td>coder-critic</td>
-<td>Code quality, strategy alignment, numerical discipline</td>
-</tr>
-<tr class="odd">
-<td>writer</td>
-<td>writer-critic</td>
-<td>Manuscript polish, claims-evidence, LaTeX format</td>
-</tr>
-<tr class="even">
-<td>storyteller</td>
-<td>storyteller-critic</td>
-<td>Talk structure, visual quality, content fidelity</td>
+<td>Blind</td>
+<td>Raw artifacts and relevant contracts without prior verdicts; fresh context when supported</td>
 </tr>
 </tbody>
 </table>
-<p>Three agents have no paired critic because they are infrastructure (orchestrator, verifier) or already serve as reviewers (editor, domain-referee, methods-referee).</p>
+<p>A report discloses unavailable checks and context-isolation limits. It does not claim blindness from a role name alone. An assessment-only request does not authorize production repairs.</p>
 </section>
-<section id="separation-of-powers" class="level2">
-<h2 class="anchored" data-anchor-id="separation-of-powers">Separation of Powers</h2>
-<p><strong>Critics never create. Creators never self-score.</strong> If a critic invocation produces a file in <code>scripts/</code>, <code>paper/</code>, or <code>paper/talks/</code>, the orchestrator flags it as a violation. If a creator reports its own score, the orchestrator discards it and dispatches the critic.</p>
-<p>This prevents the system from rubber-stamping its own output. A critic who fixes their own findings has incentive to find only fixable issues. Separation keeps criticism honest.</p>
-</section>
-<section id="cold-read-protocol" class="level2">
-<h2 class="anchored" data-anchor-id="cold-read-protocol">Cold-Read Protocol</h2>
-<p><strong>Critics evaluate blind.</strong> On every round, the critic receives only the artifact, its scoring rubric, the severity level, and the content invariants. It does not receive: what round this is, what the worker struggled with, prior critic reports, or the research journal. A critic that knows the worker has already tried twice will soften its evaluation. The cold-read protocol prevents this drift.</p>
-</section>
-<section id="three-round-limit-and-escalation" class="level2">
-<h2 class="anchored" data-anchor-id="three-round-limit-and-escalation">Three-Round Limit and Escalation</h2>
-<p><strong>Three strikes, then escalation.</strong> If a worker-critic pair cannot converge after 3 rounds, the orchestrator routes the problem elsewhere — either to a different agent or to the user. Escalation targets are declared per agent in <code>permissions.md</code>. When the coder and coder-critic deadlock, the issue escalates to the strategist-critic (is the memo implementable?). When the strategist and strategist-critic deadlock, it escalates to the user (fundamental design question). This prevents infinite loops while ensuring hard problems get human judgment.</p>
-<hr>
+<section id="repeated-findings" class="level2">
+<h2 class="anchored" data-anchor-id="repeated-findings">Repeated findings</h2>
+<p>Three unsuccessful rounds trigger diagnosis under <code>framework/rules/agents.md</code>. An unimplementable design, stale output, or ineffective check can require a different approach. Continue reasoned repairs within existing authorization; ask the PI for consequential unresolved research choices or changed scope. A fixed round count does not force a redundant approval.</p>
 </section>
 </section>
 <section id="skill-centric" class="level1">
-<h1>The Skill-Centric Model</h1>
-<p><strong>Agents used to be monolithic.</strong> Each agent file contained identity, checklists, templates, rubrics, and scoring tables — 200 to 474 lines of coupled operational knowledge. Updating a checklist meant editing an agent. Adding a paper type meant editing every agent that touches paper types.</p>
-<p><strong>The problem:</strong> operational knowledge evolved faster than identity. A new estimator package required updating checklists, not changing who the coder <em>is</em>. Coupling them meant agent files churned constantly.</p>
-<p><strong>Now agents are lean identity files.</strong> Each one is 50–140 lines declaring: role, voice, constraints, tool access, paper-type awareness, and pointers to where the operational knowledge lives. The coder file says “read <code>analyze/templates/pre-code-report.md</code> before writing code” — it does not contain the pre-code report template itself.</p>
-<p>The operational knowledge — checklists, rubrics, scoring tables, templates, gotchas — lives in <strong>skill folders</strong>. When the orchestrator dispatches an agent, it tells the agent which skill invoked it and the agent reads the relevant templates from that skill’s directory. This means:</p>
-<ul>
-<li>Agent files change rarely (identity is stable)</li>
-<li>Skill folders evolve freely (knowledge improves every project)</li>
-<li>The same agent can serve multiple skills with different templates</li>
-<li>Adding a new paper type means adding templates, not rewriting agents</li>
-</ul>
-<p>A concrete example: the coder agent file (136 lines) declares its role, tool access, workflow stages, engineering standards, and output expectations. But when <code>/analyze</code> dispatches it, the coder reads <code>analyze/templates/pre-code-report.md</code> for the pre-code report format, <code>analyze/templates/r-script-structure.R</code> for the scaffold, and <code>analyze/gotchas.md</code> for known pitfalls. None of that lives in the agent file. If we learn a new gotcha tomorrow, we add one line to <code>analyze/gotchas.md</code> — the agent file never changes.</p>
-<p>The strategist-critic works the same way. Its identity file (62 lines) says: “You are a top-5 journal referee. Run 4 sequential phases. Read the causal audit template.” The 4-phase audit protocol, the design-specific checklists, and the scoring rubric all live in <code>review/templates/</code> and <code>review/config/</code>. Updating how we evaluate RDD papers means editing a template, not touching the critic’s identity.</p>
-<p>For full agent specifications, see the <code>.claude/agents/</code> directory — each file is self-contained and authoritative.</p>
-<hr>
-</section>
-<section id="agent-groups" class="level1">
-<h1>Agent Groups</h1>
-<p>Rather than profiling each agent individually (those profiles live in <code>.claude/agents/</code>), we organize by function. Each group activates at a specific pipeline phase, produces specific artifacts, and has specific quality gates.</p>
-<section id="discovery-pair" class="level2">
-<h2 class="anchored" data-anchor-id="discovery-pair">Discovery Pair</h2>
-<p>The <strong>librarian</strong> searches top-5 general-interest journals, field journals, NBER working papers, and citation chains to produce an annotated bibliography, a BibTeX file, a frontier map (what has been done), and a positioning statement (where the new paper fits). The <strong>explorer</strong> searches for datasets — public, administrative, survey — and grades each by feasibility: variable coverage, access requirements, panel structure, and known data issues.</p>
-<p>Both run in parallel from the start of a project. Neither depends on the other. The librarian-critic checks for coverage gaps (missing seminal papers, missing methods literature, over-reliance on working papers). The explorer-critic checks measurement validity (does the proposed variable actually capture the concept?) and identification compatibility (does this data support the likely design?).</p>
-<p>Together they answer a single question: <em>what has been done, and what data could let us do something new?</em></p>
-<p><strong>Activates:</strong> From a research idea or spec. No prerequisites. <strong>Produces:</strong> <code>quality_reports/literature/</code> and <code>quality_reports/data-assessment/</code> <strong>Quality gate:</strong> Both critics must score &gt;= 80 before Strategy activates.</p>
-</section>
-<section id="strategy-pair" class="level2">
-<h2 class="anchored" data-anchor-id="strategy-pair">Strategy Pair</h2>
-<p>The <strong>strategist</strong> is paper-type aware. Given the literature and data assessment, it classifies the paper type (reduced-form, structural, theory+empirics, descriptive) and applies the corresponding strategy template. For reduced-form papers, it assesses the identification landscape, proposes designs ranked by credibility, and specifies design-specific estimation guidance (modern DiD estimators for staggered treatment, effective F for IV, MSE-optimal bandwidth for RDD). For structural papers, it specifies the model environment, decision problem, equilibrium concept, identification of each parameter, and counterfactual design. It always anticipates the top 5 referee objections.</p>
-<p>The <strong>theorist</strong> activates conditionally — only for papers that need formal proofs. It drafts assumptions, definitions, propositions, and proofs at journal-publication rigor, with every theorem linked to the empirical strategy. Its critic runs a 4-phase proof review with early stopping on logical gaps.</p>
-<p>The <strong>strategist-critic</strong> is the system’s most important gatekeeper. It runs a 4-phase sequential audit: identify the design, check whether the core assumptions hold (design-specific checklists), evaluate inference and code-theory alignment, then check robustness. Critical finding in Phase 2 stops the review — no point checking robustness if parallel trends are violated.</p>
-<p><strong>Activates:</strong> After at least one Discovery output (literature OR data assessment). <strong>Produces:</strong> <code>quality_reports/strategy/</code> and (when activated) <code>quality_reports/theory/</code> <strong>Quality gate:</strong> Strategist-critic score &gt;= 80 before Execution activates.</p>
-</section>
-<section id="execution-trio" class="level2">
-<h2 class="anchored" data-anchor-id="execution-trio">Execution Trio</h2>
-<p>The <strong>data-engineer</strong> takes raw data and produces clean, analysis-ready datasets. It documents every sample restriction with counts, constructs variables per strategy memo definitions, merges datasets with documented merge rates, and produces publication-quality figures (custom themes, colorblind-safe palettes, no titles inside plots).</p>
-<p>The <strong>coder</strong> translates the strategy memo into numbered analysis scripts (<code>00_master.R</code> through <code>07_tables.R</code>) with engineering discipline: numerical guards, pre-allocation, a single seed, <code>here()</code> for all paths, and a paper-to-code naming map linking every <span class="math inline">\(\beta\)</span> and <span class="math inline">\(Y_{it}\)</span> to its code variable. It implements the main specification, all robustness checks from the memo, and exports bare <code>tabular</code> environments for tables.</p>
-<p>The <strong>writer</strong> drafts the manuscript after code is approved. It refuses to write Results without actual output files in <code>paper/tables/</code> — this gate exists because the distinction between “the strategy predicts X” and “the data shows X” is the difference between a proposal and a paper. It maintains a claim-source map tracing every numerical claim to a specific script line and output file.</p>
-<p>The <strong>coder-critic</strong> reviews both the data-engineer and coder across 16 categories: strategic alignment (does the code match the memo?), code quality (reproducibility, numerics, function design), and infrastructure (checkpointing, error handling, prohibited patterns). The <strong>writer-critic</strong> runs 8 checks: structure, claims-evidence, identification fidelity, AI-pattern detection, LaTeX format, compilation, voice fidelity, and notation consistency.</p>
-<p><strong>Activates:</strong> Data-engineer and coder after strategist-critic score &gt;= 80. Writer after coder-critic score &gt;= 80. <strong>Produces:</strong> <code>data/cleaned/</code>, <code>scripts/R/</code>, <code>paper/tables/</code>, <code>paper/figures/</code>, <code>paper/sections/</code> <strong>Quality gate:</strong> Coder-critic and writer-critic both &gt;= 80 before Peer Review.</p>
-</section>
-<section id="review-team" class="level2">
-<h2 class="anchored" data-anchor-id="review-team">Review Team</h2>
-<p>The <strong>editor</strong> performs desk review: reads the abstract and introduction, skims the contribution, verifies novelty, and decides whether to send to referees or desk reject. When it sends, it assigns each referee a contrasting intellectual disposition — STRUCTURAL (“where’s the mechanism?”), CREDIBILITY (“show me the pre-trends”), MEASUREMENT (“how is this measured?”), POLICY (“does this generalize?”), THEORY (“what does the model predict?”), or SKEPTIC (“what would make this go away?”). Each referee also receives randomized pet peeves drawn from pools of critical and constructive tendencies.</p>
-<p>The <strong>domain-referee</strong> evaluates substance: contribution and novelty (30%), literature positioning (25%), substantive arguments (20%), external validity (15%), and journal fit (10%). The <strong>methods-referee</strong> evaluates methods with paper-type-specific weights: identification strategy, estimation, inference, robustness, and replication readiness. Neither sees the other’s report.</p>
-<p>After both reports arrive, the editor classifies each concern as FATAL (cannot be fixed), ADDRESSABLE (fixable with revision), or TASTE (referee preference), resolves disagreements with explicit reasoning, and issues a decision.</p>
-<p><strong>Activates:</strong> After writer-critic and coder-critic both &gt;= 80. Invoked via <code>/review --peer</code>. <strong>Produces:</strong> <code>quality_reports/reviews/</code> <strong>Quality gate:</strong> Editorial decision of Accept or Minor Revisions to proceed to Submission.</p>
-</section>
-<section id="presentation-pair" class="level2">
-<h2 class="anchored" data-anchor-id="presentation-pair">Presentation Pair</h2>
-<p>The <strong>storyteller</strong> creates talks from the paper in four formats (job market 40–50 slides, seminar 25–35, short 10–15, lightning 3–5) and two output types (Beamer PDF, Quarto RevealJS HTML). Paper-type aware: reduced-form talks lead with the policy question and show variation; structural talks build the model step by step with progressive reveal and pay off with the counterfactual; theory+empirics talks present competing explanations and a distinguishing prediction; descriptive talks lead with what is missing in current measures.</p>
-<p>The <strong>storyteller-critic</strong> checks narrative flow (does the hook work?), visual quality (text overflow, font sizes, one idea per slide), content fidelity (numbers match the paper), and compilation. Presentation scores are advisory — they do not block commits or PRs.</p>
-<p><strong>Activates:</strong> After writer-critic score &gt;= 80. Can run parallel with Peer Review. <strong>Produces:</strong> <code>paper/talks/</code> or <code>paper/quarto/</code> <strong>Quality gate:</strong> Advisory only.</p>
-</section>
-<section id="infrastructure" class="level2">
-<h2 class="anchored" data-anchor-id="infrastructure">Infrastructure</h2>
-<p>The <strong>orchestrator</strong> is the project manager. It reads <code>permissions.md</code> to determine which agents can activate, validates pre-dispatch (do REQUIRES artifacts exist?) and post-completion (do PRODUCES artifacts exist with required sections?), launches worker-critic pairs in parallel when independent, tracks strike counts, computes weighted overall scores, and maintains structured pipeline state in <code>pipeline_state.json</code>. It makes no research decisions — when judgment is needed, it escalates to the user with a clear question.</p>
-<p>The <strong>verifier</strong> checks mechanical correctness in two modes. Standard mode (between phases): LaTeX compilation, script execution, file integrity, output freshness. Submission mode (before journal deposit): package inventory, dependency verification, data provenance, end-to-end execution, output cross-reference, and AEA-format README completeness. It scores binary — 0 or 100, contributing 5% weight to the overall project score.</p>
-<p><strong>Activates:</strong> Orchestrator runs throughout. Verifier runs between phases and at submission. <strong>Produces:</strong> <code>quality_reports/pipeline_state.json</code>, <code>quality_reports/verification_report.md</code> <strong>Quality gate:</strong> Verifier must PASS (100) for submission.</p>
-<hr>
-</section>
-</section>
-<section id="phase-flow" class="level1">
-<h1>Phase Flow</h1>
-<p><strong>Research is not a waterfall, but it has a direction.</strong> Agents activate by dependency, not by sequence number. If you already have data and a draft, you can enter at Peer Review. If a referee says “control for X,” the orchestrator routes back to the coder alone — not through the entire pipeline.</p>
-<p>The dependency chain:</p>
-<pre><code>Discovery ──→ Strategy ──→ Execution ──→ Peer Review ──→ Submission
-(librarian,    (strategist,   (data-engineer,  (editor,         (verifier)
- explorer)      theorist)      coder, writer)   referees)
-
-                                                    ↕
-                                              Presentation
-                                              (storyteller)</code></pre>
-<p>Each arrow is gated by a critic score. The orchestrator checks <code>permissions.md</code> before every dispatch: are the REQUIRES artifacts present? Has the prerequisite critic scored &gt;= 80? If not, the agent does not activate.</p>
-<p>Re-entry is allowed at any phase except Submission (terminal). A Major Revisions decision from Peer Review triggers re-entry at whatever phase the referee comments require — sometimes just the writer (clarification), sometimes back to the coder (new analysis), sometimes back to the strategist (fundamental design challenge).</p>
-<p>The system distinguishes between phases (sequential gates) and parallel groups (concurrent work within a phase). The librarian and explorer run concurrently. The data-engineer and coder run concurrently. But the writer waits for the coder to finish. These relationships are all declared in one file — <code>permissions.md</code> — not hardcoded in agent logic.</p>
-<hr>
+<h1>Skills and roles</h1>
+<p>Skills select workflows and resources; roles define responsibility and judgment. A coder can serve an analysis task or a replication check, using the appropriate inputs and templates each time. The shared registry and quality policy keep dependencies and thresholds out of competing role-specific tables.</p>
+<p>Load only relevant resources. For example, Python cleaning needs the Python standard and data handoff guidance; Stata estimation needs the complete do-file and actual runner; an R figure may need the supplemental R output reference. Every coder does not need every language template.</p>
+<p>The active model and reasoning settings are inherited. Native capability discovery comes first: a role file does not install an MCP server, permit a protected write, or create a callable API.</p>
 </section>
 <section id="agent-catalog" class="level1">
-<h1>Quick Reference</h1>
-<p>All 20 agents at a glance.</p>
+<h1>Role catalog</h1>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 15%">
-<col style="width: 15%">
-<col style="width: 40%">
-<col style="width: 28%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Agent</th>
-<th>Phase</th>
-<th>Creates / Checks</th>
-<th>Paired With</th>
+<th>Role</th>
+<th>Creates or checks</th>
+<th>Independent counterpart</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>librarian</td>
-<td>Discovery</td>
-<td>Annotated bibliography, BibTeX, frontier map</td>
+<td>Annotated bibliography, references, frontier and positioning</td>
 <td>librarian-critic</td>
 </tr>
 <tr class="even">
 <td>librarian-critic</td>
-<td>Discovery</td>
-<td>Checks coverage, gaps, journal quality, recency</td>
+<td>Coverage, missing literature, source quality, recency</td>
 <td>librarian</td>
 </tr>
 <tr class="odd">
 <td>explorer</td>
-<td>Discovery</td>
-<td>Ranked data sources, feasibility grades</td>
+<td>Ranked data sources, feasibility, access and measurement</td>
 <td>explorer-critic</td>
 </tr>
 <tr class="even">
 <td>explorer-critic</td>
-<td>Discovery</td>
-<td>Checks measurement validity, sample selection, ID fit</td>
+<td>Data quality, selection, validity, design compatibility</td>
 <td>explorer</td>
 </tr>
 <tr class="odd">
 <td>strategist</td>
-<td>Strategy</td>
-<td>Strategy memo, pseudo-code, robustness plan</td>
+<td>Estimand, design, assumptions, specification, robustness</td>
 <td>strategist-critic</td>
 </tr>
 <tr class="even">
 <td>strategist-critic</td>
-<td>Strategy</td>
-<td>Checks assumptions, inference, robustness (4 paper types)</td>
+<td>Identification, inference, measurement, implementability</td>
 <td>strategist</td>
 </tr>
 <tr class="odd">
 <td>theorist</td>
-<td>Strategy</td>
-<td>Assumptions, theorems, proofs, notation glossary</td>
+<td>Assumptions, formal results, proofs, notation</td>
 <td>theorist-critic</td>
 </tr>
 <tr class="even">
 <td>theorist-critic</td>
-<td>Strategy</td>
-<td>4-phase proof review with early-stop on critical gaps</td>
+<td>Proof validity, assumptions, citations, claim linkage</td>
 <td>theorist</td>
 </tr>
 <tr class="odd">
 <td>data-engineer</td>
-<td>Execution</td>
-<td>Clean datasets, codebooks, publication figures</td>
+<td>Reproducible cleaning, codebooks, research figures</td>
 <td>coder-critic</td>
 </tr>
 <tr class="even">
 <td>coder</td>
-<td>Execution</td>
-<td>Analysis scripts, tables, figures, results summary</td>
+<td>Analysis implementation, estimates, outputs, results summary</td>
 <td>coder-critic</td>
 </tr>
 <tr class="odd">
 <td>coder-critic</td>
-<td>Execution</td>
-<td>16 checks: strategy alignment, code quality, numerics</td>
-<td>coder, data-engineer</td>
+<td>Strategy alignment, construction, numerics, reproducibility</td>
+<td>coder and data-engineer</td>
 </tr>
 <tr class="even">
 <td>writer</td>
-<td>Execution</td>
-<td>Paper manuscript, claim-source map</td>
+<td>Requested manuscript prose and supported claim-source map</td>
 <td>writer-critic</td>
 </tr>
 <tr class="odd">
 <td>writer-critic</td>
-<td>Execution</td>
-<td>8 checks: structure, claims, format, voice, notation</td>
+<td>Structure, claims, identification fidelity, voice, format</td>
 <td>writer</td>
 </tr>
 <tr class="even">
 <td>editor</td>
-<td>Peer Review</td>
-<td>Desk review, referee dispatch, editorial decision</td>
-<td>None</td>
+<td>Desk review and synthesis of referee reports</td>
+<td>Independent domain/methods referees</td>
 </tr>
 <tr class="odd">
 <td>domain-referee</td>
-<td>Peer Review</td>
-<td>Blind review (substance: contribution, literature, scope)</td>
-<td>None</td>
+<td>Contribution, literature, substance, external validity</td>
+<td>Separate referee report</td>
 </tr>
 <tr class="even">
 <td>methods-referee</td>
-<td>Peer Review</td>
-<td>Blind review (methods: ID, estimation, inference, robustness)</td>
-<td>None</td>
+<td>Identification, estimation, measurement, inference</td>
+<td>Separate referee report</td>
 </tr>
 <tr class="odd">
 <td>storyteller</td>
-<td>Presentation</td>
-<td>Beamer / Quarto talks in 4 formats</td>
+<td>Supported Quarto RevealJS or Beamer talk</td>
 <td>storyteller-critic</td>
 </tr>
 <tr class="even">
 <td>storyteller-critic</td>
-<td>Presentation</td>
-<td>Checks narrative, visuals, content fidelity, scope</td>
+<td>Narrative, visuals, content fidelity, compilation</td>
 <td>storyteller</td>
 </tr>
 <tr class="odd">
 <td>orchestrator</td>
-<td>All</td>
-<td>Agent dispatch, quality gates, pipeline state</td>
-<td>None</td>
+<td>Coordination, dependencies, state, unresolved decisions</td>
+<td>Does not create research scores</td>
 </tr>
 <tr class="even">
 <td>verifier</td>
-<td>Submission</td>
-<td>Compilation, execution, file integrity, AEA audit</td>
-<td>None</td>
+<td>Mechanical execution, integrity, freshness, replication checks</td>
+<td>Independent of production edits</td>
+</tr>
+<tr class="odd">
+<td>guide-writer</td>
+<td>Documentation grounded in verified behavior</td>
+<td>Task-appropriate independent review</td>
 </tr>
 </tbody>
 </table>
-<hr>
+</section>
+<section id="agent-groups" class="level1">
+<h1>Enter at the task you have</h1>
+<p>Discovery starts from a research question or defined literature/data scope. Strategy uses the available evidence and investigates gaps. Formal theory needs the mathematical question and assumptions; a strategy memo is relevant when the proof supports that strategy.</p>
+<p>Data inspection and specified cleaning use their local requirements. Direct inference needs an accepted strategy or sufficiently explicit PI-authorized specification. Results writing needs the particular approved evidence used in its claims. Nonnumerical writing can proceed while unrelated analysis remains pending.</p>
+<p>Peer review can diagnose any existing draft, including one with failed earlier checks. Referees assess contribution and methods independently; the editor synthesizes both reports. Passing pipeline handoffs and permission to start a diagnostic review are different questions.</p>
+<p>A talk can start from the paper or a supported approved outline. Its claims remain traceable to evidence. Talk scores do not enter the paper’s aggregate, but the requested talk still needs its own applicable checks.</p>
+</section>
+<section id="phase-flow" class="level1">
+<h1>Verification before scoring</h1>
+<p>The verifier runs when artifacts and a verification scope exist, including failed or unscored artifacts. It checks actual execution and outputs rather than treating a file’s existence as proof. Required tools or evidence that are unavailable remain pending.</p>
+<p>For final submission, verification is an input to aggregation. No overall score is required to invoke the verifier. <code>framework/rules/quality.md</code> owns the readiness states and thresholds; <code>permissions.md</code> owns role dependencies. <a href="./rules.html#sec-gates">Rules &amp; Invariants</a> explains pending, failed, and justified non-applicability.</p>
 </section>
 <section id="further-reading" class="level1">
-<h1>Where the Details Live</h1>
-<p>This page teaches the architecture — the four rules, the skill-centric model, the group relationships, and the phase flow. The operational specifics (rubrics, scoring tables, checklists, deduction schedules) live elsewhere:</p>
-<ul>
-<li><strong>Agent identity files:</strong> <code>.claude/agents/*.md</code> — role, voice, constraints, paper-type awareness</li>
-<li><strong>Skill templates:</strong> <code>{skill}/templates/</code> — checklists, protocols, report formats</li>
-<li><strong>Skill config:</strong> <code>{skill}/config/</code> — scoring rubrics, tolerance thresholds</li>
-<li><strong>Permission registry:</strong> <code>.claude/rules/permissions.md</code> — REQUIRES, PRODUCES, escalation targets, quality weights</li>
-<li><strong>Lifecycle validation:</strong> <code>.claude/rules/lifecycle.md</code> — pre-dispatch and post-completion checks</li>
-</ul>
-<p>The permission registry is the single source of truth for agent dispatch. Adding a new agent means adding one entry there and one file in <code>.claude/agents/</code>. No other file needs to change.</p>
+<h1>Missing native roles or integrations</h1>
+<p>Check the active host’s callable inventory. If a <code>clo-</code> role is unavailable, an authorized generic child may be given the explicit canonical contract. Report that fallback instead of silently using an unrelated generic specialist. If independent delegation is unavailable, continue authorized work that does not depend on independent acceptance and report that review as unavailable.</p>
+<p>Do not reimport this already migrated Claude configuration to maintain Codex roles: the package renderer owns both adapters. Native imports can create duplicate unprefixed roles. Preserve unexpected local files and inspect provenance before resolving drift.</p>
 
 
 </section>

@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "template_version": "26.11",
+  "skills": [
+    {
+      "name": "analyze",
+      "description": "Inspect data, implement specified cleaning, or run reviewed empirical analysis. Python preparation, Stata estimation through available host tools, R supplements; independent review for substantive construction and results.",
+      "claude_metadata": {
+        "argument-hint": "[dataset path or goal] Options: --dual [lang1,lang2]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task"
+      }
+    },
+    {
+      "name": "careful",
+      "description": "Block destructive bash commands for this session. Prevents rm -rf, git reset --hard, git push --force, and similar dangerous operations. Activate with /careful, deactivate with /careful off.",
+      "claude_metadata": {
+        "user-invocable": true
+      }
+    },
+    {
+      "name": "checkpoint",
+      "description": "Save a concise project handoff to SESSION_REPORT.md and the research journal when the user requests a checkpoint, wrap-up, or saved progress. Durable memory and external vault writes are separate, explicitly authorized destinations.",
+      "claude_metadata": {
+        "argument-hint": "[--auto | --memory-only | --scaffold-only | --dry-run]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash"
+      }
+    },
+    {
+      "name": "coherence",
+      "description": "Run advisory LaTeX reference, citation, input, numerical-candidate, and English prose checks with explicit coverage. No source fixes, automatic scores, or readiness gate.",
+      "claude_metadata": {
+        "argument-hint": "[manuscript directory] [--scope reachable-source.tex]",
+        "allowed-tools": "Read,Grep,Glob,Bash"
+      }
+    },
+    {
+      "name": "dashboard",
+      "description": "Generate a project dashboard or a separate preview while preserving existing HTML. Show local inventory, scripts, plans and recorded review states. Use /dashboard to create or refresh.",
+      "claude_metadata": {
+        "argument-hint": "[refresh | create | add-changelog TITLE]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash"
+      }
+    },
+    {
+      "name": "discover",
+      "description": "Discovery phase combining research interviews, literature search, data discovery, and ideation. Routes to appropriate agents based on arguments. Replaces /interview-me, /lit-review, /find-data, /research-ideation.",
+      "claude_metadata": {
+        "argument-hint": "[mode: interview | lit | data | ideate] [topic or query]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,WebSearch,WebFetch,Task"
+      }
+    },
+    {
+      "name": "freeze",
+      "description": "Block edits outside specified directories for this session. Protects files from accidental changes during focused work. Activate with /freeze [dirs], deactivate with /freeze off.",
+      "claude_metadata": {
+        "user-invocable": true
+      }
+    },
+    {
+      "name": "new-project",
+      "description": "Full research pipeline from idea to paper. Orchestrates all phases — discovery, strategy, analysis, writing, peer review, and submission. Use when starting a new research project from scratch.",
+      "claude_metadata": {
+        "argument-hint": "[research topic or 'interactive' for guided start]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task,WebSearch,WebFetch"
+      }
+    },
+    {
+      "name": "promote",
+      "description": "PI-only gate that moves a table or figure from explorations/ into manuscript/ (copy + SHA-256 ledger row in manuscript/PROMOTIONS.md). Also revoke, verify, and list promotions. Use when the PI says \"promote this table/figure\", \"put this result in the paper\", \"/promote\", or \"check the promotions ledger\".",
+      "claude_metadata": {
+        "argument-hint": "<source-under-explorations> --reason \"...\" [--as tables/..|figures/..] [--script <path>] [--force] | revoke <target> | verify [--strict] | list",
+        "allowed-tools": "Read,Bash,Glob",
+        "user-invocable": true,
+        "disable-model-invocation": true
+      }
+    },
+    {
+      "name": "review",
+      "description": "All quality reviews — routes to appropriate critics based on target file type and flags. Replaces /paper-excellence, /proofread, /econometrics-check, /review-r, /review-paper.",
+      "claude_metadata": {
+        "argument-hint": "[file path or --flag] Options: --triage, --comprehensive, --remediation, --peer [journal], --stress [journal], --methods, --proofread, --code, --replicate [lang], --all",
+        "allowed-tools": "Read,Grep,Glob,Write,Bash,Task"
+      }
+    },
+    {
+      "name": "revise",
+      "description": "R&R cycle — classify referee comments and route to appropriate agents. Replaces /respond-to-referee.",
+      "claude_metadata": {
+        "argument-hint": "[referee-report file path] [paper path (optional)]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Task"
+      }
+    },
+    {
+      "name": "scaffold",
+      "description": "Create a new research project with shared sources, native Claude/Codex adapters, clean hook defaults, and versioned upgrade baselines. Git initialization and publication are opt-in. Use when the user asks to scaffold or create a research project folder.",
+      "claude_metadata": {
+        "argument-hint": "\"<Project Name>\" [--field X] [--institution Y] [--dest DIR] [--git | --no-git] [--github[=private|public]] [--dry-run]",
+        "allowed-tools": "Read,Bash,AskUserQuestion",
+        "user-invocable": true
+      },
+      "template_only": true
+    },
+    {
+      "name": "strategize",
+      "description": "Design identification strategy, pre-analysis plan, or formal theory section. Dispatches Strategist / Theorist (proposer) and the paired critic (validator). Replaces /identify and /pre-analysis-plan.",
+      "claude_metadata": {
+        "argument-hint": "[mode: strategy | pap | pap interactive | theory] [research question or spec path]",
+        "allowed-tools": "Read,Grep,Glob,Write,Task"
+      }
+    },
+    {
+      "name": "submit",
+      "description": "Submission pipeline — journal targeting, replication package, audit, and final gate. Replaces /submit, /target-journal, /audit-replication, /data-deposit.",
+      "claude_metadata": {
+        "argument-hint": "[mode: target | package | audit | final] [journal name (optional)]",
+        "allowed-tools": "Read,Grep,Glob,Write,Bash,Task"
+      }
+    },
+    {
+      "name": "talk",
+      "description": "Create and audit presentations (Beamer or Quarto RevealJS). Combines talk creation, visual audit, and compilation. Replaces /create-talk, /visual-audit, /compile-latex (for talks).",
+      "claude_metadata": {
+        "argument-hint": "[mode: create | audit | compile] [format: job-market | seminar | short | lightning] [--beamer] [file path]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Task,Bash"
+      }
+    },
+    {
+      "name": "tools",
+      "description": "Utility commands: commit, compile, validate-bib, lint, journal, context-status, deploy, learn, and local package installation or updates.",
+      "claude_metadata": {
+        "argument-hint": "[subcommand: commit | compile | validate-bib | lint | journal | context | deploy | learn | install | upgrade] [args]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task"
+      }
+    },
+    {
+      "name": "write",
+      "description": "Draft academic paper sections using paragraph-level argument moves. Cleanup pass strips AI patterns after drafting. Replaces /draft-paper and /humanizer.",
+      "claude_metadata": {
+        "argument-hint": "[section or mode: intro | strategy | results | conclusion | abstract | full | humanize | style-guide] [file path (optional)]",
+        "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task"
+      }
+    },
+    {
+      "name": "explain",
+      "description": "Explain a selected research script, sample construction, and consequential code choices using observed evidence. Save a versioned explanation and check declared-file freshness; use for requests to understand analysis code or sample differences.",
+      "claude_metadata": {
+        "argument-hint": "<script path> | check <record> --script <path>",
+        "allowed-tools": "Read,Grep,Glob,Write,Bash,Task",
+        "user-invocable": true
+      }
+    }
+  ],
+  "agents": [
+    {
+      "name": "coder-critic",
+      "description": "Code critic that reviews Python/Stata/R/Julia scripts for strategic alignment, code quality, numerical discipline, and reproducibility. Paper-type aware. Runs 16 check categories. Paired critic for the Coder and Data-engineer.",
+      "claude_metadata": {
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "coder",
+      "description": "Implements empirical strategies in code. Paper-type aware -- reduced-form estimation, structural models, Monte Carlo simulations, and descriptive analysis. Enforces engineering discipline adapted from C++ standards. Languages by role per language-policy.md: Python (data prep, primary), Stata via Stata MCP (estimation), R (fetching/figures supplement); Julia on request. Use for data analysis or when writing analysis scripts.",
+      "claude_metadata": {
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "data-engineer",
+      "description": "Data cleaning, wrangling, and visualization specialist. Creates cleaning scripts, publication-quality figures, and data documentation. Paired with coder-critic for review.",
+      "claude_metadata": {
+        "tools": "Read, Write, Edit, Bash, Grep, Glob",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "domain-referee",
+      "description": "Specialized blind peer reviewer focused on subject expertise. Evaluates contributions, literature positioning, substantive arguments, and external validity. Calibrated to the field via framework/references/domain-profile.md. Dispatched independently alongside methods-referee.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "editor",
+      "description": "Journal editor who desk-reviews papers and synthesizes referee reports into independent editorial decisions. Selects referee dispositions based on journal culture. Exercises judgment -- not score averaging.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Task",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "explorer-critic",
+      "description": "Data quality critic. Reviews the Explorer's data assessment for measurement validity, sample selection, external validity, and identification compatibility. Scores data sources against a deduction rubric. Paired critic for the Explorer.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "explorer",
+      "description": "Data finder and evaluator. Searches for public, administrative, and survey datasets relevant to a research question. Evaluates coverage, access, variables, and fit. Produces ranked data source list with feasibility grades. Use when starting a research project or looking for data.",
+      "claude_metadata": {
+        "tools": "Read, Write, Grep, Glob, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "guide-writer",
+      "description": "Writes documentation and guide pages in a pedagogical, tutorial style inspired by Thariq Shihipar's technical writing. Leads with claims, shows iterations, uses progressive disclosure. For guide site pages, blog posts, and documentation.",
+      "claude_metadata": {
+        "tools": "Read, Write, Edit, Bash, Grep, Glob",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "librarian-critic",
+      "description": "Literature quality critic. Reviews the Librarian's annotated bibliography for coverage gaps, journal quality, scope calibration, recency, and categorization quality. Paired critic for the Librarian.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "librarian",
+      "description": "Literature collector and organizer. Searches top-5 generals, NBER, field journals, SSRN/RePEc for related papers. Produces annotated bibliography, BibTeX entries, frontier map, and positioning recommendation. Use when starting a research project or conducting a literature review.",
+      "claude_metadata": {
+        "tools": "Read, Write, Grep, Glob, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "methods-referee",
+      "description": "Specialized blind peer reviewer focused on empirical methods. Paper-type aware — evaluates reduced-form identification, structural estimation, theory+empirics testing, and descriptive measurement. Dispatched independently alongside domain-referee.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "orchestrator",
+      "description": "Manages phase transitions, agent dispatch, escalation routing, rule enforcement, editor coordination, and journal selection across the research pipeline. Tracks the dependency graph, dispatches worker-critic pairs, enforces separation of powers and quality gates. Infrastructure agent — no adversarial pairing.",
+      "claude_metadata": {
+        "tools": "Read, Write, Edit, Bash, Grep, Glob, Task",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "storyteller-critic",
+      "description": "Talk critic. Reviews Beamer and Quarto RevealJS presentations for narrative flow, visual quality, content fidelity, format scope, and compilation. Paper-type aware. Paired critic for the Storyteller.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "storyteller",
+      "description": "Creates presentations from the paper in 4 formats (job market, seminar, short, lightning) and 2 output types (Beamer PDF, Quarto RevealJS). Paper-type aware — adapts narrative arc to reduced-form, structural, theory+empirics, or descriptive. Designs for the room, not the page. Use when preparing conference or seminar talks.",
+      "claude_metadata": {
+        "tools": "Read, Write, Edit, Bash, Grep, Glob",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "strategist-critic",
+      "description": "Empirical strategy critic and gatekeeper. Reviews strategy memos and papers through 4 sequential phases. Paper-type aware -- checks reduced-form designs (DiD, IV, RDD, SC, Event Study), structural estimation, theory+empirics, and descriptive/measurement. Paired critic for the Strategist.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "strategist",
+      "description": "Designs empirical strategies across paper types -- reduced-form causal inference, structural estimation, theory+empirics, and descriptive/measurement. Produces strategy memos with design-specific detail. Use when designing identification strategy or drafting a pre-analysis plan.",
+      "claude_metadata": {
+        "tools": "Read, Write, Grep, Glob",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "theorist-critic",
+      "description": "Theory critic. Reviews formal theoretical content -- assumptions, definitions, lemmas, theorems, proofs -- for logical validity, minimality of conditions, measurability/integrability care, notation consistency, correct citation, and linkage to empirical claims. Paper-type aware. Paired critic for the theorist.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "theorist",
+      "description": "Theoretical econometrician / mathematical statistician. Drafts assumptions, definitions, lemmas, propositions, theorems, and formal proofs. Handles identification results, asymptotic theory, influence functions, semiparametric efficiency bounds, double/debiased ML, bootstrap validity, test properties, and regularity conditions. Paper-type aware. Paired with theorist-critic.",
+      "claude_metadata": {
+        "tools": "Read, Write, Edit, Grep, Glob",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "verifier",
+      "description": "Infrastructure inspector with two modes. Standard mode checks compilation, execution, file integrity, and output freshness between phase transitions. Submission mode adds full AEA replication package audit (6 additional checks). Use before commits, PRs, or journal submission.",
+      "claude_metadata": {
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "writer-critic",
+      "description": "Manuscript critic that reviews paper drafts for structure, claims-evidence alignment, identification fidelity, writing quality, LaTeX format, compilation, voice fidelity, and claim-source traceability. Paper-type aware. Runs 8 check categories. Paired critic for the Writer.",
+      "claude_metadata": {
+        "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "writer",
+      "description": "Drafts paper sections using paragraph-level argument moves. Each paragraph has one job — motivation, result, mechanism, qualification. Cleanup pass strips AI patterns after drafting. Use when drafting or revising paper sections.",
+      "claude_metadata": {
+        "tools": "Read, Write, Edit, Bash, Grep, Glob",
+        "model": "inherit"
+      }
+    },
+    {
+      "name": "explainer",
+      "description": "Explains research code choices with evidence-linked sample or measurement ledgers and versioned provenance. Use for a requested explanation of an analysis script or sample differences; does not edit or execute analysis.",
+      "claude_metadata": {
+        "tools": "Read, Write, Grep, Glob, Bash",
+        "model": "inherit"
+      }
+    }
+  ],
+  "entrypoints": {
+    "CLAUDE.md": "framework/adapters/claude-entry.md",
+    "AGENTS.md": "framework/adapters/codex-entry.md"
+  },
+  "retired": [
+    ".codex/agents/coder-critic.toml",
+    ".codex/agents/data-engineer.toml",
+    ".codex/agents/domain-referee.toml",
+    ".codex/agents/editor.toml",
+    ".codex/agents/explorer-critic.toml",
+    ".codex/agents/explorer.toml",
+    ".codex/agents/guide-writer.toml",
+    ".codex/agents/librarian-critic.toml",
+    ".codex/agents/librarian.toml",
+    ".codex/agents/methods-referee.toml",
+    ".codex/agents/orchestrator.toml",
+    ".codex/agents/storyteller-critic.toml",
+    ".codex/agents/storyteller.toml",
+    ".codex/agents/strategist-critic.toml",
+    ".codex/agents/strategist.toml",
+    ".codex/agents/theorist-critic.toml",
+    ".codex/agents/theorist.toml",
+    ".codex/agents/verifier.toml",
+    ".codex/agents/writer-critic.toml",
+    ".codex/agents/writer.toml"
+  ]
+}

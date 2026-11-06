@@ -1,0 +1,15 @@
+{
+  "source_commit": "a00684f3fff2413c8a611e6fe88c6b8ba80e82f3",
+  "scope": "Selected original Claude-era guidance files; fixtures are data and are never executed. Not a complete historical release.",
+  "sha256": {
+    "CLAUDE.md": "010e74afc1366958ae716de003ce98ca5d5a395fd87036c4c8f25a0da9329bc8",
+    ".claude/rules/workflow.md": "2426c5bbaacd698fd605af590eebbacededef1b863b908ffc81237902bb2e374",
+    ".claude/rules/agents.md": "87604c8b05965574d768ee999c2185a81a37cb7cca7e6d81c7338c6219d0c175",
+    ".claude/skills/new-project/SKILL.md": "f71ecd52280d41066d5d91f9282847ff590e1aa24483655129afc5bcb76006b9"
+  },
+  "synthetic_provenance": {
+    "path": "provenance.json",
+    "sha256": "4c65dcaee49925b97174511972b24f7690b154ac924bffd344f1453c7386b3c4",
+    "scope": "Sanitized metadata in the five-field historical scaffolder format, plus the optional note observed in an in-place installation. This file is synthetic, not a historical Git blob."
+  }
+}

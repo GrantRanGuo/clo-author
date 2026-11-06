@@ -1,22 +1,24 @@
 {
   "description": "Tolerances for dual-language replication comparison",
   "point_estimates": {
-    "relative_tolerance": 1e-6,
+    "relative_tolerance": 1e-06,
     "absolute_tolerance": 1e-10,
-    "note": "Minor numerical differences between R and Python arise from different linear algebra backends and optimizer defaults"
+    "note": "Default numerical comparison tolerance; document any justified project/design override before comparison."
   },
   "standard_errors": {
-    "relative_tolerance": 1e-4,
-    "note": "SE differences between R and Python are common due to different HC/cluster implementations and degrees-of-freedom corrections"
+    "relative_tolerance": 0.0001,
+    "note": "Compare the same variance estimator and small-sample corrections before attributing differences to floating-point arithmetic.",
+    "absolute_tolerance": 1e-10
   },
   "p_values": {
     "relative_tolerance": 0.01,
     "significance_boundary_flag": true,
-    "note": "P-values near significance boundaries (0.01, 0.05, 0.10) should be flagged regardless of tolerance"
+    "note": "P-values near significance boundaries (0.01, 0.05, 0.10) should be flagged regardless of tolerance",
+    "absolute_tolerance": 1e-10
   },
   "sample_sizes": {
     "must_match_exactly": true,
-    "note": "Any discrepancy indicates a data handling difference that must be resolved"
+    "note": "Exact sample size agreement is necessary; also compare observation membership and weights where applicable."
   },
   "common_divergence_sources": [
     "Default optimization algorithms (BFGS vs L-BFGS)",

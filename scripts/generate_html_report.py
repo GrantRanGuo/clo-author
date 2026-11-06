@@ -1131,42 +1131,17 @@ def cmd_peer_review(args):
 # ---------- Quality Gate Parser + Builder ----------
 
 def parse_quality_gate(text):
-    data = {
-        "date": extract_field(text, "Date"),
-        "paper": extract_field(text, "Paper"),
-        "phase": extract_field(text, "Pipeline phase"),
-        "gate_requested": extract_field(text, "Gate requested"),
-        "overall": None,
-        "result": "",
-        "components": [],
-        "blocking": [],
-        "passing": [],
-        "action": "",
-        "escalation": "",
-    }
+    from generate_dashboard import parse_quality_gate as read_scorecard
 
-    m = re.search(r'Weighted Aggregate:\s*([\d.]+)', text)
-    if m:
-        data["overall"] = float(m.group(1))
-    m = re.search(r'Gate Result:\s*(\w+)', text)
-    if m:
-        data["result"] = m.group(1)
-
-    for row in re.finditer(
-        r'\|\s*([^|]+?)\s*\|\s*(\d+)%\s*\|\s*([^|]+?)\s*\|\s*(\d+)/100\s*\|\s*(\w+)\s*\|', text
-    ):
-        data["components"].append({
-            "name": row.group(1).strip(),
-            "weight": int(row.group(2)),
-            "agent": row.group(3).strip(),
-            "score": int(row.group(4)),
-            "status": row.group(5).strip(),
-        })
+    data = read_scorecard(text)
+    data.update(date=extract_field(text, "Date"), paper=extract_field(text, "Paper"),
+                phase=extract_field(text, "Pipeline phase"), gate_requested=extract_field(text, "Gate requested"),
+                blocking_details=[], passing=[])
 
     blocking_section = re.search(r'## Blocking Components\s*\n(.*?)(?=\n## Passing|\n## Recommended|\Z)', text, re.DOTALL)
     if blocking_section:
         for bm in re.finditer(r'### (.+?)\n(.*?)(?=\n### |\Z)', blocking_section.group(1), re.DOTALL):
-            data["blocking"].append({"title": bm.group(1).strip(), "detail": bm.group(2).strip()})
+            data["blocking_details"].append({"title": bm.group(1).strip(), "detail": bm.group(2).strip()})
 
     passing_section = re.search(r'## Passing Components.*?\n(.*?)(?=\n## Recommended|\n## Escalation|\Z)', text, re.DOTALL)
     if passing_section:
@@ -1180,59 +1155,22 @@ def parse_quality_gate(text):
 
 
 def build_quality_gate_html(data):
-    css, js = load_base_assets()
-    overall = data["overall"] or 0
-    result = data["result"]
-    result_cls = "pill-pass" if result == "PASS" else "pill-fail"
-    gauge_color = score_color(overall) if overall else "var(--g500)"
+    from generate_dashboard import build_quality_panel, gate_status, read_local_text
 
-    gauge_html = f"""
-    <div class="score-gauge">
-      <div class="score-gauge-number" style="color:{gauge_color}">{overall:.1f}</div>
-      <div class="score-gauge-label">weighted aggregate</div>
-    </div>"""
-
-    gates_html = '<div style="max-width:600px;margin:0 auto 28px">'
-    for label, threshold in [("Commit", 80), ("PR", 90), ("Submission", 95)]:
-        pct = min(overall / threshold * 100, 100)
-        color = "var(--accept)" if overall >= threshold else "var(--reject)"
-        passed = "PASS" if overall >= threshold else "FAIL"
-        pcls = "pill-pass" if passed == "PASS" else "pill-fail"
-        gates_html += f"""
-      <div class="gate-row">
-        <span class="gate-label">{label} &ge;{threshold}</span>
-        <div class="gate-track"><div class="gate-fill" style="width:{pct:.0f}%;background:{color}"></div></div>
-        <span class="gate-value">{overall:.1f}</span>
-        <span class="pill {pcls}">{passed}</span>
-      </div>"""
-    gates_html += "</div>"
-
-    comp_html = '<div class="grid-2">'
-    for c in data["components"]:
-        color = score_color(c["score"])
-        scls = score_pill_class(c["score"])
-        comp_html += f"""
-      <div class="card" style="margin-bottom:0">
-        <div class="flex-between" style="margin-bottom:8px">
-          <div>
-            <span style="font-family:var(--serif);font-weight:500;color:var(--slate);font-size:14px">{escape(c['name'])}</span>
-            <span style="font-family:var(--mono);font-size:11px;color:var(--g500)">{c['weight']}%</span>
-          </div>
-          <span class="pill {scls}">{c['score']}</span>
-        </div>
-        <div class="score-bar-track"><div class="score-bar-fill" style="width:{c['score']}%;background:{color}"></div></div>
-        <div style="font-family:var(--mono);font-size:11px;color:var(--g500);margin-top:6px">{escape(c['agent'])}</div>
-      </div>"""
-    comp_html += "</div>"
+    base = find_base_dir()
+    css, js = read_local_text(base / "styles.css"), read_local_text(base / "components.js")
+    overall = data["overall"]
+    result = gate_status(data)
+    scorecard = build_quality_panel(data, show_blockers=not data["blocking_details"])
 
     blocking_html = ""
-    if data["blocking"]:
+    if data["blocking_details"]:
         items = ""
-        for b in data["blocking"]:
+        for b in data["blocking_details"]:
             items += f"""
       <div class="card card-red" style="margin-bottom:12px">
         <div class="collapsible-header open" style="color:var(--reject)">{escape(b['title'])}</div>
-        <div class="collapsible-body open" style="font-size:13.5px;color:var(--g700);line-height:1.6">{md_to_html(b['detail'])}</div>
+        <div class="collapsible-body open" style="font-size:13.5px;color:var(--g700);line-height:1.6">{escape(b['detail'])}</div>
       </div>"""
         blocking_html = f"<h3>Blocking Components</h3>{items}"
 
@@ -1243,17 +1181,17 @@ def build_quality_gate_html(data):
             items += f"""
       <div class="card card-green" style="margin-bottom:12px">
         <div class="collapsible-header">{escape(p['title'])}</div>
-        <div class="collapsible-body" style="font-size:13px;color:var(--g700);line-height:1.6">{md_to_html(p['detail'])}</div>
+        <div class="collapsible-body" style="font-size:13px;color:var(--g700);line-height:1.6">{escape(p['detail'])}</div>
       </div>"""
         passing_html = f"<h3>Passing Components</h3>{items}"
 
     action_html = ""
     if data["action"]:
-        action_html = f'<div class="alert alert-info" style="margin-top:24px"><strong>Recommended Action</strong><div style="margin-top:6px;font-size:13.5px;line-height:1.6">{md_to_html(data["action"])}</div></div>'
+        action_html = f'<div class="alert alert-info" style="margin-top:24px"><strong>Recommended Action</strong><div style="margin-top:6px;font-size:13.5px;line-height:1.6">{escape(data["action"])}</div></div>'
 
     escalation_html = ""
     if data["escalation"]:
-        escalation_html = f'<h3>Escalation Log</h3><div style="font-size:13px;color:var(--g700);line-height:1.6">{md_to_html(data["escalation"])}</div>'
+        escalation_html = f'<h3>Escalation Log</h3><div style="font-size:13px;color:var(--g700);line-height:1.6">{escape(data["escalation"])}</div>'
 
     json_data = json.dumps({"type": "quality-gate", "generated": datetime.now().isoformat()[:19], "overall": overall, "result": result})
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -1275,7 +1213,6 @@ def build_quality_gate_html(data):
         <div>
           <h1 style="max-width:700px">{escape(data['paper'] or 'Quality Gate Summary')}</h1>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <span class="pill {result_cls}">{escape(result)}</span>
             <span class="pill pill-neutral">{escape(data['phase'])}</span>
             <span class="pill pill-neutral">{escape(data['gate_requested'])}</span>
             <span class="pill pill-neutral">{escape(data['date'])}</span>
@@ -1288,15 +1225,7 @@ def build_quality_gate_html(data):
       </div>
     </header>
 
-    <section>
-      {gauge_html}
-      {gates_html}
-    </section>
-
-    <section style="margin-top:16px">
-      <h3>Components</h3>
-      {comp_html}
-    </section>
+    {scorecard}
 
     <section style="margin-top:32px">
       {blocking_html}
@@ -1748,19 +1677,27 @@ def cmd_strategy_review(args):
 
 
 def cmd_quality_gate(args):
-    p = Path(args.file)
-    if not p.exists():
-        print(f"Error: {args.file} not found", file=sys.stderr)
-        sys.exit(1)
-    data = parse_quality_gate(p.read_text(errors="replace"))
-    html = build_quality_gate_html(data)
-    if args.output:
-        out = Path(args.output)
-    else:
-        out = p.with_suffix(".html")
-    out.write_text(html)
-    print(f"Quality gate report generated: {out}")
-    return out
+    import stat
+    from generate_dashboard import directory_handle, publish_dashboard
+
+    p = Path(os.path.abspath(args.file))
+    try:
+        with directory_handle(p.parent) as parent:
+            mode = os.stat(p.name, dir_fd=parent, follow_symlinks=False).st_mode
+            if not stat.S_ISREG(mode):
+                raise ValueError("Choose a regular Markdown report")
+            fd = os.open(p.name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
+            with os.fdopen(fd, encoding="utf-8", errors="replace") as report:
+                if not stat.S_ISREG(os.fstat(fd).st_mode):
+                    raise ValueError("Choose a regular Markdown report")
+                data = parse_quality_gate(report.read())
+        out = Path(args.output) if args.output else p.with_suffix(".html")
+        published = publish_dashboard(out, build_quality_gate_html(data), exact=bool(args.output))
+    except (OSError, ValueError) as exc:
+        print(f"Quality gate report: {exc}", file=sys.stderr)
+        sys.exit(2)
+    print(f"Quality gate report: {published}")
+    return published
 
 
 def cmd_literature(args):

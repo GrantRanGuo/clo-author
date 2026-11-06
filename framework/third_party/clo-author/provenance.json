@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/hugosantanna/clo-author",
+  "commit": "142c9f7d5e7199cd099039aa3c91732bafad8945",
+  "license": "MIT (see LICENSE)",
+  "adaptation": "Selective advisory port into the local canonical dual-host framework. Numerical matching, coverage, paths, language limits, CLI, and packaging differ from upstream. No gates, automatic fixes, or deep-reading runner imported. Selective explanation-method adaptation: optional evidence-led workflow and role; rewritten declared-file status helper, no quizzes, micro-worlds, or gates. The upstream hook receipts and health report informed the independently implemented shared-runner diagnostics. The upstream dashboard preservation option informed the local separate-preview policy. File inventory and review states follow the local evidence rules.",
+  "inputs": {
+    "scripts/paper_coherence.py": "432fbe12592577e50ac67155804c36da2997d51e9a9daadd17ce1957899c6587",
+    "scripts/style_metrics.py": "51c4eadfaa66b544f57a9edf0439204ea34354120978847a7021ac5c9e7afb77",
+    ".claude/skills/coherence/SKILL.md": "e05ad0c2fcf496b6b455f860e07709642dbb7ef492e18a1379ae43cf65a0053f",
+    ".claude/skills/discover/references/pdf-processing.md": "b9d78edcc6f9c548db0fcbdaebc244bed9827ffadc5c8622a66b31c25a20df6e",
+    ".claude/agents/explainer.md": "60ea7e9deb1ddeed800cf978a66c24d2c38c1ba9f559fda6d8917027d67cba00",
+    ".claude/skills/explain/SKILL.md": "614d622f74b4945715ed8c4faa1879645e59e6fb2f605fa93d6a72ea5b851e1f",
+    ".claude/hooks/_hooklib.py": "e1c8b2e22df627d32d6f97bf9dd67c4d45573372f357cad296ffed9d35ce7408",
+    ".claude/hooks/hook-health.py": "fa15750a7dcaa78dbb2087e3aef0ff527f24ac9ffe6827b3a7af2ed006be506a",
+    "scripts/generate_dashboard.py": "f1ff61e5b6fd88c27ceb9812c243685261232577b02cd2f24539eea41a1d97ba"
+  }
+}

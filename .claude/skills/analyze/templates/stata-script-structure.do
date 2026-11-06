@@ -5,7 +5,7 @@
 * Inputs:       [data/cleaned/analysis_panel.dta]
 * Outputs:      [explorations/<slug>/output/tables/reg_main.tex, .../objects/est_main.ster]
 * Dependencies: reghdfe, estout, ftools   // installed via scripts/stata/setup_ado.do
-* Run:          via Stata MCP `stata_do`, from project root
+* Run:          via the available Stata runner, from project root
 * ==============================================================================
 
 version 17
@@ -32,8 +32,10 @@ use "data/cleaned/analysis_panel.dta", clear
 
 * --- Export (bare tabular, INV-13; no \begin{table}, no notes) ----------------
 * esttab m1 using "`out'/tables/reg_main.tex", replace ///
-*     fragment booktabs nomtitles nonumbers se star(* 0.10 ** 0.05 *** 0.01) ///
+*     booktabs nofloat nonotes nomtitles nonumbers se star(* 0.10 ** 0.05 *** 0.01) ///
 *     b(%9.3f) se(%9.3f) label
+* Inspect the generated file: it must contain a complete bare tabular environment.
+* Choose significance formatting from the target journal profile.
 * estimates save "`out'/objects/est_main.ster", replace
 
 log close
