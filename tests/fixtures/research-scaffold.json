@@ -1,0 +1,74 @@
+{
+  "release": "26.12",
+  "commit": "e371ffb0f9afba2e9f20b7c2763f6315e751a92b",
+  "observations": {
+    "empty": {
+      "files": 772,
+      "groups": {
+        "data": 4,
+        "explorations": 2,
+        "reference": 4
+      },
+      "names_sha256": "8ad5ccd250d5344f76ebf62ac3dda087d663cd1ef3168d4dc79c048cc915fb3f",
+      "operation": "new"
+    },
+    "git": {
+      "files": 735,
+      "groups": {
+        "data": 0,
+        "explorations": 0,
+        "reference": 0
+      },
+      "names_sha256": "7e23f51287aa6f545c35373e9097c298f4b14cdd940ecf76c420535465f00218",
+      "operation": "adopt"
+    },
+    "readme": {
+      "files": 735,
+      "groups": {
+        "data": 0,
+        "explorations": 0,
+        "reference": 0
+      },
+      "names_sha256": "7e23f51287aa6f545c35373e9097c298f4b14cdd940ecf76c420535465f00218",
+      "operation": "adopt"
+    }
+  },
+  "targets": {
+    "empty": {},
+    "readme": {
+      "README.md": "# Example research\n"
+    },
+    "git": {
+      ".git/HEAD": "ref: refs/heads/main\n"
+    },
+    "ambiguous": {
+      "paper/main.tex": "% Existing draft\n",
+      "references/notes.md": "Working notes\n"
+    }
+  },
+  "three_groups": {
+    "directories": [
+      "data",
+      "data/cleaned",
+      "data/docs",
+      "data/raw",
+      "explorations",
+      "explorations/ARCHIVE",
+      "reference",
+      "reference/own-work",
+      "reference/papers",
+      "reference/slides"
+    ],
+    "files": [
+      "data/SOURCES.md",
+      "data/cleaned/.gitkeep",
+      "data/docs/.gitkeep",
+      "explorations/ARCHIVE/.gitkeep",
+      "explorations/README.md",
+      "reference/VERIFICATION.md",
+      "reference/own-work/.gitkeep",
+      "reference/papers/.gitkeep",
+      "reference/slides/.gitkeep"
+    ]
+  }
+}

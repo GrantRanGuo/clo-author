@@ -7,4 +7,4 @@
 - The actual working-tree content hash and Git dirty state are recorded separately from the commit. No commit is needed to make provenance honest.
 - New-project seeds are exact files. Missing manifest inputs fail before publishing a target. The template-only scaffold source is excluded by the versioned distribution manifest.
 - Local permissions, state, mirror links, and existing research files are not copied. Native hook defaults still require host trust; a generated file is not proof that a hook ran.
-- Existing project folders use the unified installer's adoption, migration, or verified-baseline update path. Never recreate --force by deleting or overwriting the destination.
+- The Bash wrapper rejects every existing folder. Use `/tools install` for first adoption and `/tools install --scaffold-only` for missing folders on a verified installation. Both use the complete release outside the destination. Never delete or overwrite the destination to force creation.

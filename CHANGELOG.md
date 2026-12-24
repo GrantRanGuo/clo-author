@@ -2,7 +2,18 @@
 
 All notable changes to the Clo-Author are documented here.
 
-**Versioning:** CalVer (YY.MM) — one version per month maximum. Git commits provide granularity within a release. Releases before 26.05 used semver tags.
+Monthly releases use `YY.MM`. Maintenance patches append a number, starting at `YY.MM.1`. Releases before 26.05 used semver tags.
+
+---
+
+## 26.12.1 — December 24, 2026
+
+### Add missing research folders to existing projects
+
+- First adoption in a populated folder now previews the framework and safe research additions together. Use `--framework-only` to keep the 26.12 behavior. New projects still receive the full template.
+- A verified installation can [add missing folders](framework/distribution/INSTALLATION.md#preview-and-apply) with `--scaffold-only` while keeping its installed version, configuration and baseline. Ordinary upgrades leave missing research paths alone.
+- Use `--scaffold-groups data,explorations,reference` to select just those groups. The installer preserves existing files and reports ambiguous layouts or incompatible ledger writers. Review `partial` or `blocked` coverage before applying.
+- Claude Code and Codex share the same preview and recovery instructions. Keep the complete 26.12.1 release and the backup ID. The original 26.12 installer cannot restore the new research transactions. [Recovery](framework/distribution/INSTALLATION.md#status-updates-and-recovery) checks for later edits before removing additions.
 
 ---
 

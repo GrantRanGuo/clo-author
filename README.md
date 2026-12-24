@@ -1,6 +1,6 @@
 # Clo-Author
 
-[Fork version 26.12 · December 24, 2026](CHANGELOG.md)
+[Fork version 26.12.1 · December 24, 2026](CHANGELOG.md)
 
 A research scaffold for **Claude Code and Codex**: literature search, data preparation, estimation, writing, independent review, and submission preparation. Both hosts use the same editable research guidance in `framework/` and project facts in `PROJECT.md`.
 
@@ -18,7 +18,7 @@ Keep this repository as the template. From its root:
 bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --field Finance
 ```
 
-This creates a new sibling folder with both host adapters and the research skeleton. The default performs **no git initialization, commit, or publication**. The destination must be new; the installation workflow below also accepts existing projects.
+This creates a new sibling folder with both host adapters and the research skeleton. The default performs **no git initialization, commit, or publication**. If the folder already exists, use [the installer](#apply-the-package-to-a-project). If clo-author is installed but `data/`, `explorations/` or `reference/` is missing, [preview only the missing folders](#complete-an-installed-project).
 
 ```bash
 # Preview without creating the destination
@@ -125,6 +125,8 @@ Promotion copies the result and records its source and SHA-256 in `manuscript/PR
 
 ## Project layout
 
+This example shows a project in use. The first authorized promotion creates the promotion ledger when it is absent. The installer leaves research results and exploration work to their respective workflows.
+
 ```text
 your-project/
 ├── PROJECT.md                   # Editable project facts
@@ -153,16 +155,36 @@ New manuscripts default to [Journal of Finance prose](framework/rules/content-st
 
 ## Apply the package to a project
 
-Use one local command for a new folder, an existing research project, a supported older Claude installation, or a project with a saved upgrade baseline. In Claude, request `/tools install`; in Codex, request `$tools install`. Select the source checkout and destination explicitly:
+In Claude Code request `/tools install`. In Codex request `$tools install`. Name the complete local release and your project. For a preview, ask to see the proposed changes before anything is applied. Both hosts use the same installer.
+
+| Starting point | What to expect |
+|---|---|
+| Missing or empty folder | A full new project |
+| First installation in a populated folder | The framework and safe missing research paths together. Choose `--framework-only` to omit the research additions. |
+| Already installed | Ordinary upgrades leave missing research paths alone. Use `--scaffold-only` to add them separately. |
+| Older Claude project | Review migration conflicts first. Check for missing research paths after migration. |
+
+Start with the complete release outside the project. The following commands inspect the destination and preview the detected operation.
 
 ```bash
-python3 /path/to/clo-author/scripts/apply_clo_author.py plan --source /path/to/clo-author --project "/path/to/Research Project" --stage /tmp/clo-install-review
-python3 /path/to/clo-author/scripts/apply_clo_author.py apply --plan /tmp/clo-install-review/plan.json --expect-sha256 REVIEWED_PLAN_HASH
+RELEASE="/path/to/clo-author"
+PROJECT="/path/to/Research Project"
+python3 "$RELEASE/scripts/apply_clo_author.py" status --project "$PROJECT"
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT"
 ```
 
-Review the staged files, diffs, and any conflicts before applying with the printed plan digest. Omit `--stage` for a read-only preview. Existing research stays in place; adoption adds managed instruction sections, preserves local text and configuration, and records an update baseline. It adds no paper CI unless requested. Legacy instruction overlaps require explicit per-file resolution. Installation does not remap research paths or establish native hook trust.
+### Complete an installed project
 
-See the [installation reference](framework/distribution/INSTALLATION.md) for mode detection, hook choices, supported historical layouts, status, and rollback. The same command handles later updates; the compatible `upgrade_project.py` interface below remains available for verified baselines.
+If `status` reports `installed: true` and missing research paths, the following read-only preview selects just the three common groups. Use this checkout or a complete release whose `plan --help` includes `--scaffold-only`. The original 26.12 installer predates this option. The destination can stay on 26.12.
+
+```bash
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" \
+  --scaffold-only --scaffold-groups data,explorations,reference
+```
+
+Omit `--scaffold-groups` to consider all seven groups. Check `research_scaffold` for proposed additions, held paths and warnings. Zero framework changes can accompany new directories and files. Existing content stays in place, including empty ledgers. A new source ledger contains no historical registrations.
+
+Follow [preview and apply](framework/distribution/INSTALLATION.md#preview-and-apply) to stage the **same options**, review the diffs, apply the recorded digest and keep the backup ID. First adoption preserves surrounding instruction text and leaves paper CI opt-in. See the [installation reference](framework/distribution/INSTALLATION.md) for layout, native trust, legacy conflicts and recovery.
 
 ## Upgrade an existing project
 

@@ -13,10 +13,18 @@ import re
 import sys
 import tempfile
 
+# Running status from the installed project must leave even an uncached
+# checkout unchanged. Set this before importing any of the project's modules.
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+
 import claude_hook_overlaps as claude_hooks
 import framework_package as pkg
 import project_integration as integration
 import upgrade_project as upgrade
+from framework import research_scaffold as research
+from framework import research_transaction as research_tx
+from framework.project_layout import Layout, decode
 
 HOST_CONFIGS = (".claude/settings.json", ".codex/hooks.json")
 
@@ -115,12 +123,13 @@ def classify(project, baseline=None, intent=None):
         raise pkg.PackageError("Project destination must be a directory")
     if not any(project.iterdir()):
         return "new"
+    research_tx.mirror_path(project)
     journals = pkg.safe(project, ".clo-author/upgrades")
     rolled_back_new = False
     if journals.exists():
         for path in journals.glob("*/journal.json"):
             state = pkg.adapters.read_json(pkg.safe(project, path.relative_to(project).as_posix()))
-            if state.get("status") in ("prepared", "recovery-required"):
+            if state.get("status") in ("prepared", "recovery-required", "rolling-back"):
                 raise pkg.PackageError("Inspect/roll back the unfinished transaction: " + path.parent.name)
             rolled_back_new |= state.get("operation") == "new" and state.get("status") == "rolled-back"
     baseline_path = pkg.safe(project, ".clo-author/baseline")
@@ -138,7 +147,9 @@ def classify(project, baseline=None, intent=None):
         return "upgrade"
     # Transaction setup may fail before it can record a journal. With no user
     # files left, recovery artifacts/empty directories still describe creation.
-    if empty_except_recovery(project):
+    # Never search a populated research tree for installation debris. Only a
+    # failed creation or a directory containing just recovery state needs it.
+    if (rolled_back_new or all(p.name == ".clo-author" for p in project.iterdir())) and empty_except_recovery(project):
         return "new"
     if rolled_back_new:
         if intent != "adopt":
@@ -169,14 +180,14 @@ def validate_roots(source, project, stage):
 def check_case_paths(project, names):
     listings = {}
     for name in names:
+        pkg.safe(project, name)
         parent = project
         for part in name.split("/"):
             if parent not in listings:
                 listings[parent] = [p.name for p in parent.iterdir()] if parent.is_dir() else []
-            if any(other != part and other.casefold() == part.casefold() for other in listings[parent]):
+            if any(other != part and research.key(other) == research.key(part) for other in listings[parent]):
                 raise pkg.PackageError("Case-colliding project path: " + name)
             parent = parent / part
-        pkg.safe(project, name)
 
 
 def project_facts(item, name, field, institution):
@@ -387,12 +398,103 @@ def verify_style_input(plan):
         raise pkg.PackageError("Selected style profile changed after planning")
 
 
+def research_report(project, groups, *, source=None, selected=None, layout=None, contents=None):
+    """Derive exact additions separately from framework ownership and changes."""
+    mode = "preview" if source is not None else "report-only"
+    if not groups:
+        mode = "framework-only"
+    if layout is None:
+        if selected is not None and selected.get("project-layout.json"):
+            layout = Layout(project, decode(selected["project-layout.json"]["data"]), validate_locations=False)
+        else:
+            layout = pkg.adapters.load_layout(project, validate_locations=False)
+    hashes = {}
+    if "data" in groups:
+        for script in ("scripts/ingest_raw.py", "scripts/promote.py"):
+            if selected is not None:
+                item = selected.get(script)
+            else:
+                try:
+                    item = upgrade.current(project, script)
+                except (OSError, pkg.PackageError):
+                    # Unknown or linked writer. Never follow a link or run destination code.
+                    item = None
+            hashes[script] = pkg.digest(item["data"]) if item else None
+    writer = {"scope": "proposed" if selected is not None else "local",
+              "sha256": hashes, "columns": research.WRITERS.get(tuple(hashes.values()))}
+    report = research.inspect(project, layout, groups, mode=mode, writer=writer,
+                              mirror=research_tx.mirror_path(project) if groups else None)
+    if source is not None:
+        proposed = report["proposed"]
+        # The framework itself supplies scripts/. Count only the language
+        # subdirectories in a combined preview.
+        if selected is not None and "scripts" in proposed["directories"]:
+            proposed["directories"].remove("scripts")
+            report["provided_by_framework"] = ["scripts"]
+        manifest = pkg.read_file(source, "scripts/scaffold_manifest.txt", single_link=True)
+        report["bindings"]["manifest"] = upgrade.describe(manifest)
+        proposed["files"] = pkg.research_templates(source, proposed["files"], writer["columns"],
+                                                   contents=contents)
+    return report
+
+
+def installed_observation(project):
+    """Check ancestry without inventorying unrelated local framework edits."""
+    upgrade.read_metadata(project)
+    return {p: upgrade.describe(upgrade.current(project, p))
+            for p in (".clo-author.json", "project-layout.json")}
+
+
+def prepare_research(plan, stage, groups, selected, blobs):
+    source, project = Path(plan["source"]), Path(plan["project"])
+    contents = {}
+    report = research_report(project, groups, source=source, selected=selected, contents=contents)
+    if report["status"] == "blocked" and not plan["conflicts"]:
+        plan["status"] = "blocked"
+    report["apply_enabled"] = stage is not None and plan["status"] == "ready"
+    plan.update(schema_version=3, research_scaffold=report)
+    if stage is not None:
+        if research_report(project, groups, source=source, selected=selected) != dict(report, apply_enabled=False):
+            raise pkg.PackageError("Research inputs changed during staging. Prepare a new plan.")
+        blobs.update({pkg.digest(data): data for data in contents.values()})
+
+
+def research_diffs(plan, stage, blobs):
+    if stage is None or plan["schema_version"] != 3:
+        return
+    proposed = plan["research_scaffold"]["proposed"]
+    for name, item in proposed["files"].items():
+        contents = blobs[item["sha256"]].decode().splitlines(True)
+        diff = "".join(difflib.unified_diff([], contents, fromfile="/dev/null", tofile="after/" + name))
+        pkg.put(stage, "diffs/" + name + ".diff",
+                {"data": (diff or "Create an empty placeholder (0600).\n").encode(), "mode": 0o600})
+
+
+def scaffold_plan(source, project, groups, stage):
+    """Use the external release for starter inputs without constructing an upgrade."""
+    plan = {"operation": "scaffold-only", "status": "preview-only" if stage is None else "ready",
+            "source": str(source), "project": str(project), "source_files": release_observation(source),
+            "root_identity": identity(project), "parent_identity": identity(project.parent),
+            "observed": installed_observation(project), "changes": [],
+            "conflicts": [], "configuration_actions": [], "excluded_extras": [],
+            "host_verification": "Not performed. No framework installation or upgrade is staged."}
+    blobs = {}
+    prepare_research(plan, stage, groups, None, blobs)
+    upgrade.stage_plan(plan, stage, blobs, {})
+    research_diffs(plan, stage, blobs)
+    return plan
+
+
 def make_plan(source, project, stage=None, mode="auto", baseline=None, resolutions=None,
               name=None, field=None, institution=None, hooks="merge", paper_ci=False, roles="check",
-              style_profile=None):
+              style_profile=None, *, framework_only=False, scaffold_only=False, scaffold_groups=None):
     source, project = pkg.root_path(source), pkg.root_path(project)
     stage = pkg.root_path(stage) if stage is not None else None
     validate_roots(source, project, stage)
+    if scaffold_only and (framework_only or baseline is not None or resolutions or paper_ci
+                          or hooks != "merge" or roles != "check"
+                          or any(v is not None for v in (name, field, institution, style_profile))):
+        raise pkg.PackageError("Scaffold-only plans cannot include framework options or resolutions")
     detected = classify(project, baseline, mode)
     if mode not in ("auto", "new", "adopt", "migrate", "upgrade") or (mode != "auto" and mode != detected):
         raise pkg.PackageError("Requested mode does not match destination; detected " + detected)
@@ -400,6 +502,15 @@ def make_plan(source, project, stage=None, mode="auto", baseline=None, resolutio
         raise pkg.PackageError("Unsupported hooks option")
     if roles not in ("check", "deduplicate"):
         raise pkg.PackageError("Unsupported roles option")
+    if framework_only and (detected != "adopt" or scaffold_groups is not None):
+        raise pkg.PackageError("--framework-only requires adoption without a group selector")
+    if scaffold_groups is not None and not scaffold_only and detected != "adopt":
+        raise pkg.PackageError("--scaffold-groups requires adoption or --scaffold-only")
+    groups = [] if framework_only else research.selection(scaffold_groups)
+    if scaffold_only:
+        if detected != "upgrade":
+            raise pkg.PackageError("--scaffold-only requires an installed project with a verified baseline")
+        return scaffold_plan(source, project, groups, stage)
     if style_profile is not None:
         if detected != "new":
             raise pkg.PackageError("Style selection requires a new project. Existing profiles are preserved.")
@@ -413,6 +524,8 @@ def make_plan(source, project, stage=None, mode="auto", baseline=None, resolutio
             blobs = {change["after"]["sha256"]: upgrade.staged_blob(stage, change["after"])["data"]
                      for change in plan["changes"] if change["after"] is not None}
             write_diffs(stage, project, plan["changes"], blobs)
+        else:
+            plan["research_scaffold"] = research_report(project, groups)
         # Preserve the existing plan format and reviewed digest for compatibility.
         return plan
     observed = upgrade.inventory(project)
@@ -450,24 +563,49 @@ def make_plan(source, project, stage=None, mode="auto", baseline=None, resolutio
             verify_style_input(plan)
     if provenance is not None:
         plan["legacy_provenance"] = provenance
+    if detected == "adopt" and not framework_only:
+        prepare_research(plan, stage, groups, selected, blobs)
+    elif stage is None and detected in ("adopt", "migrate"):
+        plan["research_scaffold"] = research_report(project, groups, selected=selected)
     if cleanup:
         plan["deduplicate_claude_hooks"] = True
     if role_removals:
         plan["deduplicate_codex_roles"] = role_removals
     upgrade.stage_plan(plan, stage, blobs, triples)
     write_diffs(stage, project, changes, blobs)
+    research_diffs(plan, stage, blobs)
     return plan
 
 
 def empty_except_recovery(project):
-    # Failed setup or rollback can retain recovery artifacts and empty directories.
-    for path in project.rglob("*"):
-        relative = path.relative_to(project).as_posix()
-        if relative == ".clo-author/upgrades" or relative.startswith(".clo-author/upgrades/"):
-            continue
-        if path.is_symlink() or not path.is_dir():
-            return False
-    return True
+    # Opaque directories count as existing work. Never inspect their contents.
+    if any(p.name != ".clo-author" for p in project.iterdir()):
+        return False
+    internal = pkg.safe(project, ".clo-author")
+    return not internal.exists() or (internal.is_dir() and all(
+        p.name == "upgrades" and not p.is_symlink() and p.is_dir() for p in internal.iterdir()))
+
+
+def verify_research(plan, stage, source, project, prepared):
+    """Reconstruct targets and bytes. A reviewed digest alone cannot authorize arbitrary paths."""
+    report = plan["research_scaffold"]
+    groups = report.get("groups")
+    if not isinstance(groups, list) or not groups or groups != [g for g in research.GROUPS if g in groups]:
+        raise pkg.PackageError("Invalid scaffold group selection")
+    selected = None
+    if plan["operation"] == "adopt":
+        incoming = {c["path"]: item for c, item in prepared}
+        selected = {p: incoming[p] if p in incoming else upgrade.current(project, p)
+                    for p in ("project-layout.json", "scripts/ingest_raw.py", "scripts/promote.py")}
+    contents = {}
+    expected = research_report(project, groups, source=source, selected=selected, contents=contents)
+    expected["apply_enabled"] = True
+    if expected["status"] == "blocked" or pkg.json_bytes(expected) != pkg.json_bytes(report):
+        raise pkg.PackageError("Research inputs or planned additions changed. Prepare a new preview.")
+    for name, descriptor in expected["proposed"]["files"].items():
+        if upgrade.staged_blob(stage, descriptor)["data"] != contents[name]:
+            raise pkg.PackageError("Unexpected research bytes: " + name)
+    return contents
 
 
 def apply_plan(plan_path, expected_sha256):
@@ -476,10 +614,16 @@ def apply_plan(plan_path, expected_sha256):
     if pkg.digest(data) != expected_sha256:
         raise pkg.PackageError("Reviewed plan hash mismatch; prepare and review a new plan")
     plan = pkg.strict_json(data)
+    additive = plan.get("schema_version") == 3
+    report = plan.get("research_scaffold")
+    if ("research_scaffold" in plan or additive) and not (
+            additive and isinstance(report, dict) and report.get("apply_enabled") is True):
+        raise pkg.PackageError("A read-only research preview cannot be applied")
     if plan.get("schema_version") == 1:
         return upgrade.apply_plan(plan_path, expected_sha256)
     operation = plan.get("operation")
-    if (plan.get("schema_version") != 2 or operation not in ("new", "adopt", "migrate")
+    supported = ("adopt", "scaffold-only") if additive else ("new", "adopt", "migrate")
+    if (plan.get("schema_version") not in (2, 3) or operation not in supported
             or plan.get("status") != "ready" or plan.get("conflicts")):
         raise pkg.PackageError("Only a conflict-free supported installation plan can be applied")
     source, project = pkg.root_path(plan["source"]), pkg.root_path(plan["project"])
@@ -491,6 +635,15 @@ def apply_plan(plan_path, expected_sha256):
         raise pkg.PackageError("Malformed planned changes")
     if len({c.get("path") for c in changes}) != len(changes):
         raise pkg.PackageError("Duplicate planned changes")
+    standalone = operation == "scaffold-only"
+    if additive:
+        if classify(project, intent=operation) != ("upgrade" if standalone else "adopt"):
+            raise pkg.PackageError("Installation type changed. Prepare a new plan.")
+        if standalone and (changes or plan.get("configuration_actions") or plan.get("deduplicate_codex_roles")
+                           or plan.get("deduplicate_claude_hooks")):
+            raise pkg.PackageError("Scaffold-only cannot include framework changes")
+        if not standalone and not any(c.get("path") == ".clo-author.json" and c.get("after") for c in changes):
+            raise pkg.PackageError("Combined adoption requires a framework installation")
     prepared = []
     for change in changes:
         upgrade.validate_change(change, operation)
@@ -513,7 +666,8 @@ def apply_plan(plan_path, expected_sha256):
     verify_style_input(plan)
     if identity(project) != plan.get("root_identity") or identity(project.parent) != plan.get("parent_identity"):
         raise pkg.PackageError("Project destination changed after planning")
-    if upgrade.inventory(project) != plan.get("observed"):
+    observe = installed_observation if standalone else upgrade.inventory
+    if observe(project) != plan.get("observed"):
         raise pkg.PackageError("Project changed after planning")
     upgrade.validate_codex_role_removals(plan, prepared)
     if operation == "new" and project.exists() and not empty_except_recovery(project):
@@ -525,11 +679,21 @@ def apply_plan(plan_path, expected_sha256):
         project.mkdir(mode=0o700)
         created = True
     expected_identity = identity(project)
+    contents = {} if additive else None
+
     def verify():
-        return (identity(project) == expected_identity and upgrade.inventory(project) == plan["observed"]
-                and (operation != "new" or empty_except_recovery(project)))
+        if (identity(project) != expected_identity or identity(project.parent) != plan["parent_identity"]
+                or observe(project) != plan["observed"] or (operation == "new" and not empty_except_recovery(project))):
+            return False
+        if additive:
+            if release_observation(source) != plan["source_files"]:
+                raise pkg.PackageError("Source changed during apply")
+            check_case_paths(project, (c["path"] for c in changes))
+            contents.update(verify_research(plan, plan_path.parent, source, project, prepared))
+        return True
     try:
-        return upgrade.apply_prepared(plan, prepared, expected_sha256, verify, operation)
+        return upgrade.apply_prepared(plan, prepared, expected_sha256, verify, operation,
+                                      research_contents=contents)
     except Exception:
         if created and project.exists() and not any(project.iterdir()):
             project.rmdir()
@@ -590,10 +754,23 @@ def status(project):
                 result["native_configuration"][path] = {
                     "present": item is not None, "configuration_error": str(error), "execution": "not_observed"}
     try:
-        layout = pkg.adapters.load_layout(project)
+        layout = pkg.adapters.load_layout(project, validate_locations=False)
         result["project_layout"] = layout.paths()
-        result["default_workflow_paths"] = {p: pkg.safe(project, p).exists()
-            for p in ("PROJECT.md", layout.path(layout.main), layout.path("PROMOTIONS.md"), "data/raw", "data/SOURCES.md")}
+        coverage = research_report(project, list(research.GROUPS), layout=layout)
+        result["research_scaffold"] = coverage
+        result["default_workflow_paths"] = {}
+        for p in ("PROJECT.md", layout.path(layout.main), layout.path("PROMOTIONS.md"), "data/raw", "data/SOURCES.md"):
+            if p in coverage["missing"]["files"] or p in coverage["missing"]["directories"]:
+                result["default_workflow_paths"][p] = False
+                continue
+            if any(p == b["path"] or p.startswith(b["path"] + "/") for b in coverage["blocked"]):
+                result["default_workflow_paths"][p] = None
+                continue
+            try:
+                result["default_workflow_paths"][p] = pkg.safe(project, p).exists()
+            except pkg.PackageError as error:
+                result["default_workflow_paths"][p] = None
+                result.setdefault("workflow_path_errors", {})[p] = str(error)
         result["layout_notice"] = "Paths follow project-layout.json, or historical defaults when absent. Existing research is never moved."
     except ValueError as error:
         result["layout_error"] = str(error)
@@ -604,7 +781,8 @@ def status(project):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    planning = commands.add_parser("plan", help="Read-only unless an external --stage is requested")
+    planning = commands.add_parser("plan", allow_abbrev=False,
+                                   help="Read-only unless an external --stage is requested")
     planning.add_argument("--source", required=True)
     planning.add_argument("--project", required=True)
     planning.add_argument("--stage")
@@ -615,14 +793,22 @@ def main(argv=None):
     planning.add_argument("--institution")
     planning.add_argument("--style-profile", metavar="FILE",
                           help="New projects only. Copy an explicitly reviewed Markdown style guide")
-    planning.add_argument("--hooks", default="merge", choices=("merge", "preserve", "deduplicate"),
+    planning.add_argument("--hooks", choices=("merge", "preserve", "deduplicate"),
                           help="Check project Claude hook overlaps, preserve them, or stage verified removals")
-    planning.add_argument("--roles", default="check", choices=("check", "deduplicate"),
+    planning.add_argument("--roles", choices=("check", "deduplicate"),
                           help="Check reserved Codex roles or stage removal of verified duplicates")
     planning.add_argument("--paper-ci", action="store_true", help="Explicitly include the package paper workflow on adoption")
     planning.add_argument("--keep-local", action="append", default=[])
     planning.add_argument("--take-upstream", action="append", default=[])
     planning.add_argument("--resolve", action="append", default=[], metavar="PATH=FILE")
+    scope = planning.add_mutually_exclusive_group()
+    scope.add_argument("--framework-only", action="store_true",
+                       help="Install only the framework during first adoption")
+    scope.add_argument("--scaffold-only", action="store_true",
+                       help="Add only missing research paths in an installed project.")
+    planning.add_argument("--scaffold-groups", metavar="GROUPS",
+                          help="Select groups during adoption or --scaffold-only: " +
+                          ",".join(research.GROUPS))
     planning.add_argument("--json", action="store_true", help="Print the complete plan instead of its summary")
     applying = commands.add_parser("apply")
     applying.add_argument("--plan", required=True)
@@ -635,9 +821,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
+            if args.scaffold_only and (args.hooks or args.roles):
+                raise pkg.PackageError("--scaffold-only cannot include hook or role options")
             plan = make_plan(args.source, args.project, args.stage, args.mode, args.baseline,
                              upgrade.parse_resolutions(args), args.name, args.field, args.institution,
-                             args.hooks, args.paper_ci, args.roles, args.style_profile)
+                             args.hooks or "merge", args.paper_ci, args.roles or "check", args.style_profile,
+                             framework_only=args.framework_only, scaffold_only=args.scaffold_only,
+                             scaffold_groups=args.scaffold_groups)
             output = plan if args.json else {
                 "operation": plan.get("operation", "upgrade"), "status": plan["status"],
                 "project": plan["project"], "changed_files": len(plan["changes"]),
@@ -646,11 +836,17 @@ def main(argv=None):
                 "host_verification": plan["host_verification"]}
             if "style_profile" in plan:
                 output["style_profile"] = plan["style_profile"]
+            report = plan.get("research_scaffold")
+            if report and not args.json:
+                output["research_scaffold"] = research.summary(report)
             if args.stage:
                 staged = pkg.root_path(args.stage) / "plan.json"
                 output = dict(output, plan=str(staged), plan_sha256=pkg.digest(staged.read_bytes()))
+                if plan.get("operation") == "adopt" and not report:
+                    output["notice"] = "Only the framework is staged."
             print(json.dumps(output, indent=2))
-            return 1 if plan["conflicts"] else 0
+            blocked = report and report["mode"] == "preview" and report["status"] == "blocked"
+            return 1 if plan["conflicts"] or blocked else 0
         if args.command == "apply":
             output = apply_plan(args.plan, args.expect_sha256)
         elif args.command == "rollback":

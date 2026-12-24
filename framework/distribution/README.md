@@ -2,7 +2,15 @@
 
 Start with the [unified local installer](INSTALLATION.md) for new projects, first-time adoption, older Claude layouts, or updates. `scripts/upgrade_project.py` remains available for projects with a supported recorded baseline; its commands below retain their existing interface.
 
-`framework/distribution.json` lists each shipped file. `scripts/scaffold_manifest.txt` separately maps exact research seed destinations to clean sources under `scaffold/` for **new** projects. Existing data, papers, ledgers, research scripts, local settings, state and mirror connections remain project-owned.
+`framework/distribution.json` lists shipped framework files and defaults. `scripts/scaffold_manifest.txt` maps starter files to clean sources under `scaffold/`. The new-project skeleton uses the full mapping. First adoption and explicit completion use a [limited set of missing research paths](INSTALLATION.md#research-groups). Existing data, papers, ledgers, research scripts, local settings, state and mirror connections remain project-owned.
+
+| Operation in the unified installer | Research scope |
+|---|---|
+| `--mode adopt` | Include eligible missing paths in the installation transaction. `--framework-only` opts out. |
+| `--scaffold-only` on a verified installation | Add missing paths with the selected complete release. Keep the installed version, baseline, settings and generated views. |
+| Migration or routine upgrade | Report gaps separately in the unstaged preview. Leave research paths alone. |
+
+Use `--scaffold-groups data,explorations,reference` to limit additions on adoption or completion. Retain the same options at staging. See the [preview and apply procedure](INSTALLATION.md#preview-and-apply). The standalone framework updater below cannot plan research additions.
 
 ## Maintain the release inventory
 
@@ -16,9 +24,11 @@ The [shared prose guidance](../rules/content-standards.md#journal-of-finance-pro
 
 Seed entries use `destination <- scaffold/destination`. The current package reads only those listed template files; it rejects missing or linked inputs, mixed formats, and duplicate or protected destinations, including case aliases. Historical releases with one project-relative path per line remain readable. Always use the selected release's installer. A new-project plan hashes the manifest and actual template inputs, so later template changes require a fresh plan. Editing an unrelated working exploration index does not change the clean seed payload.
 
+For additions to existing projects, [the path policy](../research_scaffold.py) selects the eligible groups, layout and exclusions. `research_templates` in `scripts/framework_package.py` checks the curated mappings and approved document digests, renders a neutral exploration index and generates the ledger for the verified writer pair. An extra manifest entry alone cannot expand this scope. Keep research paths outside the package allowlist, generated registry, metadata file inventory and baseline. Test both host exports and both installation routes after changes.
+
 Project-specific migration history and development tests are outside the distributed inputs. The source checkout retains evidence separately under `quality_reports/`, with an authoring index at `quality_reports/PROJECT_HISTORY.md`; these records are never copied into projects. Do not replace generic defaults with local project facts or add real research records to `scaffold/`.
 
-New projects include 17 native skills per host and 22 research roles, generated from the same sources. The scaffold workflow stays in the authoring template. Native defaults contain hook declarations, not this developer's permissions or machine settings. Git initialization/commit requires `--git`; `--github` explicitly adds remote creation and push. `--no-git` is the default. The scaffold refuses existing targets; no force overlay exists.
+New projects include 17 native skills per host and 22 research roles, generated from the same sources. The scaffold workflow stays in the authoring template. Native defaults contain hook declarations, not this developer's permissions or machine settings. Git initialization/commit requires `--git`; `--github` explicitly adds remote creation and push. `--no-git` is the default. The new-project wrapper refuses existing targets. Use the unified installer for existing folders.
 
 ## Review a concrete update
 
@@ -54,7 +64,9 @@ Do not recompute the digest of a modified plan to bypass a mismatch. Changed sou
 
 ## Ancestry and recovery
 
-Keep `.clo-author.json` and `.clo-author/baseline/` with the project. Metadata schema 3 records the source version/commit, dirty/unknown state, a fingerprint of the managed distribution inputs (including customization defaults), per-file upstream baseline hashes, and separate installed hashes/modes. Schema-2 projects can upgrade using the current tool. Integration records preserve instruction-block ownership and optional CI exclusions; older tools reject unsupported formats. The fingerprint excludes research seed files used only when creating a project. A retained local variant is never represented as the installed upstream bytes. Baseline blobs use private permissions; generation and update preserve restrictive input/existing-view modes. Filesystem modes on a later Git checkout also depend on Git and the receiving filesystem.
+Keep `.clo-author.json` and `.clo-author/baseline/` with the project. Metadata schema 3 records the source version/commit, dirty/unknown state, a fingerprint of managed distribution inputs (including customization defaults), per-file upstream baseline hashes, and separate installed hashes and modes. Schema-2 projects can upgrade using the current tool. Integration records preserve instruction-block ownership and optional CI exclusions. The fingerprint excludes research starter files on every route. Baseline blobs use private permissions. Generation and updates preserve restrictive modes. Filesystem modes on a later Git checkout also depend on Git and the receiving filesystem.
+
+Transaction formats are separate from metadata versions. Ordinary upgrades and earlier installation backups retain their formats. Combined adoption and scaffold-only plans use transaction format 3, with a separate list of research additions and a creation journal. [The research transaction helper](../research_transaction.py) uses exclusive creation and records identity, mode and file hashes. For these backups use [the matching release's unified rollback](INSTALLATION.md#status-updates-and-recovery), even if the destination has an older installer. A changed ledger blocks the whole recovery. Later children keep their directories. A path whose creation cannot be confirmed needs manual inspection.
 
 Backups are local under `.clo-author/upgrades/BACKUP_ID/`. The tool records exact old bytes/modes, an immutable `transaction.json`, and an operational `journal.json`. The backup ID contains the transaction digest. The same local directory contains `upgrade.lock` and ignores its contents independently of the project's root ignore rules.
 

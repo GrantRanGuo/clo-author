@@ -1,6 +1,6 @@
 ---
 name: "tools"
-description: "Run project utilities such as compile, validate-bib, lint, dashboard, journal, context, learn, commit, deploy, install, upgrade and Overleaf sync. Every Overleaf push needs explicit PI approval for that draft and destination."
+description: "Install or upgrade clo-author, add missing research folders, or run project utilities such as compile, validate-bib, lint, dashboard, journal, context, learn, commit, deploy and Overleaf sync. Every Overleaf push needs explicit PI approval for that draft and destination."
 argument-hint: "[dashboard | commit | compile | overleaf | validate-bib | lint | journal | context | deploy | learn | install | upgrade] [args]"
 allowed-tools: "Read,Grep,Glob,Task"
 ---
@@ -133,14 +133,29 @@ Draft evidence-backed reusable guidance from the current session. Follow `framew
 
 ### `/tools install` and `/tools upgrade` — Apply a local package release
 
-Use the selected local release's `scripts/apply_clo_author.py`. Resolve the source checkout and destination from the request; ask only for a consequential missing destination/source. Read `framework/distribution/INSTALLATION.md` for the relevant mode, supported resolutions, and recovery. No download or publication is needed.
+Use `scripts/apply_clo_author.py` and `framework/distribution/INSTALLATION.md` from the **selected complete release** outside the destination. Installed projects lack the curated template tree. Resolve the two paths from the request. Ask only if a consequential choice is missing. Start with `status --project PROJECT`. Read `detected_mode`, `installed` and `research_scaffold` separately.
 
-1. Run `plan --source SOURCE --project PROJECT`. The tool detects creation, first-time adoption, supported legacy migration, or a versioned update; `--mode` can assert intent. A preview alone does not write the project.
-2. Add `--stage NEW_EXTERNAL_DIRECTORY` to prepare exact files and diffs. Review actual conflicts and record `plan_sha256`. Use scoped resolutions in a new plan; retain local research and project conventions. Legacy entrypoint guidance requires an explicit retain-or-merge choice.
-3. Within an authorized installation/update, apply with `apply --plan STAGE/plan.json --expect-sha256 REVIEWED_PLAN_HASH` and retain the backup ID. Do not ask for approval again for the same authorized scope. A plan-only request remains read-only; changed inputs need a fresh reviewed plan.
-4. Use `status --project PROJECT` and adapter checks to report installed files, configuration, and unresolved dependencies. Native trust and execution require actual host evidence. `rollback --project PROJECT --backup BACKUP_ID` restores recorded bytes/modes while preserving later edits by refusing conflicts.
+| Destination and request | Read-only plan |
+|---|---|
+| Missing or empty folder | `--mode new` creates the complete new-project skeleton on apply. |
+| First install in a populated folder | `--mode adopt` includes safe missing research paths. For a framework-only request add `--framework-only`. For selected groups use `--scaffold-groups` instead. |
+| Installed project with missing folders | Offer `/tools install --scaffold-only` with the requested groups. Use this route for folder completion, even if an upgrade is available. It leaves the installed package and settings unchanged. Never infer an upgrade or permission to restore a missing path from a status check. |
+| Requested framework update | `--mode upgrade` preserves missing research paths. Report gaps separately. |
+| Supported older Claude layout | `--mode migrate` requires explicit retain-or-merge decisions for legacy instructions. Check coverage again after migration. |
 
-Existing native settings receive only the staged additive hook changes on first installation; `--hooks preserve` also preserves absence and disabled states. Later upgrades retain native configuration. Unknown ancestry is never guessed; shared-source projects missing a baseline can supply an exact old distribution. `scripts/upgrade_project.py` remains compatible for verified-baseline updates. Local regeneration remains `python3 scripts/sync_adapters.py --write`.
+For example, to preview only the three common groups on a verified installation, set `RELEASE` and `PROJECT` to the selected paths and run
+
+```sh
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" \
+  --scaffold-only --scaffold-groups data,explorations,reference
+```
+
+1. Use `plan --source SOURCE --project PROJECT` with the chosen options. Omit the group selector for all seven groups on adoption or completion. Keep a request for inspection or a preview read-only. If the baseline is missing or corrupt, or a transaction is unfinished, follow the release's recovery guidance. Never force adoption or copy folders by hand.
+2. Report framework changes separately from proposed directories, starter files, exclusions and warnings. Use `--json` for details. A partial preview can proceed only for the safe subset within the request. Explain each held path, including a missing source ledger. A blocked request needs review. Preserve local names, existing ledgers and protected trees.
+3. For staging, repeat the same options with `--stage NEW_EXTERNAL_DIRECTORY`. Review `plan.json`, `diffs/`, conflicts and `plan_sha256`. Resolve conflicts in a fresh plan. Respect any requested pause. Within the authorized scope use `apply --plan STAGE/plan.json --expect-sha256 REVIEWED_PLAN_HASH` without a redundant approval. Changed inputs require a fresh review.
+4. Retain any backup ID. Repeat `status` and the applicable preview to verify coverage. Report actual additions and remaining gaps separately from adapter checks and native hook evidence. For authorized recovery use the matching release's `rollback --project PROJECT --backup BACKUP_ID`. Stop on later edits or uncertain ownership.
+
+First installation merges missing hook declarations. `--hooks preserve` keeps absent and disabled settings. Routine upgrades retain native configuration. Keep hook, role, CI, profile and resolution options out of scaffold-only plans. `scripts/upgrade_project.py` handles verified framework updates. `scripts/sync_adapters.py` regenerates local views.
 
 ---
 

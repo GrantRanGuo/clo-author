@@ -33,6 +33,51 @@ class ScaffoldTemplateTests(unittest.TestCase):
         path.write_text(text)
         return path
 
+    def test_research_preview_uses_only_reviewed_curated_sources(self):
+        self.write("explorations/README.md", "local exploration history")
+        self.write("reference/VERIFICATION.md", "local citation history")
+        paths = ["explorations/README.md", "reference/VERIFICATION.md", "data/SOURCES.md"]
+        expected = pkg.research_templates(self.source, paths, 8)
+        self.assertEqual("scaffold/explorations/README.md", expected[paths[0]]["template"])
+        self.assertEqual(pkg.digest(pkg.source_ledger().encode()), expected[paths[2]]["sha256"])
+        self.assertNotEqual(expected[paths[0]]["sha256"], expected[paths[0]]["source_sha256"])
+        changed = self.write("scaffold/explorations/README.md", "private history")
+        with self.assertRaisesRegex(pkg.PackageError, "Unreviewed"):
+            pkg.research_templates(self.source, paths, 8)
+        changed.unlink()
+        with self.assertRaisesRegex(pkg.PackageError, "Missing"):
+            pkg.research_templates(self.source, paths, 8)
+        changed.symlink_to(self.source / paths[0])
+        with self.assertRaisesRegex(pkg.PackageError, "Symlink"):
+            pkg.research_templates(self.source, paths, 8)
+
+    def test_research_preview_refuses_untrusted_manifest_and_placeholder(self):
+        original = self.manifest.read_text()
+        self.manifest.write_text("explorations/README.md\n")
+        with self.assertRaisesRegex(pkg.PackageError, "curated"):
+            pkg.research_templates(self.source, ["explorations/README.md"], None)
+        self.manifest.write_text(original)
+        self.write("scaffold/data/docs/.gitkeep", "unexpected")
+        with self.assertRaisesRegex(pkg.PackageError, "Unreviewed"):
+            pkg.research_templates(self.source, ["data/docs/.gitkeep"], 8)
+        with self.assertRaises(pkg.PackageError):
+            pkg.research_templates(self.source, ["Bibliography_base.bib"], None)
+
+    def test_research_preview_does_not_expand_when_manifest_grows(self):
+        self.target.mkdir()
+        self.write("scaffold/reference/notes.txt", "extra")
+        self.manifest.write_text(self.manifest.read_text() + "reference/notes.txt <- scaffold/reference/notes.txt\n")
+        (self.target / "README.md").write_text("existing research")
+        plan = install.make_plan(self.source, self.target)
+        self.assertNotIn("reference/notes.txt", plan["research_scaffold"]["proposed"]["files"])
+        self.assertNotIn("reference/notes.txt", {c["path"] for c in plan["changes"]})
+        self.manifest.unlink()
+        with self.assertRaisesRegex(pkg.PackageError, "Missing"):
+            install.make_plan(self.source, self.target)
+        framework = install.make_plan(self.source, self.target, framework_only=True)
+        self.assertEqual("excluded", framework["research_scaffold"]["status"])
+        self.assertEqual(plan["changes"], framework["changes"])
+
     def test_current_manifest_uses_only_curated_sources(self):
         inputs = pkg.scaffold_sources(ROOT)
         self.assertEqual(30, len(inputs))

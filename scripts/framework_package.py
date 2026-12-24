@@ -359,7 +359,7 @@ SCAFFOLD_GENERATED = frozenset(("README.md", "MEMORY.md", "SESSION_REPORT.md", "
                               "manuscript/PROMOTIONS.md", ".clo-author.json", "AGENTS.md", "CLAUDE.md"))
 
 
-def scaffold_sources(source):
+def scaffold_sources(source, *, curated_only=False):
     """Map new-project destinations to curated inputs; accept historical path-only lists."""
     source = root_path(source)
     manifest = read_file(source, "scripts/scaffold_manifest.txt", single_link=True)["data"].decode("utf-8")
@@ -369,6 +369,8 @@ def scaffold_sources(source):
         if not entry:
             continue
         parts = entry.split(" <- ")
+        if curated_only and len(parts) != 2:
+            raise PackageError("Research previews require curated scaffold mappings")
         if len(parts) not in (1, 2):
             raise PackageError("Invalid scaffold mapping on line " + str(number))
         destination, origin = parts[0], parts[-1]
@@ -397,6 +399,55 @@ def scaffold_sources(source):
     if not inputs:
         raise PackageError("Scaffold manifest must contain at least one seed")
     return inputs
+
+
+def source_ledger(columns=8):
+    """Return an empty registration table matching a verified importer."""
+    if columns not in (7, 8):
+        raise PackageError("Unknown source ledger format")
+    path = "path" if columns == 8 else "path / URL"
+    url = " source URL |" if columns == 8 else ""
+    return ("# Data sources\n\nRegister original sources with scripts/ingest_raw.py.\n\n"
+            f"| source | origin | {path} | acquired | sha256 (raw files) | license / access | note |{url}\n"
+            + "|" + "---|" * columns + "\n")
+
+
+# Only these reviewed documents and empty placeholders can supply an additive
+# preview. Changing a generic template requires reviewing its digest here.
+RESEARCH_DOCUMENTS = {
+    "explorations/README.md": "caf05a2b2138e6e28adbf366f5dfcaecef1de7dc8e82eb7313cdabaff01dfc3d",
+    "reference/VERIFICATION.md": "a4c44db46093f5f9a84710676bfdb7a53e413f466653efb152fa0570cb11d535",
+    "coauthor_meetings/README.md": "afe9b352bda72af08c4034e3bcb60a33ebcf36581113f5c87bb94690d6c557ac",
+}
+
+
+def research_templates(source, requested, columns, *, contents=None):
+    """Derive the review descriptors and optional create-only bytes from the same inputs."""
+    inputs = scaffold_sources(source, curated_only=True)
+    descriptions = {}
+    for name in sorted(requested):
+        if name == "data/SOURCES.md":
+            content = source_ledger(columns).encode()
+            descriptions[name] = {"template": "generated", "columns": columns, "sha256": digest(content),
+                                  "mode": 0o600}
+            if contents is not None:
+                contents[name] = content
+            continue
+        origin = inputs.get(name)
+        if not origin:
+            raise PackageError("Missing curated scaffold mapping for " + name)
+        template = read_file(source, origin, single_link=True)
+        data = template["data"]
+        expected = digest(b"") if name.endswith("/.gitkeep") else RESEARCH_DOCUMENTS.get(name)
+        if digest(data) != expected or template["mode"] & 0o133:
+            raise PackageError("Unreviewed scaffold contents or unsafe mode: " + origin)
+        if name == "explorations/README.md":
+            data = data.replace(b"_(none yet)_", b"_Prior work has not been indexed here._")
+        descriptions[name] = {"template": origin, "source_sha256": expected,
+                              "source_mode": template["mode"], "sha256": digest(data), "mode": 0o600}
+        if contents is not None:
+            contents[name] = data
+    return descriptions
 
 
 def read_style_profile(path):
@@ -471,9 +522,7 @@ def scaffold_files(source, name, field=None, institution=None, style_profile=Non
         "Host durable memory remains subject to its own authorization policy.\n",
         "SESSION_REPORT.md": "# Session report — " + name + "\n\n" + date.today().isoformat() +
         ": Scaffolded from the source and content hashes recorded in `.clo-author.json`.\n",
-        "data/SOURCES.md": "# Data sources\n\nRegister original sources with scripts/ingest_raw.py.\n\n"
-        "| source | origin | path | acquired | sha256 (raw files) | license / access | note | source URL |\n"
-        "|---|---|---|---|---|---|---|---|\n",
+        "data/SOURCES.md": source_ledger(),
         "manuscript/PROMOTIONS.md": "# Promotion ledger\n\nUse scripts/promote.py only after specific PI authorization.\n\n"
         "| date | status | target | source | script | commit | sha256 | reason | script_sha256 |\n"
         "|---|---|---|---|---|---|---|---|---|\n",

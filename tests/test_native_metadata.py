@@ -102,6 +102,25 @@ class NativeMetadataTests(unittest.TestCase):
         self.assertEqual(expected, claude["allowed-tools"])
         self.assertEqual({"name": "tools", "description": skill["description"]}, codex)
 
+    def test_installation_routes_match_the_host_and_keep_scaffold_template_only(self):
+        for host, entry, command in ((".claude", "CLAUDE.md", "/tools"), (".agents", "AGENTS.md", "$tools")):
+            with self.subTest(host=host):
+                route = command + " install --scaffold-only"
+                self.assertIn(route, (ROOT / entry).read_text())
+                for skill in ("scaffold", "tools"):
+                    workflow = (ROOT / host / "skills" / skill / "SKILL.md").read_text()
+                    self.assertIn(route, workflow)
+                    self.assertIn("--framework-only", workflow)
+                    self.assertIn("--scaffold-groups data,explorations,reference", workflow)
+                    self.assertIn("status --project", workflow)
+                    self.assertIn("framework/distribution/INSTALLATION.md", workflow)
+                tools = (ROOT / host / "skills/tools/SKILL.md").read_text()
+                for option in ("--mode new", "--mode adopt", "--mode migrate", "--mode upgrade",
+                               "--stage", "--expect-sha256", "plan_sha256", "research_scaffold"):
+                    self.assertIn(option, tools)
+        scaffold = next(s for s in self.manifest["skills"] if s["name"] == "scaffold")
+        self.assertTrue(scaffold["template_only"])
+
     def test_discovery_hints_match_documented_commands(self):
         def hint(name):
             return frontmatter(ROOT / ".claude/skills" / name / "SKILL.md")["argument-hint"]

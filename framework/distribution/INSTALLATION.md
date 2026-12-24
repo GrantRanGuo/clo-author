@@ -2,11 +2,13 @@
 
 Use the selected local release's `scripts/apply_clo_author.py`. It detects a new project, first-time adoption, a supported older Claude layout, or a versioned update. Both hosts use the same planner and recovery engine. Installation performs no download, Git write, native host invocation, or global configuration change.
 
-New-project skeletons use the exact `destination <- scaffold/destination` mappings in `scripts/scaffold_manifest.txt`. The curated files under `scaffold/` supply clean indices, ledgers and build examples. Working research files, local session state and migration reports are not seed sources. Missing templates stop creation rather than falling back to local files. The reviewed plan binds the real template bytes; adoption and upgrades do not copy these seeds over existing research.
+**Already installed but missing research folders?** [Preview only the missing paths](#preview-and-apply) with `--scaffold-only`. First adoption in a populated folder includes [safe research additions](#research-groups) by default. Use `--framework-only` to opt out. Routine updates preserve deliberate omissions.
 
 ## Installation prerequisites
 
 Use a complete local release with [distribution schema 3](#destination-modes), Python 3.9 or later and a POSIX filesystem. Prefer a maintained Python release. The `new_research_project.sh` wrapper also needs Bash. The local planner works before you sign in to either host. Install research tools such as Stata or LaTeX only for tasks that use them.
+
+Keep the release and project in separate, non-nested folders. The installed copy omits the `scaffold/` template tree. For additions, use a complete **26.12.1** release or a later checkout whose `scripts/apply_clo_author.py plan --help` lists `--scaffold-only`. The original 26.12 installer lacks that flag. Use the selected release's tool even if the destination stays on 26.12. The filesystem must support exclusive hard links between the project's recovery directory and the starter file locations. Keep the project idle during application and recovery.
 
 ### Check the client for your chosen model
 
@@ -38,17 +40,83 @@ The selected guide is copied once into `framework/references/personal-style-guid
 
 ## Preview and apply
 
-```sh
-python3 /path/to/clo-author/scripts/apply_clo_author.py plan --source /path/to/clo-author --project '/path/to/Research Project'
-```
+### Identify the destination
 
-Without `--stage`, the destination is read-only. Add `--stage /tmp/clo-install-review` to save a candidate in a new directory outside source and destination. The summary identifies the operation, conflicts, and file count. `--json` prints the full plan. The stage contains `plan.json`, proposed content blobs, per-file `diffs/`, and `comparisons/` for overlaps. It can contain private project configuration; keep it local. Record the printed `plan_sha256` during review.
+Set the two paths in the same shell. `status` reads the project without requiring a `--source` argument. It distinguishes installation ancestry, research path coverage and native configuration. Neither a copied skill nor a missing research folder establishes ancestry.
 
 ```sh
-python3 /path/to/clo-author/scripts/apply_clo_author.py apply --plan /tmp/clo-install-review/plan.json --expect-sha256 REVIEWED_PLAN_HASH
+RELEASE="/path/to/clo-author"
+PROJECT="/path/to/Research Project"
+python3 "$RELEASE/scripts/apply_clo_author.py" status --project "$PROJECT"
 ```
 
-Application requires a conflict-free plan whose source, destination, and staged bytes still match. An authorized installation/update can include preview, review, and application; do not ask for the same approval again. A request only to inspect or prepare a plan does not authorize application. If inputs change, prepare and review a new plan rather than substituting a new digest for the old approval.
+### Choose one read-only preview
+
+For a **first installation** in a populated folder, expect `detected_mode: adopt`. The following preview proposes the framework and eligible research additions together. Append `--framework-only` to install just the framework, or `--scaffold-groups data,explorations,reference` to restrict the research portion.
+
+```sh
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" --mode adopt
+```
+
+For an **installed project** with `installed: true` and a verified baseline, use the following preview when the three common groups are missing. This bypasses the framework update. The installed version, native settings, profiles, generated views and baseline stay unchanged.
+
+```sh
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" \
+  --scaffold-only --scaffold-groups data,explorations,reference
+```
+
+Omit `--scaffold-groups` to consider all seven groups on either route. For other operations, see [destination modes](#destination-modes). A plain `plan` on an installed project previews a framework upgrade. Its unstaged coverage report is advisory.
+
+### Read the result
+
+Until `--stage` is supplied, these commands write neither a stage nor project files. For the additive routes, `changed_files` counts framework changes. Check `research_scaffold.proposed_directories` and `proposed_files` separately. For example, an installed 26.12 project originally containing only a README can show **0 framework changes, 10 directories and 9 files** for the three groups above.
+
+Use `plan --json` with the same arguments for full details. Inspect `research_scaffold.proposed` for exact paths and file hashes, `preserved` for existing paths, `out_of_scope` for unselected groups and `blocked` and `warnings` for issues. Read the coverage status separately from the overall plan status.
+
+| Coverage | Next step |
+|---|---|
+| `missing` | Review the proposed directories and files. |
+| `partial` | Some additions are held. Check the paths and reasons. Proceed only if the safe subset meets the request. |
+| `blocked` | No requested addition can proceed. Inspect the local layout, access or writer issue and prepare a fresh preview. |
+| `complete` | The selected paths are present. Contents, historical coverage and research readiness still need their own checks. |
+
+For example, `references/` can hold the `reference` group while `data` remains eligible. Keep the local arrangement or select a narrower scope. Never force a duplicate tree. A plan with conflicts or fully blocked additions exits 1. Invalid options or unsafe inputs can produce an error and exit 2.
+
+### Stage the same scope and apply
+
+Repeat the chosen preview **with every scope flag retained** and append `--stage` with a new private directory outside both trees. The example below continues the three-group **installed project** preview. For first adoption, repeat the adoption command instead, including `--framework-only` if selected.
+
+```sh
+STAGE="/tmp/clo-install-review"
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" \
+  --scaffold-only --scaffold-groups data,explorations,reference --stage "$STAGE"
+```
+
+Review `plan.json`, the directory list, per-file `diffs/` and any `comparisons/`. The stage can contain private configuration. Record the printed `plan_sha256` of the reviewed, ready plan. A preview-only request stops before application. For an authorized apply, replace `REVIEWED_PLAN_HASH` with that digest.
+
+```sh
+python3 "$RELEASE/scripts/apply_clo_author.py" apply --plan "$STAGE/plan.json" --expect-sha256 REVIEWED_PLAN_HASH
+```
+
+If inputs change, review a fresh plan. Never recalculate the hash to bypass a mismatch. Save the returned backup ID, run `status` again and check the selected paths. After adoption the detected mode changes to `upgrade`. Use a read-only `--scaffold-only` preview to verify the requested groups on either installed project. A repeat with no gaps has zero additions and creates no new transaction.
+
+## Research groups
+
+These are the only groups for `--scaffold-groups`. Use a comma-separated list of distinct names. The installer creates missing paths and preserves existing research files, even empty or read-only ones.
+
+| Group | Eligible directories | Starter content |
+|---|---|---|
+| `data` | `data/{raw,cleaned,docs}` | `data/SOURCES.md` with an empty table for a recognized writer |
+| `explorations` | `explorations/ARCHIVE` and its parent | `explorations/README.md` with a neutral index |
+| `reference` | `reference/{papers,slides,own-work}` | `reference/VERIFICATION.md` with no verified entries |
+| `manuscript` | Configured root, tables, figures and talks. The default layout also includes `sections`, `preambles`, `replication` and `supplementary` | No paper, bibliography, build settings or promotion ledger |
+| `scripts` | `scripts/{python,R,stata}` | No analysis code |
+| `meetings` | `coauthor_meetings/{reports,minutes}` | `coauthor_meetings/README.md` |
+| `reports` | `quality_reports/{plans,session_logs,merges}` | No review or session history |
+
+Only new eligible leaf directories get curated `.gitkeep` files. Raw inputs and manuscript tables and figures receive no placeholders. Git can omit empty directories on a fresh checkout. Keep mirrors, results and historical records separate. The promotion tool creates `PROMOTIONS.md` when needed for an authorized promotion.
+
+The planner checks the importer and its append helper by content without running destination code. It uses the proposed pair on adoption and the local pair for completion. The original 26.11 pair needs seven columns. The December preview and 26.12 pair need eight. A modified or unknown pair holds creation of a missing ledger. Resolve that warning before ingestion. Existing ledgers stay untouched. Review any pre-existing raw data and exploration history separately because the installer never infers earlier registrations or results.
 
 ## Destination modes
 
@@ -57,11 +125,13 @@ Application requires a conflict-free plan whose source, destination, and staged 
 | Detected operation | Behavior |
 |---|---|
 | `new` | Missing or empty directory: create both adapters, the research skeleton, and version records. `--name`, `--field`, and `--institution` supply facts. The destination basename is the default name. |
-| `adopt` | Existing research without package ancestry: add framework files and compose entrypoints while preserving research, state, and unrelated native files. No new research seeds or paper CI workflow are copied by default. |
+| `adopt` | For an existing folder without package ancestry, install the framework, compose entrypoints and add eligible missing research paths in one transaction. `--framework-only` omits additions. Paper CI remains opt-in. |
 | `migrate` | Older Claude layout with `CLAUDE.md`, both workflow/agent rule files, and the `new-project` skill: expose overlaps for explicit resolution. These markers identify a compatible layout, not ownership or an exact historical version. |
-| `upgrade` | Valid recorded ancestry: compare old package, current local, and selected incoming content. Reuse the established three-way updater. |
+| `upgrade` | Compare the verified baseline, current local files and incoming release. No missing research paths are restored. |
 
 `--mode new|adopt|migrate|upgrade` asserts intent and refuses a mismatch. Malformed metadata, unsupported schemas, and missing/corrupt claimed baselines never silently become adoption.
+
+`--scaffold-only` is a separate plan option for a verified installation. It cannot be combined with framework choices such as a baseline, resolutions, hooks, roles, paper CI, profile or project facts. Finish any migration or layout change separately. `--framework-only` applies only to adoption and excludes a group selector. For a project with only loose skills, inspect the detected mode and conflicts before proceeding.
 
 For a new installation or update, use a source with **distribution schema 3** in `framework/distribution.json` and all required runtime files. If an older shared-source project lacks a recorded baseline, supply the complete old distribution with `--baseline /path/to/old-distribution`. The installer accepts distribution schemas 1 and 2 only for this explicit baseline reconstruction. A version string or commit label alone cannot supply the old files.
 
@@ -133,15 +203,18 @@ The installer never grants permission to change raw inputs, promote results or u
 
 ## Status, updates, and recovery
 
-```sh
-python3 /path/to/clo-author/scripts/apply_clo_author.py status --project '/path/to/Research Project'
-python3 /path/to/clo-author/scripts/apply_clo_author.py rollback --project '/path/to/Research Project' --backup BACKUP_ID
-```
-
-Use the same `plan`/`apply` commands for later updates. A repeated unchanged installation produces an unchanged upgrade plan. `status` reports source/version, changes since installation, adapter drift, configuration presence, and default workflow paths. It does not probe a host or establish native trust/execution.
+Use `status --project PROJECT` for the installed source and version, local changes, adapter drift, configuration and path coverage. Native trust and execution need [separate host checks](#check-native-operation). Use the same `plan` and `apply` commands for later updates without adding scaffold flags.
 
 Keep `.clo-author.json` and `.clo-author/baseline/` with the project. Metadata schema 3 records integration ownership and installed file modes as well as upstream and installed content hashes. Mixed entrypoints use generated-registry schema 2. Older tools reject these formats; use the selected current release's tools for updates. Existing schema-2 projects can upgrade without losing their recorded baseline.
 
-Every application uses the shared project lock and exact before/after backups. Rollback refuses to overwrite later edits. Journals and transaction hashes stay under `.clo-author/upgrades/`; see [recovery details](README.md#ancestry-and-recovery). A failed setup or rolled-back new creation may leave empty directories and recovery records. After unfinished transactions are ruled out, retrying a destination with no user files remains `new`. Later user files after a recorded new-project rollback require explicit adoption intent; a setup failure before any journal exists leaves no recorded intent, so later user files follow ordinary existing-project classification. Retained `prepared` or `recovery-required` transactions must be inspected or rolled back before another installation. File operations are not an OS-wide atomic transaction and do not exclude arbitrary external writers.
+**Keep the matching release and backup ID.** A combined adoption has one backup covering framework changes and additions. A scaffold-only transaction covers just its additions. Both use transaction format 3. The original 26.12 tool cannot restore these backups, even on a project that still runs 26.12. Leave the project at its recorded location during recovery. For an authorized rollback, use the original `RELEASE` and `PROJECT` paths and the ID returned by apply.
+
+```sh
+python3 "$RELEASE/scripts/apply_clo_author.py" rollback --project "$PROJECT" --backup BACKUP_ID
+```
+
+Rollback checks the whole transaction before restoring files. It removes only unchanged research additions with matching creation records, then removes recorded directories only if empty. A new child stays in place with its parents. A later registration in `data/SOURCES.md`, an identity or permission change, or uncertain ownership can block the whole rollback. Preserve the files and inspect the specific conflict. Never clear a journal or discard new research just to retry.
+
+Inspect unfinished `prepared`, `rolling-back` or `recovery-required` records under `.clo-author/upgrades/` before another installation. If an interruption leaves a created path without a confirmed receipt, recovery needs manual review. Recovery records and empty framework directories may remain. An empty destination with only recovery state can retry as `new`. Other directories count as existing work. After a recorded new-project rollback, new user content requires explicit adoption intent. The shared lock coordinates installer processes. Other programs and sync clients can still race with them. See [recovery details](README.md#ancestry-and-recovery).
 
 Existing papers, data, scripts, results, source/promotion ledgers, folder layouts, and Git state are not reorganized. Ingestion, promotion, and compilation still have documented default paths. Review or configure workflows using different locations before running them; installation does not make a general path migration. Open the project in the desired host and review its actual trust/configuration before relying on hooks.

@@ -96,7 +96,7 @@ Mechanical guards require enabled, trusted hooks and the actual hook-provided se
 
 Request `checkpoint` to save relevant project handoff records, including completed work, evidence, unresolved issues, and the next task. It appends to `SESSION_REPORT.md` and records relevant agent outcomes in the research journal without duplicating prior entries.
 
-Use `--dry-run` to preview without writing. `--scaffold-only` selects local project records. Durable host memory and an external Obsidian vault require explicit applicable authorization; an existing configuration file or `--auto` does not grant it.
+Use `--dry-run` to preview without writing. In `checkpoint`, `--scaffold-only` selects local handoff records. To add missing research folders, use [tools install](#sec-complete-folders). Durable host memory and an external Obsidian vault each require explicit applicable authorization.
 
 No fixed turn count requires a fresh session. Save useful context at natural boundaries. A bound plan or checkpoint can assist compaction recovery through the hooks, and the complete files remain available when the bounded excerpt is insufficient.
 
@@ -112,6 +112,7 @@ See [Rules & Invariants](rules.qmd#sec-gates) for aggregation and examples of no
 
 | Symptom | Check |
 |---|---|
+| Skills work but `data/`, `explorations/` or `reference/` is missing | [Check the installation and preview missing folders](#sec-complete-folders) before considering an upgrade |
 | Native views are stale or customized | Run `python3 scripts/sync_adapters.py --check`; preserve and reconcile reported customizations in shared sources |
 | Expected rule is missing | Claude: check its `paths:` scope. Codex: inspect the task-routing pointer in `AGENTS.md` |
 | Role or Stata runner is absent | Inspect the active host's callable inventory; do not substitute an unrelated global role or claim unexecuted output |
@@ -123,20 +124,79 @@ Repeated import of the migrated Claude setup can create duplicate unprefixed Cod
 
 ## Install into a new or existing project {#sec-installing}
 
-Request `/tools install` in Claude or `$tools install` in Codex, naming a local clo-author source and the destination. The shared command detects creation, first-time adoption, supported legacy migration, or an ordinary update:
+Start with your destination. A folder with just a README or a Git checkout already counts as an existing project.
+
+| What you have | What to request |
+|---|---|
+| A new project name | Use the template's [new-folder workflow](index.qmd). The unified installer also accepts an existing empty folder. |
+| An existing paper or data folder without clo-author | Request `/tools install` in Claude Code or `$tools install` in Codex. First adoption includes safe missing research paths. Add `--framework-only` for just the framework. |
+| Working skills but missing research folders | [Preview the missing paths](#sec-complete-folders). Keep the installed framework version. |
+| An older Claude layout | Review migration conflicts individually and check the project again after migration. |
+| A verified installation needing newer framework files | [Upgrade the framework](#sec-upgrading). This leaves missing research paths alone. |
+
+Name the complete local release and the project in your request. Keep them in separate folders. You can also inspect the project from a terminal. Substitute your paths once and use the same shell for the examples below.
 
 ```bash
-python3 /path/to/clo-author/scripts/apply_clo_author.py plan --source /path/to/clo-author --project "/path/to/Research Project" --stage /tmp/clo-install-review
-python3 /path/to/clo-author/scripts/apply_clo_author.py apply --plan /tmp/clo-install-review/plan.json --expect-sha256 REVIEWED_PLAN_HASH
+RELEASE="/path/to/clo-author"
+PROJECT="/path/to/Research Project"
+python3 "$RELEASE/scripts/apply_clo_author.py" status --project "$PROJECT"
 ```
 
-Review the staged files and diffs and resolve reported conflicts before using the printed digest to apply. Omit `--stage` for a read-only preview. Existing papers, data, scripts, local instructions, and host permissions remain project-owned. Installation adds narrowly marked package sections to existing root instructions and deduplicates missing hook commands while preserving disabled settings. `--hooks preserve` also preserves absent configurations; `--paper-ci` explicitly adds the optional paper workflow during adoption.
+For a first installation with `detected_mode: adopt`, preview the combined changes with the following command. Add `--framework-only` if requested. You can instead limit additions with `--scaffold-groups data,explorations,reference`.
 
-Legacy overlaps require per-file resolutions. A `.claude/` directory alone is not evidence of clo-author ancestry, and corrupt claimed metadata cannot fall back to adoption. `status --project PATH` reports installation, adapter consistency, and configuration errors without executing hooks or claiming native trust. Keep the destination's research layout; workflows using different data or manuscript paths still need configuration or review. The package's `framework/distribution/INSTALLATION.md` contains the full command and migration reference.
+```bash
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" --mode adopt
+```
+
+Adoption keeps local instruction text around marked package sections, adds missing hook declarations and preserves disabled settings. `--hooks preserve` also preserves absent configurations. Paper CI is opt-in with `--paper-ci`. Review native trust separately. If the installer reports missing or invalid ancestry, consult `framework/distribution/INSTALLATION.md` in the release before proceeding. A copied skill alone cannot establish a verified installation.
+
+### Complete missing research folders {#sec-complete-folders}
+
+If `status` shows `installed: true`, check `research_scaffold` for gaps. An older installation can stay on 26.12. Use a complete external release whose `plan --help` includes `--scaffold-only`. The original 26.12 installer lacks that option. Give either host the release and project paths and ask for a preview.
+
+```text
+Claude Code
+/tools install --scaffold-only --scaffold-groups data,explorations,reference
+Preview only. Show missing folders, starter files and anything blocked.
+
+Codex
+$tools install --scaffold-only --scaffold-groups data,explorations,reference
+Preview only. Show missing folders, starter files and anything blocked.
+```
+
+The equivalent terminal preview makes no changes.
+
+```bash
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" \
+  --scaffold-only --scaffold-groups data,explorations,reference
+```
+
+With all three groups absent and a recognized importer, expect ten directories and nine files. Six are placeholders. The other three are `data/SOURCES.md`, `explorations/README.md` and `reference/VERIFICATION.md`. The empty tables document no prior registrations or verifications. Review earlier work separately. If the importer is unfamiliar, the installer can leave the ledger missing. Resolve this before ingestion.
+
+Omit the group selector to include `manuscript`, `scripts`, `meetings` and `reports` as well. The installer follows `project-layout.json` and preserves existing files. It can hold a group when it finds a possible alternative such as `references/`. Inspect any `partial` result before accepting the safe subset. A `blocked` result needs a decision about the reported paths. A `complete` result concerns path coverage only.
+
+### Review and apply {#sec-install-review}
+
+Read `changed_files` and `research_scaffold` separately. A scaffold-only plan can propose additions with zero framework changes. To prepare a review, repeat your chosen preview with all options intact and add `--stage` using a new directory outside both trees. This example continues the installed-project preview.
+
+```bash
+STAGE="/tmp/clo-install-review"
+python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" \
+  --scaffold-only --scaffold-groups data,explorations,reference --stage "$STAGE"
+```
+
+Check the directory list in `plan.json` and the file changes in `diffs/`. Keep the stage private. Resolve conflicts in a fresh plan. When ready to apply the reviewed plan, replace `REVIEWED_PLAN_HASH` with the printed `plan_sha256`.
+
+```bash
+python3 "$RELEASE/scripts/apply_clo_author.py" apply --plan "$STAGE/plan.json" --expect-sha256 REVIEWED_PLAN_HASH
+python3 "$RELEASE/scripts/apply_clo_author.py" status --project "$PROJECT"
+```
+
+Save the backup ID. Repeat a read-only scaffold-only preview for the same groups to check remaining gaps. A combined adoption has one backup for both parts. To undo an authorized installation, use the matching release's `apply_clo_author.py rollback --project "$PROJECT" --backup BACKUP_ID`. An edited ledger or uncertain ownership can halt the whole rollback. New files added inside a created directory survive. Keep the project idle during installation and recovery.
 
 ## Upgrade an existing project {#sec-upgrading}
 
-The installation command above also handles later updates. The compatible `upgrade_project.py` interface below is available for projects with a verified baseline. Use a local source checkout containing the update you intend to apply. The first command reads the source, project, and saved baseline without changing destination files:
+For a framework update, use the unified installer's `plan` command without scaffold options or the compatible `upgrade_project.py` interface below. Both require a verified baseline. Use a local source checkout containing the update you intend to apply. The first command reads the source, project and saved baseline without changing destination files.
 
 ```bash
 python3 /path/to/clo-author/scripts/upgrade_project.py plan --source /path/to/clo-author --project "/path/to/Research Project"

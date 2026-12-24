@@ -237,11 +237,11 @@
       "source": "framework/skills/revise/templates/response-tracker.md"
     },
     ".agents/skills/scaffold/SKILL.md": {
-      "sha256": "2b14196636a7a8b6b45bbb5a443b8c18f1d7fcccdc16c07b79e4d19e8ff90f2e",
+      "sha256": "0d96914c172fec7bbd447669c10511efeef17a206050b1140347a8c0636b8386",
       "source": "framework/skills/scaffold/workflow.md"
     },
     ".agents/skills/scaffold/gotchas.md": {
-      "sha256": "e26b2da130094b561e824836e8fcbd9cbd2cca449a987a3235d26defb2d53b18",
+      "sha256": "ebeabc38dc9219f19ae572943a6c8119ca436fbe7ef99e6d55351b98bcb52a46",
       "source": "framework/skills/scaffold/gotchas.md"
     },
     ".agents/skills/strategize/SKILL.md": {
@@ -365,11 +365,11 @@
       "source": "framework/skills/talk/templates/quarto-scaffold.qmd"
     },
     ".agents/skills/tools/SKILL.md": {
-      "sha256": "791d6816b304ef298c4689f600f1d65638a66f45a95ace426c71ad2606326646",
+      "sha256": "60a7da6caa9ac389e46173955b38b1fdadd6c30ea627e5d9861de466d54c0362",
       "source": "framework/skills/tools/workflow.md"
     },
     ".agents/skills/tools/gotchas.md": {
-      "sha256": "f5bd31dae09948d346728b3c6d1eb307fe98eebcb8f76548ada12945c0aa57f9",
+      "sha256": "ce4361774564776ba868e38a9f7cf600ce4a20e674103f8e92412140f4292750",
       "source": "framework/skills/tools/gotchas.md"
     },
     ".agents/skills/write/SKILL.md": {
@@ -821,11 +821,11 @@
       "source": "framework/skills/revise/templates/response-tracker.md"
     },
     ".claude/skills/scaffold/SKILL.md": {
-      "sha256": "fa4c1cbe2241d9ce18923ba161031c2d02ce0f354ae70472c3346178f6102ff5",
+      "sha256": "4375a11bbb0fe0b9d9640bdb50bb8e6b1850813f0f0163bcfd50371f135177b5",
       "source": "framework/skills/scaffold/workflow.md"
     },
     ".claude/skills/scaffold/gotchas.md": {
-      "sha256": "e26b2da130094b561e824836e8fcbd9cbd2cca449a987a3235d26defb2d53b18",
+      "sha256": "84e9e4a5ad921f40231ba7f04932d611b55fcec492e0f88bfb480e60b1c78bc0",
       "source": "framework/skills/scaffold/gotchas.md"
     },
     ".claude/skills/strategize/SKILL.md": {
@@ -949,11 +949,11 @@
       "source": "framework/skills/talk/templates/quarto-scaffold.qmd"
     },
     ".claude/skills/tools/SKILL.md": {
-      "sha256": "12e3148233ea33c838f9b685fab744b3a1ebe3c62706c27afcc12efcf86be10b",
+      "sha256": "6983b4298f6ff4d688750297268b6f2bf230f92537b4cf33be379c3a36548025",
       "source": "framework/skills/tools/workflow.md"
     },
     ".claude/skills/tools/gotchas.md": {
-      "sha256": "f123a6cc2ea0a460b5e529a9e02dc0a4db4e5a104e2bc2f7c8447046e9fa5c98",
+      "sha256": "86ae1efdcff972e22d865127bdf5cfb11bb7208bc4d4bf3968073468f16b5288",
       "source": "framework/skills/tools/gotchas.md"
     },
     ".claude/skills/write/SKILL.md": {
@@ -1081,14 +1081,14 @@
       "source": "framework/agents/writer.md"
     },
     "AGENTS.md": {
-      "sha256": "e13608385fe5ac19155b66d98cc4a919c08d2c3f6a2f2558fc3cc624fd14d74f",
+      "sha256": "60dd201e3b5ee5e2b51059eadd0ebb76d02cf21b3898cb15caf56e7ba069048e",
       "source": "framework/adapters/codex-entry.md"
     },
     "CLAUDE.md": {
-      "sha256": "d039660b5de8da8055e22688a47a83bfa15c721b379caf46ef32d2c949b52238",
+      "sha256": "f9f6741f4e85e32c1a65076b266e1dd9da96e86167d8d46351fb2f1a25701c6c",
       "source": "framework/adapters/claude-entry.md"
     }
   },
   "schema_version": 1,
-  "template_version": "26.12"
+  "template_version": "26.12.1"
 }

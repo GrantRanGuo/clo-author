@@ -3,7 +3,19 @@ title: "What's New"
 subtitle: "Release History"
 ---
 
-**Versioning:** CalVer (YY.MM) --- one version per month maximum. Git commits provide granularity within a release.
+Monthly releases use `YY.MM`. Maintenance patches append a number, starting at `YY.MM.1`.
+
+---
+
+# 26.12.1 — December 24, 2026 {#r26121}
+
+## Add missing research folders
+
+If the skills work but your project lacks `data/`, `explorations/` or `reference/`, use the complete 26.12.1 release to [preview the missing folders](user-guide.qmd#sec-complete-folders). A verified 26.12 installation can stay on 26.12. The `--scaffold-only` option leaves its framework and settings in place. Ordinary upgrades still respect missing paths.
+
+On [first installation in an existing folder](user-guide.qmd#sec-installing), the preview now includes safe research additions. Choose `--framework-only` to skip them. Existing files stay in place. Check any groups held for review, especially if you already use a different folder name.
+
+Keep the release you used and the backup ID after you [review and apply the plan](user-guide.qmd#sec-install-review). The original 26.12 installer cannot undo these additions. Later edits to a starter file can block rollback.
 
 ---
 

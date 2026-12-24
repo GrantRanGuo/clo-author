@@ -319,7 +319,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#r2612" id="toc-r2612" class="nav-link active" data-scroll-target="#r2612">26.12 — December 24, 2026</a>
+  <li><a href="#r26121" id="toc-r26121" class="nav-link active" data-scroll-target="#r26121">26.12.1 — December 24, 2026</a>
+  <ul class="collapse">
+  <li><a href="#add-missing-research-folders" id="toc-add-missing-research-folders" class="nav-link" data-scroll-target="#add-missing-research-folders">Add missing research folders</a></li>
+  </ul></li>
+  <li><a href="#r2612" id="toc-r2612" class="nav-link" data-scroll-target="#r2612">26.12 — December 24, 2026</a>
   <ul class="collapse">
   <li><a href="#research-reliability-and-modern-model-compatibility" id="toc-research-reliability-and-modern-model-compatibility" class="nav-link" data-scroll-target="#research-reliability-and-modern-model-compatibility">Research reliability and modern model compatibility</a></li>
   <li><a href="#upgrade-2612" id="toc-upgrade-2612" class="nav-link" data-scroll-target="#upgrade-2612">Before upgrading from 26.11</a></li>
@@ -405,8 +409,18 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Versioning:</strong> CalVer (YY.MM) — one version per month maximum. Git commits provide granularity within a release.</p>
+<p>Monthly releases use <code>YY.MM</code>. Maintenance patches append a number, starting at <code>YY.MM.1</code>.</p>
 <hr>
+<section id="r26121" class="level1">
+<h1>26.12.1 — December 24, 2026</h1>
+<section id="add-missing-research-folders" class="level2">
+<h2 class="anchored" data-anchor-id="add-missing-research-folders">Add missing research folders</h2>
+<p>If the skills work but your project lacks <code>data/</code>, <code>explorations/</code> or <code>reference/</code>, use the complete 26.12.1 release to <a href="./user-guide.html#sec-complete-folders">preview the missing folders</a>. A verified 26.12 installation can stay on 26.12. The <code>--scaffold-only</code> option leaves its framework and settings in place. Ordinary upgrades still respect missing paths.</p>
+<p>On <a href="./user-guide.html#sec-installing">first installation in an existing folder</a>, the preview now includes safe research additions. Choose <code>--framework-only</code> to skip them. Existing files stay in place. Check any groups held for review, especially if you already use a different folder name.</p>
+<p>Keep the release you used and the backup ID after you <a href="./user-guide.html#sec-install-review">review and apply the plan</a>. The original 26.12 installer cannot undo these additions. Later edits to a starter file can block rollback.</p>
+<hr>
+</section>
+</section>
 <section id="r2612" class="level1">
 <h1>26.12 — December 24, 2026</h1>
 <section id="research-reliability-and-modern-model-compatibility" class="level2">

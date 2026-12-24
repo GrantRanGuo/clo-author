@@ -51,7 +51,7 @@ bash scripts/new_research_project.sh "Project Name" --dest "/path/to/parent" --d
 
 Options include `--field`, `--institution`, `--no-git`, `--git`, and `--github[=private|public]`. Default creation has no git initialization, commit, or publication. `--git` explicitly initializes and commits; `--github` explicitly publishes. There is no force overlay of an existing destination. Local state, secrets, and machine-specific settings are excluded.
 
-Use `bash scripts/new_research_project.sh --help` for the complete interface. [Quick Start](index.qmd) covers setup; the [upgrade workflow](user-guide.qmd#sec-upgrading) handles existing projects with a saved baseline, staged comparison, backup, and rollback.
+Use `bash scripts/new_research_project.sh --help` for the complete interface. [Quick Start](index.qmd) covers a new folder. For an existing folder use [tools install](user-guide.qmd#sec-installing). A verified installation can [add missing research paths](user-guide.qmd#sec-complete-folders) without a framework update.
 
 ## `new-project`
 
@@ -200,7 +200,9 @@ python3 scripts/generate_dashboard.py
 | `context` | Actual host-visible context information and recovery pointers |
 | `dashboard` | Refresh the project overview |
 | `learn` | Evidence-backed reusable guidance under memory/policy authorization |
-| `upgrade` | Plan, stage, and apply the reviewed customization-preserving update |
+| `install` | Preview installation, including safe missing paths on adoption. Use `--framework-only` to omit them. |
+| `install --scaffold-only` | Add missing paths to a verified installation. Optionally select `--scaffold-groups data,explorations,reference`. |
+| `upgrade` | Update the framework from a verified baseline. Leave missing research paths alone. |
 | `deploy` | Explicitly requested guide publication; separate from local rendering |
 
 Use the staged upgrade CLI described in [Upgrading](user-guide.qmd#sec-upgrading). It does not delete and replace host directories or infer a source from an author's machine path. Commit, push, merge, and publication are separate authorized actions.

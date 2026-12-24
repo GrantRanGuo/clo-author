@@ -10,6 +10,7 @@
 Read `framework/adapters/codex.md` for capability mapping if it is not already loaded. Skills are under `.agents/skills/` and use `$name`; research roles are under `.codex/agents/` with the `clo-` prefix. Load only the rules selected by the routing table above. Verify actual tools and roles instead of assuming Claude interfaces are callable.
 
 - Use `$scaffold` in the template to create a project folder. Installed projects use `$new-project` to start or resume research.
+- For existing folders, use `$tools install` from a complete release. On an installed project, `$tools install --scaffold-only` can add missing research paths without a framework update. Preview the requested scope first.
 - `$explain` traces code and sample choices using existing evidence. `$analyze` inspects data, prepares it or runs an analysis.
 - `$coherence` runs advisory manuscript checks. `$review` requests independent assessment of the work and its evidence.
 

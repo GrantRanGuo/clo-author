@@ -509,8 +509,13 @@ def write_state(backup, state):
 
 def restore(project, backup, state):
     # Validate every current file and every backup before restoring any file.
+    additive = state["schema_version"] == 3
+    if additive:
+        from framework import research_transaction as research_tx
+        research_tx.preflight(project, state)
     restore_items = []
-    for change in state["changes"]:
+    changes = [] if additive and not state["framework_started"] else state["changes"]
+    for change in changes:
         validate_change(change, state.get("operation", "upgrade"))
         now = describe(current(project, change["path"]))
         if now not in (change["before"], change["after"]):
@@ -526,6 +531,18 @@ def restore(project, backup, state):
             path.unlink()
         else:
             pkg.put(project, change["path"], item)
+    if additive:
+        research_tx.remove_created(project, backup, state, write_state)
+    elif state.get("operation") == "new":
+        # A new install started empty. Prune only its now-empty parents so
+        # retries can recognize an empty project without walking research trees.
+        parents = {p for change, _ in restore_items for p in Path(change["path"]).parents
+                   if p.as_posix() not in (".", ".clo-author")}
+        for parent in sorted(parents, key=lambda p: len(p.parts), reverse=True):
+            try:
+                pkg.safe(project, parent.as_posix()).rmdir()
+            except OSError:
+                pass  # Retained user content or a parent that cannot be pruned.
     state["status"] = "rolled-back"
     write_state(backup, state)
 
@@ -565,7 +582,7 @@ def apply_plan(plan_path, expected_sha256):
                           lambda: inventory(project) == plan["observed"], operation)
 
 
-def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade"):
+def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade", *, research_contents=None):
     """One backup/lock/recovery implementation for validated install and update plans."""
     project = pkg.root_path(plan["project"])
     changes = plan["changes"]
@@ -575,7 +592,11 @@ def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade")
             pkg.validate_layout(project, item["data"])
     if not verify():
         raise pkg.PackageError("Project changed before apply")
-    if not changes:
+    scope = None
+    if research_contents is not None:
+        from framework import research_transaction as research_tx
+        scope = research_tx.record(project, plan)
+    if not changes and not (scope and research_tx.ordered(scope)):
         return {"status": "unchanged", "configuration_actions": plan.get("configuration_actions", [])}
     with lock(project):
         if not verify():
@@ -588,6 +609,8 @@ def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade")
         if operation != "upgrade":
             # Older rollback implementations must not misinterpret broader install ownership.
             transaction.update(schema_version=2, operation=operation)
+        if scope is not None:
+            transaction.update(schema_version=3, research=scope)
         transaction_bytes = pkg.json_bytes(transaction)
         backup_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + pkg.digest(transaction_bytes)
         backup = pkg.safe(project, ".clo-author/upgrades/" + backup_id)
@@ -598,8 +621,17 @@ def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade")
                 pkg.put(backup, "before/" + change["before"]["sha256"], dict(item, mode=0o600))
         pkg.put(backup, "transaction.json", {"data": transaction_bytes, "mode": 0o600})
         state = dict(transaction, status="prepared")
+        if scope is not None:
+            state.update(created={}, pending=None, framework_started=False)
         write_state(backup, state)
         try:
+            if scope is not None:
+                if not verify():
+                    raise pkg.PackageError("Project changed during transaction preparation")
+                research_tx.create(project, backup, state, research_contents, write_state)
+                if prepared:
+                    state["framework_started"] = True
+                    write_state(backup, state)
             for change, item in prepared:
                 if describe(current(project, change["path"])) != change["before"]:
                     raise pkg.PackageError("Concurrent change before write: " + change["path"])
@@ -607,6 +639,9 @@ def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade")
                     pkg.safe(project, change["path"]).unlink()
                 else:
                     pkg.put(project, change["path"], item)
+            if scope is not None:
+                research_tx.check_writers(project, scope, installed=True)
+                research_tx.preflight(project, state)
             state["status"] = "applied"
             write_state(backup, state)
         except Exception:
@@ -616,10 +651,17 @@ def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade")
                 state["status"] = "recovery-required"
                 state["recovery_error"] = str(recovery)
                 write_state(backup, state)
+                raise pkg.PackageError("Recovery required for " + backup_id + ": " + str(recovery)) from recovery
             raise
-    return {"status": "applied", "backup": backup_id, "changed_files": len(changes),
-            "configuration_actions": plan.get("configuration_actions", []),
-            "host_verification": plan["host_verification"]}
+    result = {"status": "applied", "backup": backup_id, "changed_files": len(changes),
+              "configuration_actions": plan.get("configuration_actions", []),
+              "host_verification": plan["host_verification"]}
+    if scope is not None:
+        report = plan["research_scaffold"]
+        result["research_scaffold"] = {"created_files": len(scope["files"]),
+                                       "created_directories": len(report["proposed"]["directories"]),
+                                       "blocked": report["blocked"], "warnings": report["warnings"]}
+    return result
 
 
 def rollback(project, backup_id):
@@ -630,17 +672,20 @@ def rollback(project, backup_id):
     transaction_bytes = pkg.safe(backup, "transaction.json").read_bytes()
     if pkg.digest(transaction_bytes) != backup_id.split("-", 1)[1]:
         raise pkg.PackageError("Backup transaction hash mismatch")
-    transaction = json.loads(transaction_bytes)
-    state = pkg.adapters.read_json(pkg.safe(backup, "journal.json"))
-    if state.get("schema_version") not in (1, 2) or not isinstance(state.get("changes"), list):
-        raise pkg.PackageError("Unsupported backup journal")
-    if any(state.get(k) != v for k, v in transaction.items()):
-        raise pkg.PackageError("Backup journal differs from the immutable transaction")
-    if state.get("status") == "rolled-back":
-        return {"status": "already-rolled-back", "backup": backup_id}
+    transaction = pkg.strict_json(transaction_bytes)
     with lock(project):
+        state = pkg.strict_json(pkg.safe(backup, "journal.json").read_bytes())
+        if state.get("schema_version") not in (1, 2, 3) or not isinstance(state.get("changes"), list):
+            raise pkg.PackageError("Unsupported backup journal")
+        if any(state.get(k) != v for k, v in transaction.items()):
+            raise pkg.PackageError("Backup journal differs from the immutable transaction")
+        if state.get("status") == "rolled-back":
+            return {"status": "already-rolled-back", "backup": backup_id}
         restore(project, backup, state)
-    return {"status": "rolled-back", "backup": backup_id}
+    result = {"status": "rolled-back", "backup": backup_id}
+    if state.get("retained_directories"):
+        result["retained_directories"] = state["retained_directories"]
+    return result
 
 
 def parse_resolutions(args):

@@ -539,7 +539,7 @@ Codex:  $scaffold "Bank Runs and Deposit Insurance" --field Finance</code></pre>
 <p>The CLI is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/new_research_project.sh <span class="st">"Project Name"</span> <span class="at">--dest</span> <span class="st">"/path/to/parent"</span> <span class="at">--dry-run</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Options include <code>--field</code>, <code>--institution</code>, <code>--no-git</code>, <code>--git</code>, and <code>--github[=private|public]</code>. Default creation has no git initialization, commit, or publication. <code>--git</code> explicitly initializes and commits; <code>--github</code> explicitly publishes. There is no force overlay of an existing destination. Local state, secrets, and machine-specific settings are excluded.</p>
-<p>Use <code>bash scripts/new_research_project.sh --help</code> for the complete interface. <a href="./index.html">Quick Start</a> covers setup; the <a href="./user-guide.html#sec-upgrading">upgrade workflow</a> handles existing projects with a saved baseline, staged comparison, backup, and rollback.</p>
+<p>Use <code>bash scripts/new_research_project.sh --help</code> for the complete interface. <a href="./index.html">Quick Start</a> covers a new folder. For an existing folder use <a href="./user-guide.html#sec-installing">tools install</a>. A verified installation can <a href="./user-guide.html#sec-complete-folders">add missing research paths</a> without a framework update.</p>
 </section>
 <section id="new-project" class="level2">
 <h2 class="anchored" data-anchor-id="new-project"><code>new-project</code></h2>
@@ -822,8 +822,16 @@ Codex:  $analyze inspect data/cleaned/panel.dta</code></pre>
 <td>Evidence-backed reusable guidance under memory/policy authorization</td>
 </tr>
 <tr class="odd">
+<td><code>install</code></td>
+<td>Preview installation, including safe missing paths on adoption. Use <code>--framework-only</code> to omit them.</td>
+</tr>
+<tr class="even">
+<td><code>install --scaffold-only</code></td>
+<td>Add missing paths to a verified installation. Optionally select <code>--scaffold-groups data,explorations,reference</code>.</td>
+</tr>
+<tr class="odd">
 <td><code>upgrade</code></td>
-<td>Plan, stage, and apply the reviewed customization-preserving update</td>
+<td>Update the framework from a verified baseline. Leave missing research paths alone.</td>
 </tr>
 <tr class="even">
 <td><code>deploy</code></td>

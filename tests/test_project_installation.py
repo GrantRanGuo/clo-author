@@ -94,6 +94,661 @@ class InstallationTests(unittest.TestCase):
         self.write(self.project, ".clo-author.json", raw, 0o600)
         return raw
 
+    def research_fixture(self, case):
+        fixture = json.loads((ROOT / "tests/fixtures/research-scaffold.json").read_text())
+        target = self.root / ("Preview " + case)
+        target.mkdir()
+        for name, content in fixture["targets"][case].items():
+            self.write(target, name, content.encode())
+        return target, fixture
+
+    def assert_read_only(self, target, run):
+        def snapshot():
+            return (self.snapshot(target, recovery=True),
+                    {str(p.relative_to(target)): p.stat().st_mode for p in target.rglob("*") if p.is_dir()})
+        before = snapshot()
+        result = run()
+        self.assertEqual(before, snapshot())
+        return result
+
+    def test_preview_compares_three_original_destinations_without_research_writes(self):
+        for case in ("empty", "readme", "git"):
+            with self.subTest(case=case):
+                target, fixture = self.research_fixture(case)
+                plan = self.assert_read_only(target, lambda: install.make_plan(self.source, target))
+                observed = fixture["observations"][case]
+                self.assertEqual(observed["operation"], plan["operation"])
+                paths = {c["path"] for c in plan["changes"]}
+                for group, count in observed["groups"].items():
+                    self.assertEqual(count, sum(p.startswith(group + "/") for p in paths))
+                if case == "empty":
+                    self.assertIn("data/SOURCES.md", paths)
+                    continue
+                report = plan["research_scaffold"]
+                self.assertFalse(report["apply_enabled"])
+                self.assertEqual([], report["blocked"])
+                self.assertEqual(7, len(report["groups"]))
+                self.assertEqual(8, report["writer"]["columns"])
+                proposed = report["proposed"]
+                self.assertEqual(28, len(proposed["directories"]))
+                self.assertEqual(23, len(proposed["files"]))
+                self.assertNotIn("scripts", proposed["directories"])
+                self.assertFalse(set(proposed["files"]) & paths)
+                self.assertFalse(any(p.startswith(("data/raw/", "manuscript/tables/", "manuscript/figures/"))
+                                     for p in proposed["files"]))
+                self.assertNotIn("manuscript/PROMOTIONS.md", proposed["files"])
+                self.assertNotIn("Bibliography_base.bib", proposed["files"])
+
+    def test_preview_installed_project_stages_research_without_framework_upgrade(self):
+        target, fixture = self.research_fixture("readme")
+        # Use only the existing framework transaction to construct this fixture.
+        self.apply(target, framework_only=True)
+        self.source_change_for_preview()
+        options = dict(scaffold_only=True, scaffold_groups="data,explorations,reference")
+        with patch.object(upgrade, "make_plan", side_effect=AssertionError("unexpected framework update")):
+            plan = self.assert_read_only(target, lambda: install.make_plan(self.source, target, **options))
+        self.assertEqual("preview-only", plan["status"])
+        self.assertEqual([], plan["changes"])
+        report = plan["research_scaffold"]
+        self.assertFalse(report["apply_enabled"])
+        for kind, expected in fixture["three_groups"].items():
+            self.assertEqual(expected, sorted(report["proposed"][kind]))
+        self.assertEqual(["manuscript", "scripts", "meetings", "reports"], report["out_of_scope"])
+        before = self.snapshot(target)
+        staged, folder, digest = self.stage(target, **options)
+        self.assertEqual(3, staged["schema_version"])
+        self.assertTrue(staged["research_scaffold"]["apply_enabled"])
+        self.assertEqual([], staged["changes"])
+        self.assertEqual(before, self.snapshot(target))
+        saved = self.root / "preview.json"
+        saved.write_bytes(pkg.json_bytes(plan))
+        with self.assertRaisesRegex(pkg.PackageError, "cannot be applied"):
+            install.apply_plan(saved, pkg.digest(saved.read_bytes()))
+        self.assertFalse((target / "data").exists())
+        result = install.apply_plan(folder / "plan.json", digest)
+        self.assertEqual(0, result["changed_files"])
+        self.assertEqual(10, result["research_scaffold"]["created_directories"])
+        self.assertEqual(9, result["research_scaffold"]["created_files"])
+        after = self.snapshot(target)
+        self.assertEqual(before, {p: after[p] for p in before})
+        self.assertEqual(set(fixture["three_groups"]["files"]), after.keys() - before.keys())
+        self.assertTrue(all(after[p][1] == 0o600 for p in after.keys() - before.keys()))
+        self.assertTrue(all((target / p).stat().st_mode & 0o777 == 0o700
+                            for p in fixture["three_groups"]["directories"]))
+        repeat, stage, sha = self.stage(target, **options)
+        self.assertEqual({"directories": [], "files": {}}, repeat["research_scaffold"]["proposed"])
+        unchanged = self.assert_read_only(target, lambda: install.apply_plan(stage / "plan.json", sha))
+        self.assertEqual("unchanged", unchanged["status"])
+        self.assertNotIn("backup", unchanged)
+        self.assertEqual("rolled-back", upgrade.rollback(target, result["backup"])["status"])
+        self.assertEqual(before, self.snapshot(target))
+        self.assertEqual("already-rolled-back", upgrade.rollback(target, result["backup"])["status"])
+
+    def source_change_for_preview(self):
+        # An actual framework update is available, even while requesting only the scaffold.
+        path = self.source / "framework/CONTRACT.md"
+        path.write_bytes(path.read_bytes() + b"\nCandidate revision.\n")
+
+    def test_preview_stage_preserves_existing_framework_contract(self):
+        target, _ = self.research_fixture("git")
+        plan, folder, digest = self.stage(target, framework_only=True)
+        self.assertEqual(2, plan["schema_version"])
+        self.assertNotIn("research_scaffold", plan)
+        self.assertEqual(plan, json.loads((folder / "plan.json").read_text()))
+        install.apply_plan(folder / "plan.json", digest)
+        self.assertFalse(any((target / p).exists() for p in ("data", "reference", "explorations")))
+        repeat = self.assert_read_only(target, lambda: install.make_plan(self.source, target))
+        self.assertEqual([], repeat["changes"])
+        self.assertEqual("report-only", repeat["research_scaffold"]["mode"])
+        self.assertNotIn("proposed", repeat["research_scaffold"])
+        self.assertIn("data/SOURCES.md", repeat["research_scaffold"]["missing"]["files"])
+
+    def test_preview_ambiguity_is_group_scoped(self):
+        target, _ = self.research_fixture("ambiguous")
+        plan = self.assert_read_only(target, lambda: install.make_plan(self.source, target))
+        report = plan["research_scaffold"]
+        self.assertEqual("partial", report["status"])
+        self.assertEqual({"reference", "manuscript"}, {r["group"] for r in report["blocked"]})
+        self.assertIn("data/SOURCES.md", report["proposed"]["files"])
+        self.assertFalse(any(p.startswith(("manuscript", "reference")) for p in report["proposed"]["directories"]))
+        selected = install.make_plan(self.source, target, scaffold_groups="reference")
+        self.assertEqual("blocked", selected["research_scaffold"]["status"])
+
+    def test_preview_honors_resolved_layout_and_existing_empty_ledger(self):
+        target, _ = self.research_fixture("readme")
+        config = json.loads((ROOT / "framework/distribution/project-layout-defaults.json").read_text())
+        config["manuscript"].update(directory="Study paper", tables="Results/Tables",
+                                    figures="Results/Figures", talks="Slides")
+        resolution = self.write(self.root, "layout.json", json.dumps(config).encode())
+        self.write(target, "data/SOURCES.md", b"", 0o400)
+        (target / "data/cleaned").mkdir()
+        self.write(target, "explorations/previous/report.txt", b"Prior results")
+        self.write(target, "Study paper/Results/Figures/result.pdf", b"Existing figure")
+        reviewed = {"project-layout.json": ("file", str(resolution))}
+        plan = self.assert_read_only(target, lambda: install.make_plan(self.source, target, resolutions=reviewed))
+        report = plan["research_scaffold"]
+        proposed = report["proposed"]
+        self.assertIn("Study paper/Results/Tables", proposed["directories"])
+        self.assertNotIn("manuscript", proposed["directories"])
+        self.assertIn("data/SOURCES.md", report["preserved"])
+        self.assertNotIn("data/cleaned/.gitkeep", proposed["files"])
+        self.assertNotIn("data/SOURCES.md", proposed["files"])
+        self.assertTrue(any("history" in warning for warning in report["warnings"]))
+        index = proposed["files"]["explorations/README.md"]
+        self.assertNotEqual(index["sha256"], index["source_sha256"])
+        before = self.snapshot(target)
+        result = self.apply(target, resolutions=reviewed)
+        self.assertTrue((target / "Study paper/Results/Tables").is_dir())
+        self.assertFalse((target / "manuscript").exists())
+        self.assertTrue((target / "Study paper/Results/Figures/result.pdf").is_file())
+        upgrade.rollback(target, result["backup"])
+        self.assertEqual(before, self.snapshot(target))
+
+    def test_preview_source_free_status_and_local_writer_provenance(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        self.write(target, "scripts/ingest_raw.py", b"raise RuntimeError('must not execute')\n")
+        with patch.object(pkg, "scaffold_sources", side_effect=AssertionError("unexpected template load")):
+            status = self.assert_read_only(target, lambda: install.status(target))
+        self.assertTrue(status["installed"])
+        self.assertFalse(status["default_workflow_paths"]["data/SOURCES.md"])
+        self.assertIsNone(status["research_scaffold"]["writer"]["columns"])
+        self.assertEqual("not_observed", status["native_execution"])
+        for folder in ("raw", "cleaned", "docs"):
+            (target / "data" / folder).mkdir(parents=True)
+        def preview():
+            return install.make_plan(self.source, target, scaffold_only=True, scaffold_groups="data")["research_scaffold"]
+        held = self.assert_read_only(target, preview)
+        self.assertEqual("blocked", held["status"])
+        self.assertEqual({}, held["proposed"]["files"])
+        self.assertIn("Unknown writer", held["blocked"][0]["reason"])
+        self.write(target, "data/SOURCES.md", b"User-owned ledger\n", 0o400)
+        kept = self.assert_read_only(target, preview)
+        self.assertEqual("complete", kept["status"])
+        self.assertEqual([], kept["blocked"])
+        self.assertIn("data/SOURCES.md", kept["preserved"])
+
+    def test_preview_rejects_incompatible_options_and_unverified_ancestry(self):
+        target, _ = self.research_fixture("git")
+        for options in (dict(scaffold_only=True), dict(scaffold_groups="data,data"),
+                        dict(scaffold_groups="data,"), dict(scaffold_groups="other"),
+                        dict(scaffold_groups="data", framework_only=True)):
+            with self.subTest(options=options), self.assertRaises((pkg.PackageError, ValueError)):
+                install.make_plan(self.source, target, **options)
+        self.apply(target, framework_only=True)
+        for options in (dict(scaffold_groups="data"), dict(framework_only=True),
+                        dict(scaffold_only=True, roles="deduplicate"), dict(scaffold_only=True, paper_ci=True),
+                        dict(scaffold_only=True, hooks="preserve"), dict(scaffold_only=True, baseline=self.source),
+                        dict(scaffold_only=True, resolutions={"PROJECT.md": ("local", None)})):
+            with self.subTest(options=options), self.assertRaises(pkg.PackageError):
+                install.make_plan(self.source, target, **options)
+        journal = next((target / ".clo-author/upgrades").glob("*/journal.json"))
+        saved = journal.read_bytes()
+        journal.write_text('{"status":"prepared"}')
+        with self.assertRaisesRegex(pkg.PackageError, "unfinished"):
+            install.make_plan(self.source, target, scaffold_only=True)
+        journal.write_bytes(saved)
+        next((target / ".clo-author/baseline").iterdir()).write_bytes(b"broken")
+        with self.assertRaisesRegex(pkg.PackageError, "Corrupt"):
+            install.make_plan(self.source, target, scaffold_only=True)
+
+    def test_preview_does_not_traverse_protected_or_alternative_directories(self):
+        target, _ = self.research_fixture("readme")
+        private = ("data/raw", "data/mirror", "reference", "manuscript/tables", "manuscript/figures", "exploration")
+        for name in private:
+            self.write(target, name + "/private.txt", b"unrelated")
+        config = json.dumps({"root": str(target / "reference")}).encode()
+        self.write(target, ".claude/state/data-mirror.json", config)
+        identifiers = {(target / name).stat().st_ino for name in private}
+        old_open, old_scan, old_list = os.open, os.scandir, os.listdir
+
+        def guard(function):
+            def validate(path, *args, **kwargs):
+                if isinstance(path, int):
+                    self.assertNotIn(os.fstat(path).st_ino, identifiers)
+                elif isinstance(path, (Path, str)):
+                    if kwargs.get("dir_fd") is not None:
+                        self.assertNotIn(os.fstat(kwargs["dir_fd"]).st_ino, identifiers)
+                    else:
+                        self.assertFalse(any(target / name in [Path(path), *Path(path).parents] for name in private))
+                return function(path, *args, **kwargs)
+            return validate
+
+        # Watch directory enumeration by path and descriptor, including the
+        # installation classifier. No inventory of research files is needed.
+        with patch("os.scandir", guard(old_scan)), patch("os.listdir", guard(old_list)), patch("os.open", guard(old_open)):
+            report = install.make_plan(self.source, target)["research_scaffold"]
+            current = install.status(target)["research_scaffold"]
+            result = self.apply(target)
+            self.assertEqual(report["blocked"], result["research_scaffold"]["blocked"])
+            upgrade.rollback(target, result["backup"])
+        self.assertEqual({"reference", "explorations"}, {x["group"] for x in report["blocked"]})
+        self.assertIn("data/raw", report["preserved"])
+        self.assertIn("data/raw", current["preserved"])
+        # Status inspects the uninstalled destination. The adoption preview alone
+        # has a verified incoming writer that could initialize the source ledger.
+        self.assertIsNone(current["writer"]["columns"])
+        self.assertEqual(8, report["writer"]["columns"])
+        self.assertEqual(report["blocked"], [x for x in current["blocked"] if x["group"] != "data"])
+        self.assertEqual(["data/SOURCES.md"], [x["path"] for x in current["blocked"] if x["group"] == "data"])
+
+    def test_preview_does_not_follow_links_or_duplicate_case_aliases(self):
+        target, _ = self.research_fixture("git")
+        (target / "Data").mkdir()
+        (target / "explorations").symlink_to(self.root / "missing", target_is_directory=True)
+        self.write(target, "reference/papers", b"local file")
+        self.write(target, "quality_reports/plans/old.txt", b"keep")
+        report = install.make_plan(self.source, target)["research_scaffold"]
+        self.assertEqual({"data", "explorations", "reference"}, {r["group"] for r in report["blocked"]})
+        self.assertEqual("partial", report["status"])
+        self.assertNotIn("quality_reports/plans/.gitkeep", report["proposed"]["files"])
+        self.assertTrue((target / "explorations").is_symlink())
+        self.assertEqual(install.research.key("Résumé"), install.research.key("Re\u0301sume\u0301"))
+
+    def test_preview_installed_status_complete_and_distinct_from_runtime_readiness(self):
+        target, _ = self.research_fixture("empty")
+        self.apply(target)
+        status = self.assert_read_only(target, lambda: install.status(target))
+        self.assertEqual("complete", status["research_scaffold"]["status"])
+        self.assertEqual("not_assessed", status["native_trust"])
+        self.assertEqual("not_observed", status["native_execution"])
+        (target / "reference/VERIFICATION.md").unlink()
+        self.assertEqual([], install.make_plan(self.source, target)["changes"])
+        preview = install.make_plan(self.source, target, scaffold_only=True)["research_scaffold"]
+        self.assertEqual(["reference/VERIFICATION.md"], list(preview["proposed"]["files"]))
+        self.assertFalse((target / "reference/VERIFICATION.md").exists())
+
+    def test_preview_cli_both_formats_and_blocked_stage(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        base = [sys.executable, "-B", str(self.source / "scripts/apply_clo_author.py"),
+                "plan", "--source", str(self.source), "--project", str(target), "--scaffold-only"]
+        def run(*args, code=0):
+            result = subprocess.run(base + list(args), capture_output=True, text=True)
+            self.assertEqual(code, result.returncode, result.stderr)
+            return result
+
+        args = ["--scaffold-groups", "data,explorations,reference"]
+        summary = json.loads(run(*args).stdout)
+        self.assertEqual(0, summary["changed_files"])
+        self.assertEqual(10, summary["research_scaffold"]["proposed_directories"])
+        self.assertEqual(9, summary["research_scaffold"]["proposed_files"])
+        full = json.loads(run(*args, "--json").stdout)
+        self.assertEqual([], full["changes"])
+        self.assertEqual(9, len(full["research_scaffold"]["proposed"]["files"]))
+        self.assertFalse(full["research_scaffold"]["apply_enabled"])
+        stage = self.root / "review only"
+        staged = json.loads(run(*args, "--stage", str(stage)).stdout)
+        self.assertTrue(staged["research_scaffold"]["apply_enabled"])
+        self.assertEqual(staged["plan_sha256"], pkg.digest((stage / "plan.json").read_bytes()))
+        run("--hooks", "merge", code=2)
+        run("--roles", "check", code=2)
+        self.assertFalse((target / "data").exists())
+        (target / "Data").mkdir()
+        blocked = json.loads(run("--scaffold-groups", "data", "--stage", str(self.root / "held"), code=1).stdout)
+        self.assertEqual("blocked", blocked["research_scaffold"]["status"])
+        self.assertFalse(blocked["research_scaffold"]["apply_enabled"])
+        with self.assertRaises(pkg.PackageError):
+            install.apply_plan(blocked["plan"], blocked["plan_sha256"])
+
+    def test_preview_ledger_versions_and_custom_helper(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        self.write(target, "scripts/promote.py", b"# different append behavior\n")
+        plan = install.make_plan(self.source, target, scaffold_only=True)
+        report = plan["research_scaffold"]
+        self.assertEqual("partial", report["status"])
+        self.assertNotIn("data/SOURCES.md", report["proposed"]["files"])
+        self.assertIn("data/docs", report["proposed"]["directories"])
+        for columns in (7, 8):
+            text = pkg.source_ledger(columns)
+            header, divider = text.splitlines()[-2:]
+            self.assertEqual(columns, len(header.split("|")) - 2)
+            self.assertEqual(columns, divider.count("---"))
+            self.assertEqual(columns == 8, "source URL" in header)
+        with self.assertRaises(pkg.PackageError):
+            pkg.source_ledger(None)
+
+    def test_preview_status_in_place_does_not_create_python_caches(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        env = dict(os.environ)
+        env.pop("PYTHONDONTWRITEBYTECODE", None)
+        result = self.assert_read_only(target, lambda: subprocess.run(
+            [sys.executable, "scripts/apply_clo_author.py", "status", "--project", "."],
+            cwd=target, env=env, capture_output=True, text=True, check=True))
+        self.assertTrue(json.loads(result.stdout)["installed"])
+
+    def test_preview_custom_layout_cannot_open_stock_protected_results(self):
+        target, _ = self.research_fixture("readme")
+        config = json.loads((ROOT / "framework/distribution/project-layout-defaults.json").read_text())
+        config["manuscript"]["directory"] = "manuscript/tables/subproject"
+        self.write(target, "project-layout.json", json.dumps(config).encode())
+        report = install.make_plan(self.source, target, scaffold_groups="manuscript")["research_scaffold"]
+        self.assertEqual("blocked", report["status"])
+        self.assertIn("protected result", report["blocked"][0]["reason"])
+        self.assertEqual([], report["proposed"]["directories"])
+
+    def test_additive_combined_adoption_one_transaction_and_no_framework_ownership(self):
+        target, _ = self.research_fixture("git")
+        original = self.snapshot(target)
+        plan, folder, digest = self.stage(target)
+        self.assertEqual(3, plan["schema_version"])
+        self.assertEqual([], [p for p in ("data", "scripts", "reference") if (target / p).exists()])
+        proposed = plan["research_scaffold"]["proposed"]
+        self.assertEqual((28, 23), (len(proposed["directories"]), len(proposed["files"])))
+        self.assertIn("+| source |", (folder / "diffs/data/SOURCES.md.diff").read_text())
+        self.assertIn("empty placeholder", (folder / "diffs/data/docs/.gitkeep.diff").read_text())
+        result = install.apply_plan(folder / "plan.json", digest)
+        self.assertEqual("complete", install.status(target)["research_scaffold"]["status"])
+        self.assertEqual(pkg.source_ledger(), (target / "data/SOURCES.md").read_text())
+        self.assertEqual([], [p for d in ("data/raw", "manuscript/tables", "manuscript/figures")
+                              for p in (target / d).iterdir()])
+        for path in (".clo-author.json", "framework/generated-manifest.json"):
+            managed = json.loads((target / path).read_text())["files"]
+            self.assertFalse(set(managed).intersection(proposed["files"]))
+        self.assertFalse((target / ".clo-author/baseline" / pkg.digest(pkg.source_ledger().encode())).exists())
+        journal, = (target / ".clo-author/upgrades").glob("*/journal.json")
+        state = json.loads(journal.read_text())
+        self.assertEqual(result["backup"], journal.parent.name)
+        self.assertEqual(3, state["schema_version"])
+        self.assertEqual(digest, state["reviewed_plan_sha256"])
+        self.assertEqual(set(proposed["directories"] + ["scripts"]) | set(proposed["files"]), set(state["created"]))
+        self.assertEqual(plan["changes"], state["changes"])
+        self.assertEqual("rolled-back", upgrade.rollback(target, result["backup"])["status"])
+        self.assertEqual(original, self.snapshot(target))
+        self.assertFalse(any((target / p).exists() for p in state["created"]))
+
+    def test_additive_existing_ledger_and_new_children_survive_rollback(self):
+        target, _ = self.research_fixture("readme")
+        ledger = self.write(target, "data/SOURCES.md", b"", mode=0o400)
+        empty = target / "data/cleaned"
+        empty.mkdir()
+        self.write(target, "explorations/prior/notes.txt", b"Earlier work")
+        original = self.snapshot(target)
+        result = self.apply(target, scaffold_groups="data,explorations")
+        self.assertFalse((target / "reference").exists())
+        self.assertEqual([], list(empty.iterdir()))
+        self.assertNotIn("none yet", (target / "explorations/README.md").read_text())
+        later = self.write(target, "data/docs/later.txt", b"Keep me")
+        retained = upgrade.rollback(target, result["backup"])
+        self.assertEqual(["data/docs"], retained["retained_directories"])
+        self.assertTrue(empty.is_dir())
+        self.assertEqual(b"Keep me", later.read_bytes())
+        self.assertEqual(b"", ledger.read_bytes())
+        self.assertEqual(0o400, ledger.stat().st_mode & 0o777)
+        self.assertFalse((target / "data/raw").exists())
+        self.assertEqual(set(original) | {"data/docs/later.txt"}, set(self.snapshot(target)))
+
+    def test_additive_ledger_edit_blocks_entire_combined_rollback(self):
+        target, _ = self.research_fixture("readme")
+        result = self.apply(target)
+        ledger = target / "data/SOURCES.md"
+        ledger.write_bytes(ledger.read_bytes() + b"| User registration |\n")
+        before = self.snapshot(target, recovery=True)
+        with self.assertRaisesRegex(pkg.PackageError, "data/SOURCES.md"):
+            upgrade.rollback(target, result["backup"])
+        self.assertEqual(before, self.snapshot(target, recovery=True))
+        self.assertTrue(install.status(target)["installed"])
+        self.assertTrue((target / "reference/papers").exists())
+
+    def test_additive_same_bytes_replacement_and_directory_substitution_block_rollback(self):
+        target, _ = self.research_fixture("readme")
+        result = self.apply(target, scaffold_groups="data")
+        backup = result["backup"]
+        docs = target / "data/docs"
+        docs.rename(target / "saved docs")
+        docs.mkdir(mode=0o700)
+        with self.assertRaisesRegex(pkg.PackageError, "data/docs"):
+            upgrade.rollback(target, backup)
+        docs.rmdir()
+        (target / "saved docs").rename(docs)
+        ledger = target / "data/SOURCES.md"
+        ledger.rename(target / "original ledger")
+        self.write(target, "data/SOURCES.md", (target / "original ledger").read_bytes(), 0o600)
+        before = self.snapshot(target, recovery=True)
+        with self.assertRaisesRegex(pkg.PackageError, "data/SOURCES.md"):
+            upgrade.rollback(target, backup)
+        self.assertEqual(before, self.snapshot(target, recovery=True))
+
+    def test_additive_racing_identical_file_is_never_owned(self):
+        target, _ = self.research_fixture("readme")
+        _, stage, digest = self.stage(target, scaffold_groups="data")
+        publish = install.research_tx.publish
+        def compete(backup, fd, leaf, content):
+            if leaf == "SOURCES.md":
+                self.write(target, "data/SOURCES.md", content, 0o600)
+            return publish(backup, fd, leaf, content)
+        with patch.object(install.research_tx, "publish", side_effect=compete):
+            with self.assertRaisesRegex(pkg.PackageError, "Concurrent creation"):
+                install.apply_plan(stage / "plan.json", digest)
+        state = json.loads(next((target / ".clo-author/upgrades").glob("*/journal.json")).read_text())
+        self.assertEqual("rolled-back", state["status"])
+        self.assertNotIn("data/SOURCES.md", state["reverted"])
+        self.assertEqual(pkg.source_ledger(), (target / "data/SOURCES.md").read_text())
+        self.assertEqual({"data/SOURCES.md", "README.md"}, set(self.snapshot(target)))
+        self.assertFalse((target / "data/raw").exists())
+
+    def test_additive_crash_after_publish_requires_recovery_review(self):
+        target, _ = self.research_fixture("git")
+        _, stage, digest = self.stage(target, scaffold_groups="data")
+        publish = install.research_tx.publish
+        def crash(*args):
+            publish(*args)
+            raise KeyboardInterrupt()
+        with patch.object(install.research_tx, "publish", side_effect=crash), self.assertRaises(KeyboardInterrupt):
+            install.apply_plan(stage / "plan.json", digest)
+        journal, = (target / ".clo-author/upgrades").glob("*/journal.json")
+        self.assertEqual("data/SOURCES.md", json.loads(journal.read_text())["pending"])
+        with self.assertRaisesRegex(pkg.PackageError, "unfinished transaction"):
+            install.classify(target)
+        before = self.snapshot(target, recovery=True)
+        with self.assertRaisesRegex(pkg.PackageError, "Uncertain ownership.*data/SOURCES.md"):
+            upgrade.rollback(target, journal.parent.name)
+        self.assertEqual(before, self.snapshot(target, recovery=True))
+        self.assertEqual(pkg.source_ledger(), (target / "data/SOURCES.md").read_text())
+
+    def test_additive_interrupted_after_directory_receipt_recovers_without_release(self):
+        target, _ = self.research_fixture("readme")
+        _, stage, digest = self.stage(target, scaffold_groups="data")
+        write = upgrade.write_state
+        def stop(backup, state):
+            write(backup, state)
+            if "data/raw" in state.get("created", {}):
+                raise KeyboardInterrupt()
+        with patch.object(upgrade, "write_state", side_effect=stop), self.assertRaises(KeyboardInterrupt):
+            install.apply_plan(stage / "plan.json", digest)
+        journal, = (target / ".clo-author/upgrades").glob("*/journal.json")
+        self.source.rename(self.root / "unavailable")
+        self.assertEqual("rolled-back", upgrade.rollback(target, journal.parent.name)["status"])
+        self.assertFalse((target / "data").exists())
+        self.assertEqual("adopt", install.classify(target))
+
+    def test_additive_forged_rehashed_operations_and_corrupted_blob_refused(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        plan, folder, digest = self.stage(target, scaffold_only=True, scaffold_groups="data")
+        before = self.snapshot(target, recovery=True)
+        path = folder / "plan.json"
+        for attack in ("path", "replace", "duplicate", "mode", "omit", "extra", "bytes", "framework"):
+            with self.subTest(attack=attack):
+                forged = json.loads(json.dumps(plan))
+                proposed = forged["research_scaffold"]["proposed"]
+                files = proposed["files"]
+                if attack == "path":
+                    proposed["directories"].append("../escape")
+                elif attack == "replace":
+                    files["README.md"] = files.pop("data/SOURCES.md")
+                elif attack == "duplicate":
+                    proposed["directories"].append("data/docs")
+                elif attack == "mode":
+                    files["data/SOURCES.md"]["mode"] = 0o777
+                elif attack == "omit":
+                    del files["data/SOURCES.md"]
+                elif attack == "extra":
+                    files["data/raw/.gitkeep"] = files["data/docs/.gitkeep"]
+                elif attack == "bytes":
+                    files["data/SOURCES.md"]["sha256"] = pkg.digest(b"forged")
+                    self.write(folder, "files/" + pkg.digest(b"forged"), b"forged")
+                else:
+                    forged["changes"].append({"path": "PROJECT.md", "before": None, "after": None})
+                path.write_bytes(pkg.json_bytes(forged))
+                with self.assertRaises(pkg.PackageError):
+                    install.apply_plan(path, pkg.digest(path.read_bytes()))
+        path.write_bytes(pkg.json_bytes(plan))
+        blob = plan["research_scaffold"]["proposed"]["files"]["data/SOURCES.md"]["sha256"]
+        (folder / "files" / blob).write_bytes(b"changed")
+        with self.assertRaisesRegex(pkg.PackageError, "hash mismatch"):
+            install.apply_plan(path, digest)
+        self.assertFalse((self.root / "escape").exists())
+        self.assertEqual(before, self.snapshot(target, recovery=True))
+
+    def test_additive_stale_writer_layout_manifest_ancestor_and_alias(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        data = target / "data"
+        data.mkdir()
+        _, stage, digest = self.stage(target, scaffold_only=True, scaffold_groups="data")
+        def refused():
+            with self.assertRaises(pkg.PackageError):
+                install.apply_plan(stage / "plan.json", digest)
+        for file in (target / "scripts/ingest_raw.py", target / "scripts/promote.py", target / "project-layout.json",
+                     self.source / "scripts/scaffold_manifest.txt"):
+            original = file.read_bytes()
+            file.write_bytes(original + b"\n")
+            refused()
+            file.write_bytes(original)
+        (data / "Raw").mkdir()
+        refused()
+        (data / "Raw").rmdir()
+        data.rename(target / "original")
+        data.mkdir()
+        refused()
+        data.rmdir()
+        data.symlink_to(target / "original", target_is_directory=True)
+        refused()
+        self.assertEqual([], list((target / "original").iterdir()))
+        self.assertEqual(1, len(list((target / ".clo-author/upgrades").glob("*/journal.json"))))
+
+    def test_additive_changed_target_under_lock_and_unsupported_publication(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        _, stage, digest = self.stage(target, scaffold_only=True, scaffold_groups="data")
+        original = upgrade.lock
+        def intervene(project):
+            (project / "data").mkdir()
+            return original(project)
+        with patch.object(upgrade, "lock", side_effect=intervene), self.assertRaisesRegex(pkg.PackageError, "changed"):
+            install.apply_plan(stage / "plan.json", digest)
+        self.assertEqual([], list((target / "data").iterdir()))
+        (target / "data").rmdir()
+        before = self.snapshot(target)
+        with patch.object(os, "link", side_effect=OSError("unsupported publication")):
+            with self.assertRaisesRegex(OSError, "unsupported publication"):
+                install.apply_plan(stage / "plan.json", digest)
+        self.assertFalse((target / "data").exists())
+        self.assertEqual(before, self.snapshot(target))
+        self.assertEqual("upgrade", install.classify(target))
+
+    def test_additive_partial_writer_and_ordinary_upgrade_leave_missing_ledger(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        self.write(target, "scripts/promote.py", b"# local writer\n")
+        (target / "references").mkdir()
+        result = self.apply(target, scaffold_only=True, scaffold_groups="reference,explorations,data")
+        self.assertEqual({"reference", "data"}, {item["group"] for item in result["research_scaffold"]["blocked"]})
+        self.assertTrue((target / "data/raw").is_dir())
+        self.assertFalse((target / "data/SOURCES.md").exists())
+        self.assertFalse((target / "reference").exists())
+        index = target / "explorations/README.md"
+        self.assertTrue(index.is_file())
+        index.unlink()
+        self.source_change_for_preview()
+        plan, folder, digest = self.stage(target)
+        self.assertEqual(1, plan["schema_version"])
+        self.assertNotIn("research_scaffold", plan)
+        install.apply_plan(folder / "plan.json", digest)
+        self.assertFalse(index.exists())
+        self.assertFalse((target / "data/SOURCES.md").exists())
+
+    def test_additive_layout_change_and_inconsistent_journal_refuse_all_removals(self):
+        target, _ = self.research_fixture("readme")
+        result = self.apply(target)
+        layout = target / "project-layout.json"
+        original = layout.read_bytes()
+        config = json.loads(original)
+        config["manuscript"]["tables"] = "sections"
+        layout.write_bytes(pkg.json_bytes(config))
+        before = self.snapshot(target, recovery=True)
+        with self.assertRaisesRegex(pkg.PackageError, "project-layout.json"):
+            upgrade.rollback(target, result["backup"])
+        self.assertEqual(before, self.snapshot(target, recovery=True))
+        layout.write_bytes(original)
+        journal = target / ".clo-author/upgrades" / result["backup"] / "journal.json"
+        safe = journal.read_bytes()
+        for field, value in (("framework_started", False), ("created", {}), ("pending", "README.md")):
+            with self.subTest(field=field):
+                journal.write_bytes(pkg.json_bytes(dict(json.loads(safe), **{field: value})))
+                before = self.snapshot(target, recovery=True)
+                with self.assertRaises(pkg.PackageError):
+                    upgrade.rollback(target, result["backup"])
+                self.assertEqual(before, self.snapshot(target, recovery=True))
+        journal.write_bytes(safe)
+        self.assertEqual("rolled-back", upgrade.rollback(target, result["backup"])["status"])
+
+    def test_additive_writer_drift_during_creation_undoes_only_new_directories(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        _, folder, digest = self.stage(target, scaffold_only=True, scaffold_groups="data")
+        write, changed = upgrade.write_state, []
+        helper = target / "scripts/promote.py"
+        def intervene(backup, state):
+            write(backup, state)
+            if "data/raw" in state["created"] and not changed:
+                helper.write_bytes(b"# later writer\n")
+                changed.append(True)
+        with patch.object(upgrade, "write_state", side_effect=intervene):
+            with self.assertRaisesRegex(pkg.PackageError, "Writer changed"):
+                install.apply_plan(folder / "plan.json", digest)
+        self.assertFalse((target / "data").exists())
+        self.assertEqual(b"# later writer\n", helper.read_bytes())
+        self.assertEqual("upgrade", install.classify(target))
+
+    def test_additive_linked_template_and_nested_layout_collision(self):
+        target, _ = self.research_fixture("readme")
+        self.apply(target, framework_only=True)
+        _, folder, digest = self.stage(target, scaffold_only=True, scaffold_groups="reference")
+        template = self.source / "scaffold/reference/VERIFICATION.md"
+        outside = self.write(self.root, "outside.md", template.read_bytes())
+        template.unlink()
+        template.symlink_to(outside)
+        with self.assertRaisesRegex(pkg.PackageError, "Symlink"):
+            install.apply_plan(folder / "plan.json", digest)
+        self.assertFalse((target / "reference").exists())
+        template.unlink()
+        template.write_bytes(outside.read_bytes())
+        layout = target / "project-layout.json"
+        config = json.loads(layout.read_text())
+        for mapping in (dict(directory="MEMORY.md/paper"), dict(directory="paper", tables="Results/Tables",
+                                                               figures="results/Figures")):
+            with self.subTest(mapping=mapping):
+                config["manuscript"].update(mapping)
+                layout.write_bytes(pkg.json_bytes(config))
+                plan, _, _ = self.stage(target, scaffold_only=True, scaffold_groups="manuscript")
+                self.assertEqual("blocked", plan["status"])
+                self.assertEqual([], plan["research_scaffold"]["proposed"]["directories"])
+        self.assertFalse((target / "MEMORY.md").exists())
+        self.assertFalse((target / "paper").exists())
+
+    def test_additive_framework_mirror_overlap_refused_before_inventory(self):
+        target, _ = self.research_fixture("readme")
+        self.write(target, ".claude/state/data-mirror.json", pkg.json_bytes({"root": str(target / "framework")}))
+        self.write(target, "framework/foreign.txt", b"Opaque mirror")
+        with patch.object(upgrade, "inventory", side_effect=AssertionError("mirror inventory")):
+            with self.assertRaisesRegex(pkg.PackageError, "mirror overlaps"):
+                install.make_plan(self.source, target)
+        self.assertFalse((target / ".clo-author").exists())
+
     def test_plan_only_does_not_touch_existing_or_missing_target(self):
         before = self.snapshot(self.project, True)
         listing = set(self.root.iterdir())

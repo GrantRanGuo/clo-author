@@ -3,7 +3,7 @@ title: "Quick Start"
 subtitle: "One research framework for Claude Code and Codex"
 ---
 
-Create a separate research folder from the template, open it in your chosen host, and start with the task you need. **Claude Code and Codex share the same research contracts**, while each receives its native entrypoint, skills, roles, and hooks.
+Start with a new folder or [install into an existing project](user-guide.qmd#sec-installing). If clo-author is already installed but your data, exploration or reference folders are missing, [preview only the missing folders](user-guide.qmd#sec-complete-folders). **Claude Code and Codex share the same research contracts**, while each receives its native entrypoint, skills, roles and hooks.
 
 The framework is built for empirical economics and adaptable through project, domain, journal, and voice profiles. It includes literature discovery, Python data preparation, Stata estimation, writing, independent review, and submission preparation. Existing drafts and datasets can enter at the relevant stage.
 
@@ -21,7 +21,7 @@ The default destination is a new sibling folder. To choose a parent or preview t
 bash scripts/new_research_project.sh "Bank Runs and Deposit Insurance" --dest "/path/to/Research Projects" --dry-run
 ```
 
-A dry run creates no destination files. Remove `--dry-run` to create the project. The default creates neither a git repository nor a remote repository. Add `--git` only when you want git initialization and an initial commit; `--github=private` or `--github=public` explicitly requests GitHub publication. The destination must be new: use the [upgrade workflow](user-guide.qmd#sec-upgrading) for an existing project.
+A dry run creates no destination files. Remove `--dry-run` to create the project in a new folder. Git setup is optional. Add `--git` only when you want Git initialization and an initial commit. `--github=private` or `--github=public` explicitly requests GitHub publication.
 
 The `scaffold` skill runs this workflow as `/scaffold` in Claude or `$scaffold` in Codex. It is available in the template only.
 

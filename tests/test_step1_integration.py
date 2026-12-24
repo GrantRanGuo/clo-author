@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -85,6 +86,52 @@ class Step1IntegrationTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("Adapters already synchronized.", result.stdout)
         self.assertEqual(before, self.snapshot_adapters())
+
+    @staticmethod
+    def planner_examples(path):
+        """Extract installer examples as arguments. Never run a documentation block as shell."""
+        text = path.read_text(encoding="utf-8").replace("\\\n", " ")
+        return [shlex.split(line)[2:] for line in text.splitlines()
+                if line.startswith('python3 "$RELEASE/scripts/apply_clo_author.py" plan ')]
+
+    def test_installed_host_examples_preview_the_same_gap_from_a_complete_release(self):
+        missing = self.project / "reference/VERIFICATION.md"
+        missing.rename(self.base / "original verification.md")
+        self.assertFalse((self.project / "scaffold").exists())
+        before = self.snapshot_adapters()
+        previews = []
+        for host in (".claude", ".agents"):
+            examples = self.planner_examples(self.project / host / "skills/tools/SKILL.md")
+            self.assertEqual([["plan", "--source", "$RELEASE", "--project", "$PROJECT",
+                               "--scaffold-only", "--scaffold-groups", "data,explorations,reference"]], examples)
+            paths = {"$RELEASE": str(REPOSITORY), "$PROJECT": str(self.project)}
+            args = [paths.get(arg, arg) for arg in examples[0]]
+            result = subprocess.run(
+                [sys.executable, "-B", str(REPOSITORY / "scripts/apply_clo_author.py"), *args],
+                cwd=self.project, capture_output=True, text=True, timeout=30)
+            self.assertEqual(0, result.returncode, result.stderr)
+            previews.append(json.loads(result.stdout))
+        self.assertEqual(previews[0], previews[1])
+        self.assertEqual("scaffold-only", previews[0]["operation"])
+        self.assertEqual(0, previews[0]["changed_files"])
+        coverage = previews[0]["research_scaffold"]
+        self.assertFalse(coverage["apply_enabled"])
+        self.assertEqual(["reference/VERIFICATION.md"], coverage["missing_files"])
+        self.assertEqual(1, coverage["proposed_files"])
+        self.assertFalse(missing.exists())
+        self.assertEqual(before, self.snapshot_adapters())
+
+    def test_documented_completion_keeps_the_preview_scope_when_staged(self):
+        expected = ["plan", "--source", "$RELEASE", "--project", "$PROJECT",
+                    "--scaffold-only", "--scaffold-groups", "data,explorations,reference"]
+        for doc in ("README.md", "framework/distribution/INSTALLATION.md", "guide/user-guide.qmd"):
+            with self.subTest(doc=doc):
+                examples = self.planner_examples(REPOSITORY / doc)
+                self.assertIn(expected, examples)
+                if doc != "README.md":
+                    self.assertIn(expected + ["--stage", "$STAGE"], examples)
+                    self.assertIn(expected[:5] + ["--mode", "adopt"], examples)
+                self.assertIn("--framework-only", (REPOSITORY / doc).read_text())
 
     def test_finance_prose_reaches_both_hosts_without_personal_calibration(self):
         rule = "framework/rules/content-standards.md"

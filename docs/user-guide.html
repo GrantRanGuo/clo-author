@@ -366,7 +366,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sec-handoff" id="toc-sec-handoff" class="nav-link" data-scroll-target="#sec-handoff">Save a handoff</a></li>
   <li><a href="#interpret-readiness" id="toc-interpret-readiness" class="nav-link" data-scroll-target="#interpret-readiness">Interpret readiness</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
-  <li><a href="#sec-installing" id="toc-sec-installing" class="nav-link" data-scroll-target="#sec-installing">Install into a new or existing project</a></li>
+  <li><a href="#sec-installing" id="toc-sec-installing" class="nav-link" data-scroll-target="#sec-installing">Install into a new or existing project</a>
+  <ul class="collapse">
+  <li><a href="#sec-complete-folders" id="toc-sec-complete-folders" class="nav-link" data-scroll-target="#sec-complete-folders">Complete missing research folders</a></li>
+  <li><a href="#sec-install-review" id="toc-sec-install-review" class="nav-link" data-scroll-target="#sec-install-review">Review and apply</a></li>
+  </ul></li>
   <li><a href="#sec-upgrading" id="toc-sec-upgrading" class="nav-link" data-scroll-target="#sec-upgrading">Upgrade an existing project</a></li>
   </ul>
 </nav>
@@ -491,7 +495,7 @@ Codex:  $write intro</code></pre>
 <section id="sec-handoff" class="level2">
 <h2 class="anchored" data-anchor-id="sec-handoff">Save a handoff</h2>
 <p>Request <code>checkpoint</code> to save relevant project handoff records, including completed work, evidence, unresolved issues, and the next task. It appends to <code>SESSION_REPORT.md</code> and records relevant agent outcomes in the research journal without duplicating prior entries.</p>
-<p>Use <code>--dry-run</code> to preview without writing. <code>--scaffold-only</code> selects local project records. Durable host memory and an external Obsidian vault require explicit applicable authorization; an existing configuration file or <code>--auto</code> does not grant it.</p>
+<p>Use <code>--dry-run</code> to preview without writing. In <code>checkpoint</code>, <code>--scaffold-only</code> selects local handoff records. To add missing research folders, use <a href="#sec-complete-folders">tools install</a>. Durable host memory and an external Obsidian vault each require explicit applicable authorization.</p>
 <p>No fixed turn count requires a fresh session. Save useful context at natural boundaries. A bound plan or checkpoint can assist compaction recovery through the hooks, and the complete files remain available when the bounded excerpt is insufficient.</p>
 </section>
 <section id="interpret-readiness" class="level2">
@@ -503,10 +507,6 @@ Codex:  $write intro</code></pre>
 <section id="troubleshooting" class="level2">
 <h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Symptom</th>
@@ -515,26 +515,30 @@ Codex:  $write intro</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
+<td>Skills work but <code>data/</code>, <code>explorations/</code> or <code>reference/</code> is missing</td>
+<td><a href="#sec-complete-folders">Check the installation and preview missing folders</a> before considering an upgrade</td>
+</tr>
+<tr class="even">
 <td>Native views are stale or customized</td>
 <td>Run <code>python3 scripts/sync_adapters.py --check</code>; preserve and reconcile reported customizations in shared sources</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Expected rule is missing</td>
 <td>Claude: check its <code>paths:</code> scope. Codex: inspect the task-routing pointer in <code>AGENTS.md</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Role or Stata runner is absent</td>
 <td>Inspect the active host’s callable inventory; do not substitute an unrelated global role or claim unexecuted output</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Hooks are not firing</td>
 <td>Review native settings, project/hook trust, Python availability, and actual event evidence</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Context after compaction is incomplete</td>
 <td>Read the current task’s saved plan and handoff; verify that explicit bound state matches this session</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>LaTeX fails</td>
 <td>Inspect the actual compiler log, relevant <code>latexmkrc</code>, and installed dependencies; an unavailable compiler is not a pass</td>
 </tr>
@@ -544,18 +548,78 @@ Codex:  $write intro</code></pre>
 </section>
 <section id="sec-installing" class="level2">
 <h2 class="anchored" data-anchor-id="sec-installing">Install into a new or existing project</h2>
-<p>Request <code>/tools install</code> in Claude or <code>$tools install</code> in Codex, naming a local clo-author source and the destination. The shared command detects creation, first-time adoption, supported legacy migration, or an ordinary update:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/apply_clo_author.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--stage</span> /tmp/clo-install-review</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/apply_clo_author.py apply <span class="at">--plan</span> /tmp/clo-install-review/plan.json <span class="at">--expect-sha256</span> REVIEWED_PLAN_HASH</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Review the staged files and diffs and resolve reported conflicts before using the printed digest to apply. Omit <code>--stage</code> for a read-only preview. Existing papers, data, scripts, local instructions, and host permissions remain project-owned. Installation adds narrowly marked package sections to existing root instructions and deduplicates missing hook commands while preserving disabled settings. <code>--hooks preserve</code> also preserves absent configurations; <code>--paper-ci</code> explicitly adds the optional paper workflow during adoption.</p>
-<p>Legacy overlaps require per-file resolutions. A <code>.claude/</code> directory alone is not evidence of clo-author ancestry, and corrupt claimed metadata cannot fall back to adoption. <code>status --project PATH</code> reports installation, adapter consistency, and configuration errors without executing hooks or claiming native trust. Keep the destination’s research layout; workflows using different data or manuscript paths still need configuration or review. The package’s <code>framework/distribution/INSTALLATION.md</code> contains the full command and migration reference.</p>
+<p>Start with your destination. A folder with just a README or a Git checkout already counts as an existing project.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What you have</th>
+<th>What to request</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A new project name</td>
+<td>Use the template’s <a href="./index.html">new-folder workflow</a>. The unified installer also accepts an existing empty folder.</td>
+</tr>
+<tr class="even">
+<td>An existing paper or data folder without clo-author</td>
+<td>Request <code>/tools install</code> in Claude Code or <code>$tools install</code> in Codex. First adoption includes safe missing research paths. Add <code>--framework-only</code> for just the framework.</td>
+</tr>
+<tr class="odd">
+<td>Working skills but missing research folders</td>
+<td><a href="#sec-complete-folders">Preview the missing paths</a>. Keep the installed framework version.</td>
+</tr>
+<tr class="even">
+<td>An older Claude layout</td>
+<td>Review migration conflicts individually and check the project again after migration.</td>
+</tr>
+<tr class="odd">
+<td>A verified installation needing newer framework files</td>
+<td><a href="#sec-upgrading">Upgrade the framework</a>. This leaves missing research paths alone.</td>
+</tr>
+</tbody>
+</table>
+<p>Name the complete local release and the project in your request. Keep them in separate folders. You can also inspect the project from a terminal. Substitute your paths once and use the same shell for the examples below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">RELEASE</span><span class="op">=</span><span class="st">"/path/to/clo-author"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">PROJECT</span><span class="op">=</span><span class="st">"/path/to/Research Project"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">/scripts/apply_clo_author.py"</span> status <span class="at">--project</span> <span class="st">"</span><span class="va">$PROJECT</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For a first installation with <code>detected_mode: adopt</code>, preview the combined changes with the following command. Add <code>--framework-only</code> if requested. You can instead limit additions with <code>--scaffold-groups data,explorations,reference</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">/scripts/apply_clo_author.py"</span> plan <span class="at">--source</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">"</span> <span class="at">--project</span> <span class="st">"</span><span class="va">$PROJECT</span><span class="st">"</span> <span class="at">--mode</span> adopt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Adoption keeps local instruction text around marked package sections, adds missing hook declarations and preserves disabled settings. <code>--hooks preserve</code> also preserves absent configurations. Paper CI is opt-in with <code>--paper-ci</code>. Review native trust separately. If the installer reports missing or invalid ancestry, consult <code>framework/distribution/INSTALLATION.md</code> in the release before proceeding. A copied skill alone cannot establish a verified installation.</p>
+<section id="sec-complete-folders" class="level3">
+<h3 class="anchored" data-anchor-id="sec-complete-folders">Complete missing research folders</h3>
+<p>If <code>status</code> shows <code>installed: true</code>, check <code>research_scaffold</code> for gaps. An older installation can stay on 26.12. Use a complete external release whose <code>plan --help</code> includes <code>--scaffold-only</code>. The original 26.12 installer lacks that option. Give either host the release and project paths and ask for a preview.</p>
+<pre class="text"><code>Claude Code
+/tools install --scaffold-only --scaffold-groups data,explorations,reference
+Preview only. Show missing folders, starter files and anything blocked.
+
+Codex
+$tools install --scaffold-only --scaffold-groups data,explorations,reference
+Preview only. Show missing folders, starter files and anything blocked.</code></pre>
+<p>The equivalent terminal preview makes no changes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">/scripts/apply_clo_author.py"</span> plan <span class="at">--source</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">"</span> <span class="at">--project</span> <span class="st">"</span><span class="va">$PROJECT</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scaffold-only</span> <span class="at">--scaffold-groups</span> data,explorations,reference</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With all three groups absent and a recognized importer, expect ten directories and nine files. Six are placeholders. The other three are <code>data/SOURCES.md</code>, <code>explorations/README.md</code> and <code>reference/VERIFICATION.md</code>. The empty tables document no prior registrations or verifications. Review earlier work separately. If the importer is unfamiliar, the installer can leave the ledger missing. Resolve this before ingestion.</p>
+<p>Omit the group selector to include <code>manuscript</code>, <code>scripts</code>, <code>meetings</code> and <code>reports</code> as well. The installer follows <code>project-layout.json</code> and preserves existing files. It can hold a group when it finds a possible alternative such as <code>references/</code>. Inspect any <code>partial</code> result before accepting the safe subset. A <code>blocked</code> result needs a decision about the reported paths. A <code>complete</code> result concerns path coverage only.</p>
+</section>
+<section id="sec-install-review" class="level3">
+<h3 class="anchored" data-anchor-id="sec-install-review">Review and apply</h3>
+<p>Read <code>changed_files</code> and <code>research_scaffold</code> separately. A scaffold-only plan can propose additions with zero framework changes. To prepare a review, repeat your chosen preview with all options intact and add <code>--stage</code> using a new directory outside both trees. This example continues the installed-project preview.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">STAGE</span><span class="op">=</span><span class="st">"/tmp/clo-install-review"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">/scripts/apply_clo_author.py"</span> plan <span class="at">--source</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">"</span> <span class="at">--project</span> <span class="st">"</span><span class="va">$PROJECT</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scaffold-only</span> <span class="at">--scaffold-groups</span> data,explorations,reference <span class="at">--stage</span> <span class="st">"</span><span class="va">$STAGE</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check the directory list in <code>plan.json</code> and the file changes in <code>diffs/</code>. Keep the stage private. Resolve conflicts in a fresh plan. When ready to apply the reviewed plan, replace <code>REVIEWED_PLAN_HASH</code> with the printed <code>plan_sha256</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">/scripts/apply_clo_author.py"</span> apply <span class="at">--plan</span> <span class="st">"</span><span class="va">$STAGE</span><span class="st">/plan.json"</span> <span class="at">--expect-sha256</span> REVIEWED_PLAN_HASH</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$RELEASE</span><span class="st">/scripts/apply_clo_author.py"</span> status <span class="at">--project</span> <span class="st">"</span><span class="va">$PROJECT</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save the backup ID. Repeat a read-only scaffold-only preview for the same groups to check remaining gaps. A combined adoption has one backup for both parts. To undo an authorized installation, use the matching release’s <code>apply_clo_author.py rollback --project "$PROJECT" --backup BACKUP_ID</code>. An edited ledger or uncertain ownership can halt the whole rollback. New files added inside a created directory survive. Keep the project idle during installation and recovery.</p>
+</section>
 </section>
 <section id="sec-upgrading" class="level2">
 <h2 class="anchored" data-anchor-id="sec-upgrading">Upgrade an existing project</h2>
-<p>The installation command above also handles later updates. The compatible <code>upgrade_project.py</code> interface below is available for projects with a verified baseline. Use a local source checkout containing the update you intend to apply. The first command reads the source, project, and saved baseline without changing destination files:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For a framework update, use the unified installer’s <code>plan</code> command without scaffold options or the compatible <code>upgrade_project.py</code> interface below. Both require a verified baseline. Use a local source checkout containing the update you intend to apply. The first command reads the source, project and saved baseline without changing destination files.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Create an inspectable stage in a new directory outside both source and project:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--stage</span> /tmp/clo-upgrade-review</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py plan <span class="at">--source</span> /path/to/clo-author <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--stage</span> /tmp/clo-upgrade-review</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Read <code>plan.json</code> and its per-file base/local/incoming views. The comparison distinguishes unchanged managed files, local/custom content, and true conflicts. Resolve an affected managed path by rerunning <code>plan</code> into a new stage with the appropriate option:</p>
 <table class="caption-top table">
 <colgroup>
@@ -585,9 +649,9 @@ Codex:  $write intro</code></pre>
 </table>
 <p>Existing <code>PROJECT.md</code>, profiles, and native hook/settings files remain preserved even with these choices. A customized generated view must be reconciled into canonical source or explicitly replaced with <code>--take-upstream</code> for its exact path. Changed incoming hook definitions produce <code>configuration-review-required</code> actions while retaining the current configuration. Review those definitions through a separate native configuration change before relying on updated hooks.</p>
 <p>After resolving and reviewing the concrete plan, record its printed SHA-256. Apply requires that exact reviewed digest:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py apply <span class="at">--plan</span> /tmp/clo-upgrade-review/plan.json <span class="at">--expect-sha256</span> REVIEWED_PLAN_HASH</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py apply <span class="at">--plan</span> /tmp/clo-upgrade-review/plan.json <span class="at">--expect-sha256</span> REVIEWED_PLAN_HASH</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Replace <code>REVIEWED_PLAN_HASH</code> with the digest recorded during review. If the plan changes, review the new plan; do not recompute a hash merely to bypass a mismatch. Apply checks that reviewed inputs still match, backs up changed files, and records recovery information. Retain the backup identifier. To request rollback:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py rollback <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--backup</span> BACKUP_ID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /path/to/clo-author/scripts/upgrade_project.py rollback <span class="at">--project</span> <span class="st">"/path/to/Research Project"</span> <span class="at">--backup</span> BACKUP_ID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Rollback validates the recorded transaction and checks for later changes rather than blindly overwriting them. Its backup contains a journal and original files under <code>.clo-author/upgrades/&lt;BACKUP_ID&gt;/</code>. The cooperative lock at <code>.clo-author/upgrades/upgrade.lock</code> and stale-hash checks protect this tool’s update workflow, but cannot eliminate arbitrary external filesystem races.</p>
 <p>An absent baseline blocks automatic updates. A shared-source project without supported provenance can supply an exact supported old distribution by adding <code>--baseline /path/to/old-distribution</code> to the <code>plan</code> command. Supported pre-shared-source projects use the installation command’s <code>--mode migrate</code> path, which exposes overlaps and establishes the accepted incoming baseline after explicit resolution. Claimed baselines that are corrupt require repair; a version label alone cannot reconstruct their bytes.</p>
 <p>Keep <code>.clo-author.json</code> and <code>.clo-author/baseline/</code> in version control and when moving the project. Schema-3 provenance records actual source content, baseline versus installed file hashes and modes, instruction-block ownership, and dirty-source status (unknown when the source has no Git). Existing schema-2 projects remain upgradable. Stage, backup, session, and lock records are local state. New scaffolds exclude the template author’s mirror configuration, machine-specific settings, credentials, and sessions; upgrades preserve a destination project’s existing local connections without copying mirror contents.</p>

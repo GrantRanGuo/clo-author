@@ -388,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Create a separate research folder from the template, open it in your chosen host, and start with the task you need. <strong>Claude Code and Codex share the same research contracts</strong>, while each receives its native entrypoint, skills, roles, and hooks.</p>
+<p>Start with a new folder or <a href="./user-guide.html#sec-installing">install into an existing project</a>. If clo-author is already installed but your data, exploration or reference folders are missing, <a href="./user-guide.html#sec-complete-folders">preview only the missing folders</a>. <strong>Claude Code and Codex share the same research contracts</strong>, while each receives its native entrypoint, skills, roles and hooks.</p>
 <p>The framework is built for empirical economics and adaptable through project, domain, journal, and voice profiles. It includes literature discovery, Python data preparation, Stata estimation, writing, independent review, and submission preparation. Existing drafts and datasets can enter at the relevant stage.</p>
 <section id="create-the-project" class="level2">
 <h2 class="anchored" data-anchor-id="create-the-project">1. Create the project</h2>
@@ -396,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/new_research_project.sh <span class="st">"Bank Runs and Deposit Insurance"</span> <span class="at">--field</span> Finance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The default destination is a new sibling folder. To choose a parent or preview the operation:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/new_research_project.sh <span class="st">"Bank Runs and Deposit Insurance"</span> <span class="at">--dest</span> <span class="st">"/path/to/Research Projects"</span> <span class="at">--dry-run</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A dry run creates no destination files. Remove <code>--dry-run</code> to create the project. The default creates neither a git repository nor a remote repository. Add <code>--git</code> only when you want git initialization and an initial commit; <code>--github=private</code> or <code>--github=public</code> explicitly requests GitHub publication. The destination must be new: use the <a href="./user-guide.html#sec-upgrading">upgrade workflow</a> for an existing project.</p>
+<p>A dry run creates no destination files. Remove <code>--dry-run</code> to create the project in a new folder. Git setup is optional. Add <code>--git</code> only when you want Git initialization and an initial commit. <code>--github=private</code> or <code>--github=public</code> explicitly requests GitHub publication.</p>
 <p>The <code>scaffold</code> skill runs this workflow as <code>/scaffold</code> in Claude or <code>$scaffold</code> in Codex. It is available in the template only.</p>
 </section>
 <section id="open-your-chosen-host" class="level2">
