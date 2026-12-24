@@ -1,6 +1,6 @@
 # Clo-Author
 
-[Fork version 26.11 · November 6, 2026](CHANGELOG.md)
+[Fork version 26.12 · December 24, 2026](CHANGELOG.md)
 
 A research scaffold for **Claude Code and Codex**: literature search, data preparation, estimation, writing, independent review, and submission preparation. Both hosts use the same editable research guidance in `framework/` and project facts in `PROJECT.md`.
 

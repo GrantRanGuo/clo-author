@@ -7,6 +7,20 @@
     "text": "Versioning: CalVer (YY.MM) — one version per month maximum. Git commits provide granularity within a release."
   },
   {
+    "objectID": "changelog.html#research-reliability-and-modern-model-compatibility",
+    "href": "changelog.html#research-reliability-and-modern-model-compatibility",
+    "title": "What’s New",
+    "section": "Research reliability and modern model compatibility",
+    "text": "Research reliability and modern model compatibility\nAn unexpected estimate now prompts a diagnostic check. For example, if a coefficient changes sign after a merge, compare the match rate, units and sample restrictions. Keep the original result and describe any uncertainty that remains. A warning alone does not establish a data error.\n\nReview a manuscript. The review workflow recalculates component scores and flags differences. Resolve ambiguous inputs and discrepancies that could affect the decision before editorial synthesis. The reviewers and editor retain their distinct roles.\nTrace a result. New promotions record the producing script’s hash. Use /promote verify --strict in Claude or $promote verify --strict in Codex to check for historical evidence gaps. Promotion still requires PI approval for the specific result.\nChoose a writing style. Existing prose, author preferences and venue instructions take priority. The fallback is Journal of Finance prose. The style tools are advisory."
+  },
+  {
+    "objectID": "changelog.html#upgrade-2612",
+    "href": "changelog.html#upgrade-2612",
+    "title": "What’s New",
+    "section": "Before upgrading from 26.11",
+    "text": "Before upgrading from 26.11\nPreview the project update and back up the current working files. Check any scripts that read data/SOURCES.md. New records give the acquisition method and URL separate columns. A reader that treats column two as the URL can silently produce incorrect metadata. Test both formats before writing new rows.\nSelected tasks ran with GPT-6.3 Astra and Claude Fable 5.2. The package preserves the host’s model settings. Verify hook execution in a fresh session after changing registrations. A visible skill does not establish that a file guard ran."
+  },
+  {
     "objectID": "changelog.html#existing-dashboards",
     "href": "changelog.html#existing-dashboards",
     "title": "What’s New",

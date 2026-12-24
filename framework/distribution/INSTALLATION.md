@@ -15,7 +15,7 @@ Run `python3 --version` and, for the host you use, `codex --version` or `claude 
 | Model and sign-in | Documented client minimum | Version tested with this package |
 |---|---|---|
 | GPT-6.3 Astra with ChatGPT sign-in | [Codex CLI 0.177.1](https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits) | 0.180.0 |
-| Claude Fable 5.2 | [Claude Code 2.1.321](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan) | 2.1.353 |
+| Claude Fable 5.2 | [Claude Code 2.1.321](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan) | 2.1.352 and 2.1.353 |
 
 These model-specific examples were checked on 24 December 2026. Follow the linked provider guidance for later changes. The package inherits your host's model and reasoning settings. You can use another supported model. Installing the package leaves clients, subscriptions and model selections unchanged.
 

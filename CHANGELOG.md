@@ -6,6 +6,26 @@ All notable changes to the Clo-Author are documented here.
 
 ---
 
+## 26.12 — December 24, 2026
+
+### Research reliability and modern model compatibility
+
+This release makes the evidence behind a research decision easier to inspect. Both host adapters inherit the model and reasoning settings you choose.
+
+- **Analysis.** Unexpected signs, magnitudes and changes in statistical significance prompt checks of the data and specification. Keep the original estimates and report unresolved warnings with the results. Inspections can end with diagnostics. Reserve promotion requests for manuscript candidates.
+- **Peer review.** The coordinator recalculates referee scores from the reported components. Preserve the original reports, show discrepancies and reconcile ambiguous inputs or differences that could change a decision. The editor retains responsibility for the recommendation. Dashboards and submission checks use the same evidence.
+- **Provenance.** New promotions record the producing script's hash. Strict verification flags historical gaps. The source ledger now records the acquisition method separately from the URL.
+- **Writing.** Journal of Finance prose is the fallback where the manuscript, author, project and venue leave a choice open. Style checks report coverage and leave judgment to the reviewer.
+- **Host workflows.** Four Claude workflows use narrower tool preapprovals. Checkpoints can restore a selected handoff entry. Project layouts control manuscript paths, and each Overleaf upload requires explicit PI approval for the prepared draft and destination.
+
+### Compatibility and upgrades
+
+Selected research tasks ran with GPT-6.3 Astra on Codex CLI 0.180.0 and Fable 5.2 on Claude Code 2.1.352 and 2.1.353. Access depends on the client and account. Check hook trust and actual execution in the client you use.
+
+Before upgrading an existing project, [preview the changes](framework/distribution/INSTALLATION.md#check-an-existing-project) and back up local work. Check custom readers of `data/SOURCES.md` against both ledger formats before registering sources. After a new-format record is written, preserve the ledger and use a compatible writer during recovery.
+
+---
+
 ## 26.11 — November 6, 2026
 
 This fork release brings the Claude Code and Codex adapters into the same versioned package. Both hosts read guidance generated from `framework/` and project facts from `PROJECT.md`. The template offers 22 research roles and 18 skills per host. New research projects receive 17 skills because project creation stays in the template.

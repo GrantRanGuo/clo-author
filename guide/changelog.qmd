@@ -7,6 +7,24 @@ subtitle: "Release History"
 
 ---
 
+# 26.12 — December 24, 2026 {#r2612}
+
+## Research reliability and modern model compatibility
+
+An unexpected estimate now prompts a diagnostic check. For example, if a coefficient changes sign after a merge, compare the match rate, units and sample restrictions. Keep the original result and describe any uncertainty that remains. A warning alone does not establish a data error.
+
+- **Review a manuscript.** The review workflow recalculates component scores and flags differences. Resolve ambiguous inputs and discrepancies that could affect the decision before editorial synthesis. The [reviewers and editor](agents.qmd) retain their distinct roles.
+- **Trace a result.** New promotions record the producing script's hash. Use `/promote verify --strict` in Claude or `$promote verify --strict` in Codex to check for historical evidence gaps. Promotion still requires PI approval for the specific result.
+- **Choose a writing style.** Existing prose, author preferences and venue instructions take priority. The fallback is Journal of Finance prose. The style tools are advisory.
+
+## Before upgrading from 26.11 {#upgrade-2612}
+
+Preview the [project update](user-guide.qmd) and back up the current working files. Check any scripts that read `data/SOURCES.md`. New records give the acquisition method and URL separate columns. A reader that treats column two as the URL can silently produce incorrect metadata. Test both formats before writing new rows.
+
+Selected tasks ran with GPT-6.3 Astra and Claude Fable 5.2. The package preserves the host's model settings. Verify [hook execution](hooks.qmd) in a fresh session after changing registrations. A visible skill does not establish that a file guard ran.
+
+---
+
 # 26.11 — November 6, 2026 {#r2611}
 
 This fork release packages both host adapters with four selective adaptations from upstream 26.09. The template provides 22 roles and 18 skills per host. New research projects receive 17 skills because the scaffold workflow stays in the template.
