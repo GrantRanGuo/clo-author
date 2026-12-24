@@ -1,6 +1,6 @@
 # Clo-Author
 
-[Fork version 26.12.1 · December 24, 2026](CHANGELOG.md)
+[Fork version 26.12.2 · December 24, 2026](CHANGELOG.md)
 
 A research scaffold for **Claude Code and Codex**: literature search, data preparation, estimation, writing, independent review, and submission preparation. Both hosts use the same editable research guidance in `framework/` and project facts in `PROJECT.md`.
 
@@ -111,9 +111,13 @@ Research producers have paired critics; critics investigate and may recompute in
 
 Required missing or stale evidence stays **pending**. A failed component blocks readiness regardless of the aggregate; only justified non-applicability permits exclusion. A score grants no permission to commit, push, publish, or promote. Small maintenance changes receive task-appropriate checks without a manufactured research score. [Canonical quality policy](framework/rules/quality.md).
 
+**Current submission checks.** Preserve earlier scorecards. For a new submission assessment, link the [version 2 scorecard](templates/quality-report.md) to the [verifier's ten-check report](framework/skills/submit/templates/verification-report.md) by path, reviewed revision and SHA-256. A historical pass alone leaves current submission readiness pending. Commit and PR checks retain their existing scope.
+
 ## Results and promotion
 
 All computed tables, figures, and objects go to `explorations/<slug>/output/`. Existing raw inputs and configured data mirrors remain immutable. Research files and source registrations make the analysis reproducible.
+
+For substantive estimation, [record each attempt](framework/skills/analyze/references/specification-history.md), including null results, failed fits and retries. Reconcile the record with the plan and an independent execution log. For a headline number repeated in a paper or talk, use the [claim-source map](framework/skills/write/templates/claim-source-map.md) to check each appearance against the original value at its own units and precision.
 
 After the PI explicitly authorizes a particular result:
 
@@ -177,7 +181,7 @@ python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --projec
 
 ### Complete an installed project
 
-If `status` reports `installed: true` and missing research paths, the following read-only preview selects just the three common groups. Use this checkout or a complete release whose `plan --help` includes `--scaffold-only`. The original 26.12 installer predates this option. The destination can stay on 26.12.
+If `status` reports `installed: true` and missing research paths, the following read-only preview selects just the three common groups. Use a complete release at least as new as the installed framework. Check that `plan --help` includes `--scaffold-only`. The original 26.12 installer predates this option. The destination can stay on 26.12.
 
 ```bash
 python3 "$RELEASE/scripts/apply_clo_author.py" plan --source "$RELEASE" --project "$PROJECT" \
@@ -243,9 +247,11 @@ Open the **research project folder** in Codex and paste one complete prompt. Cod
 Add missing data, explorations and reference folders to the current
 research project without upgrading its installed framework.
 
-Download or clone tag 26.12.1 from https://github.com/GrantRanGuo/clo-author
-into a temporary directory outside the project. Use that release's
-scripts/apply_clo_author.py for every step.
+Download or clone the latest stable GitHub Release (26.12.2 or later)
+from https://github.com/GrantRanGuo/clo-author into a temporary directory
+outside the project. Use a release at least as new as the installation.
+Report the selected tag. Use that release's scripts/apply_clo_author.py
+for every step.
 
 Check status and verify the installed baseline. Preview the plan with
 --scaffold-only --scaffold-groups data,explorations,reference
@@ -271,7 +277,7 @@ the backup ID for rollback. Do not commit or push.
 Preview a first installation of clo-author in this existing research
 project. Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.1 or later)
+Download or clone the latest stable GitHub Release (26.12.2 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Report the selected tag. Use that release's
 scripts/apply_clo_author.py to check status.
@@ -292,7 +298,7 @@ apply, commit or push.
 Assess upgrading the current research project's clo-author installation.
 Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.1 or later)
+Download or clone the latest stable GitHub Release (26.12.2 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Use that release's scripts/apply_clo_author.py to
 check status. Report the installed version, source commit if available,

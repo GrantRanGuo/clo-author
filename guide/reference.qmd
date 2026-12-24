@@ -96,6 +96,8 @@ Python prepares data, Stata supplies default estimation, and Python or R produce
 
 Substantive construction and results receive coder-critic review. Save computed tables, figures, logs, and reusable objects under `explorations/<slug>/output/`; use task-appropriate serialization rather than requiring R files for Python/Stata work. A results summary reports actual estimates, uncertainty, sample sizes, provenance, and execution limits. It may request promotion but does not copy results into manuscript folders directly.
 
+For [substantive fits](user-guide.qmd#sec-spec-history), the driver calls `scripts/spec_history.py start` before estimation and `finish` to record the outcome. Use `decide` for reporting choices and `check` to reconcile the history. See `framework/skills/analyze/references/specification-history.md` for the CSV fields, example commands and equivalent records.
+
 ## `promote`
 
 Promotion requires the PI's explicit instruction for the specific result. The helper executes that operation, records its source and hash, and preserves the original exploration output:
@@ -117,6 +119,8 @@ Section modes include `intro`, `strategy`, `results`, `conclusion`, `data`, `mod
 The writer loads the context needed for that task. Optional voice material can use a stated default. Numerical claims need their actual approved evidence and claim-source entries. Neither both a table and a figure nor a separate style guide is a universal prerequisite. Nonnumerical work can proceed independently of missing results.
 
 Outputs are the requested manuscript files and relevant traceability records. Preserve explicit drafting checkpoints; do not add approval after every section inside an already approved scope.
+
+For [selected headline findings](user-guide.qmd#sec-headline-displays), use the display rows in `framework/skills/write/templates/claim-source-map.md` across the paper and any paper-based talk. Review these manually. The `coherence` scan covers manuscript sources only.
 
 ## `explain`
 
@@ -167,7 +171,7 @@ Existing explicit authorization covers its specified analysis and text changes. 
 
 The storyteller uses the paper or a supported approved outline; the paired critic checks narrative, visual layout, evidence fidelity, and compilation. Quarto sources live in `manuscript/quarto/`; Beamer sources in `manuscript/talks/`. Talk review is advisory to the paper's aggregate but still governs completion of the requested talk.
 
-## `submit`
+## `submit` {#submit}
 
 | Mode | Task |
 |---|---|
@@ -177,6 +181,15 @@ The storyteller uses the paper or a supported approved outline; the paired criti
 | `final [journal]` | Required reviews, verification, readiness report, submission materials |
 
 Final readiness follows `framework/rules/quality.md`: required current checks, overall at least 95, and every applicable scored component at least 80. A pending or failed component blocks readiness. Preparation can continue independently where authorized. Actual deposit, publication, and messages require applicable authorization.
+
+Check the original version 1 audit report. Then [record its SHA-256 in a version 2 scorecard](user-guide.qmd#sec-submission-record) and check that file. This first-round example uses a reduced-form paper. Substitute your paths, reviewed revision and assigned paper type.
+
+```bash
+python3 -B -m framework.verification_report quality_reports/verification_report.md --revision 'manuscript/main.tex @ R17'
+python3 -B -m framework.quality_gate quality_reports/quality_gate_2026-12-24.md --gate submission --revision 'manuscript/main.tex @ R17' --paper-type reduced-form
+```
+
+Use `--noncomputational` on the first command only for a theory-only paper with justified Code and Data exclusions. Add `--remediation` to the second command for that review round. A pass requires exit 0 from both commands, `MATCHED` on the report and `PASSED` on the scorecard. Retain warnings and check the supporting evidence independently.
 
 # Utilities and handoffs
 

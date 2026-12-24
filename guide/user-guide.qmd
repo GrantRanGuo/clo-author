@@ -15,6 +15,7 @@ Open your research project in Claude Code or Codex. Claude commands use `/name`;
 | A research design | `strategize` for assumptions, specification, and independent critique |
 | A draft | `review` for findings, or `write` for requested revisions |
 | A finished result | Explicitly authorize its promotion, then draft its supported interpretation |
+| A replication package | Use `submit audit` to check the package or `submit final` to [assess submission readiness](#sec-submission-record) |
 
 A request for ordinary in-scope work authorizes that work. Nontrivial tasks receive a recorded plan; the assistant pauses where you explicitly ask or where a consequential missing decision is necessary. Existing authorization is not repeated at each phase. Actual native permissions remain in effect.
 
@@ -52,6 +53,12 @@ The default division is Python for preparation and Stata for estimation, with Py
 
 Existing raw inputs and data mirrors remain immutable. Register sources, preserve provenance and missingness semantics, and build cleaned data reproducibly. Computed results and logs live under `explorations/<slug>/output/`. Substantive construction and results receive independent review.
 
+### Keep a specification history {#sec-spec-history}
+
+Before the first substantive fit, connect the estimation driver to `scripts/spec_history.py` or an equivalent existing record. Give each design a specification ID and each attempt a run ID. A retry keeps the specification ID. A different sample rule gets a new one. Record when you chose each design relative to seeing the outcomes, including unknown timing for older work.
+
+Keep null results, failures and retries. For each successful fit, record the reporting decision and reason separately. Compare the history with the plan and an independent log of dispatched attempts. Link the history from the results summary and flag any gaps. The helper’s `RECONCILED` result cannot detect a run omitted from both logs or verify an estimate. Inspection and cleaning alone need no fit history.
+
 ## Put an approved result in the paper {#sec-promotion}
 
 The PI explicitly authorizes a specific result. For example:
@@ -87,6 +94,12 @@ Use `talk create seminar` or specify the audience and duration. Quarto RevealJS 
 
 The storyteller and critic check narrative, evidence fidelity, layout, and compilation. Quarto files live in `manuscript/quarto/`, Beamer sources in `manuscript/talks/`. Talk scores are advisory to the paper's aggregate, but a requested talk is not complete while an applicable visual or compilation check remains unresolved.
 
+### Check headline findings in the paper and slides {#sec-headline-displays}
+
+Keep an ordinary claim-source entry for every manuscript number. Add display rows for findings the PI selects and central project results that appear more than once. Use one stable claim ID and one approved source revision. Manually compare each appearance in prose, exhibits and any slides, including backups. Record its location, units, precision, expected value and displayed value.
+
+Convert the original value and round once for each appearance. Under half-up rounding, a difference of 0.3449 in proportions gives 0.345 at three decimals and 0.34 at two. Rounding the first display again would give 0.35. If the source lacks enough precision to decide, leave the comparison pending.
+
 ## Use session guards
 
 `freeze scripts/ quality_reports/` allows supported writes only within those directories. It does not freeze the named directories themselves. `careful` adds checks for recognized destructive commands; it does not ask permission before every write.
@@ -108,6 +121,14 @@ Readiness uses current evidence and the canonical policy in `framework/rules/qua
 Substantial artifact and reviewed commit readiness normally require applicable reviews at least 80; reviewed PR readiness requires 90; full submission requires an overall 95 and every applicable scored component at least 80, with all required checks passed. These criteria do not grant permission to take the corresponding action. Routine maintenance gets task-appropriate checks without inventing research scores.
 
 See [Rules & Invariants](rules.qmd#sec-gates) for aggregation and examples of non-applicability.
+
+### Check a submission record {#sec-submission-record}
+
+`submit audit` saves the verifier’s version 1 Markdown report with a decision for each of ten checks. Review the cited logs, reproduction evidence and reasons for exclusions independently. A `MATCHED` result checks the report’s structure and revision.
+
+For `submit final`, save a new version 2 scorecard using `templates/quality-report.md`. Put the original report’s project-relative path in the verification row. Record the same reviewed revision and the report’s SHA-256 in the header. Keep earlier files intact. A previous version 1 submission pass leaves current readiness pending. Commit and PR checks still accept version 1 or 2.
+
+Use the [submission commands](reference.qmd#submit) to check the current files. Missing evidence leaves verification pending, a changed report makes it stale and a failed required check blocks readiness.
 
 ## Troubleshooting
 
@@ -153,7 +174,7 @@ Adoption keeps local instruction text around marked package sections, adds missi
 
 ### Complete missing research folders {#sec-complete-folders}
 
-If `status` shows `installed: true`, check `research_scaffold` for gaps. An older installation can stay on 26.12. Use a complete external release whose `plan --help` includes `--scaffold-only`. The original 26.12 installer lacks that option. Give either host the release and project paths and ask for a preview.
+If `status` shows `installed: true`, check `research_scaffold` for gaps. An older installation can stay on 26.12. Use a complete release at least as new as the installed framework. Check that `plan --help` includes `--scaffold-only`. The original 26.12 installer lacks that option. Give either host the release and project paths and ask for a preview.
 
 ```text
 Claude Code
@@ -255,9 +276,11 @@ Open the **research project folder** in Codex and paste one complete prompt. Cod
 Add missing data, explorations and reference folders to the current
 research project without upgrading its installed framework.
 
-Download or clone tag 26.12.1 from https://github.com/GrantRanGuo/clo-author
-into a temporary directory outside the project. Use that release's
-scripts/apply_clo_author.py for every step.
+Download or clone the latest stable GitHub Release (26.12.2 or later)
+from https://github.com/GrantRanGuo/clo-author into a temporary directory
+outside the project. Use a release at least as new as the installation.
+Report the selected tag. Use that release's scripts/apply_clo_author.py
+for every step.
 
 Check status and verify the installed baseline. Preview the plan with
 --scaffold-only --scaffold-groups data,explorations,reference
@@ -283,7 +306,7 @@ the backup ID for rollback. Do not commit or push.
 Preview a first installation of clo-author in this existing research
 project. Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.1 or later)
+Download or clone the latest stable GitHub Release (26.12.2 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Report the selected tag. Use that release's
 scripts/apply_clo_author.py to check status.
@@ -304,7 +327,7 @@ apply, commit or push.
 Assess upgrading the current research project's clo-author installation.
 Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.1 or later)
+Download or clone the latest stable GitHub Release (26.12.2 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Use that release's scripts/apply_clo_author.py to
 check status. Report the installed version, source commit if available,

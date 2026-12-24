@@ -7,6 +7,19 @@ Monthly releases use `YY.MM`. Maintenance patches append a number, starting at `
 
 ---
 
+# 26.12.2 — December 24, 2026 {#r26122}
+
+## Trace estimates from the first fit to submission
+
+- **Analysis.** [Keep a specification history](user-guide.qmd#sec-spec-history) for substantive estimation. Include null results, unsuccessful fits and retries. Compare the history with the plan and an independent log of attempts.
+- **Paper and slides.** [Check selected headline findings](user-guide.qmd#sec-headline-displays) by hand. Record each appearance in the existing claim-source map and round each display directly from the same source value.
+- **Submission.** [Create a version 2 scorecard](user-guide.qmd#sec-submission-record) that identifies the verifier’s version 1 report by path, revision and SHA-256. The report covers all ten checks. Keep earlier scorecards as history. A previous version 1 pass leaves current submission readiness pending. Commit and PR checks still accept both scorecard versions.
+- **Installer compatibility.** For a 26.12.2 project, use the complete 26.12.2 release or a later compatible installer. The 26.12.1 tool does not recognize the new history script. Keep the matching release and backup ID for recovery.
+
+For framework developers, five synthetic loan cases support reviewer calibration. They stay in the development tests and add no project checks.
+
+---
+
 # 26.12.1 — December 24, 2026 {#r26121}
 
 ## Add missing research folders

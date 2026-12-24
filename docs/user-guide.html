@@ -357,14 +357,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#choose-the-next-task" id="toc-choose-the-next-task" class="nav-link active" data-scroll-target="#choose-the-next-task">Choose the next task</a></li>
   <li><a href="#review-an-existing-draft" id="toc-review-an-existing-draft" class="nav-link" data-scroll-target="#review-an-existing-draft">Review an existing draft</a></li>
   <li><a href="#draft-or-revise-prose" id="toc-draft-or-revise-prose" class="nav-link" data-scroll-target="#draft-or-revise-prose">Draft or revise prose</a></li>
-  <li><a href="#inspect-prepare-and-analyze-data" id="toc-inspect-prepare-and-analyze-data" class="nav-link" data-scroll-target="#inspect-prepare-and-analyze-data">Inspect, prepare, and analyze data</a></li>
+  <li><a href="#inspect-prepare-and-analyze-data" id="toc-inspect-prepare-and-analyze-data" class="nav-link" data-scroll-target="#inspect-prepare-and-analyze-data">Inspect, prepare, and analyze data</a>
+  <ul class="collapse">
+  <li><a href="#sec-spec-history" id="toc-sec-spec-history" class="nav-link" data-scroll-target="#sec-spec-history">Keep a specification history</a></li>
+  </ul></li>
   <li><a href="#sec-promotion" id="toc-sec-promotion" class="nav-link" data-scroll-target="#sec-promotion">Put an approved result in the paper</a></li>
   <li><a href="#coordinate-a-complete-project" id="toc-coordinate-a-complete-project" class="nav-link" data-scroll-target="#coordinate-a-complete-project">Coordinate a complete project</a></li>
   <li><a href="#respond-to-referees" id="toc-respond-to-referees" class="nav-link" data-scroll-target="#respond-to-referees">Respond to referees</a></li>
-  <li><a href="#create-a-talk" id="toc-create-a-talk" class="nav-link" data-scroll-target="#create-a-talk">Create a talk</a></li>
+  <li><a href="#create-a-talk" id="toc-create-a-talk" class="nav-link" data-scroll-target="#create-a-talk">Create a talk</a>
+  <ul class="collapse">
+  <li><a href="#sec-headline-displays" id="toc-sec-headline-displays" class="nav-link" data-scroll-target="#sec-headline-displays">Check headline findings in the paper and slides</a></li>
+  </ul></li>
   <li><a href="#use-session-guards" id="toc-use-session-guards" class="nav-link" data-scroll-target="#use-session-guards">Use session guards</a></li>
   <li><a href="#sec-handoff" id="toc-sec-handoff" class="nav-link" data-scroll-target="#sec-handoff">Save a handoff</a></li>
-  <li><a href="#interpret-readiness" id="toc-interpret-readiness" class="nav-link" data-scroll-target="#interpret-readiness">Interpret readiness</a></li>
+  <li><a href="#interpret-readiness" id="toc-interpret-readiness" class="nav-link" data-scroll-target="#interpret-readiness">Interpret readiness</a>
+  <ul class="collapse">
+  <li><a href="#sec-submission-record" id="toc-sec-submission-record" class="nav-link" data-scroll-target="#sec-submission-record">Check a submission record</a></li>
+  </ul></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   <li><a href="#sec-installing" id="toc-sec-installing" class="nav-link" data-scroll-target="#sec-installing">Install into a new or existing project</a>
   <ul class="collapse">
@@ -440,6 +449,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>A finished result</td>
 <td>Explicitly authorize its promotion, then draft its supported interpretation</td>
 </tr>
+<tr class="odd">
+<td>A replication package</td>
+<td>Use <code>submit audit</code> to check the package or <code>submit final</code> to <a href="#sec-submission-record">assess submission readiness</a></td>
+</tr>
 </tbody>
 </table>
 <p>A request for ordinary in-scope work authorizes that work. Nontrivial tasks receive a recorded plan; the assistant pauses where you explicitly ask or where a consequential missing decision is necessary. Existing authorization is not repeated at each phase. Actual native permissions remain in effect.</p>
@@ -465,6 +478,11 @@ Codex:  $write intro</code></pre>
 <p><code>analyze</code> follows the stated task. Inspection needs the input and question; specified cleaning needs its transformation rules; inference needs an accepted design or a sufficiently explicit authorized specification. Ambiguous treatment timing, estimands, or sample definitions need resolution before the dependent construction.</p>
 <p>The default division is Python for preparation and Stata for estimation, with Python or supplemental R for figures. The assistant discovers the real runner before execution. If Stata is unavailable, it can continue independent preparation but must report the estimate as unexecuted. It does not replace Stata with another language without applicable authorization.</p>
 <p>Existing raw inputs and data mirrors remain immutable. Register sources, preserve provenance and missingness semantics, and build cleaned data reproducibly. Computed results and logs live under <code>explorations/&lt;slug&gt;/output/</code>. Substantive construction and results receive independent review.</p>
+<section id="sec-spec-history" class="level3">
+<h3 class="anchored" data-anchor-id="sec-spec-history">Keep a specification history</h3>
+<p>Before the first substantive fit, connect the estimation driver to <code>scripts/spec_history.py</code> or an equivalent existing record. Give each design a specification ID and each attempt a run ID. A retry keeps the specification ID. A different sample rule gets a new one. Record when you chose each design relative to seeing the outcomes, including unknown timing for older work.</p>
+<p>Keep null results, failures and retries. For each successful fit, record the reporting decision and reason separately. Compare the history with the plan and an independent log of dispatched attempts. Link the history from the results summary and flag any gaps. The helper’s <code>RECONCILED</code> result cannot detect a run omitted from both logs or verify an estimate. Inspection and cleaning alone need no fit history.</p>
+</section>
 </section>
 <section id="sec-promotion" class="level2">
 <h2 class="anchored" data-anchor-id="sec-promotion">Put an approved result in the paper</h2>
@@ -492,6 +510,11 @@ Codex:  $write intro</code></pre>
 <h2 class="anchored" data-anchor-id="create-a-talk">Create a talk</h2>
 <p>Use <code>talk create seminar</code> or specify the audience and duration. Quarto RevealJS is the default; add <code>--beamer</code> for Beamer. A supported approved outline can be used when a full paper is not yet available.</p>
 <p>The storyteller and critic check narrative, evidence fidelity, layout, and compilation. Quarto files live in <code>manuscript/quarto/</code>, Beamer sources in <code>manuscript/talks/</code>. Talk scores are advisory to the paper’s aggregate, but a requested talk is not complete while an applicable visual or compilation check remains unresolved.</p>
+<section id="sec-headline-displays" class="level3">
+<h3 class="anchored" data-anchor-id="sec-headline-displays">Check headline findings in the paper and slides</h3>
+<p>Keep an ordinary claim-source entry for every manuscript number. Add display rows for findings the PI selects and central project results that appear more than once. Use one stable claim ID and one approved source revision. Manually compare each appearance in prose, exhibits and any slides, including backups. Record its location, units, precision, expected value and displayed value.</p>
+<p>Convert the original value and round once for each appearance. Under half-up rounding, a difference of 0.3449 in proportions gives 0.345 at three decimals and 0.34 at two. Rounding the first display again would give 0.35. If the source lacks enough precision to decide, leave the comparison pending.</p>
+</section>
 </section>
 <section id="use-session-guards" class="level2">
 <h2 class="anchored" data-anchor-id="use-session-guards">Use session guards</h2>
@@ -509,6 +532,12 @@ Codex:  $write intro</code></pre>
 <p>Readiness uses current evidence and the canonical policy in <code>framework/rules/quality.md</code>. Required components are pending, passed, failed, or substantively not applicable. A missing required review cannot be excluded to raise the score.</p>
 <p>Substantial artifact and reviewed commit readiness normally require applicable reviews at least 80; reviewed PR readiness requires 90; full submission requires an overall 95 and every applicable scored component at least 80, with all required checks passed. These criteria do not grant permission to take the corresponding action. Routine maintenance gets task-appropriate checks without inventing research scores.</p>
 <p>See <a href="./rules.html#sec-gates">Rules &amp; Invariants</a> for aggregation and examples of non-applicability.</p>
+<section id="sec-submission-record" class="level3">
+<h3 class="anchored" data-anchor-id="sec-submission-record">Check a submission record</h3>
+<p><code>submit audit</code> saves the verifier’s version 1 Markdown report with a decision for each of ten checks. Review the cited logs, reproduction evidence and reasons for exclusions independently. A <code>MATCHED</code> result checks the report’s structure and revision.</p>
+<p>For <code>submit final</code>, save a new version 2 scorecard using <code>templates/quality-report.md</code>. Put the original report’s project-relative path in the verification row. Record the same reviewed revision and the report’s SHA-256 in the header. Keep earlier files intact. A previous version 1 submission pass leaves current readiness pending. Commit and PR checks still accept version 1 or 2.</p>
+<p>Use the <a href="./reference.html#submit">submission commands</a> to check the current files. Missing evidence leaves verification pending, a changed report makes it stale and a failed required check blocks readiness.</p>
+</section>
 </section>
 <section id="troubleshooting" class="level2">
 <h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
@@ -594,7 +623,7 @@ Codex:  $write intro</code></pre>
 <p>Adoption keeps local instruction text around marked package sections, adds missing hook declarations and preserves disabled settings. <code>--hooks preserve</code> also preserves absent configurations. Paper CI is opt-in with <code>--paper-ci</code>. Review native trust separately. If the installer reports missing or invalid ancestry, consult <code>framework/distribution/INSTALLATION.md</code> in the release before proceeding. A copied skill alone cannot establish a verified installation.</p>
 <section id="sec-complete-folders" class="level3">
 <h3 class="anchored" data-anchor-id="sec-complete-folders">Complete missing research folders</h3>
-<p>If <code>status</code> shows <code>installed: true</code>, check <code>research_scaffold</code> for gaps. An older installation can stay on 26.12. Use a complete external release whose <code>plan --help</code> includes <code>--scaffold-only</code>. The original 26.12 installer lacks that option. Give either host the release and project paths and ask for a preview.</p>
+<p>If <code>status</code> shows <code>installed: true</code>, check <code>research_scaffold</code> for gaps. An older installation can stay on 26.12. Use a complete release at least as new as the installed framework. Check that <code>plan --help</code> includes <code>--scaffold-only</code>. The original 26.12 installer lacks that option. Give either host the release and project paths and ask for a preview.</p>
 <pre class="text"><code>Claude Code
 /tools install --scaffold-only --scaffold-groups data,explorations,reference
 Preview only. Show missing folders, starter files and anything blocked.
@@ -693,33 +722,35 @@ Preview only. Show missing folders, starter files and anything blocked.</code></
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Add missing data, explorations and reference folders to the current</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>research project without upgrading its installed framework.</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Download or clone tag 26.12.1 from https://github.com/GrantRanGuo/clo-author</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>into a temporary directory outside the project. Use that release's</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>scripts/apply_clo_author.py for every step.</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>Check status and verify the installed baseline. Preview the plan with</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>--scaffold-only --scaffold-groups data,explorations,reference</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>Show proposed additions, preserved paths and warnings. Stop for review</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>if the baseline is invalid, the layout is ambiguous, coverage is partial</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>or blocked, or there are conflicts or framework changes. If all requested</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>paths exist, report that and stop. Do not switch to adoption or upgrade.</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>If the plan only adds missing paths in these three groups, stage it with</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>the same flags in a private directory outside both folders. Review the</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>diff and apply the unchanged plan using its recorded SHA-256. Preserve</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>existing research, settings, permissions, model choices and framework files.</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>Verify the installed version and baseline are unchanged. Repeat the preview</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>to confirm zero additions. Report what was created, the release used and</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>the backup ID for rollback. Do not commit or push.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.2 or later)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>outside the project. Use a release at least as new as the installation.</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>Report the selected tag. Use that release's scripts/apply_clo_author.py</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>for every step.</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>Check status and verify the installed baseline. Preview the plan with</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>--scaffold-only --scaffold-groups data,explorations,reference</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>Show proposed additions, preserved paths and warnings. Stop for review</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>if the baseline is invalid, the layout is ambiguous, coverage is partial</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>or blocked, or there are conflicts or framework changes. If all requested</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>paths exist, report that and stop. Do not switch to adoption or upgrade.</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>If the plan only adds missing paths in these three groups, stage it with</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>the same flags in a private directory outside both folders. Review the</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>diff and apply the unchanged plan using its recorded SHA-256. Preserve</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>existing research, settings, permissions, model choices and framework files.</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>Verify the installed version and baseline are unchanged. Repeat the preview</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>to confirm zero additions. Report what was created, the release used and</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>the backup ID for rollback. Do not commit or push.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="preview-a-first-installation" class="level3">
 <h3 class="anchored" data-anchor-id="preview-a-first-installation">Preview a first installation</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Preview a first installation of clo-author in this existing research</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>project. Leave the project unchanged.</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.1 or later)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.2 or later)</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>outside the project. Report the selected tag. Use that release's</span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>scripts/apply_clo_author.py to check status.</span>
@@ -738,7 +769,7 @@ Preview only. Show missing folders, starter files and anything blocked.</code></
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Assess upgrading the current research project's clo-author installation.</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>Leave the project unchanged.</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.1 or later)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.2 or later)</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>outside the project. Use that release's scripts/apply_clo_author.py to</span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>check status. Report the installed version, source commit if available,</span>

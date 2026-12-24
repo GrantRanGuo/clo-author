@@ -624,6 +624,7 @@ Codex:  $analyze inspect data/cleaned/panel.dta</code></pre>
 <p>Specify whether the task is inspection, cleaning, implementation of an exact specification, or a broader empirical analysis. Prerequisites follow that scope. Inspection need not create a strategy memo; inferential construction needs an accepted design or sufficiently explicit authorized specification.</p>
 <p>Python prepares data, Stata supplies default estimation, and Python or R produces figures. Julia is used on request. <code>--dual [lang1,lang2]</code> requests a scoped cross-language comparison; it does not silently replace the project’s source of estimates. If the required Stata runner is unavailable, execution remains unavailable while independent preparation can continue.</p>
 <p>Substantive construction and results receive coder-critic review. Save computed tables, figures, logs, and reusable objects under <code>explorations/&lt;slug&gt;/output/</code>; use task-appropriate serialization rather than requiring R files for Python/Stata work. A results summary reports actual estimates, uncertainty, sample sizes, provenance, and execution limits. It may request promotion but does not copy results into manuscript folders directly.</p>
+<p>For <a href="./user-guide.html#sec-spec-history">substantive fits</a>, the driver calls <code>scripts/spec_history.py start</code> before estimation and <code>finish</code> to record the outcome. Use <code>decide</code> for reporting choices and <code>check</code> to reconcile the history. See <code>framework/skills/analyze/references/specification-history.md</code> for the CSV fields, example commands and equivalent records.</p>
 </section>
 <section id="promote" class="level2">
 <h2 class="anchored" data-anchor-id="promote"><code>promote</code></h2>
@@ -641,6 +642,7 @@ Codex:  $analyze inspect data/cleaned/panel.dta</code></pre>
 <p>Section modes include <code>intro</code>, <code>strategy</code>, <code>results</code>, <code>conclusion</code>, <code>data</code>, <code>model</code>, and <code>abstract</code>. <code>full</code> requests the applicable sections; <code>humanize [file]</code> requests prose cleanup; <code>style-guide [directory]</code> extracts supported voice guidance from supplied work.</p>
 <p>The writer loads the context needed for that task. Optional voice material can use a stated default. Numerical claims need their actual approved evidence and claim-source entries. Neither both a table and a figure nor a separate style guide is a universal prerequisite. Nonnumerical work can proceed independently of missing results.</p>
 <p>Outputs are the requested manuscript files and relevant traceability records. Preserve explicit drafting checkpoints; do not add approval after every section inside an already approved scope.</p>
+<p>For <a href="./user-guide.html#sec-headline-displays">selected headline findings</a>, use the display rows in <code>framework/skills/write/templates/claim-source-map.md</code> across the paper and any paper-based talk. Review these manually. The <code>coherence</code> scan covers manuscript sources only.</p>
 </section>
 <section id="explain" class="level2">
 <h2 class="anchored" data-anchor-id="explain"><code>explain</code></h2>
@@ -766,6 +768,10 @@ Codex:  $analyze inspect data/cleaned/panel.dta</code></pre>
 </tbody>
 </table>
 <p>Final readiness follows <code>framework/rules/quality.md</code>: required current checks, overall at least 95, and every applicable scored component at least 80. A pending or failed component blocks readiness. Preparation can continue independently where authorized. Actual deposit, publication, and messages require applicable authorization.</p>
+<p>Check the original version 1 audit report. Then <a href="./user-guide.html#sec-submission-record">record its SHA-256 in a version 2 scorecard</a> and check that file. This first-round example uses a reduced-form paper. Substitute your paths, reviewed revision and assigned paper type.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> <span class="at">-m</span> framework.verification_report quality_reports/verification_report.md <span class="at">--revision</span> <span class="st">'manuscript/main.tex @ R17'</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> <span class="at">-m</span> framework.quality_gate quality_reports/quality_gate_2026-12-24.md <span class="at">--gate</span> submission <span class="at">--revision</span> <span class="st">'manuscript/main.tex @ R17'</span> <span class="at">--paper-type</span> reduced-form</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>--noncomputational</code> on the first command only for a theory-only paper with justified Code and Data exclusions. Add <code>--remediation</code> to the second command for that review round. A pass requires exit 0 from both commands, <code>MATCHED</code> on the report and <code>PASSED</code> on the scorecard. Retain warnings and check the supporting evidence independently.</p>
 </section>
 </section>
 <section id="utilities-and-handoffs" class="level1">
@@ -773,7 +779,7 @@ Codex:  $analyze inspect data/cleaned/panel.dta</code></pre>
 <section id="dashboard" class="level2">
 <h2 class="anchored" data-anchor-id="dashboard"><code>dashboard</code></h2>
 <p>Request creation or refresh of <code>project_dashboard.html</code>. The view summarizes project files and recorded status; it is not evidence that the underlying analysis ran. The Python generator is also available directly:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/generate_dashboard.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/generate_dashboard.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="tools" class="level2">
 <h2 class="anchored" data-anchor-id="tools"><code>tools</code></h2>

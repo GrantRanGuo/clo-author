@@ -6,6 +6,18 @@ Monthly releases use `YY.MM`. Maintenance patches append a number, starting at `
 
 ---
 
+## 26.12.2 — December 24, 2026
+
+### Trace estimates from analysis to submission
+
+- **Specification history.** The [analysis workflow](framework/skills/analyze/references/specification-history.md) records substantive attempts, outcomes and reporting decisions separately. Use `scripts/spec_history.py` with the Stata CSV handoff or an equivalent existing history. Check planned specifications against independently logged attempts. Keep failed, superseded and unreported results visible.
+- **Submission evidence.** New submission assessments use a [version 2 scorecard](templates/quality-report.md) linked to the original [version 1 verification report](framework/skills/submit/templates/verification-report.md). The command, dashboard and detail page check the report's digest, revision and ten decisions. Missing evidence leaves readiness pending, a changed report is stale and a failed replay blocks readiness. Preserve historical scorecards. Commit and PR checks accept either scorecard version. Reviewers still inspect the logs and reproduced results.
+- **Headline findings.** Use the existing [claim-source map](framework/skills/write/templates/claim-source-map.md) for PI-selected results and repeated central findings. Check each appearance in the paper and slides directly against the source, converting units before rounding. The coherence scanner remains advisory.
+- **Installer compatibility.** For a 26.12.2 project, use the complete 26.12.2 release or a later compatible installer. The 26.12.1 tool does not recognize the new history script. Keep the matching release and backup ID for recovery.
+- **Development tests.** Five [synthetic loan cases](tests/README.md#reviewer-calibration-during-development) compare review decisions with arithmetic. The regression suite runs offline. Installed research projects omit these fixtures.
+
+---
+
 ## 26.12.1 — December 24, 2026
 
 ### Add missing research folders to existing projects
