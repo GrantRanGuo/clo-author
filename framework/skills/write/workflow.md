@@ -36,7 +36,9 @@ Keep approved design choices intact. If a necessary choice would change the esti
 
 ### 4. Check and Review the Affected Artifact
 
-Run the cleanup pass in `templates/cleanup-patterns.md` without removing scientifically necessary hedging or changing meaning. Check the affected argument, notation, citation keys and source support. Update `quality_reports/claim_source_map_{project}.md` for new or changed numerical claims using `templates/claim-source-map.md`.
+Run the cleanup pass in `templates/cleanup-patterns.md` without removing scientifically necessary hedging or changing meaning. Check the affected argument, notation, citation keys and source support. Update `quality_reports/claim_source_map_{project}.md` or its recorded project equivalent for affected numerical claims using `templates/claim-source-map.md`.
+
+For selected headline findings, use the template's additional rows in that same map. Check each in-scope appearance against the approved source at its own units and precision. Report conflicts in other artifacts without editing them outside the requested scope.
 
 Use `python3 scripts/project_layout.py show` to resolve the manuscript and bibliography. When a build checks the change, run `python3 scripts/project_layout.py compile` with the project configuration. Reuse a current successful build for unchanged source; disclose unavailable build dependencies instead of treating the check as passed. Plain-text cleanup does not require a full research pipeline.
 

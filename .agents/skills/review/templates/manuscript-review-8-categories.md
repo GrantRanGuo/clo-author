@@ -42,16 +42,17 @@ Used by the writer-critic agent for manuscript review. Apply `../references/revi
 
 - Every empirical claim is supported by a table, figure, or citation
 - No orphan claims (assertions without evidence)
-- Numbers in text match the tables and figures exactly (INV-11)
+- Numbers in text, tables and figures agree at each display's units and precision (INV-11)
 - Effect sizes stated with units ("4.2 percentage points", not "the coefficient is significant")
 - Comparisons to prior literature include specific magnitudes from cited papers
 - No stale numbers (values that don't match current output files)
 
 **Claim-source map verification (INV-22):**
-- Does `quality_reports/claim_source_map_{project}.md` exist for numerical claims in scope? If required but absent: -15
+- Does `quality_reports/claim_source_map_{project}.md` or its recorded project equivalent exist for numerical claims in scope? If required but absent: -15
 - For an existing map, check every numerical claim in scope against `framework/skills/write/templates/claim-source-map.md`. Deduct 5 per missing entry up to 20. Record the actual revision, reviewer, evidence and findings in the report. Leave the source map unchanged.
+- For selected headline findings, independently search for omitted appearances and check each in-scope display against its original source cell, including comparison group, direction, conversion and rounding. Report affected IDs, locators and coverage gaps. Apply existing deductions once per issue. When evidence is independently verified, a missing display detail alone carries no separate penalty or gate.
 - Map entries point to files that exist? -10 per broken link
-- Numbers in the map match the manuscript? -5 per mismatch
+- Compare each manuscript display to the mapped source at the display's units and precision. Deduct 5 per confirmed mismatch.
 - Project findings trace to actual approved output and active promotion entries with matching hashes; literature numbers trace to verified citation/page/table locators. A prose-only section with no numerical claims does not need invented map entries.
 
 ---

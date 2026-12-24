@@ -54,6 +54,20 @@ class Step1IntegrationTests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stderr)
         self.assert_clean()
 
+    def test_headline_guidance_installed_without_development_fixtures(self):
+        skills = self.project / "framework/skills"
+        resource = "write/templates/claim-source-map.md"
+        source = (skills / resource).read_text()
+        self.assertIn("## Headline findings", source)
+        for host in (".agents", ".claude"):
+            installed = self.project / host / "skills"
+            self.assertIn(source.strip(), (installed / resource).read_text())
+            for workflow in ("write", "talk"):
+                self.assertIn("claim-source-map.md", (installed / workflow / "SKILL.md").read_text())
+        for name in ("reviewer_calibration", "test_reviewer_calibration.py", "stage-b-2026-12-24"):
+            self.assertFalse(list(self.project.rglob(name)), name)
+        self.assert_clean()
+
     def snapshot_adapters(self):
         roots = [self.project / name for name in (".claude", ".agents", ".codex")]
         snapshot = {path.relative_to(self.project).as_posix(): path.read_bytes()

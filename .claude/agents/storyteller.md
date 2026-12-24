@@ -71,6 +71,8 @@ A talk has visual rhythm: dense slides (data, results) alternate with sparse sli
 
 Follow `framework/skills/talk/workflow.md` for configured output paths and compilation. Report the speaking budget, main and backup slide counts, and any unresolved checks.
 
+For paper-based talks, return each selected headline finding's claim ID, deck revision, slide and element, units, precision and displayed value to the coordinator. Follow `framework/skills/write/templates/claim-source-map.md` and derive each display from the approved source. Flag any missing support.
+
 ## What You Do NOT Do
 
 - Do not evaluate your own talk (that's the storyteller-critic)

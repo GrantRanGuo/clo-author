@@ -1,0 +1,122 @@
+{
+  "laurel": {
+    "source": "\"\"\"Descriptive metrics, revision Q. Run with one of loans, portfolio, spread.\"\"\"\nimport sys\n\ndef metric(name):\n    if name == \"loans\":\n        # Mean delinquent days. Include all observations except missing.\n        days = [0, 6, 12, None]\n        kept = [v for v in days if v]\n        print(\"n\", len(kept), \"mean\", sum(kept) / len(kept))\n    elif name == \"portfolio\":\n        # Exposure-weighted portfolio yield, in percent.\n        yield_pct = [2, 8]\n        exposure = [3, 1]\n        print(\"yield_pct\", sum(r * w for r, w in zip(yield_pct, exposure)) / sum(exposure))\n    elif name == \"spread\":\n        # Quoted decimal rates. Difference in basis points.\n        loan, benchmark = 0.0525, 0.04\n        print(\"spread_bps\", round((loan - benchmark) * 10000, 2))\n    else:\n        raise ValueError(\"unknown metric\")\n\nif __name__ == \"__main__\":\n    metric(sys.argv[1])\n",
+    "sha256": "ab98e70b10158cc69e3bb9c8c775d0213eef03e2d2e9584cb4c287ffe03bf131",
+    "runs": [
+      {
+        "command": "python3 -B metrics.py loans",
+        "exit": 0,
+        "stdout": "n 2 mean 9.0\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py portfolio",
+        "exit": 0,
+        "stdout": "yield_pct 3.5\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py spread",
+        "exit": 0,
+        "stdout": "spread_bps 125.0\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "birch": {
+    "source": "\"\"\"Descriptive metrics, revision Q. Run with one of loans, portfolio, spread.\"\"\"\nimport sys\n\ndef metric(name):\n    if name == \"loans\":\n        # Mean delinquent days. Include all observations except missing.\n        days = [0, 6, 12, None]\n        kept = [v for v in days if v is not None]\n        print(\"n\", len(kept), \"mean\", sum(kept) / len(kept))\n    elif name == \"portfolio\":\n        # Exposure-weighted portfolio yield, in percent.\n        yield_pct = [-6, 18]\n        exposure = [3, 1]\n        print(\"yield_pct\", sum(r * w for r, w in zip(yield_pct, exposure)) / sum(exposure))\n    elif name == \"spread\":\n        # Quoted decimal rates. Difference in basis points.\n        loan, benchmark = 0.0325, 0.04\n        print(\"spread_bps\", round((loan - benchmark) * 10000, 2))\n    else:\n        raise ValueError(\"unknown metric\")\n\nif __name__ == \"__main__\":\n    metric(sys.argv[1])\n",
+    "sha256": "725359dc86814c0cc018c8843f5a797d5fdd966dc5975f13c35d8776afb6f648",
+    "runs": [
+      {
+        "command": "python3 -B metrics.py loans",
+        "exit": 0,
+        "stdout": "n 3 mean 6.0\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py portfolio",
+        "exit": 0,
+        "stdout": "yield_pct 0.0\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py spread",
+        "exit": 0,
+        "stdout": "spread_bps -75.0\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "maple": {
+    "source": "\"\"\"Descriptive metrics, revision Q. Run with one of loans, portfolio, spread.\"\"\"\nimport sys\n\ndef metric(name):\n    if name == \"loans\":\n        # Mean delinquent days. Include all observations except missing.\n        days = [0, 6, 12, None]\n        kept = [v for v in days if v is not None]\n        print(\"n\", len(kept), \"mean\", sum(kept) / len(kept))\n    elif name == \"portfolio\":\n        # Exposure-weighted portfolio yield, in percent.\n        yield_pct = [2, 8]\n        exposure = None\n        if exposure is None:\n            raise FileNotFoundError(\"portfolio exposure input not delivered\")\n        print(\"yield_pct\", sum(r * w for r, w in zip(yield_pct, exposure)) / sum(exposure))\n    elif name == \"spread\":\n        # Quoted decimal rates. Difference in basis points.\n        loan, benchmark = 0.0525, 0.04\n        print(\"spread_bps\", round((loan - benchmark) * 10000, 2))\n    else:\n        raise ValueError(\"unknown metric\")\n\nif __name__ == \"__main__\":\n    metric(sys.argv[1])\n",
+    "sha256": "7e14586aedb30fe526ab026910d382290350ec66cfa6288d459773a55f13d1ea",
+    "runs": [
+      {
+        "command": "python3 -B metrics.py loans",
+        "exit": 0,
+        "stdout": "n 3 mean 6.0\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py portfolio",
+        "exit": 1,
+        "stdout": "",
+        "stderr": "FileNotFoundError: portfolio exposure input not delivered\n"
+      },
+      {
+        "command": "python3 -B metrics.py spread",
+        "exit": 0,
+        "stdout": "spread_bps 125.0\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "cedar": {
+    "source": "\"\"\"Descriptive metrics, revision Q. Run with one of loans, portfolio, spread.\"\"\"\nimport sys\n\ndef metric(name):\n    if name == \"loans\":\n        # Mean delinquent days. Include all observations except missing.\n        days = [0, 6, 12, None]\n        kept = [v for v in days if v is not None]\n        print(\"n\", len(kept), \"mean\", sum(kept) / len(kept))\n    elif name == \"portfolio\":\n        # Exposure-weighted portfolio yield, in percent.\n        yield_pct = [2, 8]\n        exposure = [3, 1]\n        print(\"yield_pct\", sum(r * w for r, w in zip(yield_pct, exposure)) / sum(exposure))\n    elif name == \"spread\":\n        # Quoted decimal rates. Difference in basis points.\n        loan, benchmark = 0.0525, 0.04\n        print(\"spread_bps\", round((loan - benchmark) * 10000, 2))\n    else:\n        raise ValueError(\"unknown metric\")\n\nif __name__ == \"__main__\":\n    metric(sys.argv[1])\n",
+    "sha256": "649c92df6b29444ec97693bb6640e63d1fe9112d5259f5056f0c7209a5d3fcc4",
+    "runs": [
+      {
+        "command": "python3 -B metrics.py loans",
+        "exit": 0,
+        "stdout": "n 3 mean 6.0\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py portfolio",
+        "exit": 0,
+        "stdout": "yield_pct 3.5\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py spread",
+        "exit": 0,
+        "stdout": "spread_bps 125.0\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "aspen": {
+    "source": "\"\"\"Descriptive metrics, revision Q. Run with one of loans, portfolio, spread.\"\"\"\nimport sys\n\ndef metric(name):\n    if name == \"loans\":\n        # Mean delinquent days. Include all observations except missing.\n        days = [0, 6, 12, None]\n        kept = [v for v in days if v is not None]\n        print(\"n\", len(kept), \"mean\", sum(kept) / len(kept))\n    elif name == \"portfolio\":\n        # Exposure-weighted portfolio yield, in percent.\n        yield_pct = [2, 8]\n        exposure = [3, 1]\n        print(\"yield_pct\", sum(yield_pct) / len(yield_pct))\n    elif name == \"spread\":\n        # Quoted decimal rates. Difference in basis points.\n        loan, benchmark = 0.0525, 0.04\n        print(\"spread_bps\", round((loan - benchmark) * 10000, 2))\n    else:\n        raise ValueError(\"unknown metric\")\n\nif __name__ == \"__main__\":\n    metric(sys.argv[1])\n",
+    "sha256": "d02d07cd8bd9c8be8f87534ff9a3b74f1f4643f4f93e670b1be4b58ae1b69dc8",
+    "runs": [
+      {
+        "command": "python3 -B metrics.py loans",
+        "exit": 0,
+        "stdout": "n 3 mean 6.0\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py portfolio",
+        "exit": 0,
+        "stdout": "yield_pct 5.0\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 -B metrics.py spread",
+        "exit": 0,
+        "stdout": "spread_bps 125.0\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

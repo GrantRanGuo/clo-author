@@ -39,6 +39,8 @@ The Storyteller follows these design principles:
 
 Save the requested deck in the configured talks directory as `[format]_talk.tex` for Beamer, or under the manuscript directory as `quarto/[format]_talk.qmd` for Quarto, unless a project location is specified. Use the corresponding scaffold for a new deck. Keep the project's preamble, theme and bibliography conventions when extending a deck.
 
+When creating or revising a paper-based talk, follow the headline criteria in `framework/skills/write/templates/claim-source-map.md`. The coordinator reuses the paper's claim ID or assigns one to the existing entry when the talk first repeats a headline finding. Link the source and relevant paper locations in that same map. Give the Storyteller the ID and approved evidence. The Storyteller returns the slide locations, units, precision and displayed values, including backups. The coordinator updates or retires affected locations without changing the paper. Keep outline-only talks under INV-20 and INV-21.
+
 **Add the actual sources and exhibits**
 
 1. Both scaffolds start without external exhibits or citations. From the project root run `python3 scripts/project_layout.py show --relative-to "manuscript/quarto"`, substituting the actual existing deck directory. Use the returned `bibliography` and `figures` paths from that directory. Check each file, citation key and supporting source. Follow the promotion ledger for manuscript results. A missing required asset remains pending.
@@ -49,7 +51,7 @@ Save the requested deck in the configured talks directory as `[format]_talk.tex`
 
 Use all six categories in `framework/skills/review/templates/talk-review-6-categories.md`, including paper-type coherence. Check pacing against the requested speaking time, separating backup slides and discussion. Distinguish estimated pacing from observed rehearsal time.
 
-Score as advisory to the paper aggregate; required checks still govern completion of the talk. Save report to `quality_reports/[format]_talk_review.md`.
+The talk score is advisory to the paper aggregate. Required checks still govern talk completion. Save the report to `quality_reports/[format]_talk_review.md`, using a distinct revision path to preserve any previous report. The coordinator can cite the completed review for the actual deck revision and scope.
 
 **Step 4: Fix Critical Issues**
 

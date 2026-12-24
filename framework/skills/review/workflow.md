@@ -31,6 +31,8 @@ Flags refine the target; they do not authorize unrelated production edits. A rev
 
 Prepare a packet containing the artifact and necessary evidence, applicable paper type and scope, and relevant rubric. For blind review, exclude creator judgments and prior verdicts and use isolated context when available; otherwise disclose the independence limit. Dispatch the applicable critics and verifier according to `permissions.md`.
 
+For manuscript or talk evidence checks, include the relevant claim IDs, source records and appearance locations. In blind packets, withhold creator findings, previous review notes and verdicts. Leave the original map unchanged.
+
 Reviewers complete every applicable category or phase, recording evidence and pending dependencies even after a fatal finding. A missing input does not make the affected check N/A. Final gate calculation follows actual verification and required reviews under `quality.md`; no provisional aggregate may hide an unperformed required check.
 
 ## Peer Review

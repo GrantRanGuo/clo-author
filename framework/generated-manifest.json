@@ -81,7 +81,7 @@
       "source": "framework/skills/checkpoint/templates/session-report-entry.md"
     },
     ".agents/skills/coherence/SKILL.md": {
-      "sha256": "15a5e1239ce214871fbf363665b880312856364cd6c332f5b763b371949c3a61",
+      "sha256": "4775589e31f490cb16d727cc128034f226301510d5d30728d20be9a9eae0e546",
       "source": "framework/skills/coherence/workflow.md"
     },
     ".agents/skills/dashboard/SKILL.md": {
@@ -161,7 +161,7 @@
       "source": "framework/skills/promote/gotchas.md"
     },
     ".agents/skills/review/SKILL.md": {
-      "sha256": "5f5bc51d1d29b4ac76917c7c834d51d3c05b2475e333a34385f334bc9eeb962d",
+      "sha256": "8c56246b55f138d624b783f114df75d463db721a58226c5df60e050345d77e57",
       "source": "framework/skills/review/workflow.md"
     },
     ".agents/skills/review/config/scoring-rubrics.md": {
@@ -201,7 +201,7 @@
       "source": "framework/skills/review/templates/literature-review-6-categories.md"
     },
     ".agents/skills/review/templates/manuscript-review-8-categories.md": {
-      "sha256": "4f3d6bfc87a60585f66f5bf4b70c9bfad795f5b3f8e65bac07b502987eb0bd73",
+      "sha256": "b6d0b0fd85bb218cd50dadde3c5c4ba5503849e4e3764d925fe98d7e9727d8ff",
       "source": "framework/skills/review/templates/manuscript-review-8-categories.md"
     },
     ".agents/skills/review/templates/peer-review-v1.md": {
@@ -213,7 +213,7 @@
       "source": "framework/skills/review/templates/referee-report-template.md"
     },
     ".agents/skills/review/templates/talk-review-6-categories.md": {
-      "sha256": "191fb23a2f54e5dba70ba83bc9574b5fda7d2eb8aa0704f3ccd05143cdad43e9",
+      "sha256": "59384fe7aa7919fa91b54ad102f8395342f678905d88abaab3fdbdc755a94492",
       "source": "framework/skills/review/templates/talk-review-6-categories.md"
     },
     ".agents/skills/review/templates/theory-review-4-phases.md": {
@@ -345,7 +345,7 @@
       "source": "framework/skills/submit/templates/verification-report.md"
     },
     ".agents/skills/talk/SKILL.md": {
-      "sha256": "f0b38bddc36f2621c31c114fa7051f903537497f49b66056f0dbfc883c07dd36",
+      "sha256": "9471c28a0cb6aa2b4eacd7cc81e9278361941f480613b6e1fbb8cfd23896f89a",
       "source": "framework/skills/talk/workflow.md"
     },
     ".agents/skills/talk/gotchas.md": {
@@ -381,7 +381,7 @@
       "source": "framework/skills/tools/gotchas.md"
     },
     ".agents/skills/write/SKILL.md": {
-      "sha256": "45f79081cab588dd283e2034633e311c9a021773099cf3975fa78c3dfb7b8dcd",
+      "sha256": "a60772426c149d8ab12bbcf33c7b94969d4427b6b2f1e7d07c78feacd9b0d733",
       "source": "framework/skills/write/workflow.md"
     },
     ".agents/skills/write/gotchas.md": {
@@ -393,7 +393,7 @@
       "source": "framework/skills/write/references/notation-protocol.md"
     },
     ".agents/skills/write/templates/claim-source-map.md": {
-      "sha256": "658f96d5e345206cf295a81f252dd1e83c81da241530eb4371340a4e6a75884e",
+      "sha256": "5223058f776dff270ea5a3f833176131f2bea68056fdba60a90a3ef7cb138ff2",
       "source": "framework/skills/write/templates/claim-source-map.md"
     },
     ".agents/skills/write/templates/cleanup-patterns.md": {
@@ -473,7 +473,7 @@
       "source": "framework/agents/storyteller-critic.md"
     },
     ".claude/agents/storyteller.md": {
-      "sha256": "5398f868ebb8adec2d6e4789e984d9b1fdb69125c3f6d27a46dd3080a05ea0c8",
+      "sha256": "6e43d58934a3ad86da514ec101b8add5edc5712b743eade4e7cfd9d2562c2e87",
       "source": "framework/agents/storyteller.md"
     },
     ".claude/agents/strategist-critic.md": {
@@ -537,7 +537,7 @@
       "source": "framework/rules/agents.md"
     },
     ".claude/rules/content-invariants.md": {
-      "sha256": "30bab3ab1f9e8136e7013ac70558a9d48930d67afc6cbdc8164ff19bf1ac0c8a",
+      "sha256": "65dd5c8b7fc6253ca9c3bcc552507cad4845e0f46268a38edb2c284d0eedd00c",
       "source": "framework/rules/content-invariants.md"
     },
     ".claude/rules/content-standards.md": {
@@ -677,7 +677,7 @@
       "source": "framework/skills/checkpoint/templates/session-report-entry.md"
     },
     ".claude/skills/coherence/SKILL.md": {
-      "sha256": "49dab6a91fb734e069cd067ef67969df7ad12da1d3f1c3e840db57b9298964ef",
+      "sha256": "6f4f1e3b37853c13f160c1ba26c84b33bf0a21aad3561c84355bdd33ebfb8638",
       "source": "framework/skills/coherence/workflow.md"
     },
     ".claude/skills/dashboard/SKILL.md": {
@@ -753,7 +753,7 @@
       "source": "framework/skills/promote/gotchas.md"
     },
     ".claude/skills/review/SKILL.md": {
-      "sha256": "9d168ae5acc12ed6ab55c658158cefb303bdafcad132533b775e184568f3fc4d",
+      "sha256": "e0500736564100419f901da838f254705bacf0825315caa73510f0dff6ba688d",
       "source": "framework/skills/review/workflow.md"
     },
     ".claude/skills/review/config/scoring-rubrics.md": {
@@ -793,7 +793,7 @@
       "source": "framework/skills/review/templates/literature-review-6-categories.md"
     },
     ".claude/skills/review/templates/manuscript-review-8-categories.md": {
-      "sha256": "1838ca598ff0b3677260b295a5ef3b8ac2d274e71606304a43549da020b81cf2",
+      "sha256": "81b20992df07ed2df4ee5a6d8aea6d2d12bd2ea44c1fc743ae0351b013ee3c5f",
       "source": "framework/skills/review/templates/manuscript-review-8-categories.md"
     },
     ".claude/skills/review/templates/peer-review-v1.md": {
@@ -805,7 +805,7 @@
       "source": "framework/skills/review/templates/referee-report-template.md"
     },
     ".claude/skills/review/templates/talk-review-6-categories.md": {
-      "sha256": "191fb23a2f54e5dba70ba83bc9574b5fda7d2eb8aa0704f3ccd05143cdad43e9",
+      "sha256": "59384fe7aa7919fa91b54ad102f8395342f678905d88abaab3fdbdc755a94492",
       "source": "framework/skills/review/templates/talk-review-6-categories.md"
     },
     ".claude/skills/review/templates/theory-review-4-phases.md": {
@@ -937,7 +937,7 @@
       "source": "framework/skills/submit/templates/verification-report.md"
     },
     ".claude/skills/talk/SKILL.md": {
-      "sha256": "d35243b3fe2cc29411db50a1bebdc52bfbbd425e8dbf4bad373100e0d32f4439",
+      "sha256": "f41777bcdb9fe70779f5b7319b279d2e65e5ac391813b33d28146b3bc6b1fffa",
       "source": "framework/skills/talk/workflow.md"
     },
     ".claude/skills/talk/gotchas.md": {
@@ -973,7 +973,7 @@
       "source": "framework/skills/tools/gotchas.md"
     },
     ".claude/skills/write/SKILL.md": {
-      "sha256": "a02664b3f22588bfb6af01e56573fe07dede526c97d7b2ade9e7bf4c8e0c5774",
+      "sha256": "e2da2cc13dcd1874ddcdf9236cc4be90c365845b508d6965c241568d7f1be75e",
       "source": "framework/skills/write/workflow.md"
     },
     ".claude/skills/write/gotchas.md": {
@@ -985,7 +985,7 @@
       "source": "framework/skills/write/references/notation-protocol.md"
     },
     ".claude/skills/write/templates/claim-source-map.md": {
-      "sha256": "658f96d5e345206cf295a81f252dd1e83c81da241530eb4371340a4e6a75884e",
+      "sha256": "5223058f776dff270ea5a3f833176131f2bea68056fdba60a90a3ef7cb138ff2",
       "source": "framework/skills/write/templates/claim-source-map.md"
     },
     ".claude/skills/write/templates/cleanup-patterns.md": {
@@ -1065,7 +1065,7 @@
       "source": "framework/agents/storyteller-critic.md"
     },
     ".codex/agents/clo-storyteller.toml": {
-      "sha256": "0afc29824d55d1c77e2b1a62ba04a1c541046ecd17f379d0174e45b44c524e55",
+      "sha256": "fccf0d42c3aa63ac20f608c21d129d87495b13351ef69461f7e79759287aa910",
       "source": "framework/agents/storyteller.md"
     },
     ".codex/agents/clo-strategist-critic.toml": {

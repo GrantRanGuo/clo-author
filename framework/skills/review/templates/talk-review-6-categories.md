@@ -46,7 +46,8 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 
 ## 3. Content Fidelity
 
-- Check INV-20 and INV-21 against the paper or, for an approved outline before a paper exists, the outline and its verified evidence. Do numbers match exactly? Disclose any required paper comparison still pending.
+- Check INV-20 and INV-21 against the paper or, for an approved outline before a paper exists, the outline and its verified evidence. Check numbers at their stated units and precision. Disclose any required paper comparison still pending.
+- For a paper-based talk, independently check selected headline findings using `framework/skills/write/templates/claim-source-map.md`. Look for unlisted appearances, including backups. Verify the comparison group, direction, units and rounding of each rendered slide against the approved source. Report the claim ID, slide locations, conflicts and unverified details in the review. Leave the source map unchanged.
 - Is the identification strategy correctly represented?
 - Are robustness results accurately summarized?
 - Is every slide claim supported by the specified source?

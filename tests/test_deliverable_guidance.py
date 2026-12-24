@@ -1,4 +1,5 @@
 """Exercise shared deliverable formats and their consumers in disposable projects."""
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 import re
@@ -310,6 +311,33 @@ class DeliverableTests(unittest.TestCase):
         letter = read("skills/submit/templates/cover-letter.tex")
         self.assertIn("Unconfirmed", letter)
         self.assertNotIn("is not under consideration", letter)
+
+    def test_headline_appearances_extend_the_existing_claim_map(self):
+        template = "skills/write/templates/claim-source-map.md"
+        ordinary, detail = read(template).split("## Headline findings", 1)
+        self.assertIn("| Claim | Manuscript location | Source and locator | Output locator | Promotion record |",
+                      ordinary)
+        self.assertIn("prior literature", ordinary)
+        for field in ("ID and source revision", "Outcome, direction and reference group",
+                      "Artifact revision and location", "Unit and conversion", "Decimal places",
+                      "Expected from source", "As displayed"):
+            self.assertIn(field, detail)
+        for source in ("skills/review/templates/manuscript-review-8-categories.md",
+                       "skills/review/templates/talk-review-6-categories.md"):
+            self.assertIn(template, read(source))
+            self.assertIn("Leave the source map unchanged", read(source))
+        self.assertIn(template, read("skills/talk/workflow.md"))
+        self.assertIn(template, read("agents/storyteller.md"))
+        self.assertIn("templates/claim-source-map.md", read("skills/write/workflow.md"))
+        self.assertIn("Every numerical claim", read("rules/content-invariants.md"))
+
+        # Verify the worked example against the original proportion at each scale.
+        example = next(line for line in detail.splitlines() if "half-up rounding" in line)
+        exact, table, abstract, slide = map(Decimal, re.findall(r"\b\d+\.\d+\b", example))
+        for actual, scale, digits in ((table, 1, 3), (abstract, 1, 2), (slide, 100, 2)):
+            self.assertEqual(actual, (exact * scale).quantize(Decimal(1).scaleb(-digits),
+                                                              rounding=ROUND_HALF_UP))
+        self.assertNotEqual(abstract, table.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
     def test_manuscript_and_talk_review_fields_round_trip(self):
         for name in ("talk-review-6-categories", "manuscript-review-8-categories"):

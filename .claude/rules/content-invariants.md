@@ -37,7 +37,7 @@ Apply the invariants relevant to the artifact being reviewed. Evidence integrity
 
 **INV-10.** Follow the project class and package order for cross-references. The house preamble ends with `hyperref` followed by `cleveref`. Verify that references resolve.
 
-**INV-11.** Numbers in text match the tables and figures exactly. No rounding discrepancies, no stale values.
+**INV-11.** Numbers in text, tables and figures must agree exactly at the stated units and precision. Where displays differ, convert and round each once from the same verified source. Flag stale values and unresolved differences.
 
 **INV-12.** No titles inside ggplot/matplotlib figures. Titles go in LaTeX `\caption{}`. Panel labels ("Panel A: ...") inside multi-panel figures are fine.
 
@@ -68,6 +68,8 @@ For a paper-based talk, use the manuscript as the source. When the PI explicitly
 ## Traceability
 
 **INV-22.** Every numerical claim in the manuscript has a claim-source entry (`quality_reports/claim_source_map_{project}.md`). Project findings trace to actual producing code, approved output, and the promoted artifact used in the paper. Numerical claims about cited research trace to the verified source and page/table; they do not require an invented project script.
+
+For selected headline findings, link each appearance in the paper and any paper-based talk to one versioned source in the same map. Use the selection criteria and display checks in `framework/skills/write/templates/claim-source-map.md`. Maintain the ordinary entry for every other numerical claim.
 
 ## Promotion
 
