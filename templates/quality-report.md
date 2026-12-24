@@ -22,11 +22,13 @@ Use the same revision identifier for the complete set of artifacts and each appl
 
 For each applicable referee, use the original saved version 1 report. Copy the paper, assigned paper type, review round (`first` or `remediation`) and report SHA-256 values from the checked assignment and `framework.referee_handoff` output. Match the report's explicit `First round` or `Remediation` label. Omit those fields when no referee applies. Supply the role (`domain-referee` or `methods-referee`) as Reviewer, the actual recommendation as Verdict and the exact calculated final score as Score. Evidence must be one project-relative Markdown path under `quality_reports/`. Do not substitute a summary, a pasted return or an editorial decision.
 
+For submission, use record version 2. Run `python3 -B -m framework.verification_report quality_reports/verification_report.md --revision '<reviewed revision>'` on the original saved report. Substitute the actual path and revision. Add `--noncomputational` only for a theory-only paper with justified Code and Data exclusions. Use the checked SHA-256 below. The Replication / verification row identifies `verifier`, the reviewed revision, audit scope, verdict, score and the same project-relative report path in Evidence. Only a complete passing audit with exit 0 and `MATCHED` can supply 100. Leave a pending score blank. Preserve old scorecards and reports separately. For commit or PR, omit the verification digest and retain the applicable standard verification checks.
+
 Run `python3 -B -m framework.quality_gate` on the saved candidate as described in `framework/rules/quality.md`. Preserve warnings and both decisions. A recorded pass is provisional until verified for the current revision.
 
 ```markdown
 # Quality Gate Summary
-**Record version:** 1
+**Record version:** 2
 **Date:** [YYYY-MM-DD]
 **Scope:** [work covered by the reviews]
 **Artifact / revision:** [specific version or hash under review]
@@ -35,6 +37,7 @@ Run `python3 -B -m framework.quality_gate` on the saved candidate as described i
 **Review round:** [first or remediation]
 **Domain report SHA-256:** [domain handoff hash]
 **Methods report SHA-256:** [methods handoff hash]
+**Verification report SHA-256:** [verification report hash for submission]
 **Gate requested:** [Commit, PR or Submission]
 **Score status:** [final or provisional]
 ## Weighted Aggregate: [score/100 if available]

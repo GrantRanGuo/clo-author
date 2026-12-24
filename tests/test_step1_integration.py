@@ -42,6 +42,18 @@ class Step1IntegrationTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("Adapters match canonical sources.", result.stdout)
 
+    def test_installed_analysis_history_and_verification_report(self):
+        for resource in ("analyze/references/specification-history.md",
+                         "submit/templates/verification-report.md"):
+            for base in ("framework/skills", ".agents/skills", ".claude/skills"):
+                self.assertTrue((self.project / base / resource).is_file(), (base, resource))
+        for args in (["scripts/spec_history.py"], ["-m", "framework.verification_report"],
+                     ["-m", "framework.quality_gate"]):
+            result = subprocess.run([sys.executable, "-B", *args, "--help"], cwd=self.project,
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(0, result.returncode, result.stderr)
+        self.assert_clean()
+
     def snapshot_adapters(self):
         roots = [self.project / name for name in (".claude", ".agents", ".codex")]
         snapshot = {path.relative_to(self.project).as_posix(): path.read_bytes()

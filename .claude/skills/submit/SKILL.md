@@ -47,14 +47,14 @@ Verify replication package completeness.
 
 **Agent:** Verifier (submission mode — 10 checks)
 
-Use the numbered checks in `framework/skills/submit/templates/audit-10-checks.md`. Report check IDs, revision, status, evidence, blockers and reasons for exclusions in `quality_reports/verification_report.md` or the requested report. An audit alone leaves the package unchanged.
+Use the numbered checks in `framework/skills/submit/templates/audit-10-checks.md`. Save the filled `templates/verification-report.md` block in `quality_reports/verification_report.md` or the requested versioned report. Preserve originals. Run its read-only report check and report the observed state, digest, evidence, blockers and exclusions. An audit alone leaves the package unchanged.
 
 ### `/submit final [journal]` — Final Submission Gate
 Full verification + score enforcement + submission checklist.
 
 Workflow:
 1. Identify applicable components under `framework/rules/quality.md`; reuse reviews only when their evidence matches the current artifacts, and complete missing or invalidated reviews
-2. Run replication audit
+2. Run replication audit. Check the original with `python3 -B -m framework.verification_report quality_reports/verification_report.md --revision '<current reviewed revision>'` using the actual path. Use `--noncomputational` only for a theory-only paper with justified Code and Data exclusions. Bind that file, revision and SHA-256 in a new version 2 scorecard. Exit 0 with `MATCHED` is necessary for a passing verification row. Check the actual run evidence independently.
 3. After verification, use the full submission policy in `framework/rules/quality.md`. Check each original report against the current artifacts. Keep required missing, stale or incomplete checks pending. Save a candidate `quality_reports/quality_gate_[date].md` from `templates/quality-report.md`, including the original referee paths, SHA-256 values from `framework.referee_handoff`, recommendations and exact scores. Preserve the review scope, revision, checks and exclusions.
 4. Always run `python3 -B -m framework.quality_gate quality_reports/quality_gate_[date].md --gate submission --revision '<current reviewed revision>' --paper-type '<assigned-type>'` from project root, even without HTML. Substitute the actual values verified against the assignment and include `--remediation` for that round. Report the recorded decision, checked result, warnings, calculations and evidence limits. Require exit 0 and `PASSED` for the current revision. On a conflict, preserve the record and reconcile under `quality.md` before rechecking. A missing or failed command leaves readiness unverified.
 5. Include the submission checklist and a draft cover letter for a passing final review when in scope. Mark unconfirmed declarations explicitly and obtain author confirmation before presenting them as facts. A failed or pending gate blocks readiness. Report blockers and continue independent authorized preparation.
@@ -70,6 +70,7 @@ Workflow:
 | Cover letter | `templates/cover-letter.tex` | `/submit final` — draft cover letter |
 | Replication README | `templates/replication-readme.md` | `/submit package` — replication documentation |
 | Audit checklist | `templates/audit-10-checks.md` | `/submit audit` — verifier submission mode |
+| Verification report | `templates/verification-report.md` | Saved ten-check report for submission |
 | Gotchas | `gotchas.md` | Always — known failure points |
 
 ---

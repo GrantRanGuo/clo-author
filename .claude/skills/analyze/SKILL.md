@@ -41,6 +41,8 @@ Dispatch the Data-engineer only for the requested preparation scope. Use Python 
 
 ## 3. Implement and run the specified analysis
 
+For substantive estimates, follow `references/specification-history.md`. Wire `scripts/spec_history.py` or an equivalent existing record into the driver before estimation. Capture every attempt, including unreported or null results, failed fits, later additions and retries. Separate the specification, execution outcome and reporting decision. Keep legacy coverage limits explicit. Inspection or cleaning alone needs no estimation history.
+
 The Coder implements the agreed main specification and required diagnostics and robustness checks. Preserve the Python-preparation/Stata-estimation policy; discover the actual available Stata runner rather than assuming a tool name is callable. R is supplemental; Julia requires a user request. Document justified deviations under the language policy.
 
 Save numbered scripts under `scripts/{python,stata,R}/`, with numbering indicating run order. Use `scripts/julia/` only when requested. Persist the data, fitted estimates, and intermediate objects needed for reproduction and downstream use in suitable formats: for example parquet/CSV or `.dta` for data, `.ster` and logs for Stata estimates, `.rds` for R objects, and portable result tables. Do not force all languages through R serialization or save every temporary variable.
@@ -52,6 +54,8 @@ For an analysis that produces estimates, write `explorations/<slug>/results_summ
 Include **Result Sanity Checks** from `templates/results-summary.md` in every substantive results summary. Flag unexpected signs, magnitudes, significance or lack of significance, and material sensitivity across specifications against a justified benchmark. The Coder investigates each warning from data preparation through inference and records the evidence beside the results.
 
 ## 4. Verify and review the artifact
+
+For estimation, reconcile the plan's required IDs, independently logged attempts and run history. Link them from the summary and account for every committed check. Have the critic check omissions, failures, changes after seeing outcomes, evidence and reporting decisions against the actual scripts, logs and results. Identify comparisons that change the estimand. Keep missing required checks pending.
 
 Run task-appropriate execution and output checks before final evaluation. Dispatch coder-critic for substantive analysis or cleaning artifacts and for an explicitly requested independent audit, as defined in `quality.md`. Do not reproduce the critic's checklist or scores here. Supply the task/specification and reproducible inputs; the critic may recompute in an authorized temporary location without editing production sources.
 
@@ -81,6 +85,7 @@ Save exact values, differences, specifications, and unresolved discrepancies to 
 | `framework/skills/analyze/templates/stata-script-structure.do` | Stata estimation scaffold |
 | `framework/skills/analyze/templates/r-script-structure.R` | Supplemental R scaffold |
 | `framework/skills/analyze/templates/results-summary.md` | Executed analysis handoff |
+| `framework/skills/analyze/references/specification-history.md` | Record attempts and reconcile planned and executed estimates |
 | `framework/skills/analyze/references/table-standards.md` | Table formatting and examples |
 | `framework/skills/analyze/references/figure-standards.md` | Figure formatting and examples |
 | `framework/skills/analyze/config/replication-tolerances.json` | Cross-language numerical tolerances |

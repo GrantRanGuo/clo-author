@@ -692,6 +692,11 @@ def build_quality_panel(gate, show_blockers=True):
             points += "<br>Calculated " + (escape(calculated) if calculated is not None else "unavailable")
             if check["score"] is None:
                 points += "<br>Withheld"
+        if "verification" in row:
+            check = row["verification"]
+            points += "<br>Report " + escape(check["state"])
+            if check["state"] != "MATCHED" or gate.get("version") != "2":
+                points += "<br>Withheld"
         weight = score_value(row.get("weight"))
         weight_text = f"{weight:g}%" if weight is not None else "—"
         status = review_state(row.get("status"))
@@ -718,12 +723,17 @@ def build_quality_panel(gate, show_blockers=True):
     checked = " · ".join(escape(gate[key]) for key in ("scope", "revision") if gate.get(key))
     if gate.get("provisional") or (score is not None and state in {"PENDING", "STALE"}):
         overall += " (provisional)"
+    limits = ""
+    if gate.get("requested") == "submission":
+        limits = ("<p>The checker reads the referee and verification reports. Independently inspect "
+                  "other component files, run logs, exclusions and the actual reproduced results.</p>")
     return f"""
     <section id="quality">
       <h2>Quality scorecard &nbsp;<span class="pill {status_pill_class(state)}">{state}</span></h2>
       <p>Recorded decision <strong>{recorded}</strong>{' · ' + checked if checked else ''}</p>
       <p>Reported weighted aggregate: {overall}</p>
       {''.join(notes)}
+      {limits}
       <p>Checked for the recorded revision. Verify the current artifacts and other reviews independently.
         Run <code>framework.quality_gate</code> before claiming submission readiness.</p>
       <table class="report-table"><thead><tr><th>Gate</th><th>Decision</th></tr></thead>

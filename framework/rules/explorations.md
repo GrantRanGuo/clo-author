@@ -117,6 +117,7 @@ Two different events, deliberately decoupled:
 
    - For inspection or cleaning, report the relevant diagnostics and enough detail to reproduce the work. For a merge check, include join cardinality and unmatched counts.
    - When analysis produces estimates, write `results_summary.md` even if the findings stay exploratory. Use `framework/skills/analyze/templates/results-summary.md` for estimates, uncertainty, sample sizes, diagnostics, robustness and **Result Sanity Checks**. Report open material warnings beside the affected findings. Mark required work that has yet to run as pending.
+   - Link the history of substantive estimation attempts, including nulls, failed runs and reporting decisions, under `framework/skills/analyze/references/specification-history.md`. Reconcile required and attempted specifications with the available evidence. State any limits to coverage.
    - Include a Promotion Request table only for manuscript candidates. A descriptive figure can qualify without estimation. Use the exploration README or the results summary to record the proposal once.
 
    | Candidate (path under output/) | Proposed target | Producing script | Why it belongs in the paper |

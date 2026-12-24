@@ -29,6 +29,8 @@ For methodological work, identify the relevant paper type and load its design ch
 
 ## Implementation
 
+For substantive estimation, follow `framework/skills/analyze/references/specification-history.md` before the first fit. Have the driver register each attempt with `scripts/spec_history.py` or equivalent existing records. Preserve nulls, failures, changes and reasons for reporting decisions. Reconcile the plan and independent dispatch log against the history. Link it from the summary and report gaps.
+
 1. **Preparation:** Preserve existing raw inputs and mirrors. Document source provenance, units, missingness, join cardinality and match rates, and sample exclusions with counts. Apply the agreed construction rules and save reusable cleaned data in `data/cleaned/` with documentation in `data/docs/`.
 2. **Main specification:** Implement the stated estimator, sample, controls, fixed effects, and inference. Modern staggered-DiD estimators, IV first-stage/reduced-form diagnostics, RDD bandwidth and density checks, or structural convergence/multiple-start checks apply when required by the selected design. Do not substitute a method without the applicable research decision.
 3. **Robustness and diagnostics:** Run all checks required by the specification. Investigate implausible values, sample sizes and convergence. For substantive results, follow **Result Sanity Checks** in `framework/skills/analyze/templates/results-summary.md`. Flag surprising signs, magnitudes, statistical significance or lack of significance, and sensitivity across specifications. Trace each warning through construction, sample selection and inference. Record what you checked and what remains open.

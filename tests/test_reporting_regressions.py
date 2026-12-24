@@ -280,8 +280,8 @@ class ReviewRecordTests(unittest.TestCase):
         for original, replacement, state in [
             ("rev-3", "rev-3", "PASSED"),
             ("**Score status:** final", "**Score status:** provisional", "PENDING"),
-            ("**Record version:** 1", "**Record version:** 2", "UNKNOWN"),
-            ("**Record version:** 1", "**Record version:** 1\n**Record version:** 2", "UNKNOWN"),
+            ("**Record version:** 2", "**Record version:** 3", "UNKNOWN"),
+            ("**Record version:** 2", "**Record version:** 2\n**Record version:** 1", "UNKNOWN"),
             ("| run.md |", "| — |", "PENDING"),
             ("| run.md |", "| not reviewed |", "PENDING"),
             ("| final | passed |", "| provisional | passed |", "PENDING"),
@@ -317,7 +317,7 @@ class ReviewRecordTests(unittest.TestCase):
 
     def test_conflicting_columns_and_unavailable_reviews_never_validate(self):
         body = self.filled_record()
-        conflicting = body.replace("**Record version:** 1", "**Score status:** provisional")
+        conflicting = body.replace("**Record version:** 2", "**Score status:** provisional")
         self.assertEqual("PENDING", dashboard.gate_status(dashboard.parse_quality_gate(conflicting, root=self.root)))
         for name in ("Domain review", "Methods review", "Manuscript", "Code"):
             row = next(line for line in body.splitlines() if line.startswith(f"| {name} |"))

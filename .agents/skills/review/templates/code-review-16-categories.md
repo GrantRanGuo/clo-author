@@ -21,6 +21,7 @@ Used by the coder-critic agent for code review. Apply `../references/review-cont
 - Does the code implement EXACTLY what the strategy memo specifies?
 - Same estimator? Same fixed effects? Same clustering? Same sample restrictions?
 - Any silent deviations?
+- For substantive estimation, compare the required specifications and actual dispatches with the attempt history and summary. Check unreported nulls, failures, superseded runs, changed estimands, post-outcome choices and explanations for exclusions. Verify logs and results independently. Use `framework/skills/analyze/references/specification-history.md` and report any gaps in coverage.
 
 ### 2. Paper-to-Code Naming Map
 - Does a naming map exist in the project setup, specification, or `results_summary.md`?

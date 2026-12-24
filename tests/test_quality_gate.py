@@ -1,4 +1,4 @@
-"""Exercise the readiness check against saved, independent referee inputs."""
+"""Exercise the readiness check against saved referee and verification reports."""
 from hashlib import sha256
 import json
 import os
@@ -23,6 +23,18 @@ def save_referee(root, role, points="100", *, paper=PAPER, revision=REVISION):
     return path
 
 
+def verification_report(revision):
+    checks = ("build.log, exit 0", "run.log, exit 0", "integrity.log, approved outputs matched",
+              "run.log, output revision matched", "inventory.md, all scripts accounted for",
+              "environment.txt, dependencies checked", "sources.md, access terms reviewed",
+              "replay.log, exit 0 and estimates matched", "outputs.csv, tables matched",
+              "README.md, entry point checked")
+    return (f"# Submission Verification Report\n**Report version:** 1\n**Mode:** submission\n"
+            f"**Artifact / revision:** {revision}\n\n"
+            "| Check | State | Evidence | Reason |\n|---|---|---|---|\n"
+            + "".join(f"| {i} | passed | {evidence} | |\n" for i, evidence in enumerate(checks, 1)))
+
+
 def bind(text, root, revision=REVISION, domain="100", methods="100"):
     fields = ["**Paper:** A loan study", f"**Paper type:** {PAPER}", "**Review round:** first"]
     for role, score in (("domain", domain), ("methods", methods)):
@@ -33,6 +45,12 @@ def bind(text, root, revision=REVISION, domain="100", methods="100"):
                 text = text.replace(line, f"| {role.title()} review | 12.5 | {role}-referee | {revision} "
                                     f"| referee report | Major Revisions | {score} | final | passed "
                                     f"| {path.relative_to(root)} | |")
+    path = root / "quality_reports/verification_report.md"
+    path.write_text(verification_report(revision))
+    fields.append(f"**Verification report SHA-256:** {sha256(path.read_bytes()).hexdigest()}")
+    row = next(line for line in text.splitlines() if line.startswith("| Replication / verification |"))
+    text = text.replace(row, f"| Replication / verification | 5 | verifier | {revision} "
+                        f"| submission audit | passed | 100 | final | passed | {path.relative_to(root)} | |")
     if "**Paper:** [assigned title]" in text:
         for field in fields:
             placeholder = next(line for line in text.splitlines() if line.startswith(field.split(":", 1)[0] + ":"))
@@ -46,7 +64,7 @@ def scorecard(root):
              ("Code", 15), ("Domain review", 12.5), ("Methods review", 12.5),
              ("Manuscript", 10), ("Replication / verification", 5)]
     body = f"""# Quality Gate Summary
-**Record version:** 1
+**Record version:** 2
 **Scope:** Research submission
 **Artifact / revision:** {REVISION}
 **Gate requested:** Submission
@@ -79,6 +97,7 @@ class QualityGateTests(unittest.TestCase):
         self.file.write_text(self.body)
         self.methods = self.root / "quality_reports/reviews/methods.md"
         self.domain = self.methods.with_name("domain.md")
+        self.verification = self.file.parent / "verification_report.md"
 
     def change(self, old, new, path=None):
         path = path or self.methods
@@ -128,6 +147,180 @@ class QualityGateTests(unittest.TestCase):
         self.methods.unlink()
         self.assertEqual("PENDING", self.state())
 
+    def assert_verification_views(self, expected):
+        cli = self.run_gate()
+        self.assertEqual(0 if expected == "PASSED" else 1, cli.returncode, cli.stderr)
+        data = json.loads(cli.stdout)
+        self.assertEqual(expected, data["result"], cli.stderr)
+        assessment = data["review_record"]["assessment"]
+        self.assertEqual("97.5" if expected == "PASSED" else None, assessment["calculated_aggregate"])
+        overview = embedded(dashboard.build_dashboard(self.root))
+        gate = detail.parse_quality_gate(self.file.read_text(), root=self.root)
+        page = embedded(detail.build_quality_gate_html(gate))
+        for record, key in ((overview, "gate_result"), (page, "result")):
+            self.assertEqual((expected, "PASSED"), (record[key], record["recorded_result"]))
+            self.assertEqual(assessment, record["review_record"]["assessment"])
+
+    def test_verification_report_in_all_views(self):
+        original = self.verification.read_bytes()
+        self.assert_verification_views("PASSED")
+        self.verification.unlink()
+        self.assert_verification_views("PENDING")
+        self.verification.write_bytes(original + b"\n")
+        self.assert_verification_views("STALE")
+        self.verification.write_bytes(original)
+        self.assert_verification_views("PASSED")
+
+        # Bind the modified bytes to isolate the report's content from its hash.
+        card = self.body
+        text = original.decode()
+        row = next(line for line in text.splitlines() if line.startswith("| 8 |"))
+        for old, new, expected in [
+                (text, "Placeholder\n", "PENDING"),
+                (REVISION, "R18", "STALE"),
+                ("**Mode:** submission", "**Mode:** standard", "PENDING"),
+                ("**Report version:** 1", "**Report version:** 2", "PENDING"),
+                (row + "\n", "", "PENDING"),
+                (row, row + "\n" + row, "PENDING"),
+                (row, "| 8 | passed | | |", "PENDING"),
+                (row, "| 8 | passed | [evidence] | |", "PENDING"),
+                (row, "| 8 | pending | | Awaiting access |", "PENDING"),
+                (row, "| 8 | failed | replay.log, estimates differ | |", "BLOCKED"),
+                (row, "| 8 | passed | replay.log, exit 1 | |", "BLOCKED"),
+                (row, "| 8 | passed | replay.log, replay failed | |", "BLOCKED"),
+                (row, "| 8 | passed | FAILED | |", "BLOCKED"),
+                (row, "| 8 | passed | replay.log, exit 0 and no missing results | |", "PASSED"),
+                (row, "| 8 | not_applicable | | Only analytical results |", "PENDING"),
+                (row, "| 8 | unexpected | replay.log | |", "PENDING")]:
+            with self.subTest(replacement=new):
+                self.verification.write_bytes(original)
+                self.body = card
+                self.change(old, new, self.verification)
+                self.assert_verification_views(expected)
+
+    def test_verification_binding_and_legacy_submission(self):
+        digest = next(line for line in self.body.splitlines() if line.startswith("**Verification report SHA-256:"))
+        legacy = self.body.replace("**Record version:** 2", "**Record version:** 1")
+        example = self.file.parent / "plans/verification_report.md"
+        example.parent.mkdir()
+        example.write_bytes(self.verification.read_bytes())
+        for case, body in [
+                ("v1 with digest", legacy),
+                ("v1", legacy.replace(digest, "")),
+                ("no digest", self.body.replace(digest, "")),
+                ("conflicting digest", self.body.replace(digest, digest + "\n**Verification report SHA-256:** abc")),
+                ("wrong role", self.body.replace(" | verifier | ", " | Reviewer | ")),
+                ("example path", self.body.replace("verification_report.md", "plans/verification_report.md"))]:
+            with self.subTest(case=case):
+                self.file.write_text(body)
+                self.assert_verification_views("PENDING")
+        self.file.write_text(self.body)
+        self.change("| 8 | passed |", "| 8 | failed |", self.verification)
+        self.methods.unlink()
+        self.assert_verification_views("BLOCKED")
+
+    def test_verification_exclusions_are_scoped_and_justified(self):
+        original = self.verification.read_bytes()
+        card = self.body
+        for check, reason, expected in [
+                (1, "Only analytical results", "PENDING"),
+                (2, "Only analytical results", "PENDING"),
+                (3, "Only analytical results", "PENDING"),
+                (4, "Only analytical results", "PENDING"),
+                (7, "", "PENDING"),
+                (7, "Data access unavailable", "PENDING"),
+                (7, "Synthetic observations generated entirely in the script", "PASSED")]:
+            with self.subTest(check=check, reason=reason):
+                self.body = card
+                self.verification.write_bytes(original)
+                row = next(line for line in original.decode().splitlines() if line.startswith(f"| {check} |"))
+                self.change(row, f"| {check} | not_applicable | | {reason} |", self.verification)
+                self.assert_verification_views(expected)
+
+    def test_verification_cli_hashes_original_and_checks_scope(self):
+        cmd = [sys.executable, "-B", "-m", "framework.verification_report",
+               str(self.verification.relative_to(self.root)), "--revision", REVISION]
+        original = self.verification.read_text()
+        replay = next(line for line in original.splitlines() if line.startswith("| 8 |"))
+        excluded = "| 8 | not_applicable | | Analytical proofs only |"
+        for row, extra, expected in [
+                (replay, [], "MATCHED"),
+                ("| 8 | failed | replay.log, estimates differ | |", [], "BLOCKED"),
+                (excluded, [], "PENDING"),
+                (excluded, ["--noncomputational"], "MATCHED")]:
+            with self.subTest(row=row, extra=extra):
+                self.verification.write_text(original.replace(replay, row))
+                before = self.verification.read_bytes()
+                cli = subprocess.run(cmd + extra, cwd=self.root, env=dict(os.environ, PYTHONPATH=str(ROOT)),
+                                     capture_output=True, text=True, timeout=10)
+                self.assertEqual(0 if expected == "MATCHED" else 1, cli.returncode, cli.stderr)
+                data = json.loads(cli.stdout)
+                self.assertEqual(expected, data["state"], data["warnings"])
+                self.assertEqual(sha256(before).hexdigest(), data["sha256"])
+                self.assertEqual(before, self.verification.read_bytes())
+
+    def test_report_cannot_claim_a_skipped_or_mismatched_replay(self):
+        original = self.verification.read_text()
+        row = next(line for line in original.splitlines() if line.startswith("| 8 |"))
+        card = self.body
+        for evidence, expected in [
+                ("replay.log, exit 0, output mismatch", "BLOCKED"),
+                ("Replay skipped", "PENDING"), ("replay stale", "PENDING"),
+                ("replay.log, no failures, no mismatches", "PASSED")]:
+            with self.subTest(evidence=evidence):
+                self.verification.write_text(original)
+                self.body = card
+                self.change(row, f"| 8 | passed | {evidence} | |", self.verification)
+                self.assert_verification_views(expected)
+
+    def test_access_problems_cannot_become_exclusions(self):
+        original = self.verification.read_text()
+        row = next(line for line in original.splitlines() if line.startswith("| 7 |"))
+        card = self.body
+        for reason in ["[Data provenance]", "No data access", "Data access failed", "not provided",
+                       "failed", "No dataset supplied", "Missing dataset", "Input files not supplied"]:
+            with self.subTest(reason=reason):
+                self.verification.write_text(original)
+                self.body = card
+                self.change(row, f"| 7 | not_applicable | | {reason} |", self.verification)
+                self.assert_verification_views("PENDING")
+
+    def exclude_computation(self, body, names):
+        self.body = body
+        for check in (2, 8):
+            row = next(line for line in self.verification.read_text().splitlines()
+                       if line.startswith(f"| {check} |"))
+            self.change(row, f"| {check} | not_applicable | | Analytical proofs only |", self.verification)
+        for name, weight in names:
+            row = next(line for line in self.body.splitlines() if line.startswith(f"| {name} |"))
+            self.body = self.body.replace(row, f"| {name} | {weight} | | | | | | | not_applicable | | Analytical proofs only |")
+        return self.body
+
+    def test_code_exclusion_alone_cannot_waive_replay(self):
+        self.exclude_computation(self.body, [])
+        code = next(line for line in self.body.splitlines() if line.startswith("| Code |"))
+        for reason in ("not run", "Code failed", "Analytical proofs only"):
+            body = self.body.replace(code, f"| Code | 15 | | | | | | | not_applicable | | {reason} |")
+            self.assertNotEqual("PASSED", self.state(body.replace("97.5/100", "97.0588235/100")))
+            self.assertIsNone(self.read()["assessment"]["calculated_aggregate"])
+
+    def test_empirical_paper_cannot_skip_replay_by_excluding_code_and_data(self):
+        body = self.exclude_computation(self.body, [("Code", 15), ("Data", 10)])
+        self.file.write_text(body.replace("97.5/100", "96.66667/100"))
+        self.assert_verification_views("PENDING")
+
+    def test_verification_template_needs_completed_evidence(self):
+        template = ROOT / "framework/skills/submit/templates/verification-report.md"
+        source = template.read_text().split("```markdown\n")[1].split("```")[0]
+        filled = source.replace("[exact revision]", REVISION)
+        for row in verification_report(REVISION).splitlines():
+            if row.startswith("| ") and row[2].isdigit():
+                original = next(line for line in filled.splitlines() if line.startswith(row.partition("passed")[0]))
+                filled = filled.replace(original, row)
+        self.change(self.verification.read_text(), source, self.verification)
+        self.assert_verification_views("PENDING")
+        self.change(source, filled, self.verification)
+        self.assert_verification_views("PASSED")
 
     def test_same_band_correction_updates_aggregate_and_warns(self):
         self.change("| 80 |", "| 81 |")
@@ -304,12 +497,17 @@ class QualityGateTests(unittest.TestCase):
         self.assertEqual("BLOCKED", dashboard.gate_status(gate, "pr"))
         self.methods.unlink()
         self.assertEqual("PENDING", dashboard.gate_status(self.read(), "commit"))
+        self.verification.unlink()
+        digest = next(line for line in self.body.splitlines() if line.startswith("**Verification report SHA-256:"))
         for gate in ("pr", "commit"):
-            header = self.body.replace("Submission", gate).split("| Formal theory")[0]
+            header = self.body.replace(digest, "").replace("Submission", gate).split("| Formal theory")[0]
             body = header + "\n".join(line for line in self.body.splitlines()
                                       if line.startswith(("| Code", "| Replication")))
-            self.assertEqual("PASSED", self.state(body))
-            self.assertEqual(0, self.run_gate(gate=gate).returncode)
+            for version in ("1", "2"):
+                with self.subTest(gate=gate, version=version):
+                    self.assertEqual("PASSED", self.state(body.replace("**Record version:** 2",
+                                                                      f"**Record version:** {version}")))
+                    self.assertEqual(0, self.run_gate(gate=gate).returncode)
             row = next(line for line in self.body.splitlines() if line.startswith("| Methods review"))
             row = row.replace("Methods review", "Methods referee").replace("Major Revisions | 80", "passed | 100")
             self.assertNotEqual("PASSED", self.state(body + "\n" + row))
@@ -401,6 +599,10 @@ class QualityGateTests(unittest.TestCase):
                     body = body.replace(theory, active)
                 self.assertEqual("PASSED", self.state(body))
                 self.assertEqual(0, self.run_gate(paper=paper).returncode)
+                if paper == "theory-only":
+                    body = self.exclude_computation(body, [("Code", 15), ("Data", 10)])
+                    self.assertEqual("PASSED", self.state(body.replace("97.5/100", "96.842105/100")))
+                    self.assertEqual(0, self.run_gate(paper=paper).returncode)
 
     def test_submit_requires_the_saved_gate_after_verification(self):
         workflow = (ROOT / "framework/skills/submit/workflow.md").read_text()

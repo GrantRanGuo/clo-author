@@ -1,4 +1,4 @@
-"""Check a saved research scorecard and the exact referee reports it cites.
+"""Check a saved research scorecard and its referee and submission verification reports.
 
 Run from the project root with python3 -B -m framework.quality_gate.
 The CLI, dashboard and detail page share one calculation. A pass describes
@@ -13,10 +13,10 @@ import json
 import re
 import sys
 
-from .referee_handoff import read_report_bytes
 from .referee_reports import read_referee
 from .referee_scoring import load_registry
 from .review_records import gate_field, report_lines, review_state, table_cells
+from .verification_report import REFERENCE_DIRS, evidence_bytes, inspect_report, justified_exclusion
 
 
 def parse_quality_gate(text, overall_score=None, *, root=None):
@@ -106,11 +106,19 @@ def parse_quality_gate(text, overall_score=None, *, root=None):
             "scored": "score" in columns, "reason": row.get("reason", ""),
             "evidence": row.get("evidence", ""), "verdict": row.get("verdict", ""),
         })
+    # A pair of exclusions alone cannot turn an empirical submission into a proof.
+    excluded = {component(r) for r in gate["components"]
+                if r["status"] == "NOT APPLICABLE" and justified_exclusion(r["reason"])}
+    computational = gate["paper_type"] != "theory-only" or not {"code", "data"}.issubset(excluded)
     for row in gate["components"]:
         role = REFEREES.get(component(row))
         if role and row["status"] != "NOT APPLICABLE":
             digest = gate_field(text, role + " report SHA-256")
             row["referee"] = check_referee(root, gate, row, role, digest)
+        if component(row) == "replication / verification" and gate["requested"] == "submission":
+            digest = gate_field(text, "Verification report SHA-256")
+            row["verification"] = inspect_report(root, row["evidence"], gate["revision"],
+                                                 computational=computational, expected=digest)
     gate["assessment"] = assess_gate(gate)
     return gate
 
@@ -140,7 +148,6 @@ def supplied(value):
 
 REFEREES = {"domain review": "domain", "methods review": "methods"}
 THRESHOLDS = {"commit": 80, "pr": 90, "submission": 95}
-REFERENCE_DIRS = {"plans", "specs", "templates", "examples", "session_logs", "demo"}
 
 
 def component(row):
@@ -175,15 +182,6 @@ def display(value):
     return format(decimal, "f") if decimal == value else str(value)
 
 
-def evidence_bytes(root, path):
-    if root is None:
-        raise ValueError("No project root for evidence verification.")
-    folders = {p.casefold() for p in path.split("/")[1:-1]}
-    if "quality_reports" in folders or REFERENCE_DIRS.intersection(folders):
-        raise ValueError("Examples and reference material cannot supply review evidence.")
-    return read_report_bytes(path, root=root)
-
-
 def check_referee(root, gate, row, role, digest):
     """Keep the report's own audit separate from eligibility for this scorecard."""
     check = {"role": role, "expected_sha256": digest, "state": "PENDING",
@@ -205,8 +203,8 @@ def check_referee(root, gate, row, role, digest):
                     if not message.startswith(("Reconcile reported ", "Reconcile subtotal ")))
     crossing = any(c["consequential"] for c in audit["comparisons"].values())
     issues = []
-    if audit["format"] != "v1" or gate["version"] != "1":
-        issues.append("Use a version 1 report and readiness record for a final score.")
+    if audit["format"] != "v1" or gate["version"] not in ("1", "2"):
+        issues.append("Use a version 1 referee report and supported readiness record for a final score.")
     if not re.fullmatch("[0-9a-fA-F]{64}", digest):
         issues.append("Missing or ambiguous report SHA-256 from the editorial handoff.")
     elif check["sha256"] != digest.lower():
@@ -323,8 +321,11 @@ def assess_gate(gate, requested=None):
         hold("PENDING" if incomplete else "UNKNOWN", "Missing or invalid weighted aggregate.")
     elif score < THRESHOLDS.get(requested, 0):
         hold("BLOCKED", "The recorded aggregate is below the requested threshold.")
-    if gate.get("version") not in ("", "1", None):
+    if gate.get("version") not in ("", "1", "2", None):
         hold("UNKNOWN", "Unknown or conflicting record version.")
+    if requested == "submission" and gate.get("version") != "2":
+        hold("PENDING", "Preserve the historical record. Current submission readiness requires "
+                        "a version 2 scorecard linked to the verification report.")
     if gate.get("provisional") or (gate.get("version") and (
             not supplied(gate["scope"]) or not supplied(gate["revision"]) or gate["score_status"] != "final")):
         hold("PENDING", "Verify scope, revision and finality.")
@@ -349,6 +350,7 @@ def assess_gate(gate, requested=None):
             reason = row.get("reason")
             if (not supplied(reason) or name == "replication / verification"
                     or (requested == "submission" and name in REQUIRED_SUBMISSION)
+                    or (requested == "submission" and not justified_exclusion(reason))
                     or re.search(r"\b(?:unavailable|missing|pending|no (?:report|review|data access))\b", reason, re.I)):
                 hold("UNKNOWN", f"Invalid exclusion for {name}.")
                 complete = False
@@ -377,6 +379,18 @@ def assess_gate(gate, requested=None):
             hold("PENDING", f"Incomplete score or evidence for {name}.")
         if name == "replication / verification" and points is not None and points != 100:
             hold("BLOCKED", "All required verification checks must pass.")
+        if name == "replication / verification" and requested == "submission":
+            verification = row.get("verification", {})
+            matched = verification.get("state") == "MATCHED"
+            if not matched:
+                holds.add(verification.get("state", "PENDING"))
+                warnings.extend(verification.get("warnings") or ["Submission report verification is pending."])
+            if row.get("agent", "").casefold().removeprefix("clo-") != "verifier" or verdict_state != "PASSED":
+                hold("PENDING", "The replication row requires the verifier's own passing verdict.")
+                matched = False
+            if (not matched or gate.get("version") != "2" or status != "PASSED"
+                    or row.get("revision") != gate.get("revision") or row.get("provisional")):
+                points = None
         if name in REFEREES:
             check = row.get("referee", {})
             warnings.extend(f"{name.capitalize()} · {message}" for message in check.get("warnings", []))

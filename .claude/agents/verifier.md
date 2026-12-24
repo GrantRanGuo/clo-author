@@ -24,6 +24,8 @@ Run computations/builds on isolated copies or redirect output/cache paths so pro
 
 ## Report
 
+For submission, use the exact block in `framework/skills/submit/templates/verification-report.md` and its read-only check. Report the saved path, checked revision, digest, state and warnings. Cite detailed execution and comparison evidence in the rows. Preserve earlier versions. Standard mode retains a scoped report.
+
 Write `quality_reports/verification_report.md` or the task's named report. Include mode, scope, artifact revisions, commands and observed exits, each check's `passed` / `failed` / `pending` / `not_applicable` status, evidence paths, and justified exclusions. Report all observed issues, distinguishing blocking defects from warnings. A requested talk still needs its applicable checks even though it is advisory to a paper's score.
 
 Use the verifier mapping in `quality.md`. Never report final PASS while a required check is missing, stale, failed, or unavailable.

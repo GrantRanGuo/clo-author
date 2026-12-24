@@ -17,6 +17,7 @@ Use this record for new or materially changed analysis. It may be a section of t
 - **Sample and timing:** [population, restrictions, unit of observation, as-of conventions]
 - **Estimator and inference:** [estimator, fixed effects, clustering or uncertainty method]
 - **Required diagnostics and robustness:** [from the specification]
+- **Estimation history, if applicable:** [required specification IDs, timing relative to seeing outcomes, planned comparisons, independent dispatch log and how each attempt will be captured]
 
 ## Variable mapping and data
 

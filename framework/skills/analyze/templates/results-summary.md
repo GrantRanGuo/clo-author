@@ -70,6 +70,10 @@ These statuses describe the investigation. Review states follow `framework/rules
 
 ---
 
+## Specification history
+
+Link the run history, specification plan and independent dispatch log once. Give the reconciliation result and scope. Cite run IDs for reported estimates. Account for missing, failed, interrupted, superseded and excluded attempts, including nulls. Identify which choices followed outcome inspection and why they changed. Separate different estimands and summarize sensitivity within each group. Preserve earlier results and note incomplete historical coverage. See `framework/skills/analyze/references/specification-history.md`.
+
 ## Robustness
 
 | Check | Result | Consistent with main? | Table/Figure |

@@ -3,6 +3,7 @@
 ## Quality Gates
 - [ ] Canonical submission thresholds in `framework/rules/quality.md` met
 - [ ] Both original referee reports match the assignment, reviewed revision and handoff hashes
+- [ ] The version 2 scorecard names the saved verifier report and its SHA-256. The report check returned `MATCHED` for this revision. All cited logs and exclusions were independently checked
 - [ ] `framework.quality_gate` ran with `--gate submission` on this revision and exited 0 with `PASSED`. All warnings are visible and required reconciliations complete
 - [ ] Every required review and verification check passed for current artifacts; exclusions have substantive reasons
 - [ ] Current verification report covers the applicable checks in `framework/skills/submit/templates/audit-10-checks.md` with no failures or pending requirements

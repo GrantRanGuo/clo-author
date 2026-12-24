@@ -1,7 +1,7 @@
 {
   "files": {
     ".agents/skills/analyze/SKILL.md": {
-      "sha256": "713d4a6c00e17f420c64f81517a4fa5384571873d9f4b365c3c89292632f28f2",
+      "sha256": "8378f6d9b994c93ff3314146a691e24c6c411d337c27113416b4fbac6d7e6017",
       "source": "framework/skills/analyze/workflow.md"
     },
     ".agents/skills/analyze/config/replication-tolerances.json": {
@@ -20,6 +20,10 @@
       "sha256": "4688018bc0609e1d02ccfc78b665b8625941c1782a8344e5be8a1d00090fbd39",
       "source": "framework/skills/analyze/references/r-output.md"
     },
+    ".agents/skills/analyze/references/specification-history.md": {
+      "sha256": "2c9a517021628c83751ec3febf5a2c43af3766eb52945f5e8c90183bb73e287c",
+      "source": "framework/skills/analyze/references/specification-history.md"
+    },
     ".agents/skills/analyze/references/table-standards.md": {
       "sha256": "c54fd2fbb61df0d0be283240dc75d1f9e0c47884f10705dc1104a6bf6b39df68",
       "source": "framework/skills/analyze/references/table-standards.md"
@@ -29,7 +33,7 @@
       "source": "framework/skills/analyze/templates/paper-to-code-map.md"
     },
     ".agents/skills/analyze/templates/pre-code-report.md": {
-      "sha256": "743db66990313b40237efea6edddad41f59771c18fdcb15ea0c28409dc4a7ac5",
+      "sha256": "f91f2de995981834b96735ee6c9ae782cb405da9d9740309c651149c38894eb6",
       "source": "framework/skills/analyze/templates/pre-code-report.md"
     },
     ".agents/skills/analyze/templates/python-script-structure.py": {
@@ -41,11 +45,11 @@
       "source": "framework/skills/analyze/templates/r-script-structure.R"
     },
     ".agents/skills/analyze/templates/results-summary.md": {
-      "sha256": "49cc28a28217b076b1117fb102d8adad477e95455e751b431df7ec21b21edb2e",
+      "sha256": "73644d43336151d7d038d3dd2fb5e98dbe8cb3f5abe8bdcf4ca9e563ddfb4e59",
       "source": "framework/skills/analyze/templates/results-summary.md"
     },
     ".agents/skills/analyze/templates/stata-script-structure.do": {
-      "sha256": "eeaeb935d4ae10e607d82659e87a4522bf0d2d79a217b29603fe3a7f8ef88324",
+      "sha256": "127e2749b91ca146e5df2a39ff12f1425fbbf6d7ccaec147b657e8cf9258813d",
       "source": "framework/skills/analyze/templates/stata-script-structure.do"
     },
     ".agents/skills/careful/SKILL.md": {
@@ -181,7 +185,7 @@
       "source": "framework/skills/review/templates/causal-audit-4-phases.md"
     },
     ".agents/skills/review/templates/code-review-16-categories.md": {
-      "sha256": "a771d30d8f4770e5623eb42e66e6efc794762f6a33eb7f08e6d3b896e3374d4e",
+      "sha256": "151eeaa2f1810707717d50f198fe42dca31f0ecefd99526eeaff1bf3db38030d",
       "source": "framework/skills/review/templates/code-review-16-categories.md"
     },
     ".agents/skills/review/templates/data-review-6-categories.md": {
@@ -313,7 +317,7 @@
       "source": "framework/skills/strategize/templates/theory-memo.md"
     },
     ".agents/skills/submit/SKILL.md": {
-      "sha256": "33b797be4ba2386ad088cb108b4aac4ba08073caad26f920aa54b7c5f9c5b2bd",
+      "sha256": "1be72c80b26bffddc05a684430ad1a28318999d7665fe1b038d7e511bcf64270",
       "source": "framework/skills/submit/workflow.md"
     },
     ".agents/skills/submit/gotchas.md": {
@@ -333,8 +337,12 @@
       "source": "framework/skills/submit/templates/replication-readme.md"
     },
     ".agents/skills/submit/templates/submission-checklist.md": {
-      "sha256": "b5e875577690638d100a43c683314c49d6aa981eb7a6253aced1a15452ffe333",
+      "sha256": "3bc572869af05c0c56b90efec4cf42e5d538468d2909863b9f36aa659ed791fb",
       "source": "framework/skills/submit/templates/submission-checklist.md"
+    },
+    ".agents/skills/submit/templates/verification-report.md": {
+      "sha256": "bc366a284458b658bad0243261c97e0c5ad7ae594c1ea329f2cbb2290a88af35",
+      "source": "framework/skills/submit/templates/verification-report.md"
     },
     ".agents/skills/talk/SKILL.md": {
       "sha256": "f0b38bddc36f2621c31c114fa7051f903537497f49b66056f0dbfc883c07dd36",
@@ -413,7 +421,7 @@
       "source": "framework/agents/coder-critic.md"
     },
     ".claude/agents/coder.md": {
-      "sha256": "83745d8a245e5ab7ac7d682358b42628d3759ca338c614922c0673d718a66a45",
+      "sha256": "987501ac1d4d5b6bf84f1c5ffa43f9e436ae0a59edfd229bac4c97ad10cd9347",
       "source": "framework/agents/coder.md"
     },
     ".claude/agents/data-engineer.md": {
@@ -485,7 +493,7 @@
       "source": "framework/agents/theorist.md"
     },
     ".claude/agents/verifier.md": {
-      "sha256": "6b9cb659bfc1335021cc6749df1636f3556914a3ba4db7d6ee2efb5f564e0677",
+      "sha256": "83f28c96ae1c39dae7085e5bb64f07c418f0c348c93fc3b4f1744bdbb8624aee",
       "source": "framework/agents/verifier.md"
     },
     ".claude/agents/writer-critic.md": {
@@ -541,7 +549,7 @@
       "source": "framework/rules/data-sourcing.md"
     },
     ".claude/rules/explorations.md": {
-      "sha256": "1a7bde6efda2fcdf959bdc321f8d8c84a209eb255b10a875bad80267df120027",
+      "sha256": "b97160bc5c9b17b2e9ab2ffe8fe4cd1f326edfac1eaf7138bd31d9674f4eca20",
       "source": "framework/rules/explorations.md"
     },
     ".claude/rules/html-dashboard.md": {
@@ -569,7 +577,7 @@
       "source": "framework/rules/permissions.md"
     },
     ".claude/rules/quality.md": {
-      "sha256": "5521ccb9f4fe34baa61609e1c6e21b031b32589a6256417e0d08e5602e06e117",
+      "sha256": "90f091f93cf80944ac0f83c658efefca08bc945e31fe0ac44b7c78ca56f47142",
       "source": "framework/rules/quality.md"
     },
     ".claude/rules/reference.md": {
@@ -589,7 +597,7 @@
       "source": "framework/rules/working-paper-format.md"
     },
     ".claude/skills/analyze/SKILL.md": {
-      "sha256": "0f790bed57e6f1beabb26bed69b2858c0346423a0b0b0906fd4ee319154863ea",
+      "sha256": "baeb4fd20c26f9ec7c6dac69846c76d596088ccb97fcaab179e023ceb8dac72e",
       "source": "framework/skills/analyze/workflow.md"
     },
     ".claude/skills/analyze/config/replication-tolerances.json": {
@@ -608,6 +616,10 @@
       "sha256": "4688018bc0609e1d02ccfc78b665b8625941c1782a8344e5be8a1d00090fbd39",
       "source": "framework/skills/analyze/references/r-output.md"
     },
+    ".claude/skills/analyze/references/specification-history.md": {
+      "sha256": "2c9a517021628c83751ec3febf5a2c43af3766eb52945f5e8c90183bb73e287c",
+      "source": "framework/skills/analyze/references/specification-history.md"
+    },
     ".claude/skills/analyze/references/table-standards.md": {
       "sha256": "b4bc1d7074d64f07143b6aa992f44d659fb30b0679e3aaca6585a41d34544669",
       "source": "framework/skills/analyze/references/table-standards.md"
@@ -617,7 +629,7 @@
       "source": "framework/skills/analyze/templates/paper-to-code-map.md"
     },
     ".claude/skills/analyze/templates/pre-code-report.md": {
-      "sha256": "743db66990313b40237efea6edddad41f59771c18fdcb15ea0c28409dc4a7ac5",
+      "sha256": "f91f2de995981834b96735ee6c9ae782cb405da9d9740309c651149c38894eb6",
       "source": "framework/skills/analyze/templates/pre-code-report.md"
     },
     ".claude/skills/analyze/templates/python-script-structure.py": {
@@ -629,11 +641,11 @@
       "source": "framework/skills/analyze/templates/r-script-structure.R"
     },
     ".claude/skills/analyze/templates/results-summary.md": {
-      "sha256": "a17b0b28686a95932ce5963defd961df65e711bebc60301abd7025dd716f798f",
+      "sha256": "c644020ba49e5450a101a25d38eb3184ac3f4c05fef045a5ab0cb00c7f5d1b13",
       "source": "framework/skills/analyze/templates/results-summary.md"
     },
     ".claude/skills/analyze/templates/stata-script-structure.do": {
-      "sha256": "eeaeb935d4ae10e607d82659e87a4522bf0d2d79a217b29603fe3a7f8ef88324",
+      "sha256": "127e2749b91ca146e5df2a39ff12f1425fbbf6d7ccaec147b657e8cf9258813d",
       "source": "framework/skills/analyze/templates/stata-script-structure.do"
     },
     ".claude/skills/careful/SKILL.md": {
@@ -765,7 +777,7 @@
       "source": "framework/skills/review/templates/causal-audit-4-phases.md"
     },
     ".claude/skills/review/templates/code-review-16-categories.md": {
-      "sha256": "eb1ab4999f885f6ab546a720c8143cdf96ef0b9b91b688f8d7d6b30b53bae79c",
+      "sha256": "919f3c7258a9f3a762a0612b045b8d8399ac523f18933d1a6988e3eee7e392c5",
       "source": "framework/skills/review/templates/code-review-16-categories.md"
     },
     ".claude/skills/review/templates/data-review-6-categories.md": {
@@ -897,7 +909,7 @@
       "source": "framework/skills/strategize/templates/theory-memo.md"
     },
     ".claude/skills/submit/SKILL.md": {
-      "sha256": "c0706ac2d4a5f4428253f91d3dde33207772fe3a3d9e16efd3b1b5cde69c3bf3",
+      "sha256": "834ed1d6e499701c3090e069bce52bdf4bac859dd743bf6588ab093d20bd8623",
       "source": "framework/skills/submit/workflow.md"
     },
     ".claude/skills/submit/gotchas.md": {
@@ -917,8 +929,12 @@
       "source": "framework/skills/submit/templates/replication-readme.md"
     },
     ".claude/skills/submit/templates/submission-checklist.md": {
-      "sha256": "b5e875577690638d100a43c683314c49d6aa981eb7a6253aced1a15452ffe333",
+      "sha256": "3bc572869af05c0c56b90efec4cf42e5d538468d2909863b9f36aa659ed791fb",
       "source": "framework/skills/submit/templates/submission-checklist.md"
+    },
+    ".claude/skills/submit/templates/verification-report.md": {
+      "sha256": "bc366a284458b658bad0243261c97e0c5ad7ae594c1ea329f2cbb2290a88af35",
+      "source": "framework/skills/submit/templates/verification-report.md"
     },
     ".claude/skills/talk/SKILL.md": {
       "sha256": "d35243b3fe2cc29411db50a1bebdc52bfbbd425e8dbf4bad373100e0d32f4439",
@@ -997,7 +1013,7 @@
       "source": "framework/agents/coder-critic.md"
     },
     ".codex/agents/clo-coder.toml": {
-      "sha256": "e354e3f3474c5b0f19e4b167870c8847536e5977f58ede217769b67d869166c5",
+      "sha256": "7a8dd7d43475c6e33587b013601abdc93ac9397f730634c96f0fdf0ffc486fb5",
       "source": "framework/agents/coder.md"
     },
     ".codex/agents/clo-data-engineer.toml": {
@@ -1069,7 +1085,7 @@
       "source": "framework/agents/theorist.md"
     },
     ".codex/agents/clo-verifier.toml": {
-      "sha256": "991292e7d7b1dc96c2b922708fcf07d86b865783c733f8d12eed848d211583bf",
+      "sha256": "0bcc6b19d3c391a8b15eb5c66307226e3a16a51c0bae6341ecb8d6a904ca533e",
       "source": "framework/agents/verifier.md"
     },
     ".codex/agents/clo-writer-critic.toml": {
