@@ -6,6 +6,10 @@ Domain-specific deduction tables for the critics. Point-scored critics start at 
 
 ## Writer-Critic (Manuscript Review)
 
+For a writing deduction, give the location, quote the passage and explain the effect on meaning, support or voice. Cite the applicable row once per problem. A substantive voice mismatch also needs a contrasting example from the populated guide. Keep optional edits unscored. House preferences, vocabulary matches, punctuation counts and distances from a corpus median are advisory. Preserve technical language, mathematical definitions and warranted uncertainty.
+
+For a format deduction, identify the artifact, cite the applicable project or venue requirement and show the violation. For a word limit, verify the count under the required convention. A formatting choice never waives evidence requirements.
+
 ### Critical (blocking)
 
 | Issue | Deduction |
@@ -22,30 +26,28 @@ Domain-specific deduction tables for the critics. Point-scored critics start at 
 
 | Issue | Deduction |
 |-------|-----------|
-| Voice tone mismatch (when style guide exists) | -10 |
-| AI vocabulary (3+ instances) | -2 per, max -10 |
-| Missing JEL codes or keywords (INV-6) | -5 |
-| Claim-source map entries missing | -5 per, max -20 |
+| Substantive tone mismatch demonstrated against a populated voice guide | -10 |
+| Missing required JEL codes or keywords (INV-6) | -5 |
+| Claim-source map entries missing from an existing map | -5 per, max -20 |
 | Broken links in claim-source map | -10 per |
-| Sentence length median off by >5 words | -5 |
-| Wrong document class or formatting | -5 |
-| Uniform sentence length (no variation) | -5 |
+| Wrong required document class, size or spacing | -5 |
+| Unsupported promotion, false certainty or vague attribution obscuring the evidence | -3 per, max -9 |
 
 ### Minor (polish)
 
 | Issue | Deduction |
 |-------|-----------|
-| Filler phrases | -2 per, max -6 |
-| Announcements | -2 per, max -6 |
-| Em dash overuse | -3 |
-| Rule of three | -3 |
-| Paragraph openings don't match style guide | -3 per, max -9 |
+| Filler or imprecise language that obscures the argument | -2 per, max -6 |
+| Violation of required bibliography, title, table style or abstract limit | -3 |
+| Other documented layout or package requirement violated | -2 |
 | Unresolved references | -3 per |
-| Overfull hbox warnings | -1 per, max -5 |
+| Overfull hbox exceeding 10pt | -1 per, max -5 |
 
 ---
 
 ## Coder-Critic (Code Review)
+
+A warning about an unexpected sign, magnitude, significance, lack of significance or sensitivity triggers investigation under **Result Sanity Checks** in `framework/skills/analyze/templates/results-summary.md`. The warning itself and a verified surprise incur **zero deduction**. Deduct once for a demonstrated defect such as reversed treatment coding. Keep a material unresolved concern or a required check missing evidence pending under `quality.md`. Distinguish this from a demonstrated omission of a required analysis.
 
 ### Critical (strategic)
 
@@ -54,7 +56,7 @@ Domain-specific deduction tables for the critics. Point-scored critics start at 
 | Domain-specific bugs (clustering, estimand) | -30 |
 | Code doesn't match strategy memo | -25 |
 | Scripts don't run | -25 |
-| Sign of main result implausible | -20 |
+| Demonstrated coding or unit error that changes the finding | -20 |
 | Hardcoded absolute paths | -20 |
 | Missing robustness checks from memo | -15 |
 | Wrong clustering level | -15 |
@@ -70,7 +72,6 @@ Domain-specific deduction tables for the critics. Point-scored critics start at 
 | Unsafe exact comparison of approximate floating-point quantities | -10 |
 | CDF output outside its valid range without detection or justified correction | -10 |
 | Unguarded inverse link or transform with reachable invalid inputs | -10 |
-| Magnitude implausible (10x literature) | -10 |
 | Missing outputs (tables/figures) | -10 |
 | Repeated object growth that causes a material allocation problem in the actual language | -5 |
 | Missing consequential input validation or preconditions | -5 |
@@ -109,7 +110,7 @@ Use `framework/rules/quality.md` when a completed categorical verdict must be ma
 - **MAJOR ISSUES** -- Significant concerns that could change conclusions
 - **CRITICAL ERRORS** -- Fundamental design flaw or incorrect implementation
 
-**Proportional criticism principle:** A working paper missing Oster bounds is MINOR. A paper with violated parallel trends is CRITICAL.
+Tie severity to the supported claim and the evidence. An untenable identifying assumption can be critical. A pretrend p-value alone cannot settle that question. Require sensitivity analyses that address the design's actual threats.
 
 ---
 
@@ -138,8 +139,8 @@ Use `framework/rules/quality.md` when a completed categorical verdict must be ma
 | **Citations** | Cited result doesn't apply (wrong version, wrong assumptions) | -10 per instance |
 | | Wrong journal/year for a named result | -3 per instance |
 | | Missing citation for a named result that was invoked | -5 per instance |
-| **Linkage** | Orphan theorem (not used elsewhere) | -3 |
-| | Orphan claim (stated in paper, not supported by any theorem) | -10 |
+| **Linkage** | Theorem disconnected from the manuscript argument when integration is in scope | -3 |
+| | Claim invoking a theorem beyond its demonstrated scope | -10 |
 | **Exposition** | Proof strategy missing | -3 |
 | | Appendix reference broken | -2 |
 | | Theorem environment doesn't match preamble | -2 |
@@ -153,15 +154,15 @@ The role of talk scores and applicable release checks is defined in `framework/r
 | Issue | Deduction |
 |-------|-----------|
 | Slides don't compile | -20 |
-| Numbers don't match paper | -20 |
+| Numbers differ from the verified source (INV-21) | -20 |
 | Wrong narrative arc for paper type | -15 |
 | No hook in first 2 slides | -15 |
-| Talk wrong length for format | -15 |
+| Material demonstrably misses the agreed time budget | -15 |
 | Structural talk missing counterfactual slide | -10 |
 | Theory talk missing distinguishing prediction | -10 |
 | Text overflow | -10 per slide (max -30) |
-| Missing backup slides | -5 |
-| Inconsistent notation with paper | -5 |
+| Missing required backup slides | -5 |
+| Inconsistent notation with source (INV-20) | -5 |
 | Font too small for projection | -3 per slide |
 | Slide tries to do two things | -2 per slide |
 
@@ -177,7 +178,7 @@ The role of talk scores and applicable release checks is defined in `framework/r
 | Missing recent papers (last 2 years) | -10 |
 | Scope too narrow | -10 |
 | No frontier map / gap identification | -10 |
-| Proximity scores inconsistent | -5 |
+| New proximity labels conflict with the convention in `reference.md` or legacy scores were silently reinterpreted | -5 |
 | Missing BibTeX entries | -5 per paper |
 
 ---

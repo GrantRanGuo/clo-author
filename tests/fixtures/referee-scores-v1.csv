@@ -1,0 +1,21 @@
+case,rubric,points,weights,reported,subtotal,expected,comparison
+A01-domain,domain,15 15 10 10 5,30 25 20 15 10,12,,12.25,rounded
+A01-methods,methods/reduced-form,10 20 5 0 70,35 25 20 15 5,13,13,13,exact
+C01-domain,domain,25 30 10 10 10,30 25 20 15 10,20,20,19.5,rounded
+C01-methods,methods/reduced-form,10 15 5 5 90,35 25 20 15 5,15,13.5,13.5,mismatch
+C03-domain,domain,30 35 20 15 15,30 25 20 15 10,26,,25.5,rounded
+C03-methods,methods/reduced-form,5 15 5 5 100,35 25 20 15 5,14,,12.25,mismatch
+A03-domain,domain,20 20 15 10 10,30 25 20 15 10,16,16,16.5,rounded
+A03-methods,methods/reduced-form,10 20 5 5 80,,19,,14.25,mismatch
+A05-domain,domain,20 25 15 10 10,30 25 20 15 10,18,,17.75,rounded
+C05-domain,domain,20 20 15 10 10,30 25 20 15 10,16,16.5,16.5,rounded
+C06-domain,domain,15 15 10 10 30,30 25 20 15 10,15,15,14.75,rounded
+C06-methods,methods/reduced-form,10 20 10 15 90,35 25 20 15 5,18,18,17.25,mismatch
+A06-domain,domain,20 15 15 10 10,30 25 20 15 10,15,15,15.25,rounded
+A06-methods,methods/reduced-form,10 20 5 0 70,35 25 20 15 5,13,13,13,exact
+A08-domain,domain,20 30 15 10 10,30 25 20 15 10,19,,19,exact
+A08-methods,methods/reduced-form,10 20 5 0 80,35 25 20 15 5,14,,13.5,rounded
+C08-domain,domain,15 15 10 10 5,30 25 20 15 10,12,12,12.25,rounded
+C08-methods,methods/reduced-form,10 20 5 5 70,35 25 20 15 5,14,14,13.75,rounded
+C10-domain,domain,20 25 15 10 10,30 25 20 15 10,18,18,17.75,rounded
+C10-methods,methods/reduced-form,10 15 5 0 60,35 25 20 15 5,11,11.25,11.25,rounded

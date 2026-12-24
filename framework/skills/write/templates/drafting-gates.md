@@ -12,4 +12,4 @@ For an authorized full draft, continue through these groups and provide progress
 
 Before inserting project results, inspect the relevant actual output and active promotion ledger/hash evidence. Require the artifacts supporting each claim, not a fixed combination of table and figure. Never substitute predicted results or unpromoted exploration output.
 
-Missing evidence leaves the dependent claims pending; continue independent authorized sections or clearly labeled placeholders if a skeleton was requested. Missing optional voice guidance uses existing prose and domain conventions. Exact calibration remains a dependency only when explicitly required by the user.
+Missing evidence leaves the dependent claims pending. Continue independent authorized sections or clearly labeled placeholders if a skeleton was requested. Follow `framework/rules/content-standards.md` for the prose default when optional voice guidance is missing. Exact calibration remains a dependency only when explicitly required by the user.

@@ -1,8 +1,7 @@
 # AEA RCT Registry -- Pre-Analysis Plan Template
 
 **Registry:** [AEA RCT Registry](https://www.socialscienceregistry.org/)
-**Requirement:** Must be registered BEFORE intervention begins.
-**Format:** Most structured format. All fields required.
+Use this planning aid for eligible randomized social science trials. Verify the [current registry fields and eligibility](https://docs.socialscienceregistry.org/registration_guidelines), including conditional fields. Register before intervention for preregistered status. Later registration is possible. [AEA journal policy](https://www.aeaweb.org/journals/policies/rct-registry) requires field experiments to be registered before journal submission.
 
 ---
 
@@ -10,19 +9,20 @@
 
 **Title:** [Study title]
 **Authors:** [Full author list with affiliations]
-**Registration date:** [YYYY-MM-DD]
-**Pre-analysis plan date:** [YYYY-MM-DD]
+**Trial and intervention start dates** [planned or actual, labeled separately]
+**Registration and PAP dates** [actual submission, registration and plan upload dates if available, otherwise pending]
+**Prior knowledge** [data access, outcomes seen, analyses already run and what remains prospective]
 
 ---
 
 ## 2. Study Information
 
 **Abstract:** [150 words or fewer describing the study]
-**Registration category:** [RCT / Cluster-RCT / Natural experiment]
+**Randomized design** [individual or cluster assignment, arms and strata as applicable]
 **Keywords:** [list]
 **JEL codes:** [list]
 
-**IRB information:**
+**Ethics and IRB information, as applicable**
 - IRB institution: [name]
 - IRB approval number: [number]
 - IRB approval date: [date]
@@ -107,8 +107,8 @@ $$
 
 | Subgroup | Justification | Pre-specified? |
 |----------|---------------|---------------|
-| [Gender] | [theoretical reason] | Yes |
-| [Baseline outcome] | [heterogeneity in treatment effects] | Yes |
+| [Subgroup] | [theoretical reason] | [status, date and evidence] |
+| [Baseline outcome] | [heterogeneity in treatment effects] | [status, date and evidence] |
 
 ---
 
@@ -144,7 +144,7 @@ $$
 
 ## 10. Data and Analysis
 
-- **Software:** [R / Python / Julia]
+- **Software:** [actual software and versions, including Stata when used]
 - **Analysis scripts:** [will be deposited at {location}]
 - **Data availability:** [public / restricted / embargoed until {date}]
 - **Attrition handling:** [bounds / Lee bounds / inverse probability weighting]

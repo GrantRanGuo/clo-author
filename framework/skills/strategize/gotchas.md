@@ -4,10 +4,8 @@ Known failure points and edge cases for identification strategy design.
 
 ## Design Selection
 
-- Strategist defaults to DiD when event timing is mentioned. Explicitly state the design if you want IV/RDD/other.
-- "Staggered adoption" does not automatically mean DiD is the right choice. If treatment is endogenous, DiD won't save you.
-- For staggered DiD: Callaway and Sant'Anna (2021) or Sun and Abraham (2021) are required references. TWFE is flagged as a potential problem by the strategist-critic.
-- Selection-on-observables is the weakest design. The strategist should always explain why it's credible in this specific setting, not just invoke Oster bounds.
+- Start from the requested claim. For a measurement question, specify the eligible population, observed denominator, missingness and validation. Event timing by itself supplies no counterfactual.
+- For staggered adoption, justify comparisons, support and aggregation. For any causal interpretation, defend the assumptions and state what remains open.
 
 ## Strategy Memo
 
@@ -26,7 +24,7 @@ Known failure points and edge cases for identification strategy design.
 ## Theory Mode
 
 - Theory mode (`/strategize theory`) dispatches the theorist agent, not the strategist. Different workflow, different output.
-- The theorist assumes the identification strategy is given. If the strategy is wrong, the theory will be valid but irrelevant.
+- For a result supporting an empirical strategy, check the link to the stated design. A standalone theorem needs its own assumptions and claim.
 - Notation must match the paper's existing conventions. The theorist-critic checks INV-7 (notation consistency).
 - "Standard regularity conditions" is never acceptable. State every assumption.
 

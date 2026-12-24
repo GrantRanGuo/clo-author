@@ -1,7 +1,7 @@
 ---
 name: "new-project"
-description: "Full research pipeline from idea to paper. Orchestrates all phases — discovery, strategy, analysis, writing, peer review, and submission. Use when starting a new research project from scratch."
-argument-hint: "[research topic or 'interactive' for guided start]"
+description: "Start or resume the research pipeline inside a project. Coordinate discovery, strategy, analysis, writing, peer review and submission preparation within the requested scope."
+argument-hint: "[research topic | interactive]"
 allowed-tools: "Read,Grep,Glob,Write,Edit,Bash,Task,WebSearch,WebFetch"
 ---
 

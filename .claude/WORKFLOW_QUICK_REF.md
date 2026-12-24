@@ -77,11 +77,11 @@ Weighted aggregate: Literature 10% + Data 10% + Identification 25% + Code 15% + 
 
 ## Explorations and Promotion
 
-- **All** computed output goes to `explorations/<slug>/output/` — never to `manuscript/tables|figures/` (INV-18)
-- 60/100 quality threshold inside explorations (vs. 80/100 for `scripts/` and the manuscript); no plan needed for small ones
-- Agents end with a **Promotion Request**; only the PI runs `/promote <path> --reason "..."` (copy + SHA-256 ledger in `manuscript/PROMOTIONS.md`)
-- `/promote verify` / `/promote list` — check or view the ledger
-- See `.claude/rules/explorations.md`
+- Save computed artifacts in `explorations/<slug>/output/`. Use task-specific checks and the [quality rule](../framework/rules/quality.md) for required independent review. There is no separate exploration score.
+- For inspection or cleaning, record diagnostics and reproducibility details. When analysis produces estimates, write `results_summary.md` with uncertainty, sanity checks and open warnings.
+- Include a Promotion Request table only for manuscript candidates. List the source, proposed target, producing script and reason. A proposal, review score or code graduation grants no promotion authority.
+- Only the PI can explicitly authorize the specific result and operation. The coordinating assistant may execute that request through `/promote`. Preserve the SHA-256 ledger and keep sources of active promotions in place.
+- Use `/promote list` to inspect the ledger, `/promote verify` for routine checks and `/promote verify --strict` for submission. See the [exploration and promotion rule](../framework/rules/explorations.md).
 
 ---
 

@@ -9,17 +9,21 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import statistics
 import sys
 
-from paper_coherence import inside, lex_tex, mask_math, source_text
+from paper_coherence import (UNPARSED_TABLE_ENVS, blank, environment_spans, inside,
+                             lex_tex, mask_math, mask_nonprose, source_text)
 
 PATTERNS = "framework/skills/write/templates/cleanup-patterns.md"
 STYLE_GUIDE = "framework/references/personal-style-guide.md"
 WORDS_PER_PAGE = 300
 WORD = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*|\d+(?:[.,]\d+)*")
+HIT_LABELS = {"ai_vocabulary": "Vocabulary matches", "stacked_hedging": "Qualifier sequences",
+              "filler": "Possible filler phrases"}
 
 
 def read(root, path):
@@ -31,10 +35,45 @@ def read(root, path):
     return path.read_text(encoding="utf-8")
 
 
+def guide_median(text, gaps):
+    rows = re.findall(r"(?m)^[ \t]*\|?[ \t]*Median sentence length \(words\)[ \t]*\|"
+                      r"[ \t]*([-+]?\d+(?:\.\d+)?)[ \t]*(?:\||$)", text)
+    values = {float(value) for value in rows}
+    if len(values) == 1:
+        value = next(iter(values))
+        if math.isfinite(value) and value > 0:
+            return value
+    if rows:
+        gaps.append("Invalid or conflicting guide medians. Sentence length comparison unavailable.")
+    return None
+
+
+def phrase_lists(text):
+    def prompt(label):
+        # A blank entry must not consume the next prompt or heading.
+        match = re.search(r"\*\*" + re.escape(label) + r"\*\*[ \t]*--[ \t]*([^\n]*)", text)
+        return match.group(1) if match else ""
+
+    def quoted(block):
+        phrases = {s.strip().rstrip(". …").lower() for s in re.findall(r'"([^"\n]+)"', block)}
+        return phrases - {""}
+
+    terms = {s.strip().lower() for s in prompt("AI vocabulary").split(",") if s.strip()}
+    section = re.search(r"(?ims)^## Filler Phrases[ \t]*\n(.*?)(?=^## |\Z)", text)
+    filler = quoted(section.group(1)) if section else set()
+    if filler:
+        # Inline examples supplement the main list and cannot establish coverage on their own.
+        filler.update(quoted(prompt("Filler phrases")))
+        filler.update(quoted(prompt("Meta-commentary")))
+    return {"ai_vocabulary": sorted(terms) or None,
+            "stacked_hedging": sorted(quoted(prompt("Excessive hedging"))) or None,
+            "filler": sorted(filler) or None}
+
+
 def load_resources(root):
-    lists = {"ai_vocabulary": None, "stacked_hedging": None, "filler": None}
+    lists = dict.fromkeys(HIT_LABELS)
     resources, gaps = {}, []
-    target = None
+    median = None
     for name in (PATTERNS, STYLE_GUIDE):
         path = root / name
         if not path.is_file():
@@ -43,47 +82,36 @@ def load_resources(root):
             continue
         text = read(root, path)
         resources[name] = {"status": "read", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        # Ignore HTML comments and fenced examples in the two Markdown resources.
+        text = re.sub(r"(?ms)<!--.*?(?:-->|\Z)|^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[ \t]*$|\Z)", "", text)
         if name == STYLE_GUIDE:
-            match = re.search(r"Median sentence length \(words\)\s*\|\s*(\d+(?:\.\d+)?)\s*\|", text)
-            target = float(match.group(1)) if match else None
-            resources[name]["calibration"] = "set" if target is not None else "not_set"
+            median = guide_median(text, gaps)
+            resources[name]["calibration"] = "set" if median is not None else "not_set"
             continue
-        match = re.search(r"\*\*AI vocabulary\*\*\s*--\s*([^\n]+)", text)
-        if match:
-            lists["ai_vocabulary"] = [term.strip().lower() for term in match.group(1).split(",") if term.strip()]
-        else:
-            gaps.append("AI vocabulary list was not recognized in " + name)
-        filler = []
-        section = re.search(r"(?im)^## Filler Phrases\s*\n([\s\S]*?)(?=^## |\Z)", text)
-        if section:
-            filler.extend(re.findall(r'"([^"\n]+)"', section.group(1)))
-        for match in re.finditer(r"\*\*(?:Filler phrases|Meta-commentary)\*\*\s*--\s*([^\n]+)", text):
-            filler.extend(re.findall(r'"([^"\n]+)"', match.group(1)))
-        if filler:
-            lists["filler"] = sorted({s.rstrip(". …").lower() for s in filler if s.rstrip(". …")})
-        else:
-            gaps.append("Filler phrase list was not recognized in " + name)
-        match = re.search(r"\*\*Excessive hedging\*\*\s*--\s*([^\n]+)", text)
-        if match:
-            lists["stacked_hedging"] = [s.rstrip(". …").lower() for s in re.findall(r'"([^"\n]+)"', match.group(1))]
-        if not lists["stacked_hedging"]:
-            lists["stacked_hedging"] = None
-            gaps.append("Stacked-hedging phrases were not recognized in " + name)
-    return lists, target, resources, gaps
+        lists = phrase_lists(text)
+        for group, terms in lists.items():
+            if terms is None:
+                gaps.append(f"{HIT_LABELS[group]} not checked. Missing or empty list in {name}")
+    return lists, median, resources, gaps
 
 
-def prose_from_tex(text):
+def prose_from_tex(text, gaps=None):
     text = source_text(text)
     begin = re.search(r"\\begin\{document\}", text)
     if begin:
-        text = text[begin.end():]
+        text = blank(text[:begin.end()]) + text[begin.end():]
     text = text.split(r"\end{document}", 1)[0]
-    text = re.sub(r"\\begin\{(table\*?|figure\*?|tabular\*?|tabularx|longtable|tblr|longtblr|equation\*?|align\*?|alignat\*?|gather\*?|multline\*?)\}.*?\\end\{\1\}", " ", text, flags=re.S)
-    text = mask_math(text)
+    spans, issues = environment_spans(text)
+    if gaps is not None:
+        gaps.extend(issues)
+        gaps.extend((s.start, f"{s.name} cells excluded from prose. Table syntax unparsed.")
+                    for s in spans if s.name in UNPARSED_TABLE_ENVS)
+    text = mask_math(mask_nonprose(text, spans))
     text = re.sub(r"\\(?:cite[a-zA-Z]*|textcite|parencite|autocite|cref|Cref|ref|eqref|pageref|label|input|include|subfile|includegraphics|bibliography|addbibresource)\*?(?:\s*\[[^\]]*\])*\s*\{[^{}]*\}", " ", text)
     text = re.sub(r"\\(?:begin|end)\{[^{}]*\}", " ", text)
     text = re.sub(r"\\(?:section|subsection|subsubsection|chapter|title|author|date)\*?(?:\[[^\]]*\])?\s*\{[^{}]*\}", " ", text)
     text = text.replace("---", " — ").replace(r"\textemdash", " — ")
+    text = re.sub(r"\\par\b", "\n\n", text)
     text = re.sub(r"\\[A-Za-z@]+\*?", " ", text)
     return re.sub(r"[ \t]+", " ", re.sub(r"[{}~]", " ", text)).strip()
 
@@ -95,29 +123,34 @@ def sentences(prose):
 
 
 def measure(files, root, language="auto"):
-    lists, target, resources, gaps = load_resources(root)
+    lists, median, resources, gaps = load_resources(root)
     texts = [read(root, f) for f in files]
-    prose = "\n".join(prose_from_tex(text) for text in texts)
+    passages = []
+    for file, text in zip(files, texts):
+        issues = lex_tex(text, mask_verbatim=True)[1]
+        passages.append(prose_from_tex(text, issues))
+        for offset, reason in issues:
+            gaps.append(f"{file.relative_to(root).as_posix()}:{text.count(chr(10), 0, offset) + 1}: {reason}")
+    prose = "\n".join(passages)
     unsupported = language == "other" or bool(re.search(r"[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]", prose))
     report = dict(schema_version=1, status="completed_advisory", language="unsupported_or_mixed" if unsupported else "english_declared" if language == "en" else "english_heuristic",
                   files=[f.relative_to(root).as_posix() for f in files],
                   source_hashes={f.relative_to(root).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in files},
                   resources=resources, gaps=gaps, metrics=None,
-                  limitations=["Approximate source-text counts, not rendered PDF measurements or an authorship detector.",
-                               "Directory input scans selected .tex files individually; it does not expand includes. Listed files define coverage.",
-                               "English tokenization and sentence splitting are heuristic. Use --language other for unsupported languages; automatic detection is limited.",
-                               "Phrase hits require editorial context. Preserve meaningful uncertainty; do not deduct a score or remove hedging automatically."])
+                  limitations=["Counts estimate source text. They cannot measure rendered pages or establish authorship.",
+                               "Selected files are scanned individually without expanding includes. Phrases and sentences stop at file and paragraph boundaries.",
+                               "English tokenization, sentence splitting and language detection are heuristic. Use --language other for unsupported languages.",
+                               "hits.ai_vocabulary is a legacy name for vocabulary matches. off_by is the observed median minus the guide median.",
+                               "No automatic deductions. Check the passage in context and preserve technical terms and meaningful uncertainty."])
     if any(re.search(r"\\(?:newcommand|renewcommand|providecommand|def\b|if[a-zA-Z]*\b)", text) for text in texts):
         gaps.append("Macros and conditionals are not evaluated; extracted prose may be incomplete.")
-    for file, text in zip(files, texts):
-        for offset, reason in lex_tex(text, mask_verbatim=True)[1]:
-            gaps.append(f"{file.relative_to(root).as_posix()}:{text.count(chr(10), 0, offset) + 1}: {reason}")
     if unsupported:
         gaps.append("English metrics not calculated for unsupported/mixed-language prose.")
         return report
-    lengths = [len(WORD.findall(s)) for s in sentences(prose)]
+    paragraphs = [p for passage in passages for p in re.split(r"\n[ \t]*\n", passage) if p.strip()]
+    lengths = [len(WORD.findall(s)) for p in paragraphs for s in sentences(p)]
     words = len(WORD.findall(prose))
-    lower = prose.lower().replace("’", "'")
+    lower = [p.lower().replace("’", "'") for p in paragraphs]
     hits = {}
     for group, terms in lists.items():
         if terms is None:
@@ -126,7 +159,8 @@ def measure(files, root, language="auto"):
         counts = {}
         for term in terms:
             pattern = r"(?<!\w)" + re.escape(term.replace("’", "'")).replace(r"\ ", r"\s+") + r"(?!\w)"
-            count = len(re.findall(pattern, lower))
+            match = re.compile(pattern)
+            count = sum(len(match.findall(p)) for p in lower)
             if count:
                 counts[term] = count
         hits[group] = counts
@@ -135,7 +169,7 @@ def measure(files, root, language="auto"):
                              p10=sorted(lengths)[len(lengths) // 10] if lengths else None,
                              p90=sorted(lengths)[min(len(lengths) - 1, len(lengths) * 9 // 10)] if lengths else None,
                              sd=round(statistics.pstdev(lengths), 2) if lengths else None,
-                             style_guide_median=target, off_by=round(mid - target, 2) if mid is not None and target is not None else None),
+                             style_guide_median=median, off_by=round(mid - median, 2) if mid is not None and median is not None else None),
                              em_dashes=dict(count=prose.count("—"), per_300_words=round(prose.count("—") * WORDS_PER_PAGE / words, 2) if words else None), hits=hits)
     if not words:
         gaps.append("No English prose tokens extracted; sentence/style metrics are not informative.")
@@ -143,19 +177,34 @@ def measure(files, root, language="auto"):
 
 
 def render(report):
-    lines = ["# Style metrics — advisory", "", f"Language: {report['language']}; {len(report['files'])} selected file(s).", ""]
+    lines = ["# Style metrics — advisory", "", f"Language: {report['language']}. Selected files: {len(report['files'])}.", ""]
     metrics = report["metrics"]
     if metrics is None:
         lines.append("English metrics not calculated.")
     else:
-        lines.extend([f"- Words: {metrics['words']}; sentences: {metrics['sentences']}.",
-                      f"- Sentence length: {json.dumps(metrics['sentence_length'])}",
-                      f"- Em dashes: {metrics['em_dashes']['count']}; per 300 words: {metrics['em_dashes']['per_300_words']}."])
+        lengths = metrics["sentence_length"]
+        lines.append(f"- Words: {metrics['words']}. Sentences: {metrics['sentences']}.")
+        if lengths["median"] is not None:
+            lines.append(f"- Sentence length in words (median {lengths['median']}, 10th–90th percentiles "
+                         f"{lengths['p10']}–{lengths['p90']}, standard deviation {lengths['sd']}).")
+            if lengths["off_by"] is not None:
+                lines.append(f"- Guide median: {lengths['style_guide_median']:g} words. "
+                             f"Observed minus guide: {lengths['off_by']:+g} words. This comparison is descriptive.")
+            else:
+                lines.append("- No single guide median available for comparison.")
+        dashes = metrics["em_dashes"]
+        rate = f" ({dashes['per_300_words']} per 300 words)" if dashes["per_300_words"] is not None else ""
+        lines.append(f"- Em dashes: {dashes['count']}{rate}.")
         for group, hits in metrics["hits"].items():
-            lines.append(f"- {group}: " + ("not checked (resource missing/unrecognized)" if hits is None else json.dumps(hits, ensure_ascii=False)))
+            if hits is None:
+                counts = "not checked (list unavailable)"
+            else:
+                counts = ", ".join(f"{term} ({count})" for term, count in hits.items()) or "no matches"
+            lines.append(f"- {HIT_LABELS[group]}: {counts}.")
     lines.extend(["", "Coverage: " + ", ".join(report["files"]), ""])
     lines.extend("- " + g for g in report["gaps"])
-    lines.extend(["", "No automatic deductions. Interpret phrase hits in context and preserve meaningful uncertainty."])
+    lines.extend(["", "No automatic deductions. Counts cannot establish authorship. Check the passage in context "
+                  "and preserve technical terms and meaningful uncertainty."])
     return "\n".join(lines)
 
 

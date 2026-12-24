@@ -12,11 +12,14 @@ Planning means recording an actionable plan for nontrivial work in `quality_repo
 
 ## Research safeguards
 
+Manuscript paths are project-owned in `project-layout.json`; see `framework/project-layout.md`. Shared workflow examples using `manuscript/`, `tables/`, `figures/` or `Bibliography_base.bib` denote the corresponding configured paths. Inspect them with `python3 scripts/project_layout.py show`. Do not fork shared functions merely to change a path. Native rule scopes and entrypoint metadata are rendered from this configuration.
+
 - Preserve existing work and project customizations. Keep critics independent of production edits and report what they actually verified.
 - Never modify the data mirror or existing raw inputs. Register data sources and build cleaned data reproducibly; keep computed results in `explorations/<slug>/output/`.
 - Numerical manuscript claims must trace to actual approved output. Keep citation verification, assumptions, and numerical checks; never fabricate results or references.
 - The PI explicitly authorizes promotion of a specific result. Maintain the promotion ledger and hashes. A score or an agent's recommendation is not permission to promote.
 - Native sandbox and trust controls remain in force. Git commits/pushes, publication, external messages, and durable memory writes require the authorization applicable to that action; package defaults do not grant it.
+- **Every Overleaf push/upload requires the PI's explicit permission for that specific outgoing draft and destination.** Show the prepared file diff and plan first. Setup, editing, compilation, review, a general request to sync, and past approval do not authorize a push. Use `scripts/overleaf_sync.py` and `framework/overleaf.md`; record the actual PI instruction and its reference, never infer or fabricate it. Approval covers one attempt of the unchanged plan, not future pushes or retries. No automatic/scheduled pushes, force pushes, direct Git/browser/API uploads, or alternate sync routes may bypass this gate. Pulling for review never authorizes overwriting local manuscript results or promoting new ones.
 
 ## Load guidance for the task
 

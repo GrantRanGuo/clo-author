@@ -1,6 +1,6 @@
 # Pre-Strategy Report Template
 
-**Purpose:** The strategist produces this report before proposing any strategy. It proves the discovery inputs (research spec, literature review, data assessment, domain profile) were loaded. If an input is missing, flag it -- do not silently assume.
+Use this template for a requested intake report. Otherwise identify the same material dependencies in the strategy memo. Reuse supplied facts and distinguish proposed assumptions from evidence.
 
 ---
 
@@ -19,7 +19,7 @@
 **Domain profile:** [loaded / not found]
 
 ### Research Question
-[One sentence from spec]
+[Question from request or specification]
 
 ### Key Findings from Literature
 - [What methods have been used for this question]
@@ -28,28 +28,21 @@
 
 ### Available Data
 - [Dataset name] -- [key variables, coverage, access]
-- [Variation available for identification]: [describe]
+- [Measurement target, denominator and coverage, or variation for a causal contrast]
 - [Panel structure]: [units x time periods, or cross-section]
 - [Known data limitations]: [missingness, measurement error, coverage gaps]
 
 ### Candidate Designs
-Based on data and domain profile, the following designs are feasible:
-1. [Design 1] -- [why feasible, what variation exploited]
-2. [Design 2] -- [why feasible, what variation exploited]
-3. [Design 3] -- [why feasible or why not]
+[For each realistic option, state the supported claim, construction or comparison, evidence for feasibility and unresolved conditions. For measurement, assess validation and coverage first.]
 
 ### Missing Inputs
 - [List any missing inputs with impact on strategy design]
 - [Mark ASSUMED placeholders where proceeding without input]
-
-Proceeding to strategy design.
 ```
 
 ---
 
 ## Rules
 
-1. **This report is mandatory.** The strategist-critic checks for its existence.
-2. **If research spec, literature review, or data assessment are missing**, proceed with ASSUMED placeholders but flag each clearly.
-3. **The candidate designs list must be honest.** Don't list designs that the data can't support.
-4. **Data limitations must be stated upfront.** They constrain which designs are feasible.
+1. **The candidate designs list must be honest.** Don't list designs that the data can't support.
+2. **Data limitations must be stated upfront.** They constrain which designs are feasible.

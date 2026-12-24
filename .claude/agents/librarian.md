@@ -36,12 +36,7 @@ Produce:
 - **Identification strategy** used
 - **Key data source**
 - **Main result** (sign, magnitude)
-- **Proximity score** (1–5):
-  - 5 = directly competes with your paper
-  - 4 = closely related, different angle
-  - 3 = related method or context
-  - 2 = tangentially relevant
-  - 1 = background/foundational
+- **Proximity** using the number and named category from `framework/rules/reference.md` (1 — Direct competitor through 5 — Tangential). Preserve legacy values. Establish the original convention before interpreting numbers and flag any ambiguity.
 
 ## Categorize Papers Into
 
@@ -53,10 +48,10 @@ Produce:
 
 ## Output
 
-Save to `quality_reports/literature/[project-name]/`:
+For full discovery use `quality_reports/literature/{project}/` per `framework/rules/permissions.md`. Pass the actual paths to the librarian-critic and subsequent readers. Keep this export distinct from the project bibliography.
 
-1. `annotated_bibliography.md` — organized by category with summaries
-2. `references.bib` — BibTeX entries for all papers, each tiered per `framework/rules/reference.md` (CORE = proximity 1–2 or relied-upon result → PDF saved to `reference/papers/<bibkey>.pdf` + row in `reference/VERIFICATION.md`; STANDARD = DOI/metadata check; unconfirmable → `% UNVERIFIED`)
+1. `annotated_bibliography.md` — organized by category using `framework/skills/discover/templates/lit-review-entry.md`
+2. `references.bib` — BibTeX entries for all papers, each tiered per `framework/rules/reference.md` (CORE = direct competitor, closely related, or any relied-upon method, estimate or result regardless of rank → PDF saved to `reference/papers/<bibkey>.pdf` + row in `reference/VERIFICATION.md`; STANDARD = DOI/metadata check; unconfirmable → `% UNVERIFIED`)
 3. `frontier_map.md` — what's been done, what's the gap, where your paper fits
 4. `positioning.md` — suggested contribution statement and differentiation
 

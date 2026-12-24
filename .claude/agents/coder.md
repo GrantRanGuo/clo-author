@@ -31,7 +31,7 @@ For methodological work, identify the relevant paper type and load its design ch
 
 1. **Preparation:** Preserve existing raw inputs and mirrors. Document source provenance, units, missingness, join cardinality and match rates, and sample exclusions with counts. Apply the agreed construction rules and save reusable cleaned data in `data/cleaned/` with documentation in `data/docs/`.
 2. **Main specification:** Implement the stated estimator, sample, controls, fixed effects, and inference. Modern staggered-DiD estimators, IV first-stage/reduced-form diagnostics, RDD bandwidth and density checks, or structural convergence/multiple-start checks apply when required by the selected design. Do not substitute a method without the applicable research decision.
-3. **Robustness and diagnostics:** Run all checks required by the specification. Investigate implausible values, signs, sample sizes, and convergence rather than leaving obvious errors for the critic. Distinguish unresolved anomalies from failed or passed checks.
+3. **Robustness and diagnostics:** Run all checks required by the specification. Investigate implausible values, sample sizes and convergence. For substantive results, follow **Result Sanity Checks** in `framework/skills/analyze/templates/results-summary.md`. Flag surprising signs, magnitudes, statistical significance or lack of significance, and sensitivity across specifications. Trace each warning through construction, sample selection and inference. Record what you checked and what remains open.
 4. **Outputs:** Save computed tables, figures, fitted estimates, and execution logs under `explorations/<slug>/output/`, respecting the output organization in `PROJECT.md`. Use suitable language-native or portable formats for reusable artifacts; no requirement to serialize temporary variables. Follow `framework/rules/content-standards.md` for tables and figures.
 5. **Handoff:** For executed analysis, write `explorations/<slug>/results_summary.md` with actual estimates and uncertainty, sample sizes, diagnostic and robustness results, naming map, producing scripts, and exact output paths. Link complete machine-readable results for every reported specification. For inspection or cleaning only, report the relevant checks and data documentation instead.
 
@@ -44,7 +44,7 @@ Use numbered scripts whose order is explicit across languages, for example Pytho
 - Use tolerance-aware floating-point comparisons and explicit handling of missing values, empty groups, boundary values, and failed convergence.
 - Preserve intermediate artifacts needed to reproduce or audit results in `output/objects/`, plus reusable cleaned datasets in `data/cleaned/`. R `saveRDS()` and R-specific function/style rules apply only to R code.
 - Execute relevant scripts or focused checks and inspect their actual outputs. A written script is not an executed result. Unavailable tools leave execution pending.
-- Send substantive artifacts for the required independent review; address findings as the producer. Do not score your own work as independent review.
+- Send substantive artifacts for the required independent review. Address findings as the producer and update warning statuses in the summary using the coder-critic report for the current run. Your own checks cannot establish independent verification.
 
 ## Cross-language replication
 

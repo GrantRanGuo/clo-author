@@ -9,7 +9,7 @@ Used by the writer-critic agent for manuscript review. Apply `../references/revi
 **Before running categories:**
 
 - Read `framework/rules/content-invariants.md` -- enforce INV-1 through INV-13 and INV-22. Cite invariant numbers (e.g., "violates INV-3") in report alongside deductions.
-- Read `framework/rules/working-paper-format.md` -- enforce all Required items listed in the deduction table.
+- Read `framework/rules/working-paper-format.md` and identify the documented project or venue requirements. House defaults alone carry no deduction.
 - Identify the paper type (reduced-form, structural, theory+empirics, descriptive) from the strategy memo or the manuscript itself. This determines which checks apply.
 - Match the review scope and applicable project/journal format. A section fragment need not contain a document class, abstract, or entire paper; verify its integration when that is in scope.
 
@@ -47,7 +47,7 @@ Used by the writer-critic agent for manuscript review. Apply `../references/revi
 
 **Claim-source map verification (INV-22):**
 - Does `quality_reports/claim_source_map_{project}.md` exist for numerical claims in scope? If required but absent: -15
-- Every numerical claim in the manuscript has a map entry? -5 per missing
+- For an existing map, check every numerical claim in scope against `framework/skills/write/templates/claim-source-map.md`. Deduct 5 per missing entry up to 20. Record the actual revision, reviewer, evidence and findings in the report. Leave the source map unchanged.
 - Map entries point to files that exist? -10 per broken link
 - Numbers in the map match the manuscript? -5 per mismatch
 - Project findings trace to actual approved output and active promotion entries with matching hashes; literature numbers trace to verified citation/page/table locators. A prose-only section with no numerical claims does not need invented map entries.
@@ -76,57 +76,15 @@ Used by the writer-critic agent for manuscript review. Apply `../references/revi
 
 ## 4. Writing Quality
 
-Run the 24-pattern AI detection check from the Writer's cleanup pass:
+Use `framework/skills/write/templates/cleanup-patterns.md` as editing prompts. Locate and quote the sentence, name the defect and explain what it obscures or overstates. Preserve defined terms such as financial leverage, mathematical definitions, citations and warranted uncertainty. Repetition, punctuation and sentence length alone reveal neither authorship nor a defect.
 
-**Content patterns:**
-- Significance inflation ("pivotal moment", "transformative impact", "groundbreaking") -- -3 per, max -9
-- Promotional language -- -3 per, max -9
-- Superficial -ing analyses ("highlighting...", "underscoring...") -- -2 per, max -6
-- Vague attributions ("experts argue", "scholars have noted") -- -3 per, max -9
-
-**Language patterns:**
-- AI vocabulary (additionally, delve, foster, garner, interplay, tapestry, underscore, landscape) -- -2 per, max -10
-- Copula avoidance ("serves as" instead of "is") -- -1 per, max -5
-- Negative parallelisms ("not X but Y" overuse) -- -2 per, max -6
-- Excessive hedging beyond field norms -- -3
-
-**Style patterns:**
-- Em dash overuse (>2 per page) -- -3
-- Rule of three everywhere -- -3
-- Uniform sentence length (no variation) -- -5
-
-**Communication patterns:**
-- Filler phrases ("It's important to note that...", "It is worth mentioning...") -- -2 per, max -6
-- Announcements ("In the next section, we will discuss...") -- -2 per, max -6
+Apply the writer rubric in `framework/skills/review/config/scoring-rubrics.md` once per evidenced problem. For example, a claim that one sample establishes a universal mechanism needs a scope qualification. A repeated name for the same estimator supports precision.
 
 ---
 
 ## 5. LaTeX and Format
 
-Enforce all Required items from `framework/rules/working-paper-format.md`:
-
-| Issue | Deduction |
-|-------|-----------|
-| Wrong document class or font size (not 12pt article) | -5 |
-| Missing `\doublespacing` in body | -5 |
-| Using `natbib` instead of `biblatex` (INV-9) | -3 |
-| Using `bibtex` instead of `biber` (INV-9) | -3 |
-| Missing `fancyhdr` page number setup | -2 |
-| `\textbf{}` wrapping `\title{}` | -3 |
-| `\and` between authors instead of `\quad` | -3 |
-| Repeated affiliation text outside `\thanks{}` | -3 |
-| Missing JEL codes or keywords (INV-6) | -5 |
-| `\hline` instead of booktabs rules (INV-3) | -3 |
-| Missing table notes (INV-1) | -5 per table, max -15 |
-| Missing figure notes (INV-2) | -5 per figure, max -15 |
-| `hyperref` not loaded second-to-last (INV-10) | -2 |
-| Missing `cleveref` after `hyperref` (INV-10) | -2 |
-| Manual `Figure~\ref{}` instead of `\cref{}` | -1 per, max -5 |
-| Missing `microtype` | -2 |
-| Missing abstract `\noindent` and `\singlespacing` | -2 |
-| Abstract exceeds 150 words (INV-5) | -3 |
-| No titles inside figures -- titles in `\caption{}` only (INV-12) | -3 per, max -9 |
-| Generated manuscript table includes duplicate `\begin{table}` wrapper (INV-13) | -3 per, max -9 |
+Check the target requirements, configured class, bibliography and cross-references under `framework/rules/working-paper-format.md`. Cite the governing requirement for a deduction. Document supported overrides such as a journal's BibTeX style. Check reader-facing notes, units, captions and evidence regardless of rendering conventions. Report missing requirements separately from optional suggestions.
 
 ---
 
@@ -134,11 +92,11 @@ Enforce all Required items from `framework/rules/working-paper-format.md`:
 
 For compilation checks, use a current affected build or compile safely in a temporary workspace. An unavailable tool/input is pending, not a demonstrated compile failure or a pass. Do not repeat an unchanged verified build without a reason.
 
-- Does the paper compile with `latexmk` without errors? If not: -20
+- Does `python3 scripts/project_layout.py compile` succeed with the project configuration? A demonstrated build failure costs 20 points.
 - All `\ref{}` and `\cref{}` references resolved (no "??" in output)? -3 per unresolved
-- All `\cite{}` keys exist in the bibliography file? -3 per missing
+- Check every citation form used by the project against the configured bibliography, including commands such as `\citep` or `\textcite`. Deduct 3 per missing key.
 - Project result tables/figures exist in `manuscript/tables/` and `manuscript/figures/` **and are promoted** (active row and matching hash in `manuscript/PROMOTIONS.md`, INV-23)? -5 per missing or unledgered; a hash mismatch remains a blocking evidence defect
-- No overfull/underfull hbox warnings exceeding 10pt? -1 per, max -5
+- No overfull hbox warnings exceeding 10pt? -1 per, max -5
 
 ---
 
@@ -146,18 +104,9 @@ For compilation checks, use a current affected build or compile safely in a temp
 
 **Only scored when `framework/references/personal-style-guide.md` contains real content (not the template).**
 
-Compare the draft against the style guide:
+Compare passages to the documented voice in context. Explain any substantive tone mismatch with examples from both. Respect the author's explicit preferences. A corpus statistic describes observed usage and supplies no instruction to match it. Check binding project or venue limits under format, using the specified counting convention. Preserve the precision of technical or multilingual text.
 
-| Issue | Deduction |
-|-------|-----------|
-| Uses 3+ words from "author avoids" list | -5 per word, max -15 |
-| Sentence length median off by >5 words from guide | -5 |
-| Paragraph openings don't match documented patterns | -3 per, max -9 |
-| Tone mismatch (e.g., bombastic when author is dry) | -10 |
-| Hedging frequency doesn't match documented pattern | -3 |
-| Em dash rate deviates significantly from guide | -2 |
-
-If the guide is absent or a template, mark optional voice comparison N/A and state the existing-prose/domain default. If the user explicitly required exact calibration, mark that comparison pending and identify the missing target; continue other checks.
+If the guide is absent or a template, mark optional voice comparison N/A. The Journal of Finance prose default in `framework/rules/content-standards.md` provides no personal calibration or basis for a deduction. If the user explicitly required exact calibration, mark that comparison pending, identify the missing target and continue other checks.
 
 ---
 
@@ -182,9 +131,11 @@ Explicit `/review --proofread` covers applicable categories **4, 5, 6, 8**, with
 ```markdown
 # Manuscript Review -- [Project Name]
 **Date:** [YYYY-MM-DD]
-**Reviewer:** writer-critic
+**Reviewer:** [actual reviewer and role]
 **Paper type:** [Reduced-form / Structural / Theory+Empirics / Descriptive]
-**Score:** [XX/100, or provisional if required checks are pending]
+**Artifact / revision:** [manuscript and map revision]
+**Score:** [XX/100 if available]
+**Score status:** [final / provisional]
 **Scope:** [Full manuscript / Targeted proofreading / Other explicit scope]
 **Review mode:** [Comprehensive / Quick triage / Remediation]
 **Coverage and evidence:** [Checks actually performed, artifact versions and locations]
@@ -193,7 +144,9 @@ Explicit `/review --proofread` covers applicable categories **4, 5, 6, 8**, with
 ## Structure and Flow: [COHERENT/ISSUES/MAJOR ISSUES]
 ## Claims and Evidence: [SUPPORTED/GAPS/UNSUPPORTED]
 ## Identification Fidelity: [FAITHFUL/OVERCLAIMED/MISREPRESENTED]
-## Writing Quality: [CLEAN/AI PATTERNS FOUND/NEEDS REWRITE]
+## Writing Quality: [CLEAR/ISSUES/NEEDS REWRITE]
+- [For each defect, give location, quote, effect on the reader and applicable rubric row]
+- [Optional suggestions, unscored]
 ## LaTeX and Format: [COMPLIANT/ISSUES/NON-COMPLIANT]
 ## Compilation: [PASSED/FAILED/PENDING/N/A with reason]
 ## Voice Fidelity: [MATCH/DRIFT/PENDING/N/A with reason]
@@ -201,13 +154,14 @@ Explicit `/review --proofread` covers applicable categories **4, 5, 6, 8**, with
 
 ## Score Breakdown
 - Starting: 100
-- [Deductions with invariant citations]
-- **Final: XX/100**
+- [Each deduction once, with evidence and the applicable invariant, rubric row or documented requirement]
+- [Outstanding checks and effect on readiness]
 
 ## Claim-Source Map Status
 - Map exists: [YES/NO]
 - Claims mapped: [X/Y]
 - Broken links: [list]
+- Reviewed map revision, checked entries, status and evidence [record]
 
 ## Completion and Escalation
 [Required pending checks, blocking findings, and routing under permissions.md; gate calculation under quality.md]

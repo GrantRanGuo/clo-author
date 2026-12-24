@@ -43,19 +43,35 @@ An explicit desk-triage or journal-simulation request may end at desk rejection,
 
 ### 2. Independent Referee Reports
 
-Dispatch domain-referee and methods-referee with the manuscript, necessary source evidence, journal calibration, and their assigned dispositions. Dispositions shape emphasis, not evidence standards or arbitrary deductions. Neither referee sees the other's report or the editor's preliminary verdict before submitting its own assessment. Label any inherited-context limitation.
+Dispatch domain-referee and methods-referee separately with the manuscript, source evidence, journal, individual assignment and `templates/peer-review-v1.md`. Supply the same paper title, exact artifact and revision identifier (including round), paper type and distinct new destinations. Resolve paper-type uncertainty from the evidence. Dispositions shape emphasis only. Withhold current reports and the desk verdict from both referee packets. Claim blindness only for genuinely isolated contexts. Label inherited context and remediation explicitly.
 
-Each major concern must state the evidence or analysis that would resolve it ("What would change my mind"). Use `templates/referee-report-template.md`; retain separate findings on contribution, methods, and execution.
+Each referee reads the sources directly, judges the five named dimensions with evidence, gives a recommendation and explains what would resolve every major concern. Preserve each referee's caveats, checks, blockers and missing evidence. Each role saves only its own report. If saving is unavailable, obtain the full original Markdown as returned, record the save as pending and respect any denial. A missing reviewer cannot be replaced by a score or the coordinator.
 
-### 3. Editorial Decision
+### 3. Coordinator calculation and handoff
 
-Give the editor the completed reports. It distinguishes fatal, addressable, and taste concerns, resolves disagreements with reasons, and produces an editorial decision plus prioritized revision requests. Editorial judgment does not substitute for missing verification or authorize submission.
+After both returns, check their identity, coverage and completeness. Run the read-only calculation once for the pair from the project root when permitted. Substitute the exact shared identifier, paper type and actual paths.
 
-Save dated desk, domain-referee, methods-referee, and editorial-decision reports in `quality_reports/reviews/`. Include assignments and actual coverage so a later round is reproducible.
+```sh
+python3 -B -m framework.referee_handoff --revision 'manuscript/main.tex @ R17' --paper-type reduced-form --domain quality_reports/reviews/domain_referee.md --methods quality_reports/reviews/methods_referee.md
+```
+
+For one unsaved report use `-` for that role and supply its entire unchanged return via standard input as data. Never interpolate report contents into executable code or shell commands. If exact transfer or calculation is unavailable or denied, mark numerical validation pending. Preserve the reports, continue independent qualitative work and never invent a score. No extra report file or permission change is needed.
+
+Read the structured result even on exit 1, which means at least one score is withheld. Exit 0 can still carry warnings. `checks_complete` reflects the supplied report fields. Verify actual coverage and independence separately. A completed review with a documented blocker can have `checks_complete` true and a failed calculation state.
+
+Show the editor and user each role's original recommendation, source, revision, save status, calculation state, usable `score`, warnings and reconciliation requirement. `calculated_score` is diagnostic only. Preserve reported and calculated values on a discrepancy. An unambiguous correction within the same band carries a warning. Ambiguity or a consequential change requires reconciliation with the original referee before using a score. Preserve the original and use a distinct corrected report, then recheck the pair. Never average, rescore or substitute one reviewer for the other.
+
+### 4. Editorial Decision
+
+Give the editor the exact paths for direct reading of both originals and the calculation results separately. For an unsaved review, transmit its full verbatim return and the pending save status. Never present a paraphrase as a complete report. If an original is unavailable, truncated, stale, incomplete or for another revision, keep synthesis pending. Use the returned SHA-256 digests to identify the checked copies. Recheck any change after calculation. A score alone cannot establish completeness.
+
+Only the editor issues a reasoned decision after reading both complete current reviews. An unavailable or withheld number alone does not prevent qualitative judgment. The editor preserves material caveats, explains disagreements and prioritizes fatal, addressable and taste concerns. Editorial judgment cannot clear pending checks, authorize submission or override a blocker.
+
+Use `quality_reports/reviews/` with `desk_review.md`, `domain_referee.md`, `methods_referee.md` and `editorial_decision.md` for new work. Preserve earlier files with distinct names on later rounds. Record actual sources, date, assignments, artifact revision and coverage.
 
 ### Remediation Round (`--peer --r2`)
 
-Read the prior reports, decision, and revised artifacts. Reuse the same dispositions where available and label the round remediation. Each referee independently verifies whether each concern is resolved, partly resolved, or unresolved, and checks directly affected regressions. A prior assurance or change log is not proof of a fix. Report new evidence-based concerns separately. Use the journal/requested round policy rather than inventing a fixed deadline or automatic rejection.
+Skip the desk step. Read the prior decision. Give each referee their own prior report, relevant decision requests and revised evidence. Reuse dispositions where available. Have each referee verify fixes and affected regressions independently, label the review `Remediation` and add the `R&R Mode Addendum`. A change log alone cannot establish resolution. Repeat the same calculation with `--remediation` and hand off only the current revision for scoring. Prior scores are historical. Use the journal or requested round policy.
 
 ### Stress Test (`--stress`)
 
@@ -91,7 +107,7 @@ An explicit replication request authorizes a separate implementation in the requ
 
 Verification is task-specific: affected LaTeX must compile with resolved required citations/assets, executed code must create the expected outputs, and replication packages must reproduce their declared outputs in order. Distinguish static inspection, actual execution, and checks not performed. Inspect current evidence before assigning the status defined in `quality.md`.
 
-Save the requested reports first. Generate an HTML counterpart or refresh the dashboard only when requested or part of the authorized deliverable; it is not a prerequisite to completing a review. Existing `scripts/generate_html_report.py` supports peer-review, code-audit, and strategy-review report types.
+Save the requested reports first. Generate an HTML counterpart or refresh the dashboard only when requested or part of the authorized deliverable; it is not a prerequisite to completing a review. Use the exact output path printed by `scripts/generate_html_report.py` or `scripts/generate_dashboard.py`. Open the result only when requested or part of the deliverable.
 
 ## Resources
 
@@ -100,7 +116,7 @@ Load only the checklist for the selected artifact:
 - `templates/manuscript-review-8-categories.md`, `templates/code-review-16-categories.md`, `templates/talk-review-6-categories.md`
 - `templates/causal-audit-4-phases.md`, `templates/theory-review-4-phases.md`
 - `templates/literature-review-6-categories.md`, `templates/data-review-6-categories.md`
-- `templates/disposition-pool.md`, `templates/referee-report-template.md` for peer review
+- `templates/disposition-pool.md`, `templates/peer-review-v1.md` for peer review
 - `config/scoring-rubrics.md` for relevant deduction/severity rules; workflow thresholds remain in `framework/rules/quality.md`
 
 Use `gotchas.md` only for a matching failure. Preserve detailed coverage when the user asks for it; concise presentation is not permission to abbreviate an audit.

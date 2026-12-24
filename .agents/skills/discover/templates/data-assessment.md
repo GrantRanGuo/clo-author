@@ -19,14 +19,18 @@
 |----------|-------------|------|----------|
 | | | | |
 
-## Feasibility Grade: [A / B / C / D / F]
-- A: Excellent fit, accessible, well-documented
-- B: Good fit, minor gaps or access hurdles
-- C: Usable with significant cleaning or limitations
-- D: Marginal -- consider alternatives
-- F: Not feasible for this project
+## Feasibility grade
 
-## 5-Point Critique
+Grade relative to the question. State evidence for access, coverage and fit separately. Leave the grade pending if evidence is insufficient. Record rejected sources and reasons separately. Preserve any older grades with their original definitions.
+
+| Grade | Meaning |
+|---|---|
+| A | Accessible now with good coverage and fit |
+| B | Registration or modest effort needed, or good coverage with minor limitations |
+| C | Restricted access, substantial delay or partial coverage |
+| D | Severe access or cost barriers, or poor fit |
+
+## Five questions for each source
 1. **Measurement validity:** Does the variable actually measure what we need?
 2. **Sample selection:** Who is in the data? Who is missing?
 3. **External validity:** Can we generalize from this sample?

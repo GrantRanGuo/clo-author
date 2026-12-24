@@ -44,7 +44,7 @@ These standards apply to all Julia code produced by the Coder agent. Derived fro
 | Types / Structs | `PascalCase` | `EstimationResult`, `IndexSet` |
 | Type parameters | Single uppercase | `T`, `F` |
 | Booleans | `is_`, `has_` prefix | `is_treated`, `has_converged` |
-| Mutating functions | `!` suffix | `clamp_cdf!()` |
+| Mutating functions | `!` suffix | `fill!()` |
 | Abstract types | `Abstract` prefix | `AbstractLinkFunction` |
 
 ---
@@ -97,24 +97,23 @@ link_inv(::NormalLink, p::AbstractVector) = quantile.(Normal(), p)
 
 ## 5. Numerical Discipline
 
-### Float Safety
-```julia
-const EPS_LINK = 1e-12
+### Probability and quantile checks
 
-function safe_link_inv(link::AbstractLink, p::Vector{Float64})::Vector{Float64}
-    p_clamped = clamp.(p, EPS_LINK, 1.0 - EPS_LINK)
-    return link_inv(link, p_clamped)
-end
-```
+Use an absolute tolerance near zero and a relative tolerance at scale for approximate comparisons. Reject material domain violations. If numerical roundoff is correctable under the method, prespecify the tolerance and log the count and maximum change. CDF endpoints are valid. Quantiles required to be finite may need a stricter domain.
 
-### In-Place Operations
-For performance-critical inner loops (bootstrap), use mutating functions:
 ```julia
-function clamp_cdf!(f::Vector{Float64})
-    @inbounds for i in eachindex(f)
-        f[i] = clamp(f[i], 0.0, 1.0)
-    end
+function checked_cdf(f::AbstractVector{<:Real})
+    !isempty(f) && all(isfinite, f) && issorted(f) &&
+        all(x -> 0 <= x <= 1, f) || throw(ArgumentError("Invalid CDF"))
     return f
+end
+
+function finite_quantiles(link::AbstractLink, p::Vector{Float64})
+    !isempty(p) && all(x -> 0 < x < 1, p) ||
+        throw(ArgumentError("Expected interior probabilities"))
+    values = link_inv(link, p)
+    all(isfinite, values) || throw(ArgumentError("Non-finite quantile"))
+    return values
 end
 ```
 
@@ -176,10 +175,16 @@ end
 ### Fail Fast
 ```julia
 function ecdf_panel(data::DataFrame, g::Int, t::Int, y_grid::Vector{Float64})
+    any(ismissing, data.group) && throw(ArgumentError("Missing group"))
+    any(ismissing, data.time) && throw(ArgumentError("Missing time"))
     sub = filter(r -> r.group == g && r.time == t, data)
-    isempty(sub) && throw(ArgumentError("No observations for group $g, time $t"))
-    outcomes = sub.outcome
-    return [mean(outcomes .<= y) for y in y_grid]
+    outcomes = collect(skipmissing(sub.outcome))
+    !isempty(outcomes) && all(isfinite, outcomes) ||
+        throw(ArgumentError("Empty or non-finite observed sample"))
+    !isempty(y_grid) && all(isfinite, y_grid) && issorted(y_grid) ||
+        throw(ArgumentError("Invalid evaluation grid"))
+    f = checked_cdf([mean(outcomes .<= y) for y in y_grid])
+    return (cdf=f, observed=length(outcomes), missing=nrow(sub)-length(outcomes))
 end
 ```
 

@@ -34,7 +34,7 @@ Each referee gets TWO pet peeves -- one critical, one constructive -- drawn from
 - "Demands a formal theoretical model even for reduced-form papers"
 - "Suspicious of results that are too clean -- wants to see failures"
 - "Fixated on sample selection -- wants every filter justified"
-- "Counts hedging words and deducts for each one"
+- "Checks whether uncertainty is stated precisely and in proportion to the evidence"
 - "Insists on discussing what the null result would mean"
 - "Demands comparison with at least one alternative estimator"
 - "Wants confidence intervals on every figure"
@@ -111,6 +111,8 @@ For every major comment from both referees, classify:
 
 ## Decision Rules
 
+Only the editor synthesizes both completed reports for the same revision. If either is missing or incomplete, retain the desk assessment separately and leave synthesis pending. Dispositions guide emphasis. They cannot impose automatic deductions, override the evidence or decide the outcome.
+
 | Situation | Decision |
 |-----------|----------|
 | No unresolved substantive concerns and evidence meets the journal's bar | **Accept** may be justified |
@@ -138,27 +140,32 @@ Use the target journal's documented policy or the user's requested simulation li
 
 ---
 
-## Desk Reject Report Format
+## Desk assessment
+
+Use `desk_review.md` for the desk stage of a full review. Keep this assessment separate from the subsequent decision letter. Only for an explicitly scoped desk triage or simulation ending at this stage may the editor issue a desk decision, identified as such with the remaining checks unreviewed.
 
 ```markdown
-# Editorial Decision: Desk Reject
+# Desk Review
 **Date:** [YYYY-MM-DD]
 **Journal:** [journal name]
 **Paper:** [title]
-
-## Decision: DESK REJECT
+**Artifact / revision:** [manuscript and revision]
+**Desk assessment:** [assessment and scope]
+**Coverage:** [checks performed and outstanding]
 
 ## Reason
 [1-2 paragraphs explaining why, with specific references to the paper]
 
 ## Suggestion
-[Recommend 1-2 better-fit journals]
+[When relevant, suggest better-fit journals]
 ```
 
 ## Decision Letter Format
 
 ```markdown
 # Editorial Decision
+**Artifact / revision:** [manuscript and revision]
+**Reports:** [each current path read directly or complete verbatim return with save pending]
 **Date:** [YYYY-MM-DD]
 **Journal:** [journal name]
 **Paper:** [title]
@@ -168,11 +175,13 @@ Use the target journal's documented policy or the user's requested simulation li
 [2-3 paragraphs: your independent reading of the paper and the referee reports. Where do you agree with each referee? Where do you disagree? What is your overall view?]
 
 ## Referee Summary
-**Domain Referee ([Disposition]):** [Score] -- [Recommendation]
+**Domain Referee ([Disposition]):** [validated score or withheld with reason] — [original recommendation]
 [1-2 sentence summary of their main point]
 
-**Methods Referee ([Disposition]):** [Score] -- [Recommendation]
+**Methods Referee ([Disposition]):** [validated score or withheld with reason] — [original recommendation]
 [1-2 sentence summary of their main point]
+
+**Calculation and evidence limits:** [warnings, reconciliation, pending checks, blockers and isolation limits for each role]
 
 ## Concerns Classification
 
@@ -196,6 +205,8 @@ Use the target journal's documented policy or the user's requested simulation li
 
 ```markdown
 # Editorial Decision -- Revision
+**Artifact / revision:** [manuscript and revision]
+**Reports:** [each current remediation path read directly or complete verbatim return with save pending]
 **Date:** [YYYY-MM-DD]
 **Journal:** [journal name]
 **Paper:** [title]
@@ -206,8 +217,9 @@ Use the target journal's documented policy or the user's requested simulation li
 [Did the authors adequately address the concerns from Round 1? What improved? What didn't?]
 
 ## Referee Summary
-**Domain Referee:** Round 1: [Score] -> Round 2: [Score] -- [Did concerns get resolved?]
-**Methods Referee:** Round 1: [Score] -> Round 2: [Score] -- [Did concerns get resolved?]
+**Domain Referee:** [current validated score or withheld with reason, original recommendation, evidence of resolution]
+**Methods Referee:** [current validated score or withheld with reason, original recommendation, evidence of resolution]
+**Calculation and evidence limits:** [warnings, reconciliation, pending checks, blockers and isolation limits by role. Label prior scores separately with their revisions.]
 
 ## Remaining Concerns
 [Only concerns that were NOT adequately addressed, or NEW concerns from the revision]

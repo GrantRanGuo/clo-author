@@ -8,4 +8,5 @@
 - Use absolute dates for durable records. Distinguish current task work from unrelated dirty files and plans from executed results.
 - Do not put secrets in local state, reports, memory, or Obsidian configuration. A gitignore rule does not make a secret safe to store there.
 - Use an existing pipeline's structured state only for supported transitions; a pending required review is not a passed gate. Do not create full pipeline bookkeeping for a small isolated task.
-- Bind continuity documents using the current hook-provided host/session identity. Do not use a child task ID or infer the newest report belongs to the current session.
+- Bind the exact saved entry with `--entry-stdin` using the current hook-provided host and session identity. A child task ID or the newest entry in a shared report can belong to different work. On a mismatch, check the saved text and line endings before retrying. Leave the log intact.
+- A workflow dry run skips all writes and binding. A binding preview with `bind-checkpoint ... --dry-run` checks an entry that has already been saved.

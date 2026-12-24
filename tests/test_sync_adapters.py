@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from metadata_parsers import load_yaml, tomllib
+from metadata_parsers import frontmatter, load_yaml, tomllib
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -63,6 +63,42 @@ class AdapterTests(unittest.TestCase):
 
     def write(self, **kwargs):
         return SYNC.synchronize(self.root, write=True, **kwargs)
+
+    def test_literal_skill_template_renders_both_hosts(self):
+        example = (Path(__file__).resolve().parents[1] / "templates/skill-template.md").read_text()
+        self.assertEqual(1, example.count("```json\n"))
+        self.assertEqual(1, example.count("```markdown\n"))
+        entry = json.loads(example.split("```json\n")[1].split("\n```")[0])
+        body = example.split("```markdown\n")[1].split("\n```")[0]
+        self.assertEqual("result-inventory", entry["name"])
+        self.assertFalse(body.startswith("---"))
+        self.assertNotIn("disable-model-invocation", entry["claude_metadata"])
+        self.manifest["skills"].append(entry)
+        self.put("framework/skills/result-inventory/workflow.md", body + "\n")
+        for explicit in (False, True):
+            if explicit:
+                entry["claude_metadata"]["disable-model-invocation"] = True
+            self.save_manifest()
+            self.write()
+            self.assertFalse(SYNC.synchronize(self.root))
+            for host, trigger in ((".claude", "/result-inventory"), (".agents", "$result-inventory")):
+                folder = self.root / host / "skills/result-inventory"
+                path = folder / "SKILL.md"
+                header = frontmatter(path)
+                self.assertEqual(entry["name"], header["name"])
+                self.assertIn(trigger, path.read_text())
+                self.assertIn("explorations/<slug>/output/", path.read_text())
+                self.assertIn("in chat", path.read_text())
+                if host == ".claude":
+                    self.assertEqual("Read,Glob", header["allowed-tools"])
+                    self.assertIs(True, header.get("user-invocable", True))
+                    self.assertIs(explicit, header.get("disable-model-invocation", False))
+                else:
+                    self.assertEqual({"name", "description"}, set(header))
+                    policy = folder / "agents/openai.yaml"
+                    self.assertEqual(explicit, policy.exists())
+                    if explicit:
+                        self.assertIs(False, load_yaml(policy.read_text())["policy"]["allow_implicit_invocation"])
 
     def baseline(self, names):
         records = {name: {"sha256": hashlib.sha256((self.root / name).read_bytes()).hexdigest()}

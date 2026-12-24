@@ -2,7 +2,21 @@
 
 Start with the [unified local installer](INSTALLATION.md) for new projects, first-time adoption, older Claude layouts, or updates. `scripts/upgrade_project.py` remains available for projects with a supported recorded baseline; its commands below retain their existing interface.
 
-`framework/distribution.json` declares package-owned inputs and project customization defaults. `scripts/scaffold_manifest.txt` lists exact research seed files for **new** projects. Existing data, papers, ledgers, research scripts, local settings/state, mirror connections, and unrelated files are never upgrade destinations. Canonical framework code and declared utility scripts can be updated; they are distinct from a project's research scripts.
+`framework/distribution.json` lists each shipped file. `scripts/scaffold_manifest.txt` separately maps exact research seed destinations to clean sources under `scaffold/` for **new** projects. Existing data, papers, ledgers, research scripts, local settings, state and mirror connections remain project-owned.
+
+## Maintain the release inventory
+
+Distribution schema 3 accepts individual regular files in `managed`. Add a reviewed path when shipping a new asset. To retire an asset, remove its entry and review the upgrade diff. Missing inputs, symbolic links and hard links stop packaging so a local file cannot double as a release template. The installer accepts earlier directory-based schemas 1 and 2 only for explicit historical baseline reconstruction. Existing project metadata keeps its own version and upgrade path.
+
+Creation and update previews list unselected names under `framework/` and `templates/` in `excluded_extras`. A trailing slash represents a whole unselected folder. This inventory omits the authoring-only scaffold skill, generated registry, known project inputs and build caches. The builder ignores unlisted content regardless of Git status. If an old directory-based release included an extra, an upgrade keeps the local file, flags it as `preserved-legacy-extra` and drops package ownership. Historical baseline objects remain available for recovery.
+
+The `preserve` map initializes project-owned paths from reviewed files in `framework/distribution/`. Edit the project, domain, journal, personal style and ignore templates in `framework/distribution/defaults/` when changing future defaults. Leave project-specific edits in the working files. A new project's optional `--style-profile FILE` imports one reviewed guide. See [profile selection and storage](INSTALLATION.md#writing-profile-for-a-new-project).
+
+The [shared prose guidance](../rules/content-standards.md#journal-of-finance-prose) defines the Journal of Finance default. Keep the optional `prose_fallback` label in `framework/distribution.json` aligned with that guidance for creation previews. The personal template remains uncalibrated.
+
+Seed entries use `destination <- scaffold/destination`. The current package reads only those listed template files; it rejects missing or linked inputs, mixed formats, and duplicate or protected destinations, including case aliases. Historical releases with one project-relative path per line remain readable. Always use the selected release's installer. A new-project plan hashes the manifest and actual template inputs, so later template changes require a fresh plan. Editing an unrelated working exploration index does not change the clean seed payload.
+
+Project-specific migration history and development tests are outside the distributed inputs. The source checkout retains evidence separately under `quality_reports/`, with an authoring index at `quality_reports/PROJECT_HISTORY.md`; these records are never copied into projects. Do not replace generic defaults with local project facts or add real research records to `scaffold/`.
 
 New projects include 17 native skills per host and 22 research roles, generated from the same sources. The scaffold workflow stays in the authoring template. Native defaults contain hook declarations, not this developer's permissions or machine settings. Git initialization/commit requires `--git`; `--github` explicitly adds remote creation and push. `--no-git` is the default. The scaffold refuses existing targets; no force overlay exists.
 
@@ -26,6 +40,8 @@ Unchanged owned files can take the upstream version. Local-only changes and deli
 ```
 
 These choices do not replace existing `PROJECT.md`, domain/journal/voice profiles, `.gitignore`, or native settings/configuration. Reconcile customized generated views into their canonical source, or explicitly select the incoming view for that exact path. Unknown native files stay intact; reserved research-role collisions require review. A missing required project input blocks rendering instead of restoring stock content silently.
+
+Project-owned manuscript paths are preserved in `project-layout.json`. An explicitly authorized layout migration can supply `--resolve project-layout.json=/path/to/reviewed.json`; `--take-upstream` cannot replace it. This scoped resolution validates the new layout and regenerates entrypoints and native rule scopes without moving research files. See [project layout](../project-layout.md).
 
 Apply only within the user's authorization, using the digest recorded during review:
 
@@ -55,6 +71,8 @@ The unified installer recognizes the historical five-field provenance record, wi
 
 ## Native configuration and verification
 
-Existing hook configuration is preserved, including deliberate deletions. Changed upstream hook definitions produce a configuration review action; already-matching local hooks do not produce a repeated action. A successful file update is not proof of native discovery or hook execution. Review the resulting configuration and trust status in each host; never change global trust or permission settings to bypass a check. See `framework/runtime/README.md` for enforcement coverage and limits.
+The update preview checks unregistered Codex roles against managed replacements. `--roles deduplicate` stages removal of verified imports with transaction backups. Definitions with custom behavior remain conflicts for review. See the [role repair procedure](INSTALLATION.md#resolve-duplicate-codex-roles).
+
+Updates preserve existing native configuration and deliberate deletions. The preview reports changed upstream hook definitions and checks the project's Claude settings for duplicate registrations of the same package handler. Use `--hooks deduplicate` to stage verified removals or `--hooks preserve` to retain an intentional overlap. See the [hook repair procedure](INSTALLATION.md#resolve-duplicate-claude-hooks) for review, apply and rollback. Verify native dispatch in the host. See `framework/runtime/README.md` for enforcement coverage and limits.
 
 Local adapter regeneration remains `python3 scripts/sync_adapters.py --write`; it does not fetch an upstream release or perform an upgrade. Use `--check` to inspect current parity without writing.

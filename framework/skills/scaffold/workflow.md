@@ -2,11 +2,13 @@
 
 Create a new research project from this template. The native scaffold skill and authoring wrapper stay in the template; projects receive both hosts, shared sources, the upgrader, and research skeleton files.
 
-**Input:** `$ARGUMENTS` — project name, optional destination, field, institution, and explicitly requested Git options. Use facts already supplied. Ask only for a missing name or a consequential unresolved destination; optional field/institution can remain placeholders.
+Use `$ARGUMENTS` for the project name, optional destination, field, institution, explicitly selected style guide and requested Git options. Use facts already supplied. Ask only for a missing name or a consequential unresolved destination. Optional field and institution can remain placeholders.
 
 ## Create the project
 
-Run `bash scripts/new_research_project.sh "Project Name" [options]`. The destination defaults to the template's parent or configured `CLO_PROJECTS_DIR`; `--dest` selects another existing parent. Quote arguments and pass them without shell evaluation. A read-only `--dry-run` shows the exact file count and destination. An authorized creation can proceed after these checks without another package approval gate.
+Run `bash scripts/new_research_project.sh "Project Name" [options]`. The destination defaults to the template's parent or configured `CLO_PROJECTS_DIR`. Use `--dest` to select another existing parent. Quote arguments and pass them without shell evaluation. A read-only `--dry-run` shows the file count, destination, excluded package extras and style selection. An authorized creation can proceed after these checks without another package approval gate.
+
+New manuscripts default to Journal of Finance prose with an uncalibrated personal template. Pass `--style-profile "Reviewed voice.md"` only when the user selects a specific Markdown guide for this new project. Review its contents for sharing, including quoted passages and source paths. The guide becomes a local copy in `framework/references/personal-style-guide.md` and its generated Claude view. Both are project files that may be shared with collaborators. Never infer a selection from another project's guide. See `framework/distribution/INSTALLATION.md` for the same option in staged creation.
 
 The helper validates the complete distribution, constructs a staged project, and publishes it only after native generation succeeds. It rejects symlink destinations, unsafe names, missing source files, and every existing target. There is no force-overlay option.
 
@@ -16,7 +18,7 @@ Git is opt-in: use `--git` only when Git initialization and the initial commit a
 
 ## Distribution and project inputs
 
-`framework/distribution.json` defines package-owned inputs and clean native defaults. `scripts/scaffold_manifest.txt` lists exact new-project seed files. No directory copy sweeps up local datasets, mirror configuration, credentials, custom native files, or existing research outputs. New projects start with empty source/promotion ledgers and clean hook defaults; configure any mirror explicitly in that project.
+`framework/distribution.json` lists each shipped package file and maps editable project defaults to curated release files. `scripts/scaffold_manifest.txt` separately maps research starter files using `destination <- scaffold/destination`. Missing or linked inputs stop creation. Working project settings, profiles, research indices and migration reports stay local. New projects start with empty exploration indices, source and promotion ledgers and clean hook defaults. Configure any mirror explicitly in that project.
 
 `PROJECT.md` receives the supplied name, field, and institution; both host entrypoints are generated from it. `.clo-author.json` records versioned ancestry, actual package content hashes, and whether the source has uncommitted changes. Keep `.clo-author/baseline/` with the project for future upgrades and relocation. A dirty source is represented honestly and does not require an unrequested commit.
 

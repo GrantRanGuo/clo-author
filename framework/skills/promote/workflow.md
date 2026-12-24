@@ -1,6 +1,6 @@
-# Promote -- Move a Result from Explorations into the Manuscript
+# Promote a Copy of a Result to the Manuscript
 
-Implements the promotion gate in `framework/rules/explorations.md`: **explorations are the record; the manuscript is the claim.** The PI explicitly authorizes the specific result and operation. The coordinating assistant executes that request through this skill; producers and critics otherwise list Promotion Requests. A score or “looks good” is not promotion authorization.
+Follow the promotion gate in `framework/rules/explorations.md`. Producers and critics list Promotion Requests only for manuscript candidates. The PI explicitly authorizes the specific result and operation. The coordinating assistant executes that request through this skill. Neither a proposal, a score nor “looks good” grants promotion authority.
 
 **Input:** `$ARGUMENTS` -- passed straight through to `scripts/promote.py`.
 
@@ -12,11 +12,12 @@ Implements the promotion gate in `framework/rules/explorations.md`: **exploratio
 |---|---|
 | `/promote <source> --reason "..." [--as <target>] [--script <path>]` | Copy `explorations/.../output/...` → `manuscript/tables|figures/...`, append an `active` ledger row with SHA-256 |
 | `/promote <source> ... --force` | Replace an existing, different manuscript file (new row; previous stays in history) |
+| `/promote correct <target> --source <source> --script <path> --reason "..."` | Append corrected attribution for an unchanged active result after specific PI authorization |
 | `/promote revoke <target> [--reason "..."]` | Delete `manuscript/<target>`, append a `revoked` row |
-| `/promote verify [--strict]` | Ledger ↔ files ↔ sources check; exit 1 on FAIL (`MISSING`, `MODIFIED`, `UNLEDGERED`); `--strict` also fails on WARN (`STALE`, `NO-SOURCE`, `NO-SCRIPT`) |
-| `/promote list` | Active promotions with source, short hash, reason |
+| `/promote verify [--strict]` | Check ledger, target and source integrity plus producer location, existence and SHA-256. Strict mode also fails on warnings. |
+| `/promote list` | Active promotions with source and short hash |
 
-`<target>` is relative to `manuscript/` and must start with `tables/` or `figures/`; default is `tables/<basename>` for `.tex` and `figures/<basename>` for images.
+Paths above illustrate the defaults. `scripts/promote.py` reads project-owned `project-layout.json`; use `python3 scripts/project_layout.py show` to inspect the actual paths. `<target>` is relative to the configured manuscript directory (or may include that directory prefix). Logical `tables/` and `figures/` prefixes map to the configured result directories; their actual prefixes also work. Default targets use the configured tables directory for `.tex` and figures directory for images. The ledger stays at `<manuscript directory>/PROMOTIONS.md`. Do not relocate an existing ledger or promoted files by changing configuration; that requires a separately reviewed migration.
 
 ---
 
@@ -27,8 +28,8 @@ Implements the promotion gate in `framework/rules/explorations.md`: **exploratio
    python3 scripts/promote.py add <source> --reason "<reason>" [--as ...] [--script ...]
    ```
 2. **If the script refuses** (target exists and differs), show the refusal verbatim and ask whether to `--force`. Never delete or edit the manuscript file yourself.
-3. **If `--script` was not given**, look in the source exploration's `results_summary.md` / README for the producing script and *suggest* it; the PI decides whether to re-run with `--script`.
-4. **After a successful add**, remind the PI (one line) that the claim-source map (`quality_reports/claim_source_map_{project}.md`) should reference the new `manuscript/<target>`; offer to update it if the map exists.
+3. **Missing or changed attribution.** Check the exploration log, inputs, script and result. Report the evidence and identify anything unresolved. For an unchanged target, execute `python3 scripts/promote.py correct <target> --source <source> --script <path> --reason "<reason>"` only when the PI specifically authorizes that correction. A retry of `add` cannot silently change attribution.
+4. **After a successful add**, remind the PI (one line) that the claim-source map (`quality_reports/claim_source_map_{project}.md`) should reference the actual configured target path; offer to update it if the map exists.
 5. **`verify` output**: relay FAIL/WARN lines verbatim. For `MODIFIED`/`UNLEDGERED` never "fix" by editing the manuscript folder -- the remedy is always a `/promote` or `/promote revoke` decision by the PI. For `STALE`, offer to diff source vs promoted copy so the PI can decide whether to re-promote.
 
 ---

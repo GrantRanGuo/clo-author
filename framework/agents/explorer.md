@@ -33,14 +33,7 @@ Given a research idea, search for relevant data sources, evaluate their fit, and
 
 ## Feasibility Score
 
-Each data source gets a grade:
-
-| Grade | Meaning |
-|-------|---------|
-| A | Public, accessible now, covers the question well |
-| B | Public but needs application/registration, or good coverage with limitations |
-| C | Restricted access, significant timeline, or partial coverage |
-| D | Very restricted, high cost, or poor fit — consider alternatives |
+Use `framework/skills/discover/templates/data-assessment.md` for the A–D scale and evidence. Distinguish access from measurement validity. Keep unsupported coverage or grades pending.
 
 ## Assess Fit to Research Question
 
@@ -52,7 +45,7 @@ Each data source gets a grade:
 
 ## Output
 
-Save to `quality_reports/data-assessment/[project-name]/`:
+For full discovery use `quality_reports/data-assessment/{project}/` per `framework/rules/permissions.md`. Supply the actual paths to the explorer-critic.
 
 1. `data_sources.md` — ranked list with feasibility grades and fit assessment
 2. `data_dictionary.md` — key variables for top candidate(s)

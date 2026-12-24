@@ -6,7 +6,7 @@ Structure guidance for each major section of an economics paper, adapted by pape
 
 ## Paper Types
 
-Identify the type from the strategy memo before drafting. Most papers are **reduced-form**, but the writer must recognize the others and shift structure accordingly.
+Use the request, current draft and relevant strategy memo to identify the paper type. Treat word counts and placement as defaults subject to the author and venue. Adapt examples to the actual evidence and design.
 
 | Type | Signature | Strategy section becomes |
 |------|-----------|------------------------|
@@ -51,7 +51,7 @@ Identify the type from the strategy memo before drafting. Most papers are **redu
 **All types end with:**
 - **Roadmap** -- Optional, one sentence maximum
 
-The contribution statement must appear in the first 2 pages.
+Aim to explain the contribution in the first two pages.
 
 ---
 
@@ -156,13 +156,13 @@ No separate strategy section. The contribution is in the data construction (alre
 2. **Economic significance** -- What does the magnitude mean in practice?
 3. **Comparison** -- How does this relate to prior estimates?
 4. **Heterogeneity** -- Who is affected more or less?
-5. **Robustness narration** -- What doesn't change the result?
+5. **Robustness narration** — Which findings hold, change or remain uncertain under the planned checks?
 
 How to narrate by output type:
-- **Regression table:** Lead with the preferred specification. "Column 3, which includes [controls/FE], shows [effect]. Adding [X] in Column 4 does not change the estimate."
-- **Event study figure:** "Figure N shows [pattern]. [Describe the observed pre-period coefficients and their uncertainty; a lack of detectable pre-trends in this diagnostic does not establish parallel trends.] The effect appears in period [T] and [persists/fades/grows]."
-- **IV results:** Present first stage, reduced form, and 2SLS together. "The first stage F-statistic is [X]. The reduced-form effect is [Y]. The 2SLS estimate implies [Z], consistent with a LATE of [interpretation]."
-- **RD results:** "Figure N shows the discontinuity visually. The local polynomial estimate is [X] (bandwidth [B], chosen by [method]). The effect is robust to alternative bandwidths (Table N)."
+- **Regression table:** Lead with the preferred specification. "Column 3, which includes [controls/FE], shows [effect]. With [X] in Column 4, the estimate is [value and uncertainty]."
+- **Event study figure:** "Figure N shows [pattern]. [Describe the observed pre-period coefficients and their uncertainty; a lack of detectable pre-trends in this diagnostic does not establish parallel trends.] [Describe the estimated path and uncertainty after the event.]"
+- **IV results:** Present first stage, reduced form, and 2SLS together. "The first stage F-statistic is [X]. The reduced-form effect is [Y]. The 2SLS estimate is [Z with uncertainty]. [Explain the interpretation supported by the assumptions.]"
+- **RD results:** "Figure N shows [pattern near the cutoff]. The local polynomial estimate is [X] (bandwidth [B], chosen by [method]). Table N shows [estimated changes and uncertainty across bandwidths]."
 
 **Structural:**
 1. **Parameter estimates** -- Table of estimated parameters with standard errors. Interpret each economically ("the estimated risk aversion coefficient implies...")

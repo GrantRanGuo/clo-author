@@ -10,6 +10,8 @@ paths:
 
 Use these defaults for a new economics working paper. Preserve explicit project/journal formatting requirements when drafting or reviewing an existing paper. Load this rule for paper formatting and build checks; it does not apply to unrelated code or documentation.
 
+Resolve the active requirements and `python3 scripts/project_layout.py show` before drafting, building or scoring. The project and target venue take precedence over every formatting example below. Where they differ, identify any unresolved submission requirement and preserve the current project configuration. Use the house choices for unspecified details in new papers. A house preference alone carries no deduction. All projects still require accurate claims, verified citations and traceable results.
+
 ## Document Class and Layout
 
 - `\documentclass[12pt]{article}`
@@ -20,7 +22,7 @@ Use these defaults for a new economics working paper. Preserve explicit project/
 
 ## Reference Preamble
 
-The following preamble is the project standard. New papers should use this structure. The writer-critic checks against it.
+This example assumes the default manuscript directory and root bibliography. Adjust the resource path relative to the build directory using the configured filename and capitalization.
 
 ```latex
 \documentclass[12pt]{article}
@@ -67,7 +69,8 @@ The following preamble is the project standard. New papers should use this struc
 \newcommand{\1}[1]{\mathds{1}\left[#1\right]}
 
 % ====== Table Packages ======
-\usepackage{array, booktabs, makecell, cellspace}
+\usepackage{array, booktabs, makecell}
+\usepackage[column=O]{cellspace} % Leave S to siunitx
 \usepackage{siunitx}
 \usepackage[flushleft]{threeparttable}
 \usepackage{rotating, tabularx}
@@ -79,7 +82,6 @@ The following preamble is the project standard. New papers should use this struc
 \usepackage{pdflscape, tikz}
 \usepackage{caption}
 \captionsetup{font=small, labelfont=bf, justification=justified}
-\captionsetup[figure]{labelfont=bf}
 \usepackage{float}
 
 % ====== List Formatting ======
@@ -102,7 +104,7 @@ The following preamble is the project standard. New papers should use this struc
             urldate=long,
             url=true,
             natbib=true]{biblatex}
-\addbibresource{references.bib}
+\addbibresource{../Bibliography_base.bib}
 
 % Citation color settings
 \renewcommand*{\nameyeardelim}{\addcomma\space}
@@ -120,9 +122,9 @@ The following preamble is the project standard. New papers should use this struc
   {\usebibmacro{postnote}}
 
 % ====== Custom Column Types ======
-\newcolumntype{L}[1]{>{\raggedright\let\newline\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{C}[1]{>{\centering\let\newline\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{R}[1]{>{\raggedleft\let\newline\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\hspace{0pt}}m{#1}}
 
 % ====== Footnote Settings ======
 \interfootnotelinepenalty=10000
@@ -144,19 +146,19 @@ The following preamble is the project standard. New papers should use this struc
 
 ## Key Design Decisions
 
-**Required** items are blocking — the writer-critic deducts points for violations. **Recommended** items improve output quality but are not publication blockers.
+These are house defaults and optional refinements for the example preamble. Load only the table packages the manuscript uses.
 
 | Choice | Standard | Rationale |
 |--------|----------|-----------|
-| `biblatex` + `biber` | Required | Replaces `natbib` + `bibtex`. More flexible, better Unicode, `natbib=true` preserves `\citet`/`\citep` |
-| `fancyhdr` | Required | Clean centered page numbers, no header rule |
-| `\doublespacing` | Required | Standard for working paper submissions |
-| `booktabs` + `threeparttable` | Required | Professional tables with proper notes — see content-standards.md |
-| `tabularray` | Required | Modern table engine with key-value interface. Use `tblr`/`talltblr` for new tables; `tabular` + `threeparttable` still accepted for R-generated output |
-| `hyperref` loaded second-to-last | Required | Avoids conflicts with other packages |
-| `cleveref` loaded after `hyperref` | Required | Auto-generates "Figure 1", "Table 2" from `\cref{}` — eliminates `Figure~\ref{}` boilerplate |
+| `biblatex` + `biber` | Default | Replaces `natbib` + `bibtex`. More flexible, better Unicode, `natbib=true` preserves `\citet`/`\citep` |
+| `fancyhdr` | Default | Clean centered page numbers, no header rule |
+| `\doublespacing` | Default | Standard for working paper submissions |
+| `booktabs` + `threeparttable` | Default | Professional tables with proper notes — see content-standards.md |
+| `tabularray` | Default | Modern table engine with key-value interface. Use `tblr`/`talltblr` for new tables; `tabular` + `threeparttable` still accepted for R-generated output |
+| `hyperref` loaded second-to-last | Default | Avoids conflicts with other packages |
+| `cleveref` loaded after `hyperref` | Default | Auto-generates "Figure 1", "Table 2" from `\cref{}` — eliminates `Figure~\ref{}` boilerplate |
 | `lmodern` | Recommended | Clean Latin Modern font; Computer Modern also acceptable |
-| `microtype` | Required | Improved character spacing and margin kerning — standard for modern LaTeX |
+| `microtype` | Default | Improved character spacing and margin kerning — standard for modern LaTeX |
 | Citation color `(0,127,255)` | Recommended | Azure — visible but professional. Can be customized |
 | `captionsetup` | Recommended | Small font, bold labels — improves appearance |
 | `hidelinks` in `hyperref` | Recommended | No colored boxes around links; aesthetic preference |
@@ -175,10 +177,7 @@ Author Three\thanks{Affiliation.}
 \date{\today}
 ```
 
-Rules:
-- Do NOT wrap title in `\textbf{}` — `\maketitle` already bolds it via `\pretitle`
-- Do NOT use `\and` for authors — use `\quad` spacing on a single line
-- Do NOT repeat university name under each author — affiliations go in `\thanks{}` footnotes only
+For this title style, use `\maketitle` with `\pretitle` for weight, `\quad` between authors and `\thanks` for affiliations.
 - Suppress page number on title page: `\thispagestyle{empty}`
 - Reset page counter after title page: `\newpage \setcounter{page}{1}`
 
@@ -197,10 +196,10 @@ Abstract text here.
 \noindent \textbf{Keywords:} keyword one, keyword two
 ```
 
-- Abstract must have `\noindent` and `\singlespacing`
+- In this layout, use `\noindent` and `\singlespacing`
 - Abstract should be 150 words or fewer
 - JEL codes and keywords follow the abstract, outside `\begin{abstract}`
-- The entire title page must fit on one page
+- Aim for a single title page
 
 ## Section Structure
 
@@ -221,7 +220,7 @@ Each section uses `\section{}` with `\label{sec:name}`. Subsections use `\subsec
 
 - Tables and figures placed inline (modern standard)
 - **Hand-written tables:** prefer `tblr` / `talltblr` (tabularray) with key-value interface for captions, notes, and rules
-- **R/Python/Julia-generated tables:** continue exporting bare `tabular` (booktabs rules). Wrap with `threeparttable` in `main.tex`
+- **Generated tables:** continue exporting bare `tabular` (booktabs rules). Wrap with `threeparttable` in `main.tex`
 - `\captionsetup` handles caption styling globally — no manual `\small` on captions
 - Use `booktabs` rules (`\toprule`, `\midrule`, `\bottomrule`) — never `\hline`
 - Generated `.tex` files contain bare `tabular` only — no `\begin{table}`, `\caption`, or notes
@@ -233,49 +232,14 @@ Each section uses `\section{}` with `\label{sec:name}`. Subsections use `\subsec
 \small \printbibliography
 ```
 
-- `\printbibliography` replaces `\bibliography{}`/`\bibliographystyle{}`
-- Compile with `latexmk` (handles biber passes automatically): `cd manuscript && latexmk main.tex`
-- Single-spaced or `\small` references
-- New page before references
+Use `\printbibliography` with this example. For a BibTeX journal style, preserve the journal's `\bibliographystyle` and use the configured stem in `\bibliography{...}` without the `.bib` extension. For example, `sources/journal.bib` at the project root and a build in `draft/` give `\bibliography{../sources/journal}`. Respect project search paths.
 
 ## Compilation
 
-```bash
-# Preferred: latexmk handles multi-pass + biber automatically
-cd manuscript && latexmk main.tex
+Run `python3 scripts/project_layout.py compile` at the project root. The helper runs `latexmk` in the configured manuscript directory. Keep the project engine, bibliography backend and `latexmkrc`. Inspect the exit status, new output and log for missing citations, references and inputs. If a required tool is missing, report that check pending unless a project-supported equivalent build succeeds.
 
-# Manual fallback (if latexmk unavailable):
-xelatex main.tex
-biber main
-xelatex main.tex
-xelatex main.tex
-```
+Working-draft synchronization follows `framework/overleaf.md`. Prepare a selected-file preview and obtain explicit PI approval for each exact push. Writing or compiling the paper never authorizes uploading it.
 
-Note: `manuscript/latexmkrc` configures XeLaTeX mode, TEXINPUTS, and BIBINPUTS. On Overleaf, set compiler to XeLaTeX via Menu — Overleaf reads `latexmkrc` automatically.
+## Review
 
-## What the Writer-Critic Checks
-
-**Required (blocking deductions):**
-- Wrong document class or font size (-5)
-- Missing `\doublespacing` in body (-5)
-- Using `natbib` instead of `biblatex` (-3)
-- Missing `fancyhdr` page number setup (-2)
-- `\textbf{}` wrapping `\title{}` (-3)
-- `\and` between authors instead of `\quad` (-3)
-- Repeated affiliation text outside `\thanks{}` (-3)
-- Missing JEL codes or keywords (-5)
-- `\hline` instead of `booktabs` rules (-3)
-- Missing table notes on any table (-5)
-- Missing figure notes on any figure (-5)
-- `hyperref` not loaded second-to-last (-2)
-- Missing `cleveref` after `hyperref` (-2)
-- Manual `Figure~\ref{}` instead of `\cref{}` (-1 per, max -5)
-- Using `bibtex` instead of `biber` (-3)
-
-- Missing `microtype` (-2)
-
-**Recommended (advisory — reported but not deducted):**
-- Missing `lmodern`
-- Non-default citation color
-- Missing `captionsetup`
-- Missing `hidelinks`
+Use `framework/skills/review/templates/manuscript-review-8-categories.md` and `framework/skills/review/config/scoring-rubrics.md`. Cite the governing project or journal requirement for any format deduction. Report unresolved citations, failed builds and defects in the evidence separately.

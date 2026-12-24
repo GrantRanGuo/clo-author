@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "manuscript": {
+    "directory": "manuscript",
+    "main": "main.tex",
+    "tables": "tables",
+    "figures": "figures",
+    "talks": "talks",
+    "bibliography": "Bibliography_base.bib"
+  }
+}

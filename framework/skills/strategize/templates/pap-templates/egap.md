@@ -1,8 +1,6 @@
-# EGAP Pre-Analysis Plan Template
+# EGAP Pre-Analysis Plan Template (historical reference only)
 
-**Registry:** [EGAP Registry](https://egap.org/registry/)
-**Focus:** Development economics and political science.
-**Requirements:** Emphasizes heterogeneous effects, governance context, and ethics.
+[EGAP stopped accepting registrations on 15 October 2023](https://egap.org/registry/). Use the historical prompts below to interpret existing records. For a new study, follow the active registry's requirements in the strategy workflow.
 
 ---
 

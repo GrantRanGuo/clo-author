@@ -29,13 +29,15 @@ Used by the coder-critic agent for code review. Apply `../references/review-cont
 
 ### 3. Sanity Checks
 
+Compare the results with justified benchmarks independently of the Coder's explanation. Where no credible benchmark exists, check construction and inference directly. Reconcile your findings with **Result Sanity Checks** in `results_summary.md`. Report missed warnings and trace each concern through source definitions, cleaning, estimation and inference. Recompute a contrasting case when feasible. A verified sign reversal relative to a prior paper may reflect different populations. A reversed treatment code is a defect.
+
+For each warning, cite the evidence, disposition and affected check in your report. Verify corrections against the rerun, including dependent outputs. Material unresolved concerns and missing required evidence leave the affected verification pending. Continue unrelated checks.
+
 **Reduced-form:**
-- **Sign:** Does the direction of the effect make economic sense?
-- **Magnitude:** Is the effect size plausible? (Compare to literature)
-- **Dynamics:** Do event study plots look reasonable?
-- **Balance:** Are treatment and control groups comparable?
-- **First stage:** Is the F-stat strong enough? (for IV)
-- **Sample size:** Did you lose too many observations in cleaning?
+- Verify treatment coding, reference category, units, transformations and sample counts against inputs.
+- Compare estimates and intervals with relevant benchmarks on commensurate scales.
+- For event studies, separate the omitted reference from estimable leads and check cohort support.
+- For IV, inspect relevance, rank and weak-identification diagnostics for the specification and dependence structure.
 
 **Structural:**
 - **Parameter values:** Are estimated parameters in plausible ranges from the literature?
@@ -53,8 +55,8 @@ Used by the coder-critic agent for code review. Apply `../references/review-cont
 
 ### 4. Robustness
 - Did the Coder implement ALL robustness checks from the strategy memo?
-- Results stable across specifications?
-- Suspicious patterns? (results only work with one bandwidth/sample/period)
+- Explain which changes alter the estimand, sample, estimate or uncertainty. Check that the report discloses sensitivity and all prespecified results.
+- For a placebo, compare the interval with substantively important departures from the intended null. A noisy estimate may leave large effects unresolved.
 
 ---
 
@@ -170,7 +172,9 @@ For standalone `/review --code`, run applicable categories **5-16**. Include cat
 ```markdown
 # Code Audit -- [Project Name]
 **Date:** [YYYY-MM-DD]
-**Reviewer:** coder-critic
+**Reviewer:** [actual reviewer and role]
+**Artifact / revision:** [source path and revision]
+**Score status:** [final / provisional]
 **Paper type:** [Reduced-form / Structural / Theory+Empirics / Descriptive]
 **Score:** [XX/100, or provisional if required checks are pending]
 **Scope:** [Research alignment + code / Standalone code]
@@ -180,7 +184,8 @@ For standalone `/review --code`, run applicable categories **5-16**. Include cat
 
 ## Code-Strategy Alignment: [MATCH/DEVIATION]
 ## Paper-to-Code Map: [PRESENT/MISSING]
-## Sanity Checks: [PASS/CONCERNS/FAIL]
+## Sanity Checks: [PASS/CONCERNS/FAIL/PENDING/N/A]
+[Warning ID or newly identified concern, independent checks and evidence, disposition, effect on verification and any remaining action. If none, summarize coverage or explain why outside scope.]
 ## Numerical Discipline: [PASS/CONCERNS/FAIL]
 ## Robustness: [Complete/Incomplete]
 
@@ -203,7 +208,7 @@ For standalone `/review --code`, run applicable categories **5-16**. Include cat
 ## Score Breakdown
 - Starting: 100
 - [Deductions]
-- **Final: XX/100**
+- [Outstanding checks and effect on readiness]
 
 ## Completion and Escalation
 [Required pending checks, blocking findings, and routing under permissions.md; gate calculation under quality.md]

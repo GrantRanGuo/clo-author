@@ -12,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'scripts'))
+import framework_package as package
 from framework.runtime.context import Context
 from framework.runtime.guard import check
 from framework.runtime.paths import patch_changes
@@ -180,6 +182,32 @@ class NativeTests(unittest.TestCase):
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
         return subprocess.run([sys.executable, str(self.root / 'scripts/run_hook.py'), '--host', host, '--handler', handler],
                               input=json.dumps(event), text=True, capture_output=True, cwd=self.root / 'nested dir', env=env)
+
+    def test_runner_startup_imports_are_checked_and_required_in_this_release(self):
+        # Inspect the real runner in a clean interpreter, before dispatching any event.
+        probe = """
+from pathlib import Path
+import runpy, sys
+root = Path.cwd()
+runpy.run_path('scripts/run_hook.py')
+for module in list(sys.modules.values()):
+    source = getattr(module, '__file__', None)
+    if source and Path(source).resolve().is_relative_to(root):
+        print(Path(source).resolve().relative_to(root).as_posix())
+"""
+        result = subprocess.run([sys.executable, '-I', '-B', '-c', probe], cwd=self.root,
+                                capture_output=True, text=True, check=True, timeout=5)
+        files = set(result.stdout.splitlines()) | {'scripts/run_hook.py'}
+        self.assertIn('framework/project_layout.py', files)
+        self.assertIn('framework/runtime/overleaf.py', files)
+        self.assertNotIn('framework/runtime/receipts.py', files)
+        self.assertEqual(files, package.HOOK_RUNNER_FILES)
+        manifest = json.loads((ROOT / 'framework/distribution.json').read_text())
+        required = {'framework/runtime/' + name for name in package.RUNTIME}
+        required.update('scripts/' + name for name in package.SCRIPTS)
+        required.update(manifest['required_files'])
+        self.assertFalse(files - required)
+        self.assertFalse(files - package.load_release(ROOT).keys())
 
     def test_native_denial_exit_contract(self):
         for host in ('claude', 'codex'):

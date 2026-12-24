@@ -2,84 +2,17 @@
 
 # Robustness Plan Template
 
-**Purpose:** Ordered checklist of robustness checks, from most threatening to least threatening. The strategist-critic checks ordering. The coder implements every item.
+Identify the project, claim, design and date. Rank threats by consequence. Select relevant checks and specify the sample, estimator, comparison, uncertainty measure and decision criteria before inspecting results. Label later additions. Implement and report every committed check, including results that weaken a claim. Keep unavailable checks pending with the reason.
 
----
+| Threat | Example check | What to report and how to respond |
+|---|---|---|
+| Measurement and coverage | Vary defensible link rules and denominators | Report matches, duplicates, missingness and bounds. Limit inference to the covered population if generalization is unsupported. |
+| Anticipation or divergent paths | Inspect timing and estimable leads. Vary plausible trend deviations. | Show intervals, joint uncertainty, support and sensitivity of the target effect. Explain which departures matter. |
+| Weak instruments or direct channels | Assess rank and strength. Examine a justified negative control. | Report weak-identification-robust sets and institutional evidence on exclusion. State when the effect remains unidentified. |
+| Sparse or manipulated assignment scores | Audit support, heaping, sorting and feasible windows. | Quantify extrapolation assumptions and the sensitivity of the local contrast. |
+| Sensitivity to specification or sample | Vary justified controls, cohorts, estimators or windows | Reconcile units, estimands, weights and sample composition before comparing estimates. Report all prespecified variants. |
+| Dependence and multiplicity | Compare defensible covariance models and apply the planned error criterion to the stated family | Compare intervals and adjusted inference. Explain changes in precision and conclusions. |
+| Falsification | Prespecify why a placebo outcome, population or date should be unaffected | Define a consequential departure in the outcome's units. Report the estimate, interval, power and possible contamination. If the interval permits large violations, the check remains inconclusive even with a large p-value. |
+| Structural or theoretical assumptions | Vary functional form, calibrated inputs or equilibrium selection. Compare untargeted moments or distinguishing predictions. | Report the ranges supported by the data, where predictions diverge and what changes the counterfactual conclusion. |
 
-## Template
-
-```markdown
-# Robustness Plan: [Project Name]
-
-**Design:** [DiD / IV / RDD / SC / Event Study / Structural / Descriptive]
-**Date:** [YYYY-MM-DD]
-
-## Ordered Checks (Most Threatening First)
-
-### Priority 1: Assumption-Threatening
-Tests that directly challenge the identification assumptions.
-
-| # | Check | Assumption Tested | Implementation | Expected Result |
-|---|-------|-------------------|----------------|-----------------|
-| 1 | [e.g., Pre-trends test] | [Parallel trends] | [Event study pre-period] | [Coefficients near zero] |
-| 2 | [e.g., McCrary density test] | [No manipulation] | [rddensity at cutoff] | [No density discontinuity] |
-| 3 | [e.g., First-stage F] | [Instrument relevance] | [F-statistic from first stage] | [F >> 10] |
-
-### Priority 2: Specification Sensitivity
-Tests that check whether results survive reasonable changes.
-
-| # | Check | What Changes | Implementation | Expected Result |
-|---|-------|-------------|----------------|-----------------|
-| 4 | [Alternative controls] | [Control set] | [Add/remove covariates] | [Similar magnitude] |
-| 5 | [Alternative sample] | [Sample composition] | [Drop outliers / subperiod] | [Similar results] |
-| 6 | [Alternative estimator] | [Estimation method] | [CS vs. SA vs. BJS] | [Similar magnitude] |
-
-### Priority 3: Inference Robustness
-Tests that check whether statistical significance is robust.
-
-| # | Check | What Changes | Implementation | Expected Result |
-|---|-------|-------------|----------------|-----------------|
-| 7 | [Alternative clustering] | [SE computation] | [State vs. county clusters] | [Similar significance] |
-| 8 | [Wild cluster bootstrap] | [Inference method] | [boottest with few clusters] | [Similar p-values] |
-| 9 | [Multiple testing correction] | [p-value thresholds] | [Bonferroni / BH / Romano-Wolf] | [Key results survive] |
-
-### Priority 4: Placebo and Falsification
-Tests where you should find NO effect.
-
-| # | Check | Logic | Implementation | Expected Result |
-|---|-------|-------|----------------|-----------------|
-| 10 | [Placebo outcome] | [Unaffected variable] | [Same spec, different Y] | [No significant effect] |
-| 11 | [Placebo timing] | [Fake treatment date] | [Shift treatment earlier] | [No significant effect] |
-| 12 | [Placebo treatment] | [Wrong treatment group] | [Randomly assign treatment] | [No significant effect] |
-
-### Priority 5: Sensitivity Analysis
-Formal bounds and sensitivity diagnostics.
-
-| # | Check | What It Measures | Implementation | Expected Result |
-|---|-------|-----------------|----------------|-----------------|
-| 13 | [Oster (2019) bounds] | [Selection on unobservables] | [sensemakr or manual] | [delta > 1] |
-| 14 | [Rambachan-Roth] | [Pre-trends sensitivity] | [HonestDiD package] | [CIs include main estimate] |
-| 15 | [Leave-one-out] | [Influential observations] | [Drop each unit/cohort] | [Stable estimates] |
-```
-
----
-
-## Design-Specific Defaults
-
-### DiD
-Pre-trends, placebo outcome, alternative estimator (CS vs SA), alternative comparison group, Bacon decomposition, leave-one-cohort-out, alternative clustering.
-
-### IV
-First-stage F, reduced form, LIML vs 2SLS, subset of instruments, placebo instrument, Anderson-Rubin CIs.
-
-### RDD
-Bandwidth sensitivity (0.5x to 1.5x), donut hole, polynomial order, placebo cutoffs, density test, covariate balance.
-
-### Event Study
-Pre-trends formal test, Rambachan-Roth, alternative leads/lags, alternative reference period, placebo event timing.
-
-### Structural
-Alternative functional forms, alternative estimation method, subsample stability, counterfactual sensitivity to parameters, comparison to reduced-form.
-
-### Descriptive
-Alternative construction choices, alternative data sources, temporal stability, sensitivity to outliers, subgroup consistency.
+A change in sign or significance can be informative. Evaluate the implementation and interpretation against the plan. Never select a specification because it preserves a preferred result.

@@ -6,41 +6,21 @@ paths:
 
 # Revision Protocol — R&R Cycle
 
-**When referee reports arrive, `/revise` classifies each comment and routes it to the right agent.**
+Identify the requested work before routing comments. Classification alone returns the requested list or tracker. Drafting a response permits proposed language. Only an implementation request or approved plan covering the work authorizes changes to the paper, code or analysis.
 
 ## Comment Classification
 
 | Classification | What It Means | Routed To |
 |---------------|---------------|-----------|
 | **NEW ANALYSIS** | Requires new estimation or data work | Coder → coder-critic |
-| **CLARIFICATION** | Text revision sufficient | Writer → writer-critic |
+| **CLARIFICATION** | Explain an existing point more clearly | Writer → writer-critic |
+| **REWRITE** | Restructure the argument or sections | Writer → writer-critic |
 | **DISAGREE** | Diplomatic pushback needed | Flagged for User review |
 | **MINOR** | Typos, formatting | Writer |
 
-## The R&R Flow
+## Using the classification
 
-```
-Referee reports arrive (real, not simulated)
-        │
-        ▼
-   /revise classifies each comment
-        │
-        ├── NEW ANALYSIS → Coder → coder-critic → Writer updates
-        ├── CLARIFICATION → Writer → writer-critic
-        ├── DISAGREE → User decides → diplomatic response drafted
-        └── MINOR → Writer
-        │
-        ▼
-   Revised paper → writer-critic → Orchestrator re-checks
-        │
-        ▼
-   Response letter produced
-```
-
-## Rules
-
-- This uses the same agents but in a targeted way — not a full pipeline restart
-- Each comment gets its own routing — a single referee report may trigger multiple agent pairs
-- The response letter maps each referee comment to the specific change made
-- DISAGREE items are always flagged for user review — Claude never autonomously pushes back on referees
+- Separate mixed requests into traceable subcomments. The routes above describe who would carry out authorized work.
+- For implementation, use the dependencies and independent checks in `framework/rules/permissions.md` for the affected artifacts. Flag consequential new design choices and all disagreements for the PI.
+- In any requested letter, distinguish proposed work and unresolved disagreements from completed changes. Give locations and evidence for completed work.
 - The Orchestrator tracks which comments are resolved and which are pending

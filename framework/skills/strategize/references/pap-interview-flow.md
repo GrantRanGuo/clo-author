@@ -1,6 +1,6 @@
 # PAP Interview Flow
 
-**Purpose:** 6-question guided interview for building a pre-analysis plan. Used when `/strategize pap interactive` is invoked. Ask each question one at a time, wait for the answer, then proceed.
+**Purpose:** 6-question guided interview for building a pre-analysis plan. Used when `/strategize pap interactive` is invoked. Use supplied answers. Cover the requested interview by asking about open, applicable questions one at a time.
 
 ---
 
@@ -21,13 +21,13 @@
 ### Question 2: Study Design
 > What is the study design? (RCT / natural experiment / quasi-experimental / observational)
 
-**Listen for:** The source of identifying variation.
+**Listen for:** The planned measurement or identifying variation.
 
 **Follow-ups by design:**
 - **RCT:** How is randomization done? Individual or cluster? Stratified?
 - **Natural experiment:** What is the exogenous shock? When did it happen?
 - **Quasi-experimental:** DiD, IV, RDD? What is the running variable / instrument / treatment timing?
-- **Observational:** What is the selection-on-observables argument?
+- **Observational:** Which population is covered? How will you validate the measure? If claiming causality, what supports the comparison?
 
 ---
 
@@ -46,10 +46,10 @@
 
 ---
 
-### Question 4: Identification Strategy
-> What is the identification strategy? (randomization mechanism / treatment assignment / source of variation)
+### Question 4: Measurement or Identification
+> How will you construct the measure or identify the target effect?
 
-**Listen for:** The specific variation that identifies the causal effect.
+For measurement, ask about coverage, missingness, denominators and validation. For causal claims, ask about the identifying variation.
 
 **Probe if needed:**
 - "What is the comparison group and why is it valid?"
@@ -90,18 +90,18 @@
 
 ---
 
-## After All 6 Answers
+## After the interview
 
 1. Summarize what was collected
 2. Ask: "Is there anything else you'd like to pre-specify?" (mechanisms, exploratory analyses, data handling decisions)
-3. Ask: "Which registry platform?" (AEA RCT Registry / OSF / EGAP)
+3. Check intended registry and timing against `workflow.md`. Consider the AEA RCT Registry only for eligible randomized trials. OSF can accommodate nonrandomized designs. Record actual intervention, access, analysis and registration dates.
 4. Proceed to PAP drafting using the appropriate template
 
 ---
 
 ## Observational Study Adaptations
 
-For observational/quasi-experimental designs, adapt Questions 2, 4, and 5:
+For descriptive work, focus on the population, construction and validation. For observational studies making causal claims, adapt Questions 2, 4 and 5 as appropriate.
 
 **Question 2 (Design):** Focus on the source of quasi-random variation, not randomization.
 **Question 4 (Identification):** Focus on the key identifying assumption and its testable implications.

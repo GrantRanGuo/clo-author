@@ -16,7 +16,7 @@ Assign languages by task. Preserve explicit project customizations and user inst
 | Figures | Python or supplemental **R** | Use the established plotting stack; choose ggplot2 when its capabilities serve the figure |
 | Simulation, scraping, and pipeline glue | **Python** | Julia only on user request |
 
-Document a justified deviation in the script header and results summary. Do not silently switch an established estimation specification or source of truth merely because another language or tool is available. If the request leaves a consequential analytical choice unresolved, follow the shared authorization and dependency policy.
+Document a justified deviation in the script header and in the results summary for estimates or the task record for other work. Do not silently switch an established estimation specification or source of truth merely because another language or tool is available. If the request leaves a consequential analytical choice unresolved, follow the shared authorization and dependency policy.
 
 ## Pipeline and Stata handoff
 

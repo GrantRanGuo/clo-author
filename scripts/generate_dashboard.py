@@ -21,28 +21,27 @@ import sys
 import time
 from contextlib import contextmanager
 from datetime import date, datetime
+from decimal import Decimal
 from fnmatch import fnmatch
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from framework.project_layout import load_layout
+from framework.quality_gate import REFERENCE_DIRS, assess_gate, display, gate_status, number, parse_quality_gate
+from framework.referee_handoff import absolute_local_path
+from framework.referee_reports import read_referee, referee_role
+from framework.review_records import (
+    gate_field, literature_entries, report_lines, review_metadata, review_state, score_value,
+)
+
 
 METADATA_FILES = ("PROJECT.md", "AGENTS.md", "CLAUDE.md")
 
 
-def absolute_local_path(path):
-    path = Path(os.path.abspath(path))
-    # macOS exposes system-owned /tmp and /var as aliases for /private.
-    if sys.platform == "darwin" and len(path.parts) > 1 and path.parts[1] in {"tmp", "var"}:
-        alias = Path("/") / path.parts[1]
-        info = alias.lstat()
-        if stat.S_ISLNK(info.st_mode) and info.st_uid == 0 and os.readlink(alias) == "private/" + alias.name:
-            return Path("/private").joinpath(*path.parts[1:])
-    return path
-
-
 @contextmanager
-def directory_handle(path):
+def directory_handle(path, *, create=False):
     """Pin each directory without following symlinks, including the output parent."""
     path = absolute_local_path(path)
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
@@ -51,6 +50,11 @@ def directory_handle(path):
         for i, part in enumerate(path.parts[1:], 1):
             if part.casefold() == "mirror" and path.parts[i-1].casefold() == "data":
                 raise ValueError("The dashboard skips data/mirror")
+            if create:
+                try:
+                    os.mkdir(part, dir_fd=fd)
+                except FileExistsError:
+                    pass
             child = os.open(part, flags, dir_fd=fd)
             os.close(fd)
             fd = child
@@ -183,15 +187,16 @@ def scan_metadata(root):
 
 
 def scan_sections(root):
-    """Find paper sections from main.tex \\input{} and manuscript/sections/."""
+    """Find paper sections from the configured main source and sections directory."""
     sections = []
-    main_tex = local_path(root, "manuscript/main.tex")
+    layout = load_layout(root, validate_locations=False)
+    main_tex = local_path(root, layout.path(layout.main))
 
     paths = {}
     for m in re.finditer(r"\\input\{([^}]+)\}", read_local_text(main_tex)):
         name = m[1] if m[1].endswith(".tex") else m[1] + ".tex"
-        paths[name] = local_path(root, Path("manuscript") / name)
-    for path in local_files(root, "manuscript/sections", "*.tex"):
+        paths[name] = local_path(root, Path(layout.directory) / name)
+    for path in local_files(root, layout.path("sections"), "*.tex"):
         paths.setdefault("sections/" + path.name, path)
     for name, path in paths.items():
         info = file_info(path)
@@ -258,14 +263,15 @@ def scan_scripts(root):
 
 def scan_figures_tables(root):
     """Count figures and tables."""
-    figs = [f for f in local_files(root, "manuscript/figures") if f.name != ".gitkeep"]
-    tabs = local_files(root, "manuscript/tables", "*.tex")
+    layout = load_layout(root, validate_locations=False)
+    figs = [f for f in local_files(root, layout.path(layout.figures)) if f.name != ".gitkeep"]
+    tabs = local_files(root, layout.path(layout.tables), "*.tex")
     return len(figs), len(tabs)
 
 
 def scan_bibliography(root):
     """Count bibliography entries."""
-    bib = local_path(root, "Bibliography_base.bib")
+    bib = local_path(root, load_layout(root, validate_locations=False).bibliography)
     return len(re.findall(r"@\w+\{", read_local_text(bib)))
 
 
@@ -275,8 +281,8 @@ def scan_quality_reports(root):
     latest_gate = None
     latest_date = None
     paths = local_files(root, "quality_reports", "*.md", recursive=True)
-    dated = [(info.st_mtime_ns, p) for p in paths if (info := file_info(p))]
-    for stamp, f in sorted(dated, reverse=True):
+    dated = [(info.st_mtime_ns, p, info.st_nlink) for p in paths if (info := file_info(p))]
+    for stamp, f, links in sorted(dated, reverse=True):
         if f.relative_to(root / "quality_reports").parts[0] == "demo":
             continue
         rel = str(f.relative_to(root))
@@ -286,16 +292,20 @@ def scan_quality_reports(root):
         report_type = "report"
         score = None
         verdict = ""
+        provisional = False
+        audit = None
 
         folders = f.relative_to(root / "quality_reports").parts[:-1]
+        reference = (REFERENCE_DIRS | {"quality_reports"}).intersection(p.casefold() for p in folders)
         heading = next((line.strip() for line in text.splitlines() if line.strip()), "")
         is_gate = re.match(r"^#\s+Quality Gate\b", heading, re.I) or (
             (not re.match(r"^#\s+", heading) or re.match(r"^#\s+Quality Report\b", heading, re.I))
             and re.match(r"^quality[-_ ]gate(?:[-_ ].*)?$", f.stem, re.I))
-        if is_gate and not {"plans", "specs", "session_logs", "examples", "templates"}.intersection(folders):
+        if is_gate and not reference:
             report_type = "quality-gate"
-            gate = parse_quality_gate(text)
+            gate = parse_quality_gate(text, root=root if links == 1 else None)
             score, verdict = gate["overall"], gate_status(gate)
+            provisional = gate["provisional"] or verdict in {"STALE", "PENDING", "UNKNOWN"}
             recorded = gate_field("\n".join(report_lines(text)), "Date")
             named_date = re.search(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)", f.stem)
             report_date = recorded or (named_date[0] if named_date else "")
@@ -308,24 +318,14 @@ def scan_quality_reports(root):
             if latest_date is None or rank > latest_date:
                 latest_date = rank
                 latest_gate = dict(gate, file=rel, date=report_date, date_source=date_source)
-        elif "referee" in f.name.lower() or "Referee Report" in text[:100]:
-            report_type = "peer-review"
-            m = re.search(r"\*\*Overall Score:\*\*\s*(\d+)", text)
-            if m:
-                score = int(m.group(1))
-            m = re.search(r"\*\*Recommendation:\*\*\s*(.+)", text)
-            if m:
-                verdict = m.group(1).strip()
-        elif "editorial" in f.name.lower() or "Editorial Decision" in text[:100]:
+        elif not reference and ("referee" in f.name.lower()
+                                or re.search(r"^[ \t]*#[ \t]+.*\breferee report\b", text, re.I | re.M)):
+            role = referee_role(text, f.stem)
+            report_type = "editorial" if role == "editorial" else "peer-review"
+        elif not reference and ("editorial" in f.name.lower() or "Editorial Decision" in text[:100]):
             report_type = "editorial"
-            m = re.search(r"\*\*Decision:\*\*\s*(.+)", text)
-            if m:
-                verdict = m.group(1).strip()
         elif "code_audit" in f.name.lower() or "code_review" in f.name.lower() or "Code Audit" in text[:100]:
             report_type = "code-audit"
-            m = re.search(r"\*\*Score:\*\*\s*(\d+)", text)
-            if m:
-                score = int(m.group(1))
         elif "strategy_review" in f.name.lower() or "Strategy Review" in text[:200]:
             report_type = "strategy-review"
         elif "session" in f.name.lower() or f.parent.name == "session_logs":
@@ -336,7 +336,21 @@ def scan_quality_reports(root):
             if m:
                 verdict = m.group(1)
 
+        if report_type in {"code-audit", "strategy-review", "peer-review", "editorial"}:
+            if report_type == "peer-review":
+                metadata = read_referee(text, role)
+                audit = metadata["score_audit"]
+            else:
+                metadata = review_metadata(text, code=report_type == "code-audit")
+            score, provisional = metadata["score"], metadata["provisional"]
+            key = {"peer-review": "recommendation", "editorial": "decision", "strategy-review": "assessment"}
+            verdict = metadata[key[report_type]] if report_type in key else ""
+            if metadata["status"]:
+                verdict = " · ".join(filter(None, [verdict, metadata["status"]]))
         reports.append({
+            "score_audit": audit,
+            "aggregate_text": gate["aggregate_text"] if report_type == "quality-gate" else None,
+            "provisional": provisional,
             "file": rel,
             "name": f.stem.replace("_", " ").replace("-", " ").title(),
             "type": report_type,
@@ -348,171 +362,14 @@ def scan_quality_reports(root):
     return reports, latest_gate
 
 
-def score_value(value):
-    """Return a finite reported score on the 0–100 scale, preserving zero."""
-    match = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(?:/\s*100)?", str(value).strip())
-    if match:
-        score = float(match[1])
-        if 0 <= score <= 100:
-            return score
-    return None
-
-
-def review_state(value):
-    label = " ".join(str(value or "").strip(" *\x60").replace("_", " ").replace("-", " ").upper().split())
-    aliases = {"PASS": "PASSED", "FAIL": "FAILED", "N/A": "NOT APPLICABLE",
-               "INCOMPLETE": "PENDING", "IN PROGRESS": "PENDING"}
-    label = aliases.get(label, label)
-    return label if label in {"PASSED", "FAILED", "PENDING", "BLOCKED", "STALE", "NOT APPLICABLE"} else "UNKNOWN"
-
-
-def gate_field(text, label):
-    values = {m[1].strip().strip("*\x60").strip() for m in re.finditer(
-        r"^[ \t#*]*" + label + r"[ \t*]*:[ \t*]*([^\n]*)$", text, re.I | re.M)}
-    return values.pop() if len(values) == 1 else ""
-
-
-def report_lines(text):
-    """Exclude examples and quotes. Legacy reports fence their actual threshold rows."""
-    lines = []
-    fence = ""
-    after_result = False
-    for raw in re.sub(r"<!--.*?(?:-->|$)", "", text, flags=re.S).splitlines():
-        line = raw.strip()
-        marker = re.match(r"^(\x60{3,}|~{3,})", line)
-        if fence:
-            if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
-                fence, after_result = "", False
-            elif after_result and re.match(r"^(Commit|PR|Submission)\s+gate\b", line, re.I):
-                lines.append(line)
-        elif marker:
-            fence = marker[1]
-        elif line.startswith(">"):
-            after_result = False
-        else:
-            lines.append(line)
-            if line:
-                after_result = bool(re.match(r"^[#*\s]*Gate Result[*\s]*:", line, re.I))
-    return lines
-
-
-def parse_quality_gate(text, overall_score=None):
-    """Read explicit decisions and Markdown rows in declared column order."""
-    lines = report_lines(text)
-    text = "\n".join(lines)
-    requested = re.match(r"(commit|pr|submission)\b", gate_field(text, "Gate requested"), re.I)
-    aggregate = gate_field(text, "Weighted Aggregate")
-    gate = {"overall": score_value(aggregate if aggregate else overall_score),
-            "result": review_state(gate_field(text, "Gate Result")), "components": [],
-            "blocking": [], "decisions": {}, "requested": requested[1].lower() if requested else None}
-    columns = []
-    blocking_level = 0
-    for line in lines:
-        line = line.strip()
-        heading = re.match(r"^(#{1,6})\s+(.+)", line)
-        if heading and re.match(r"blocking\b", heading[2], re.I):
-            blocking_level = len(heading[1])
-            continue
-        if blocking_level and ((heading and len(heading[1]) <= blocking_level) or line == "---"):
-            blocking_level = 0
-        if blocking_level:
-            detail = line.strip("# -*\t")
-            if detail and detail.lower().rstrip(".") not in {"none", "n/a", "no blocking issues", "no blocking components"}:
-                gate["blocking"].append(detail)
-
-        decision = re.match(r"^(Commit|PR|Submission)\s+gate\b[^:]*:\s*(.*)$", line.strip("*"), re.I)
-        if decision:
-            key = decision[1].lower()
-            value = review_state(re.split(r"\s+(?:--|—|–)\s+", decision[2], maxsplit=1)[0])
-            earlier = gate["decisions"].get(key, value)
-            gate["decisions"][key] = value if earlier == value else "UNKNOWN"
-        if not line.startswith("|"):
-            columns = []
-            continue
-        cells = [c.replace(r"\|", "|").strip().strip("*\x60").strip()
-                 for c in re.split(r"(?<!\\)\|", line.strip("|"))]
-        labels = [c.lower() for c in cells]
-        if "gate" in labels and ("decision" in labels or "result" in labels or "status" in labels):
-            columns = labels
-            continue
-        if ("component" in labels or "applicable check" in labels) and ("status" in labels or "state" in labels):
-            columns = labels
-            continue
-        if not columns or all(re.fullmatch(r"[-: ]*", c) for c in cells):
-            continue
-        row = dict(zip(columns, cells))
-        if "gate" in columns:
-            key = row.get("gate", "").lower().removesuffix(" gate").strip()
-            if key in {"commit", "pr", "submission"}:
-                verdict = review_state(row.get("decision") or row.get("result") or row.get("status"))
-                if len(cells) != len(columns) or gate["decisions"].get(key, verdict) != verdict:
-                    verdict = "UNKNOWN"
-                gate["decisions"][key] = verdict
-            continue
-        if len(cells) != len(columns):
-            row["status"] = "UNKNOWN"
-        weight = row.get("weight", "").rstrip("%").strip()
-        gate["components"].append({"name": row.get("component") or row.get("applicable check") or "Unnamed check",
-            "weight": score_value(weight), "agent": row.get("agent") or row.get("reviewer", ""),
-            "score": score_value(row.get("score")), "status": review_state(row.get("status") or row.get("state")),
-            "scored": "score" in columns, "reason": row.get("reason") or row.get("evidence", "")})
-    return gate
-
-
-def gate_status(gate):
-    """Keep reported decisions distinct from a score or incomplete evidence."""
-    result = review_state(gate.get("result"))
-    rows = gate.get("components", [])
-    states = {review_state(c.get("status")) for c in rows}
-    if result in {"BLOCKED", "FAILED"}:
-        return result
-    if gate.get("blocking") or states & {"FAILED", "BLOCKED"}:
-        return "BLOCKED"
-    if "STALE" in states or result == "STALE":
-        return "STALE"
-    if "PENDING" in states or result == "PENDING":
-        return "PENDING"
-    if result == "PASSED":
-        score = score_value(gate.get("overall"))
-        requested = gate.get("requested")
-        decisions = gate.get("decisions", {})
-        if requested in decisions and decisions[requested] != "PASSED":
-            return decisions[requested]
-        if score is not None and score < {"pr": 90, "submission": 95}.get(requested, 80):
-            return "BLOCKED"
-        if not rows or "UNKNOWN" in states or "PASSED" not in states or score is None:
-            return "UNKNOWN"
-        for row in rows:
-            if review_state(row.get("status")) == "NOT APPLICABLE" and not row.get("reason"):
-                return "UNKNOWN"
-            score = score_value(row.get("score"))
-            if review_state(row.get("status")) == "PASSED":
-                if score is None and row.get("scored", True):
-                    return "UNKNOWN"
-                if score is not None and score < 80:
-                    return "BLOCKED"
-    return result
-
-
 def scan_literature(root):
-    """Find annotated bibliography and count papers."""
-    for bib in local_files(root, "quality_reports/literature", "annotated_bibliography.md", recursive=True):
-        project_dir = bib.parent
+    """Use the same entry boundaries as the detail report, including flat discovery files."""
+    paths = local_files(root, "quality_reports/literature", "annotated_bibliography.md", recursive=True)
+    for bib in sorted(paths) + sorted(local_files(root, "quality_reports", "lit_review_*.md")):
         text = read_local_text(bib)
         if text:
-            papers = []
-            current = {}
-            for line in text.split("\n"):
-                if line.startswith("### ") or line.startswith("## "):
-                    if current.get("title"):
-                        papers.append(current)
-                    current = {"title": line.lstrip("#").strip(), "category": "", "proximity": 0}
-                pm = re.search(r"Proximity.*?(\d)", line)
-                if pm:
-                    current["proximity"] = int(pm.group(1))
-            if current.get("title"):
-                papers.append(current)
-            return {"dir": str(project_dir.relative_to(root)), "count": len(papers), "papers": papers[:10]}
+            papers = literature_entries(text)
+            return {"dir": str(bib.parent.relative_to(root)), "count": len(papers), "papers": papers[:10]}
     return None
 
 
@@ -674,7 +531,7 @@ def build_sections_panel(sections):
       <h2>Paper Sections</h2>
       <div class="empty-state">
         No sections found yet.<br>
-        Create <code>.tex</code> files in <code>manuscript/sections/</code> or add <code>\\input{}</code> to <code>main.tex</code>.
+        Add sections to the configured manuscript directory or reference them with <code>\\input{}</code> in its main source.
       </div>
     </section>"""
 
@@ -789,54 +646,131 @@ def build_literature_panel(lit):
     </section>"""
 
 
+def reported_points(raw, value):
+    exact = number(raw)
+    if exact is not None:
+        return display(exact) + "/100"
+    return "Not reported" if value is None else f"{value:g}/100"
+
+
 def build_quality_panel(gate, show_blockers=True):
     if not gate:
         return '<section id="quality"><h2>Quality scorecard</h2><p>No project gate report found. Readiness is unknown.</p></section>'
-    state = gate_status(gate)
+    assessment = assess_gate(gate)
+    state = assessment["state"]
     score = score_value(gate.get("overall"))
-    overall = "Not reported" if score is None else f"{score:g}/100"
+    overall = reported_points(gate.get("aggregate_text"), score)
+    notes = []
+    if assessment["calculated_aggregate"] is not None:
+        qualifier = " (diagnostic only)" if state != "PASSED" else ""
+        notes.append(f'<p>Recalculated aggregate {escape(assessment["calculated_aggregate"])}{qualifier}</p>')
+    if assessment["reconciliation_required"]:
+        notes.append('<p><strong>Reconciliation required</strong></p>')
+    if assessment["warnings"]:
+        items = "".join(f"<li>{escape(message)}</li>" for message in assessment["warnings"])
+        notes.append(f'<div class="alert alert-warning"><strong>Gate checks</strong><ul>{items}</ul></div>')
     source = gate.get("file")
     href = gate.get("href") or (quote(source) if source else "")
     date_label = f' ({escape(gate["date_source"])}, {escape(gate["date"])})' if gate.get("date_source") else ""
     source_link = f'<p>Source: <a href="{escape(href)}">{escape(source)}</a>{date_label}</p>' if source else ""
     decisions = []
-    for label, threshold in (("Commit", 80), ("PR", 90), ("Submission", 95)):
+    for label in ("Commit", "PR", "Submission"):
         decision = review_state(gate.get("decisions", {}).get(label.lower()))
-        if decision == "PASSED":
+        if gate.get("requested") == label.lower():
             decision = state
-            if state == "PASSED" and score < threshold:
-                decision = "BLOCKED"
+        elif decision == "PASSED":
+            decision = gate_status(gate, label.lower())
         decisions.append(f'<tr><td>{label}</td><td><span class="pill {status_pill_class(decision)}">{decision}</span></td></tr>')
 
     components = []
     for row in gate.get("components", []):
         value = score_value(row.get("score"))
-        points = f"{value:g}/100" if value is not None else "Not reported"
+        points = reported_points(row.get("score_text"), value)
+        if "referee" in row:
+            check = row["referee"]
+            calculated = check.get("audit", {}).get("calculated_score")
+            points += "<br>Calculated " + (escape(calculated) if calculated is not None else "unavailable")
+            if check["score"] is None:
+                points += "<br>Withheld"
         weight = score_value(row.get("weight"))
         weight_text = f"{weight:g}%" if weight is not None else "—"
         status = review_state(row.get("status"))
         label = escape(row["name"])
-        reason = row.get("reason") or row.get("agent")
-        detail = f' <small>{escape(reason)}</small>' if reason else ""
+        if row.get("provisional"):
+            points += " (provisional)"
+        fields = (("revision", "Revision"), ("check", "Check"), ("agent", "Reviewer"),
+                  ("verdict", "Verdict"), ("evidence", "Evidence"), ("reason", "Reason"))
+        detail = "".join(f"<br><small><strong>{title}</strong> {escape(row[key])}</small>"
+                         for key, title in fields if row.get(key))
+        style = "pill-neutral" if status == "PASSED" and state != "PASSED" else status_pill_class(status)
         components.append(f'<tr><td>{label}{detail}</td><td>{weight_text}</td><td>{points}</td>'
-                          f'<td><span class="pill {status_pill_class(status)}">{status}</span></td></tr>')
+                          f'<td><span class="pill {style}">{status}</span></td></tr>')
     component_table = ""
     if components:
         component_table = ('<h3>Components</h3><table class="report-table"><thead><tr><th>Component</th>'
-                           '<th>Weight</th><th>Reported score</th><th>Review state</th></tr></thead>'
+                           '<th>Weight</th><th>Reported score</th><th>Recorded state</th></tr></thead>'
                            + '<tbody>' + "".join(components) + '</tbody></table>')
     blockers = ""
     if show_blockers and gate.get("blocking"):
         items = "".join(f"<li>{escape(message)}</li>" for message in gate["blocking"])
         blockers = f'<div class="alert alert-danger"><strong>Blocking issues</strong><ul>{items}</ul></div>'
+    recorded = escape(gate.get("recorded_result") or "Not reported")
+    checked = " · ".join(escape(gate[key]) for key in ("scope", "revision") if gate.get(key))
+    if gate.get("provisional") or (score is not None and state in {"PENDING", "STALE"}):
+        overall += " (provisional)"
     return f"""
     <section id="quality">
       <h2>Quality scorecard &nbsp;<span class="pill {status_pill_class(state)}">{state}</span></h2>
+      <p>Recorded decision <strong>{recorded}</strong>{' · ' + checked if checked else ''}</p>
       <p>Reported weighted aggregate: {overall}</p>
+      {''.join(notes)}
+      <p>Checked for the recorded revision. Verify the current artifacts and other reviews independently.
+        Run <code>framework.quality_gate</code> before claiming submission readiness.</p>
       <table class="report-table"><thead><tr><th>Gate</th><th>Decision</th></tr></thead>
         <tbody>{"".join(decisions)}</tbody></table>
       {component_table}{blockers}{source_link}
     </section>"""
+
+
+def referee_details(audit):
+    """Present the same arithmetic and qualifications in both HTML views."""
+    score = audit["score"]
+    final = f'{score}/100' if score is not None else f'withheld · {audit["state"]}'
+    severity = "pill-neutral" if score is None else score_pill_class(Decimal(score))
+    role = audit["role"].title() or "Unidentified"
+    revision = audit["revision"]
+    title = f"{role} referee" + (f" · {revision}" if revision else "")
+    labels = [f'<strong>{escape(title)}</strong>',
+              f'<span class="pill {severity}" style="white-space:normal">Final score {escape(final)}</span>']
+    if audit["reconciliation_required"]:
+        labels.append('<span class="pill pill-warn">Reconciliation required</span>')
+
+    numbers = []
+    for key, label in (("reported", "Reported"), ("subtotal", "Subtotal")):
+        for raw in audit[key]:
+            details = audit["comparisons"].get(key)
+            value = details["value"] if details else raw or "Missing"
+            if details and details["difference"] != "0":
+                delta = details["difference"]
+                value += f' ({"+" if not delta.startswith("-") else ""}{delta} vs calculated)'
+            numbers.append(f"{label} {value}")
+    if audit["calculated_score"] is not None:
+        numbers.append("Calculated " + audit["calculated_score"])
+    notes = list(audit["warnings"])
+    if any(c["consequential"] for c in audit["comparisons"].values()):
+        notes = [w for w in notes if not w.startswith(("Reconcile reported ", "Reconcile subtotal "))]
+        notes.append("A printed total crosses a recommendation boundary. Reconcile it with the referee before use.")
+    for key, label in (("pending_checks", "Pending checks"), ("blocking_findings", "Blocking findings"),
+                       ("exclusions", "Exclusions"), ("legacy_limits", "Pending or excluded")):
+        if audit.get(key) and audit[key].lower() not in ("none", "none."):
+            notes.append(label + " — " + audit[key])
+    rows = "".join(f"<li>{escape(note)}</li>" for note in notes)
+    return f"""
+      <div style="margin:12px 0;padding-left:14px;border-left:3px solid var(--oat);overflow-wrap:anywhere">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">{' '.join(labels)}</div>
+        <div style="color:var(--g700);font-size:13px;margin-top:4px">{escape(' · '.join(numbers))}</div>
+        {'<ul style="font-size:13px;margin:6px 0 0 18px">' + rows + '</ul>' if rows else ''}
+      </div>"""
 
 
 def build_history_panel(reports):
@@ -849,15 +783,26 @@ def build_history_panel(reports):
     </section>"""
 
     items = ""
-    for r in reviews[:15]:
+    for index, r in enumerate(reviews):
+        audit = r.get("score_audit")
+        if index >= 15 and not audit:
+            continue
         tcls = type_pill_class(r["type"])
         score_str = ""
-        if r["score"] is not None:
-            scls = "pill-neutral" if r["type"] == "quality-gate" else score_pill_class(r["score"])
-            score_str = f' <span class="pill {scls}">{r["score"]}</span>'
+        exact = number(r.get("aggregate_text"))
+        if not audit and (r["score"] is not None or exact is not None):
+            qualifier = " (provisional)" if r.get("provisional") else ""
+            if r["type"] == "quality-gate":
+                qualifier = " (recorded)" + qualifier
+            scls = "pill-neutral" if qualifier or r["type"] == "quality-gate" else score_pill_class(r["score"])
+            value = display(exact) if exact is not None else f'{r["score"]:g}'
+            score_str = f' <span class="pill {scls}">{value}{qualifier}</span>'
         verdict_str = ""
         if r["verdict"]:
-            verdict_str = f' <span style="color:var(--g500);font-size:12px">&mdash; {escape(r["verdict"])}</span>'
+            qualifier = " (provisional)" if r.get("provisional") and not score_str and not audit else ""
+            if audit:
+                qualifier = " (referee recommendation)"
+            verdict_str = f' <span style="color:var(--g500);font-size:12px">&mdash; {escape(r["verdict"])}{qualifier}</span>'
 
         type_label = r["type"].replace("-", " ").title()
         file_link = r.get("href") or quote(r.get("file", ""))
@@ -869,6 +814,7 @@ def build_history_panel(reports):
         <div>
           <span class="pill {tcls}">{escape(type_label)}</span>{score_str}{verdict_str}
         </div>
+        {referee_details(audit) if audit else ""}
       </div>"""
 
     return f"""
@@ -947,6 +893,9 @@ def build_dashboard(root, output_dir=None):
         "tables": n_tabs,
         "overall_score": gate["overall"] if gate else None,
         "gate_result": gate_status(gate) if gate else None,
+        "recorded_result": gate.get("recorded_result") if gate else None,
+        "review_record": gate,
+        "referee_scores": {r["file"]: r["score_audit"] for r in reports if r["score_audit"]},
     }
 
     panels = [
@@ -988,7 +937,7 @@ def build_dashboard(root, output_dir=None):
 
 # Only the generator's two clock fields vary between otherwise identical renders.
 RENDER_STAMPS = re.compile(
-    rb'(<script type="application/json" id="report-data">\{"type": "(?:dashboard|quality-gate)", "generated": ")'
+    rb'(<script type="application/json" id="report-data">\{"type": "(?:dashboard|quality-gate|peer-review|strategy-review|code-audit|literature)", "generated": ")'
     rb'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d|(<footer class="generated-footer">\s*Generated )\d{4}-\d\d-\d\d \d\d:\d\d'
 )
 
@@ -1009,13 +958,13 @@ def same_page(parent, name, page):
     return RENDER_STAMPS.sub(rb"\1\2", existing) == RENDER_STAMPS.sub(rb"\1\2", page)
 
 
-def publish_dashboard(output, html, exact=False):
+def publish_dashboard(output, html, exact=False, *, create_parent=False):
     """Publish complete HTML without replacing any existing directory entry."""
     output = absolute_local_path(output)
     if any(a.casefold() == "data" and b.casefold() in {"raw", "mirror"} for a, b in zip(output.parts, output.parts[1:])):
         raise ValueError("Choose an HTML output outside protected data directories")
     page = html.encode("utf-8")
-    with directory_handle(output.parent) as parent:
+    with directory_handle(output.parent, create=create_parent) as parent:
         tmp = ".clo-dashboard-" + secrets.token_hex(12)
         fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600, dir_fd=parent)
         try:

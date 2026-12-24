@@ -4,33 +4,34 @@
   "skills": [
     {
       "name": "analyze",
-      "description": "Inspect data, implement specified cleaning, or run reviewed empirical analysis. Python preparation, Stata estimation through available host tools, R supplements; independent review for substantive construction and results.",
+      "description": "Inspect datasets, clean data, construct variables, run empirical analyses or reproduce results. Use Python for preparation and Stata for estimation, with independent review of substantive work.",
       "claude_metadata": {
-        "argument-hint": "[dataset path or goal] Options: --dual [lang1,lang2]",
+        "argument-hint": "[dataset path, goal or specification] [--dual language1,language2]",
         "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task"
       }
     },
     {
       "name": "careful",
-      "description": "Block destructive bash commands for this session. Prevents rm -rf, git reset --hard, git push --force, and similar dangerous operations. Activate with /careful, deactivate with /careful off.",
+      "description": "Use /careful to check for destructive shell commands such as recursive deletion or forced Git pushes in this session. Use /careful off to disable these checks. Enforcement requires enabled, trusted hooks and a hook session ID.",
       "claude_metadata": {
+        "argument-hint": "[off]",
         "user-invocable": true
       }
     },
     {
       "name": "checkpoint",
-      "description": "Save a concise project handoff to SESSION_REPORT.md and the research journal when the user requests a checkpoint, wrap-up, or saved progress. Durable memory and external vault writes are separate, explicitly authorized destinations.",
+      "description": "Preview or save a session handoff in SESSION_REPORT.md, record agent outcomes in the research journal when applicable, or configure Obsidian locally. Durable memory and external vault writes each require explicit authorization.",
       "claude_metadata": {
-        "argument-hint": "[--auto | --memory-only | --scaffold-only | --dry-run]",
+        "argument-hint": "[--auto | --memory-only | --scaffold-only | --dry-run | --setup-obsidian]",
         "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash"
       }
     },
     {
       "name": "coherence",
-      "description": "Run advisory LaTeX reference, citation, input, numerical-candidate, and English prose checks with explicit coverage. No source fixes, automatic scores, or readiness gate.",
+      "description": "Run advisory checks on LaTeX references, citations, file links, possible numerical inconsistencies and English prose. Report coverage and gaps without editing or scoring the manuscript.",
       "claude_metadata": {
         "argument-hint": "[manuscript directory] [--scope reachable-source.tex]",
-        "allowed-tools": "Read,Grep,Glob,Bash"
+        "allowed-tools": "Read,Grep,Glob,Bash(python3 scripts/project_layout.py show),Bash(python3 scripts/paper_coherence.py --help),Bash(python3 scripts/paper_coherence.py --json)"
       }
     },
     {
@@ -43,32 +44,33 @@
     },
     {
       "name": "discover",
-      "description": "Discovery phase combining research interviews, literature search, data discovery, and ideation. Routes to appropriate agents based on arguments. Replaces /interview-me, /lit-review, /find-data, /research-ideation.",
+      "description": "Clarify a research question through an interview, search the literature, assess data sources or develop research ideas. Follow the requested scope, from a focused lookup to full discovery.",
       "claude_metadata": {
-        "argument-hint": "[mode: interview | lit | data | ideate] [topic or query]",
+        "argument-hint": "[interview | lit | data | ideate] [topic, query or data requirements]",
         "allowed-tools": "Read,Grep,Glob,Write,Edit,WebSearch,WebFetch,Task"
       }
     },
     {
       "name": "freeze",
-      "description": "Block edits outside specified directories for this session. Protects files from accidental changes during focused work. Activate with /freeze [dirs], deactivate with /freeze off.",
+      "description": "Use /freeze with existing directories to restrict supported edits and recognized shell writes in this session. Use /freeze off to lift this restriction. Enforcement requires enabled, trusted hooks and a hook session ID.",
       "claude_metadata": {
+        "argument-hint": "<directory> [directory ...] | off",
         "user-invocable": true
       }
     },
     {
       "name": "new-project",
-      "description": "Full research pipeline from idea to paper. Orchestrates all phases — discovery, strategy, analysis, writing, peer review, and submission. Use when starting a new research project from scratch.",
+      "description": "Start or resume the research pipeline inside a project. Coordinate discovery, strategy, analysis, writing, peer review and submission preparation within the requested scope.",
       "claude_metadata": {
-        "argument-hint": "[research topic or 'interactive' for guided start]",
+        "argument-hint": "[research topic | interactive]",
         "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task,WebSearch,WebFetch"
       }
     },
     {
       "name": "promote",
-      "description": "PI-only gate that moves a table or figure from explorations/ into manuscript/ (copy + SHA-256 ledger row in manuscript/PROMOTIONS.md). Also revoke, verify, and list promotions. Use when the PI says \"promote this table/figure\", \"put this result in the paper\", \"/promote\", or \"check the promotions ledger\".",
+      "description": "List or verify the promotion ledger. Copy an exploration table or figure into the manuscript, correct attribution or revoke a promotion only with explicit PI authorization for that result and operation. Preserve SHA-256 hashes and ledger history.",
       "claude_metadata": {
-        "argument-hint": "<source-under-explorations> --reason \"...\" [--as tables/..|figures/..] [--script <path>] [--force] | revoke <target> | verify [--strict] | list",
+        "argument-hint": "<source-under-explorations> --reason \"...\" [--as <target>] [--script <path>] [--force] | correct <target> --source <source> --script <path> --reason <reason> | revoke <target> [--reason <reason>] | verify [--strict] | list",
         "allowed-tools": "Read,Bash,Glob",
         "user-invocable": true,
         "disable-model-invocation": true
@@ -76,25 +78,25 @@
     },
     {
       "name": "review",
-      "description": "All quality reviews — routes to appropriate critics based on target file type and flags. Replaces /paper-excellence, /proofread, /econometrics-check, /review-r, /review-paper.",
+      "description": "Request an independent review of a manuscript, methods, theory, code, data assessment, literature review or talk. Review the full requested scope by default and report findings without making production edits.",
       "claude_metadata": {
-        "argument-hint": "[file path or --flag] Options: --triage, --comprehensive, --remediation, --peer [journal], --stress [journal], --methods, --proofread, --code, --replicate [lang], --all",
-        "allowed-tools": "Read,Grep,Glob,Write,Bash,Task"
+        "argument-hint": "[target] [--comprehensive | --triage | --remediation] [--peer [journal] | --peer --r2 [journal] | --stress [journal] | --methods | --theory | --proofread | --code | --replicate [language] | --all]",
+        "allowed-tools": "Read,Grep,Glob,Task"
       }
     },
     {
       "name": "revise",
-      "description": "R&R cycle — classify referee comments and route to appropriate agents. Replaces /respond-to-referee.",
+      "description": "Classify referee comments, prepare a response tracker or letter, or implement authorized revisions. A classification request ends with the list or tracker.",
       "claude_metadata": {
-        "argument-hint": "[referee-report file path] [paper path (optional)]",
+        "argument-hint": "[referee report] [paper or revision plan] [requested deliverable]",
         "allowed-tools": "Read,Grep,Glob,Write,Edit,Task"
       }
     },
     {
       "name": "scaffold",
-      "description": "Create a new research project with shared sources, native Claude/Codex adapters, clean hook defaults, and versioned upgrade baselines. Git initialization and publication are opt-in. Use when the user asks to scaffold or create a research project folder.",
+      "description": "Create a new project folder from this template with Claude and Codex adapters, research directories and an upgrade baseline. Git initialization and publication are opt-in.",
       "claude_metadata": {
-        "argument-hint": "\"<Project Name>\" [--field X] [--institution Y] [--dest DIR] [--git | --no-git] [--github[=private|public]] [--dry-run]",
+        "argument-hint": "\"<Project Name>\" [--field X] [--institution Y] [--dest DIR] [--style-profile FILE] [--git | --no-git | --github[=private|public]] [--dry-run]",
         "allowed-tools": "Read,Bash,AskUserQuestion",
         "user-invocable": true
       },
@@ -102,50 +104,50 @@
     },
     {
       "name": "strategize",
-      "description": "Design identification strategy, pre-analysis plan, or formal theory section. Dispatches Strategist / Theorist (proposer) and the paired critic (validator). Replaces /identify and /pre-analysis-plan.",
+      "description": "Design a measurement or identification strategy, draft a pre-analysis plan or develop formal theory. Include independent review of the strategy, plan or proofs.",
       "claude_metadata": {
-        "argument-hint": "[mode: strategy | pap | pap interactive | theory] [research question or spec path]",
+        "argument-hint": "[strategy] [question] | pap [topic, specification or interactive] | theory [question, memo or draft]",
         "allowed-tools": "Read,Grep,Glob,Write,Task"
       }
     },
     {
       "name": "submit",
-      "description": "Submission pipeline — journal targeting, replication package, audit, and final gate. Replaces /submit, /target-journal, /audit-replication, /data-deposit.",
+      "description": "Select a target journal, build or audit a replication package, or assess final submission readiness. Sending a paper or depositing files requires separate authorization.",
       "claude_metadata": {
-        "argument-hint": "[mode: target | package | audit | final] [journal name (optional)]",
+        "argument-hint": "target | package | audit | final [journal]",
         "allowed-tools": "Read,Grep,Glob,Write,Bash,Task"
       }
     },
     {
       "name": "talk",
-      "description": "Create and audit presentations (Beamer or Quarto RevealJS). Combines talk creation, visual audit, and compilation. Replaces /create-talk, /visual-audit, /compile-latex (for talks).",
+      "description": "Create a research talk from a paper or approved outline, audit slides for content and pacing, or compile a Quarto RevealJS or Beamer deck.",
       "claude_metadata": {
-        "argument-hint": "[mode: create | audit | compile] [format: job-market | seminar | short | lightning] [--beamer] [file path]",
+        "argument-hint": "create [job-market | seminar | short | lightning] [--beamer] | audit [file] | compile [file]",
         "allowed-tools": "Read,Grep,Glob,Write,Edit,Task,Bash"
       }
     },
     {
       "name": "tools",
-      "description": "Utility commands: commit, compile, validate-bib, lint, journal, context-status, deploy, learn, and local package installation or updates.",
+      "description": "Run project utilities such as compile, validate-bib, lint, dashboard, journal, context, learn, commit, deploy, install, upgrade and Overleaf sync. Every Overleaf push needs explicit PI approval for that draft and destination.",
       "claude_metadata": {
-        "argument-hint": "[subcommand: commit | compile | validate-bib | lint | journal | context | deploy | learn | install | upgrade] [args]",
-        "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task"
+        "argument-hint": "[dashboard | commit | compile | overleaf | validate-bib | lint | journal | context | deploy | learn | install | upgrade] [args]",
+        "allowed-tools": "Read,Grep,Glob,Task"
       }
     },
     {
       "name": "write",
-      "description": "Draft academic paper sections using paragraph-level argument moves. Cleanup pass strips AI patterns after drafting. Replaces /draft-paper and /humanizer.",
+      "description": "Draft manuscript sections or a full paper, edit prose for clarity while preserving claims and author voice, or extract a personal style guide from supplied papers.",
       "claude_metadata": {
-        "argument-hint": "[section or mode: intro | strategy | results | conclusion | abstract | full | humanize | style-guide] [file path (optional)]",
+        "argument-hint": "intro | data | strategy | model | results | conclusion | abstract | full | humanize [file] | style-guide [paper-dir]",
         "allowed-tools": "Read,Grep,Glob,Write,Edit,Bash,Task"
       }
     },
     {
       "name": "explain",
-      "description": "Explain a selected research script, sample construction, and consequential code choices using observed evidence. Save a versioned explanation and check declared-file freshness; use for requests to understand analysis code or sample differences.",
+      "description": "Explain sample differences, measurement and code choices from existing scripts, logs and outputs without rerunning the analysis. Save a versioned explanation or check whether its recorded files changed.",
       "claude_metadata": {
-        "argument-hint": "<script path> | check <record> --script <path>",
-        "allowed-tools": "Read,Grep,Glob,Write,Bash,Task",
+        "argument-hint": "<script path> [additional script paths] | check <record> --script <path>",
+        "allowed-tools": "Read,Grep,Glob,Bash(python3 scripts/explainer_status.py check quality_reports/explainers/*/evidence.json --script * --json),Task",
         "user-invocable": true
       }
     }
@@ -175,7 +177,7 @@
     },
     {
       "name": "domain-referee",
-      "description": "Specialized blind peer reviewer focused on subject expertise. Evaluates contributions, literature positioning, substantive arguments, and external validity. Calibrated to the field via framework/references/domain-profile.md. Dispatched independently alongside methods-referee.",
+      "description": "Independent peer reviewer focused on subject expertise. Evaluates contributions, literature positioning, substantive arguments, and external validity. Calibrated to the field via framework/references/domain-profile.md. Dispatched independently alongside methods-referee.",
       "claude_metadata": {
         "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
         "model": "inherit"
@@ -231,7 +233,7 @@
     },
     {
       "name": "methods-referee",
-      "description": "Specialized blind peer reviewer focused on empirical methods. Paper-type aware — evaluates reduced-form identification, structural estimation, theory+empirics testing, and descriptive measurement. Dispatched independently alongside domain-referee.",
+      "description": "Independent peer reviewer focused on empirical methods. Paper-type aware — evaluates reduced-form identification, structural estimation, theory+empirics testing, and descriptive measurement. Dispatched independently alongside domain-referee.",
       "claude_metadata": {
         "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
         "model": "inherit"
@@ -247,7 +249,7 @@
     },
     {
       "name": "storyteller-critic",
-      "description": "Talk critic. Reviews Beamer and Quarto RevealJS presentations for narrative flow, visual quality, content fidelity, format scope, and compilation. Paper-type aware. Paired critic for the Storyteller.",
+      "description": "Talk critic. Reviews Beamer and Quarto RevealJS presentations for narrative flow, visual quality, content fidelity, format scope, compilation and paper-type coherence. Paired critic for the Storyteller.",
       "claude_metadata": {
         "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch",
         "model": "inherit"
@@ -295,7 +297,7 @@
     },
     {
       "name": "verifier",
-      "description": "Infrastructure inspector with two modes. Standard mode checks compilation, execution, file integrity, and output freshness between phase transitions. Submission mode adds full AEA replication package audit (6 additional checks). Use before commits, PRs, or journal submission.",
+      "description": "Infrastructure inspector with two modes. Standard mode checks compilation, execution, file integrity, and output freshness between phase transitions. Submission mode adds six replication package checks for the applicable target. Use before commits, PRs, or journal submission.",
       "claude_metadata": {
         "model": "inherit"
       }
@@ -310,7 +312,7 @@
     },
     {
       "name": "writer",
-      "description": "Drafts paper sections using paragraph-level argument moves. Each paragraph has one job — motivation, result, mechanism, qualification. Cleanup pass strips AI patterns after drafting. Use when drafting or revising paper sections.",
+      "description": "Drafts paper sections using paragraph-level argument moves. Each paragraph has one job — motivation, result, mechanism, qualification. Edit for clarity while preserving technical meaning and voice. Use when drafting or revising paper sections.",
       "claude_metadata": {
         "tools": "Read, Write, Edit, Bash, Grep, Glob",
         "model": "inherit"

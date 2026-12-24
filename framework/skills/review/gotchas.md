@@ -8,7 +8,7 @@ Known failure points and edge cases for paper/code/strategy review.
 - `framework/rules/quality.md` defines the role of advisory talk scores. Factual and compilation failures remain explicit findings.
 - Blind review excludes prior verdicts and creator judgments. Remediation includes prior reports and is labeled accordingly; inherited production context cannot be described as blind.
 - Code review checks both the script AND its output. A script that runs clean but produces wrong numbers still fails.
-- Writer-critic deductions from `working-paper-format.md` are required (blocking), not advisory. Missing `\doublespacing` is -5, not a suggestion.
+- Cite the applicable project or journal rule for formatting deductions. A different house preference or style count alone warrants no deduction.
 - Voice fidelity uses a populated guide. Missing optional calibration is justified N/A; missing calibration explicitly required by the user is pending. Other manuscript checks continue.
 - The strategist-critic uses severity classification (CRITICAL/MAJOR/MINOR), not a point-deduction rubric. The coder-critic and writer-critic use point deductions.
 - Theorist-critic should not lecture authors on their own methods. Check `framework/references/domain-profile.md` for the paper's authors before flagging textbook issues.

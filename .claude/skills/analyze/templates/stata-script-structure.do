@@ -4,15 +4,15 @@
 * Project:      [Project Name]
 * Inputs:       [data/cleaned/analysis_panel.dta]
 * Outputs:      [explorations/<slug>/output/tables/reg_main.tex, .../objects/est_main.ster]
-* Dependencies: reghdfe, estout, ftools   // installed via scripts/stata/setup_ado.do
-* Run:          via the available Stata runner, from project root
+* Dependencies: reghdfe, estout, ftools for the example below, provisioned separately
+* Run:          complete do-file via the available Stata MCP runner, from project root
 * ==============================================================================
 
 version 17
 clear all
 set more off
 set varabbrev off
-set seed 12345          // once, only if stochastic (INV-14)
+* set seed 12345        // once, only if stochastic (INV-14)
 
 * --- Paths (relative to project root; never cd, never absolute -- INV-16/19) --
 local slug "main-analysis"
@@ -25,6 +25,8 @@ log using "`out'/logs/[NN]_[script_name].log", replace text
 
 * --- Load ---------------------------------------------------------------------
 use "data/cleaned/analysis_panel.dta", clear
+* Compare row counts, key uniqueness, types, dates, labels, missing codes and
+* numerical precision against the preparation record before estimating.
 
 * --- Estimation ---------------------------------------------------------------
 * eststo clear

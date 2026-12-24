@@ -1,6 +1,6 @@
 # Project settings
 
-This file is the editable source for project facts. The host entrypoints project these fields for compatibility; after changing them, run `python3 scripts/sync_adapters.py --write`.
+Edit project facts here. After changing them, run `python3 scripts/sync_adapters.py --write` to update the host instructions.
 
 **Project:** [YOUR PROJECT NAME]
 **Institution:** [YOUR INSTITUTION]
@@ -9,13 +9,15 @@ This file is the editable source for project facts. The host entrypoints project
 
 Output organization: by-script
 
-`by-script` groups results by producing script; `by-purpose` groups them by analytical purpose. The choice applies inside exploration output folders and is preserved on promotion.
+`by-script` groups results by producing script. `by-purpose` groups them by analytical purpose. The choice applies inside exploration output folders and is preserved on promotion.
 
 ## Research profile and local configuration
 
-Edit `framework/references/domain-profile.md` for research conventions and `framework/references/personal-style-guide.md` for calibrated writing preferences. These are project customization inputs, not replaceable upstream defaults. Existing `.claude/references/` paths are generated compatibility views; conflicting edits there are preserved and reported by the renderer.
+New manuscript prose defaults to Journal of Finance style where the author, project, venue and existing text leave the choice open. See `framework/rules/content-standards.md`. Choose the target journal and submission format separately.
 
-Machine-local settings and state remain in their existing locations during Step 1. Do not copy them into this file or distributable defaults.
+Keep field conventions in `framework/references/domain-profile.md`, journal preferences in `framework/references/journal-profiles.md` and writing preferences in `framework/references/personal-style-guide.md`. These files belong to this project. Regenerate the Claude copies with the same command after editing. If you imported a shared voice, the local copy is independent of the original.
+
+Keep machine-local settings and private state out of this file and the release templates.
 
 ## Beamer custom environments
 
@@ -32,4 +34,4 @@ Machine-local settings and state remain in their existing locations during Step 
 | Replication | `manuscript/replication/` | [not started/ready] |
 | Job market talk | `manuscript/talks/job_market_talk.tex` | [not started/ready] |
 
-These are template placeholders. Inspect actual files and Git history for current package-development progress; do not treat these rows as evidence that a paper or analysis exists.
+Replace the placeholders with verified project details. Check `project-layout.json` for the configured paths.

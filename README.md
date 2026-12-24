@@ -10,6 +10,8 @@ Current documentation source: [`guide/`](guide/). The [published upstream guide]
 
 ## Start a research project
 
+Check the [installation prerequisites](framework/distribution/INSTALLATION.md#installation-prerequisites) for the local runtime and the client version required by your chosen model. For an update, also [review preserved project guidance and promotion records](framework/distribution/INSTALLATION.md#check-an-existing-project).
+
 Keep this repository as the template. From its root:
 
 ```bash
@@ -45,7 +47,7 @@ python3 scripts/sync_adapters.py --check
 python3 scripts/sync_adapters.py --write
 ```
 
-Review and trust the project configuration and hooks through the active host. In Codex, `/hooks` shows the project hooks for review. Copied hook files alone do not establish active protection. Run `python3 scripts/hook_status.py` to inspect project declarations and recent outcomes for each host and session. See [hook setup and coverage](framework/runtime/README.md).
+Follow the [native operation checks](framework/distribution/INSTALLATION.md#check-native-operation) before relying on protection. Codex reviews folder trust and hook trust separately. Use `/hooks` for hook review. On either host, compare native events with `python3 scripts/hook_status.py` for the current session. See [hook setup and coverage](framework/runtime/README.md).
 
 ## What to edit
 
@@ -78,7 +80,7 @@ Claude loads applicable path-scoped rules. Codex loads the relevant canonical ru
 | `talk` | Create, audit, and compile Quarto RevealJS or Beamer talks |
 | `submit` | Journal targeting, replication packaging, audit, and final readiness |
 | `dashboard` | Generate an overview or a separate preview while preserving existing dashboards |
-| `tools` | Compile, validate citations, lint, commit, and other explicit maintenance tasks |
+| `tools` | Overleaf draft sync with PI approval, compile, validate citations, lint, commit, and maintenance |
 | `checkpoint` | Save local project handoff records; memory/vault writes need separate authorization |
 | `freeze` / `careful` | Restrict writes to named directories / add destructive-command checks |
 | `scaffold` | Create a new project from the template |
@@ -88,6 +90,10 @@ Languages follow the task: **Python preparation, Stata estimation, Python or sup
 An ordinary in-scope request authorizes the work it asks for. An approved plan does not require new approval at every phase. Consequential missing research choices, explicit pauses, changed scope, and protected actions still control dependent work. An assessment-only request authorizes investigation and reporting; it does not authorize production repairs.
 
 Run `python3 scripts/generate_dashboard.py` for a self-contained dashboard. Open the printed path. When an existing page differs, the CLI creates a sibling preview. The quality-gate detail command uses the same preservation and status rules. Both report missing evidence as unknown. The data inventory skips the mirror and symbolic links.
+
+Working drafts can use [Overleaf sync](framework/overleaf.md) through `$tools overleaf` (Codex) or `/tools overleaf` (Claude). Pull coauthor edits into a review folder, prepare an exact outgoing diff, and obtain **explicit PI permission for every push**. Uploads are never automatic; research data and internal project files are outside the selected manuscript mapping.
+
+Manuscript paths live in project-owned [`project-layout.json`](framework/project-layout.md). The shared tools use this configuration for sync, promotion, protection, compilation and manuscript inspection. Ordinary upgrades preserve it; `python3 scripts/project_layout.py show` displays the effective paths. Projects without the file retain the historical defaults.
 
 For advisory LaTeX checks, use `/coherence` in Claude or `$coherence` in Codex. Direct commands and coverage limits are in the [canonical workflow](framework/skills/coherence/workflow.md). These checks never edit manuscript sources or determine readiness.
 
@@ -134,11 +140,16 @@ your-project/
 ├── data/                        # Registered raw inputs, cleaned data, docs
 ├── scripts/                     # Python, Stata, and optional R/Julia code
 ├── reference/                   # Source PDFs and verification records
+├── coauthor_meetings/           # Progress reports (reports/) and meeting minutes (minutes/)
 ├── quality_reports/             # Reviews, plans, and research handoffs
 └── templates/                   # Reusable manuscript and report resources
 ```
 
-The scaffold records schema-3 provenance in `.clo-author.json` and portable content-addressed assets under `.clo-author/baseline/`. Provenance distinguishes baseline and installed file hashes and modes, records actual source content and Git commit when available, and reports whether the source checkout was dirty (unknown without Git). Existing schema-2 projects remain upgradable. A commit hash alone does not describe uncommitted template changes. Local sessions, credentials, mirror connections, and machine-specific settings are excluded from new-project copying. The manifest in [`scripts/scaffold_manifest.txt`](scripts/scaffold_manifest.txt) controls the research skeleton.
+The scaffold records schema-3 provenance in `.clo-author.json` and portable content-addressed assets under `.clo-author/baseline/`. Provenance distinguishes baseline and installed file hashes and modes, records actual source content and Git commit when available, and reports whether the source checkout was dirty (unknown without Git). Existing schema-2 projects remain upgradable. A commit hash alone does not describe uncommitted template changes. Local sessions, credentials, mirror connections, and machine-specific settings are excluded from new-project copying. The manifest in [`scripts/scaffold_manifest.txt`](scripts/scaffold_manifest.txt) maps each research-skeleton destination to its clean source under [`scaffold/`](scaffold/README.md); it never falls back to working research files when a template is missing.
+
+The [distribution inventory](framework/distribution.json) lists individual package files and maps editable project defaults to curated templates. Creation and update previews report excluded extras under `framework/` and `templates/`. Tests use disposable projects. Project-specific migration records stay in the local development checkout.
+
+New manuscripts default to [Journal of Finance prose](framework/rules/content-standards.md#journal-of-finance-prose). Explicit guidance, an author's own style and the existing manuscript take precedence. Choose the target journal and formatting separately. Use [`--style-profile FILE`](framework/distribution/INSTALLATION.md#writing-profile-for-a-new-project) to import a reviewed Markdown guide into one new project. Existing projects retain their local profiles.
 
 ## Apply the package to a project
 

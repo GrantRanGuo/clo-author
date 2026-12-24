@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "bands": {
+    "Reject": 0,
+    "Major Revisions": 65,
+    "Minor Revisions": 80,
+    "Accept": 90
+  },
+  "rubrics": {
+    "domain": {
+      "contribution": {"label": "Contribution & Novelty", "weight": 30},
+      "literature": {"label": "Literature Positioning", "weight": 25},
+      "substance": {"label": "Substantive Arguments", "weight": 20},
+      "external_validity": {"label": "External Validity & Scope", "weight": 15},
+      "journal_fit": {"label": "Fit for Target Journal", "weight": 10}
+    },
+    "methods/reduced-form": {
+      "identification": {"label": "Identification Strategy", "weight": 35},
+      "estimation": {"label": "Estimation & Implementation", "weight": 25},
+      "inference": {"label": "Statistical Inference", "weight": 20},
+      "robustness": {"label": "Robustness & Sensitivity", "weight": 15},
+      "replication": {"label": "Replication Readiness", "weight": 5}
+    },
+    "methods/structural": {
+      "specification": {"label": "Model Specification", "weight": 20},
+      "identification": {"label": "Identification of Parameters", "weight": 30},
+      "estimation": {"label": "Estimation & Computation", "weight": 20},
+      "validation": {"label": "Model Fit & Validation", "weight": 15},
+      "counterfactuals": {"label": "Counterfactual Credibility", "weight": 15}
+    },
+    "methods/theory-only": {
+      "statements": {"label": "Statements and scope", "weight": 20},
+      "assumptions": {"label": "Assumptions", "weight": 20},
+      "validity": {"label": "Validity of arguments", "weight": 35},
+      "interpretation": {"label": "Interpretation and contribution", "weight": 15},
+      "verifiability": {"label": "Verifiability", "weight": 10}
+    },
+    "methods/theory-empirics": {
+      "model": {"label": "Model Quality", "weight": 20},
+      "predictions": {"label": "Prediction Sharpness", "weight": 25},
+      "design": {"label": "Test Design & Power", "weight": 25},
+      "assessment": {"label": "Honesty of Assessment", "weight": 15},
+      "execution": {"label": "Empirical Execution", "weight": 15}
+    },
+    "methods/descriptive": {
+      "construct": {"label": "Construct Validity", "weight": 30},
+      "construction": {"label": "Construction & Replicability", "weight": 25},
+      "validation": {"label": "Validation", "weight": 25},
+      "analysis": {"label": "Analysis Quality", "weight": 15},
+      "replication": {"label": "Replication Readiness", "weight": 5}
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 # Discovery Interview Flow
 
-Structured conversational guide for the `$discover interview` mode. Ask questions one or two at a time. Wait for the user to respond before continuing. Build on answers -- each question should follow from the previous response.
+Structured conversational guide for the `$discover interview` mode. Use existing answers and ask one or two open questions at a time. Wait for dependent answers. Build on answers -- each question should follow from the previous response.
 
 ## Category 1: Origin
 "What made you interested in this topic?"
@@ -41,5 +41,4 @@ Follow-up: Are you filling a gap, challenging a result, or extending a method?
 - **Be curious, not prescriptive.** Draw out the researcher's thinking, don't impose your own ideas.
 - **Probe weak spots gently.** "What would a skeptic say about...?" not "This won't work because..."
 - **Build on answers.** Each question should follow from the previous response.
-- **Know when to stop.** If the researcher has a clear vision after 4-5 exchanges, move to the specification.
-- **5-8 exchanges typical.** Don't over-interview a clear idea. Don't under-interview a vague one.
+- Cover the requested topics and preserve open choices. End when the requested interview is complete.

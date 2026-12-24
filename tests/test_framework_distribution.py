@@ -29,10 +29,8 @@ class DistributionTests(unittest.TestCase):
             pkg.put(self.source, name, pkg.read_file(ROOT, name))
         manifest = (ROOT / "scripts/scaffold_manifest.txt").read_text()
         pkg.put(self.source, "scripts/scaffold_manifest.txt", {"data": manifest.encode(), "mode": 0o644})
-        for line in manifest.splitlines():
-            name = line.split("#", 1)[0].strip()
-            if name:
-                pkg.put(self.source, name, pkg.read_file(ROOT, name))
+        for origin in pkg.scaffold_sources(ROOT).values():
+            pkg.put(self.source, origin, pkg.read_file(ROOT, origin))
         self.name = 'Research "quoted" & spaces'
         pkg.scaffold(self.source, self.name, self.root, r"Finance\Energy", "Research Lab")
         self.project = self.root / self.name
@@ -103,17 +101,12 @@ class DistributionTests(unittest.TestCase):
         manifest = self.source / "framework/distribution.json"
         original = manifest.read_text()
         before = self.snapshot()
-        cases = (("managed", "framework/runtime"), ("exclude", "framework/runtime/guard.py"),
-                 ("managed", "scripts/session_guards.py"),
-                 ("managed", ".claude/hooks/pre-compact.py"),
-                 ("managed", ".codex/hooks/session-guard.py"))
-        for group, name in cases:
-            with self.subTest(group=group, path=name):
+        cases = ("framework/runtime/context.py", "framework/runtime/guard.py",
+                 "scripts/session_guards.py", ".claude/hooks/pre-compact.py", ".codex/hooks/session-guard.py")
+        for name in cases:
+            with self.subTest(path=name):
                 value = json.loads(original)
-                if group == "managed":
-                    value[group].remove(name)
-                else:
-                    value[group].append(name)
+                value["managed"].remove(name)
                 manifest.write_text(json.dumps(value))
                 with self.assertRaisesRegex(pkg.PackageError, "Required runtime dependency omitted"):
                     pkg.scaffold(self.source, "Incomplete release", self.root)
@@ -150,6 +143,39 @@ class DistributionTests(unittest.TestCase):
         self.assertFalse((self.project / ".clo-author/upgrades/upgrade.lock").exists())
         actual = pkg.scaffold(self.source, "dry new", self.root)
         self.assertEqual(dry["files"], actual["files"])
+
+    def test_legacy_directory_extra_becomes_local_and_survives_upgrade_and_rollback(self):
+        # Recreate the verified ancestry of a file swept into a directory-based release.
+        old = json.loads((self.project / "framework/distribution.json").read_text())
+        old["schema_version"] = 2
+        old["managed"] = [p for p in old["managed"] if not p.startswith("templates/")]
+        if "templates" not in old["managed"]:
+            old["managed"].append("templates")
+        old.setdefault("exclude", [])
+        extra = "templates/legacy-local.md"
+        record = self.project / ".clo-author.json"
+        meta = json.loads(record.read_text())
+        for path, data in (("framework/distribution.json", pkg.json_bytes(old)), (extra, b"OLDER_PRIVATE_FILE\n")):
+            item = {"kind": "managed", "data": data, "mode": 0o644}
+            pkg.put(self.project, path, item)
+            for name, blob in pkg.baseline_files({path: item}).items():
+                pkg.put(self.project, name, blob)
+            meta["files"][path] = pkg.metadata({path: item}, meta["source"], self.name)["files"][path]
+        record.write_bytes(pkg.json_bytes(meta))
+        self.source_change()
+        before = self.snapshot()
+        stage, plan = self.stage()
+        self.assertNotIn(extra, {c["path"] for c in plan["changes"]})
+        self.assertIn(extra, {n["path"] for n in plan["configuration_actions"]
+                              if n["status"] == "preserved-legacy-extra"})
+        self.assertFalse(plan["conflicts"])
+        self.assertFalse(any(b"OLDER_PRIVATE_FILE" in p.read_bytes() for p in stage.rglob("*") if p.is_file()))
+        result = upgrade.apply_plan(stage / "plan.json", self.reviewed[stage])
+        self.assertEqual(b"OLDER_PRIVATE_FILE\n", (self.project / extra).read_bytes())
+        self.assertNotIn(extra, json.loads(record.read_text())["files"])
+        self.assertFalse(upgrade.make_plan(self.source, self.project)["changes"])
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(before, self.snapshot())
 
     def test_scaffold_excludes_local_settings_state_raw_and_native_extras(self):
         extras = {".claude/settings.local.json": "private-token-marker",
@@ -214,6 +240,13 @@ class DistributionTests(unittest.TestCase):
         self.assertIn(self.path, plan["conflicts"])
         local.write_bytes(self.original + b"local change")
         (self.source / self.path).unlink()
+        # A broken release is distinct from a file deliberately retired in the inventory.
+        with self.assertRaises(pkg.PackageError):
+            self.stage()
+        manifest = self.source / "framework/distribution.json"
+        value = json.loads(manifest.read_text())
+        value["managed"].remove(self.path)
+        manifest.write_bytes(pkg.json_bytes(value))
         _, plan = self.stage()
         self.assertIn(self.path, plan["conflicts"])
         local.write_bytes(self.original)
@@ -223,6 +256,11 @@ class DistributionTests(unittest.TestCase):
         self.assertFalse(local.exists())
         for root, data in ((self.project, b"local"), (self.source, b"upstream")):
             (root / "templates/new-file.md").write_bytes(data)
+        preview = upgrade.make_plan(self.source, self.project)
+        self.assertIn("templates/new-file.md", preview["excluded_extras"])
+        self.assertFalse(preview["changes"])
+        value["managed"].append("templates/new-file.md")
+        manifest.write_bytes(pkg.json_bytes(value))
         _, plan = self.stage()
         self.assertIn("templates/new-file.md", plan["conflicts"])
 
@@ -387,7 +425,8 @@ class DistributionTests(unittest.TestCase):
 
     def test_private_modes_survive_generation_baselines_upgrade_and_regeneration(self):
         profile = "framework/references/personal-style-guide.md"
-        (self.source / profile).chmod(0o600)
+        defaults = json.loads((self.source / "framework/distribution.json").read_text())["preserve"]
+        (self.source / defaults[profile]).chmod(0o600)
         pkg.scaffold(self.source, "Private", self.root)
         private = self.root / "Private"
         meta = json.loads((private / ".clo-author.json").read_text())

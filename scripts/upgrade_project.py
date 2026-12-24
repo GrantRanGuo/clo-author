@@ -19,6 +19,8 @@ import tempfile
 import uuid
 
 import framework_package as pkg
+import claude_hook_overlaps as claude_hooks
+import codex_role_duplicates as codex_roles
 
 
 def describe(item):
@@ -124,7 +126,119 @@ def hooks(data):
         return None
 
 
-def make_plan(source, project, stage=None, baseline=None, resolutions=None):
+def review_claude_hooks(project, selected, incoming, policy, actions, conflicts, notices, triples):
+    path = claude_hooks.SETTINGS
+    config, defaults = selected.get(path), incoming.get(path)
+    if config is None or defaults is None:
+        return False
+    try:
+        candidate, findings = claude_hooks.inspect(config["data"], defaults["data"], selected)
+    except (ValueError, pkg.PackageError) as error:
+        if policy != "preserve":
+            conflicts.append(path)
+        if not any(n["path"] == path and n["status"] in ("configuration-conflict", "preserved-configuration-error")
+                   for n in notices):
+            notices.append({"path": path, "status": "preserved-configuration-error" if policy == "preserve"
+                            else "configuration-conflict", "reason": str(error)})
+        return False
+    if not findings:
+        return False
+    fix = policy == "deduplicate" and any(row["fixable"] for row in findings)
+    blocked = policy == "merge" or (policy == "deduplicate" and not all(row["fixable"] for row in findings))
+    if blocked:
+        conflicts.append(path)
+    if fix:
+        selected[path] = dict(config, data=candidate)
+    if blocked or fix:
+        action = next(a for a in actions if a["path"] == path)
+        action["decision"] = "claude-hook-overlap-conflict" if blocked else "deduplicate-claude-hooks"
+        triples.setdefault(path, {}).update(local=current(project, path), incoming=defaults, proposed=selected[path])
+    for row in findings:
+        if not row["fixable"]:
+            status, reason = "hook-overlap-review", "Review the wrapper, matcher and options for these registrations."
+        elif fix:
+            status, reason = "hook-overlap-removal", "The staged settings retain the covering package handler."
+        else:
+            status, reason = "hook-overlap", "Use plan --hooks deduplicate to stage the verified removal."
+        notices.append(dict(row, path=path, status=status, reason=reason))
+    return fix
+
+
+def expected_claude_cleanup(project, data, defaults, prepared):
+    # Validate against the wrapper bytes that will actually be present after apply.
+    replacements = {change["path"]: item for change, item in prepared}
+    wrappers = {path: replacements[path] if path in replacements else current(project, path)
+                for path in claude_hooks.WRAPPER_PATHS}
+    expected, findings = claude_hooks.inspect(data, defaults, wrappers)
+    if not findings or not all(row["fixable"] for row in findings):
+        raise pkg.PackageError("No fully verified Claude hook cleanup for the staged configuration")
+    return expected
+
+
+def codex_role_finding(project, path, selected, registry):
+    """Compare with the rendered replacement and a hash-verified installed version."""
+    def proposed(name):
+        return selected[name] if name in selected else current(project, name)
+
+    finding = {"path": path, "status": "codex-role-review", "fixable": False,
+               "reason": "Review the reserved role name and its project-specific definition."}
+    manifest_item = proposed("framework/manifest.json")
+    if manifest_item is None:
+        return finding
+    manifest = pkg.strict_json(manifest_item["data"])
+    agents = pkg.adapters.validate_entries(manifest, "agents")
+    skills = [row["name"] for row in pkg.adapters.validate_entries(manifest, "skills")]
+    name = Path(path).stem
+    agent = next((a for a in agents if a["name"] == name), None)
+    if agent is None or path != codex_roles.DIRECTORY + name + ".toml":
+        return finding
+    replacement = codex_roles.DIRECTORY + "clo-" + name + ".toml"
+    source = "framework/agents/" + name + ".md"
+    definition, managed = proposed(source), proposed(replacement)
+    finding["replacement"] = replacement
+    if definition is None or managed is None:
+        finding["reason"] = "The managed replacement is absent."
+        return finding
+    rendered = pkg.adapters.codex_role(name, agent["description"], definition["data"].decode("utf-8"), skills)
+    if managed["data"] != rendered:
+        finding["reason"] = "The managed replacement differs from its canonical source."
+        return finding
+    references = [("proposed", rendered)]
+    installed = current(project, replacement)
+    registered = registry.get("files", {}).get(replacement, {})
+    if (installed is not None and registered.get("source") == source and
+            registered.get("sha256") == pkg.digest(installed["data"])):
+        references.append(("installed", installed["data"]))
+    original = current(project, path)
+    for label, reference in references:
+        if original is not None and codex_roles.equivalent(original["data"], reference, name, skills):
+            finding.update(status="duplicate-codex-role", fixable=True, reference=label,
+                           reason="Use plan --roles deduplicate to stage removal with a recovery backup.")
+            break
+    return finding
+
+
+def validate_codex_role_removals(plan, prepared):
+    paths = plan.get("deduplicate_codex_roles", [])
+    if not isinstance(paths, list) or any(not isinstance(p, str) for p in paths) or len(set(paths)) != len(paths):
+        raise pkg.PackageError("Invalid duplicate Codex role removals")
+    if not paths:
+        return
+    project = pkg.root_path(plan["project"])
+    registry_file = "framework/generated-manifest.json"
+    registry = pkg.adapters.read_hash_registry(project, registry_file) if pkg.safe(project, registry_file).exists() else {}
+    selected = {change["path"]: item for change, item in prepared}
+    for path in paths:
+        if (path not in selected or selected[path] is not None or
+                not codex_role_finding(project, path, selected, registry)["fixable"]):
+            raise pkg.PackageError("Staged removal is not a verified duplicate Codex role: " + path)
+
+
+def make_plan(source, project, stage=None, baseline=None, resolutions=None, hook_policy="merge", role_policy="check"):
+    if hook_policy not in ("merge", "preserve", "deduplicate"):
+        raise pkg.PackageError("Unsupported hooks option")
+    if role_policy not in ("check", "deduplicate"):
+        raise pkg.PackageError("Unsupported roles option")
     source, project = pkg.root_path(source), pkg.root_path(project)
     if source == project or source in project.parents or project in source.parents:
         raise pkg.PackageError("Source and project must be separate, non-nested directories")
@@ -140,6 +254,10 @@ def make_plan(source, project, stage=None, baseline=None, resolutions=None):
     observed = inventory(project)
     incoming = pkg.load_release(source)
     old_meta, base = read_metadata(project, baseline)
+    # Read the verified old manifest, never the project's editable copy. A file
+    # picked up by a recursive release may have been local to the old checkout.
+    prior = base.get("framework/distribution.json")
+    previously_listed = set(pkg.strict_json(prior["data"])["managed"]) if prior else set()
     integration = pkg.adapters.integration_policy(project)
     actions, selected, conflicts, notices, triples = [], {}, [], [], {}
     next_base = dict(incoming)
@@ -151,23 +269,32 @@ def make_plan(source, project, stage=None, baseline=None, resolutions=None):
                 raise pkg.PackageError("This project excluded the optional package feature: " + name)
             chosen, action = local, "preserve-excluded-feature"
         elif name in pkg.CUSTOM:
+            native_config = name in (claude_hooks.SETTINGS, ".codex/hooks.json")
             if name in resolutions:
-                raise pkg.PackageError("Edit project configuration directly; it is never replaced by an upgrade: " + name)
-            if local is not None:
+                if name != "project-layout.json" or resolutions[name][0] != "file":
+                    raise pkg.PackageError("Edit project configuration directly; it is never replaced by an upgrade: " + name)
+                chosen, action = choose(name, older, local, newer, resolutions)
+                used.add(name)
+            elif local is not None:
                 chosen, action = local, "preserve-project"
-            elif older is not None:
+            elif older is not None or (hook_policy == "preserve" and native_config):
                 chosen, action = None, "preserve-deletion"
             else:
                 chosen, action = newer, "add-default"
             if older is not None:
                 next_base[name] = older
-            if name in (".claude/settings.json", ".codex/hooks.json") and newer is not None:
-                if local is None and older is not None:
+            if native_config and newer is not None:
+                if local is None and chosen is None:
                     notices.append({"path": name, "status": "configuration-absent-preserved",
-                                    "reason": "Existing configuration was deleted locally; it has not been re-enabled"})
+                                    "reason": "The plan preserves the absence of the native configuration."})
                 elif local is not None and hooks(newer["data"]) != hooks(local["data"]) and hooks(newer["data"]) != hooks((older or local)["data"]):
                     notices.append({"path": name, "status": "configuration-review-required",
                                     "reason": "Upstream hook definitions changed; existing native configuration preserved"})
+        elif (newer is None and local is not None and name not in previously_listed
+              and name.startswith(("framework/", "templates/")) and name not in resolutions):
+            chosen, action = local, "preserve-legacy-extra"
+            notices.append({"path": name, "status": "preserved-legacy-extra",
+                            "reason": "Earlier directory selection included this file. Keep it project-local and review before removal."})
         else:
             chosen, action = choose(name, older, local, newer, resolutions)
             if name in resolutions:
@@ -177,8 +304,9 @@ def make_plan(source, project, stage=None, baseline=None, resolutions=None):
                         "local": describe(local), "incoming": describe(newer)})
         if action == "conflict":
             conflicts.append(name)
-        if action == "conflict" or any(n["path"] == name for n in notices):
+        if action == "conflict" or (action != "preserve-legacy-extra" and any(n["path"] == name for n in notices)):
             triples[name] = {"base": older, "local": local, "incoming": newer}
+    cleanup = review_claude_hooks(project, selected, incoming, hook_policy, actions, conflicts, notices, triples)
     with tempfile.TemporaryDirectory(prefix="clo-upgrade-render-") as temporary:
         candidate = Path(temporary)
         # Preserve project-local canonical extensions in the rendering inputs.
@@ -230,14 +358,27 @@ def make_plan(source, project, stage=None, baseline=None, resolutions=None):
                 actions.append({"path": name, "decision": "customized-generated-conflict",
                                 "base_sha256": old_hash, "local": describe(local), "incoming": describe(desired)})
         selected[name] = desired
-    # Keep arbitrary native extensions. Reserved role collisions need a reviewed migration.
+    # Keep arbitrary native extensions and expose full-definition duplicate findings.
     known_roles = {Path(p).stem for p in generated if p.startswith(".claude/agents/")}
+    role_removals = []
     for name in observed:
         if name.startswith(".codex/agents/") and name not in generated and name not in registry["files"]:
             stem = Path(name).stem
             if stem.startswith("clo-") or stem in known_roles:
-                conflicts.append(name)
-                actions.append({"path": name, "decision": "unmanaged-reserved-role"})
+                finding = codex_role_finding(project, name, selected, registry)
+                decision = "unmanaged-reserved-role"
+                if role_policy == "deduplicate" and finding["fixable"]:
+                    selected[name] = None
+                    role_removals.append(name)
+                    decision = "deduplicate-codex-role"
+                    finding.update(status="codex-role-removal", reason="The original role is included in the transaction backup.")
+                else:
+                    conflicts.append(name)
+                actions.append({"path": name, "decision": decision})
+                triples[name] = {"local": current(project, name)}
+                if "replacement" in finding:
+                    triples[name]["replacement"] = selected.get(finding["replacement"])
+                notices.append(finding)
     unused = set(resolutions) - used
     if unused:
         raise pkg.PackageError("Unused or unsupported resolution: " + ", ".join(sorted(unused)))
@@ -258,10 +399,16 @@ def make_plan(source, project, stage=None, baseline=None, resolutions=None):
     if inventory(project) != observed or pkg.fingerprint(pkg.load_release(source)) != pkg.fingerprint(incoming):
         raise pkg.PackageError("Source or project changed while planning; retry without applying")
     plan = {"schema_version": 1, "source": str(source), "project": str(project),
+            "excluded_extras": pkg.excluded_extras(source, incoming),
             "source_fingerprint": pkg.fingerprint(incoming), "observed": observed,
             "actions": actions, "changes": changes, "conflicts": sorted(set(conflicts)),
             "configuration_actions": notices, "status": "conflicts" if conflicts else "ready",
             "host_verification": "Not performed; existing configuration is preserved. Review host trust after update."}
+    if cleanup:
+        plan["deduplicate_claude_hooks"] = True
+        plan["host_verification"] = "Not performed; verify the reviewed Claude settings in the host."
+    if role_removals:
+        plan["deduplicate_codex_roles"] = role_removals
     stage_plan(plan, stage, blobs, triples)
     return plan
 
@@ -295,7 +442,7 @@ def validate_change(change, operation="upgrade"):
     if not isinstance(change, dict) or not isinstance(change.get("path"), str):
         raise pkg.PackageError("Malformed planned change")
     name = change["path"]
-    if operation not in ("upgrade", "new", "adopt", "migrate"):
+    if operation not in ("upgrade", "upgrade-hooks", "new", "adopt", "migrate"):
         raise pkg.PackageError("Unsupported transaction operation")
     if operation == "new":
         parts = name.split("/")
@@ -307,6 +454,16 @@ def validate_change(change, operation="upgrade"):
         raise pkg.PackageError("Change outside upgrade ownership: " + name)
     editable_config = operation in ("adopt", "migrate") and name in (
         "PROJECT.md", ".claude/settings.json", ".codex/hooks.json")
+    if name == "project-layout.json":
+        # Planning admits only an explicit reviewed file resolution for replacements.
+        editable_config = True
+        if change.get("after") is None:
+            raise pkg.PackageError("A layout migration must supply validated configuration")
+    if operation == "upgrade-hooks" and name == claude_hooks.SETTINGS:
+        editable_config = True
+        if (not isinstance(change.get("before"), dict) or not isinstance(change.get("after"), dict)
+                or change["after"].get("mode") != change["before"].get("mode")):
+            raise pkg.PackageError("Claude hook cleanup must retain existing settings and permissions")
     if name in pkg.CUSTOM and change.get("before") is not None and not editable_config:
         raise pkg.PackageError("Cannot replace existing project configuration: " + name)
     for key in ("before", "after"):
@@ -386,24 +543,36 @@ def apply_plan(plan_path, expected_sha256):
     changes = plan.get("changes")
     if not isinstance(changes, list) or len({c.get("path") for c in changes}) != len(changes):
         raise pkg.PackageError("Malformed or duplicate planned changes")
+    cleanup = plan.get("deduplicate_claude_hooks") is True
+    operation = "upgrade-hooks" if cleanup else "upgrade"
     prepared = []
     for change in changes:
-        validate_change(change)
+        validate_change(change, operation)
         prepared.append((change, staged_blob(stage, change["after"])))
-    if pkg.fingerprint(pkg.load_release(source)) != plan.get("source_fingerprint"):
+    incoming = pkg.load_release(source)
+    if pkg.fingerprint(incoming) != plan.get("source_fingerprint"):
         raise pkg.PackageError("Source changed after planning; prepare a new plan")
     if inventory(project) != plan.get("observed"):
         raise pkg.PackageError("Project changed after planning; prepare a new plan")
+    validate_codex_role_removals(plan, prepared)
+    if cleanup:
+        local = current(project, claude_hooks.SETTINGS)
+        settings = next((item for change, item in prepared if change["path"] == claude_hooks.SETTINGS), None)
+        if (not local or not settings or settings["data"] != expected_claude_cleanup(
+                project, local["data"], incoming[claude_hooks.SETTINGS]["data"], prepared)):
+            raise pkg.PackageError("Staged settings differ from the verified Claude hook cleanup")
     return apply_prepared(plan, prepared, expected_sha256,
-                          lambda: inventory(project) == plan["observed"])
+                          lambda: inventory(project) == plan["observed"], operation)
 
 
 def apply_prepared(plan, prepared, expected_sha256, verify, operation="upgrade"):
     """One backup/lock/recovery implementation for validated install and update plans."""
     project = pkg.root_path(plan["project"])
     changes = plan["changes"]
-    for change, _ in prepared:
+    for change, item in prepared:
         validate_change(change, operation)
+        if change["path"] == "project-layout.json" and item is not None:
+            pkg.validate_layout(project, item["data"])
     if not verify():
         raise pkg.PackageError("Project changed before apply")
     if not changes:
@@ -498,6 +667,10 @@ def main():
     plan.add_argument("--project", required=True)
     plan.add_argument("--stage", help="New directory outside source/project; creates plan.json and comparison files")
     plan.add_argument("--baseline", help="Explicit supported old distribution when project baseline is absent")
+    plan.add_argument("--hooks", choices=("merge", "preserve", "deduplicate"), default="merge",
+                      help="Check project Claude hook overlaps, preserve them, or stage verified removals")
+    plan.add_argument("--roles", choices=("check", "deduplicate"), default="check",
+                      help="Check reserved Codex roles or stage removal of verified duplicates")
     plan.add_argument("--keep-local", action="append", default=[], metavar="PATH")
     plan.add_argument("--take-upstream", action="append", default=[], metavar="PATH")
     plan.add_argument("--resolve", action="append", default=[], metavar="PATH=FILE")
@@ -510,8 +683,10 @@ def main():
     args = parser.parse_args()
     try:
         if args.mode == "plan":
-            result = make_plan(args.source, args.project, args.stage, args.baseline, parse_resolutions(args))
+            result = make_plan(args.source, args.project, args.stage, args.baseline, parse_resolutions(args),
+                               args.hooks, args.roles)
             print(json.dumps({"status": result["status"], "changes": len(result["changes"]),
+                              "excluded_extras": result["excluded_extras"],
                               "conflicts": result["conflicts"], "configuration_actions": result["configuration_actions"],
                               "plan": str(Path(args.stage) / "plan.json") if args.stage else None,
                               "plan_sha256": pkg.digest(pkg.json_bytes(result)),

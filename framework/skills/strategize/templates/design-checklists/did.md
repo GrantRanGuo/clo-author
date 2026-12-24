@@ -15,12 +15,10 @@
 | de Chaisemartin-D'Haultfoeuille (2020) | Heterogeneity-robust | `DIDmultiplegt` |
 | Gardner (2022) | Two-stage DiD | `did2s` |
 
-**Never use naive TWFE with staggered treatment** unless the memo explicitly justifies it. TWFE with heterogeneous effects and staggered timing produces biased estimates (negative weights).
+For staggered timing, match the estimator to the target and assess heterogeneous effects. A single two-way fixed-effects slope may mix comparisons against already-treated cohorts and give some effects negative weights. Explain any use of that slope and show which contrasts identify it.
 
 ## Comparison Group
-- [ ] **Never-treated** vs. **not-yet-treated**: which and why?
-- Never-treated: cleaner comparison, but may be compositionally different
-- Not-yet-treated: more similar, but may suffer from anticipation
+- [ ] Justify never-treated or not-yet-treated comparisons using support, timing, composition and institutional evidence. Exclude units in an anticipation window from untreated comparisons. Show where no eligible controls remain.
 
 ## Aggregation
 - [ ] Simple average across (g,t) cells
@@ -28,17 +26,11 @@
 - [ ] Calendar-time aggregation
 - [ ] Event-time aggregation (for event study)
 
-## Parallel Trends
-- [ ] Visual: pre-treatment trends plot for treatment and control groups
-- [ ] Event study: pre-period coefficients (should be near zero)
-- [ ] Formal test: joint significance of pre-treatment leads
-- [ ] If trends diverge: can you control for differential trends? (risky)
-- [ ] How many pre-periods available? (more = more credible)
-
-## No Anticipation
-- [ ] Is there reason to believe units react before treatment?
-- [ ] Check: event study coefficient at t=-1 (should be zero)
-- [ ] Institutional argument: was treatment timing predictable?
+## Parallel Trends and Anticipation
+- [ ] State whose untreated outcome changes must be comparable, over which periods and conditional on what. Explain why this is credible. Inspect shocks, composition and timing.
+- [ ] Identify the last genuinely untreated baseline. An omitted event time such as −1 is normalized to zero by construction. Test only estimable leads. With a single pretreatment period, report that changes in pretrends cannot be assessed.
+- [ ] Examine preperiod contrasts, joint uncertainty, power against material deviations and sensitivity to departures from parallel trends. Rejection warrants investigation. Non-rejection may reflect imprecision. Avoid selecting specifications by pretest results.
+- [ ] Compare announcement, implementation and exposure dates. If anticipation is plausible, define an earlier baseline and update controls, supported periods and the target effect.
 
 ## SUTVA / No Spillovers
 - [ ] Can treatment of unit i affect outcomes of unit j?
@@ -52,16 +44,14 @@
 - [ ] Treatment intensity variation? Consider continuous DiD.
 
 ## Inference
-- [ ] Cluster at treatment assignment level (typically unit or group)
-- [ ] How many clusters? If <50, consider wild cluster bootstrap
-- [ ] Consider randomization inference for small number of treated units
+- [ ] Justify the dependence structure and clustering using treatment assignment, sampling and shared shocks. Consider serial dependence over time.
+- [ ] Assess the number and size of independent clusters and treated clusters. Justify any small-sample correction or bootstrap. Use randomization inference only under a defensible assignment mechanism.
 
 ## Robustness Checks
 - [ ] Alternative comparison group (never-treated vs. not-yet-treated)
 - [ ] Alternative estimator (CS vs. SA vs. BJS)
 - [ ] Placebo outcome (variable that should not be affected)
 - [ ] Placebo treatment timing (fake earlier treatment date)
-- [ ] Bacon decomposition (for TWFE: where are the weights?)
-- [ ] Goodman-Bacon (2021) diagnostic
+- [ ] Goodman-Bacon decomposition when applicable to the TWFE benchmark
 - [ ] Leave-one-out: drop each treated cohort
 - [ ] Alternative clustering levels

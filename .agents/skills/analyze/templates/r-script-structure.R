@@ -1,66 +1,30 @@
-# ==============================================================================
 # [NN]_[script_name].R
-# [Purpose: one sentence]
-# Project: [Project Name]
-# Paper: [Author (Year)], Section [X]
-# Inputs: [data/cleaned/analysis_sample.rds]
-# Outputs: [explorations/<slug>/output/tables/reg_main.tex, .../figures/event_study.pdf]
-# ==============================================================================
+# Purpose: Draw a supplemental descriptive figure from the preparation stage.
+# Input: explorations/<slug>/output/objects/figure_data.csv
+# Output: explorations/<slug>/output/figures/fig_main.pdf
+# Run from the project root. Record installed package versions in the run log.
 
-# --- Packages ----------------------------------------------------------------
 library(here)
 library(data.table)
-library(fixest)
-library(modelsummary)
 library(ggplot2)
-# [add project-specific packages]
 
-# --- Seed --------------------------------------------------------------------
-# Keep this seed block only when stochastic operations are used. Record the
-# seed and algorithm settings; equal seeds do not match draws across languages.
-set.seed(12345L)
-
-# --- Paths -------------------------------------------------------------------
-# All paths relative via here(). No setwd(), no absolute paths.
-# Outputs go to the exploration, never to manuscript/ (INV-18; PI promotes via /promote)
+# Use the same exploration slug as the producer. Check the resolved project root.
 EXPL <- here("explorations", "[slug]", "output")
-dir.create(file.path(EXPL, "tables"),  recursive = TRUE, showWarnings = FALSE)
-dir.create(file.path(EXPL, "figures"), recursive = TRUE, showWarnings = FALSE)
-dir.create(file.path(EXPL, "objects"), recursive = TRUE, showWarnings = FALSE)
+FIGURE_DIR <- file.path(EXPL, "figures")
+input <- file.path(EXPL, "objects", "figure_data.csv")
+stopifnot(file.exists(input))
+figure_data <- fread(input)
+message("Rows read: ", nrow(figure_data))
 
-# --- Paper-to-Code Naming Map -----------------------------------------------
-# (Include in 01_setup.R; reference here for quick lookup)
-# Paper Symbol       | Code Name        | Description
-# $Y_{it}$           | outcome          | [outcome variable]
-# $D_{it}$           | treatment        | [treatment indicator]
-# $X_{it}$           | controls         | [control vector]
-# $\hat{\beta}$      | beta_hat         | [main coefficient]
+# Adapt the columns, types, units, grouping and missing-value checks to the
+# producer's documented schema before enabling this illustration.
+# stopifnot(nrow(figure_data) > 0L, is.numeric(figure_data$period),
+#           is.numeric(figure_data$value), !anyDuplicated(figure_data$period),
+#           all(is.finite(figure_data$period)), all(is.finite(figure_data$value)))
+# chart <- ggplot(figure_data, aes(x = period, y = value)) +
+#   geom_line() + labs(x = "Year", y = "Share (%)") + theme_minimal()
+# dir.create(FIGURE_DIR, recursive = TRUE, showWarnings = FALSE)
+# ggsave(file.path(FIGURE_DIR, "fig_main.pdf"), plot = chart, width = 6, height = 4)
 
-# --- Data --------------------------------------------------------------------
-df <- readRDS(here("data", "cleaned", "analysis_data.rds"))
-
-# Document dimensions
-message("Observations: ", nrow(df))
-message("Variables: ", ncol(df))
-
-# --- Analysis ----------------------------------------------------------------
-# [Main analysis code here]
-# Estimation normally runs in Stata; R estimation needs a documented deviation
-# or an explicit cross-language comparison. Keep only packages used by this task.
-# Use the installed table export interface and inspect the resulting fragment.
-# Use ggplot2 for figures
-
-# --- Save Intermediate Objects -----------------------------------------------
-# Save objects needed for reproduction or handoff, not every temporary variable.
-# saveRDS(model_fit, file.path(EXPL, "objects", "model_fit.rds"))
-# saveRDS(main_results, file.path(EXPL, "objects", "main_results.rds"))
-
-# --- Export Tables -----------------------------------------------------------
-# Export bare tabular (no \begin{table} wrapper) -- INV-13
-# writeLines(tex_output, file.path(EXPL, "tables", "reg_main.tex"))
-
-# --- Export Figures ----------------------------------------------------------
-# No titles inside ggplot -- INV-12. Titles go in LaTeX \caption{}
-# ggsave(file.path(EXPL, "figures", "fig_main.pdf"), width = 6, height = 4)
-
-message("Script complete: [NN]_[script_name].R")
+# Keep estimation in the Stata stage unless the task calls for a documented
+# deviation or cross-check. A descriptive figure uses the exported data directly.

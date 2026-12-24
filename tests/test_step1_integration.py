@@ -86,6 +86,31 @@ class Step1IntegrationTests(unittest.TestCase):
         self.assertIn("Adapters already synchronized.", result.stdout)
         self.assertEqual(before, self.snapshot_adapters())
 
+    def test_finance_prose_reaches_both_hosts_without_personal_calibration(self):
+        rule = "framework/rules/content-standards.md"
+        profile = "framework/references/personal-style-guide.md"
+        for name in (rule, ".claude/rules/content-standards.md", profile,
+                     ".claude/references/personal-style-guide.md"):
+            self.assertIn("Journal of Finance", (self.project / name).read_text(), name)
+        for name in (".agents/skills/write/SKILL.md", ".claude/skills/write/SKILL.md",
+                     ".codex/agents/clo-writer.toml", ".claude/agents/writer.md"):
+            writer = (self.project / name).read_text()
+            self.assertIn("Journal of Finance", writer, name)
+            self.assertIn(rule, writer, name)
+        for name in (".codex/agents/clo-writer-critic.toml", ".claude/agents/writer-critic.md"):
+            critic = (self.project / name).read_text()
+            self.assertIn("Journal of Finance", critic, name)
+            self.assertIn("N/A", critic, name)
+        sample = self.project / "manuscript/sample.tex"
+        sample.write_text("We study loan maturity.")
+        result = subprocess.run(
+            [sys.executable, "-B", "scripts/style_metrics.py", "manuscript/sample.tex", "--json"],
+            cwd=self.project, capture_output=True, text=True, timeout=15)
+        self.assertEqual(0, result.returncode, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual("not_set", report["resources"][profile]["calibration"])
+        self.assertIsNone(report["metrics"]["sentence_length"]["style_guide_median"])
+
     def test_scaffold_includes_relocatable_hook_dependencies(self):
         for relative in ('scripts/run_hook.py', 'scripts/session_guards.py', 'scripts/ingest_raw.py',
                          'scripts/promote.py', 'framework/runtime/state.py', '.codex/hooks.json',

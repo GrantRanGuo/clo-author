@@ -14,7 +14,7 @@ Inspect proof validity before assumption refinements and citations so consequent
 
 _Always runs: claim inventory._
 
-Identify:
+Identify the formal object, assumptions and main result in all cases. For standalone theory, assess definitions, reasoning and implications directly. Apply statistical targets, estimators, data and empirical linkage only when the claim involves them.
 
 1. **Object type:** identification / consistency / asymptotic normality / rate / influence function / efficiency bound / uniform validity / DML / bootstrap validity / test properties / comparative-static proposition
 2. **Target parameter** $\theta_0$ and how it is defined (functional of $P$, moment condition, argmax)
@@ -22,9 +22,9 @@ Identify:
 4. **Assumptions** -- list them by number with a one-line summary each
 5. **Main result(s)** -- quote the theorem statement(s) verbatim
 6. **Data structure** -- iid, panel, staggered, clustered, triangular array
-7. **Paper type fit** -- is this theory section appropriate for the paper type (econometric methods / theory+empirics / structural / methodological reduced-form)?
+7. **Paper type fit** -- is this theory section appropriate for the paper type (theory-only / econometric methods / theory+empirics / structural / methodological reduced-form)?
 
-If the theory does not cleanly fit any object type, flag it -- the author may be claiming something that has no standard proof strategy.
+For other objects, name the claim and the argument it requires.
 
 ---
 
@@ -122,42 +122,43 @@ For each named result invoked, verify:
   - GMM: Hansen (1982); Hansen & Singleton (1982)
   - Bootstrap: Hall (1992); Horowitz (2001)
 
-Cross-check against `Bibliography_base.bib`.
+Cross-check against the configured bibliography from `python3 scripts/project_layout.py show`.
 
-### 4B. Linkage to Empirical Claims
-- [ ] Each assumption maps to a plain-language counterpart usable in the empirical section
-- [ ] Every causal/inferential claim made in the paper's introduction or results section is supported by a theorem here (no orphan claims)
-- [ ] Every theorem here is actually used somewhere in the paper (no orphan theorems)
-- [ ] Caveats (pointwise only, requires known variance, etc.) are flagged for the writer
+### 4B. Linkage to Empirical Claims (when applicable)
+- [ ] State what the assumptions imply for the application.
+- [ ] Check each claim relying on this theory against the relevant theorem and its limits.
+- [ ] For a manuscript, verify where the formal results enter its argument.
+- [ ] Flag caveats for the writer. A standalone proof requires no empirical section.
 
 ### 4C. Exposition
 - [ ] Proof strategy is stated upfront (one sentence)
 - [ ] Subclaims are labeled and the argument can be followed without reconstructing it from scratch
 - [ ] Appendix deferrals are cleanly forward-referenced
-- [ ] LaTeX compiles; theorem environments match project preamble
+- [ ] For LaTeX deliverables, check compilation and theorem environments in the applicable project context.
 
 ---
 
 ## Report Format
 
-Save to `quality_reports/[FILENAME]_theory_review.md`:
+For a theory deliverable use `quality_reports/theory/{project}/theory_review.md` under `framework/rules/permissions.md`. For standalone manuscript reviews use `quality_reports/[FILENAME]_theory_review.md`. Preserve earlier rounds.
 
 ```markdown
 # Theory Review: [Filename]
 **Date:** [YYYY-MM-DD]
-**Reviewer:** theorist-critic
+**Reviewer:** [actual reviewer and role]
+**Artifact / revision:** [source path and revision]
 **Review mode:** [Comprehensive / Quick triage / Remediation]
 **Coverage and evidence:** [Applicable checks, source locations, and derivations actually performed]
 **Pending or N/A:** [Missing required evidence/dependency, or substantive reason for inapplicability]
 
 ## Phase 1: Claim Identification
 - **Object type:** [identification / consistency / asymptotic normality / ...]
-- **Target parameter:** [definition]
-- **Estimator:** [definition]
+- **Target parameter:** [definition if applicable]
+- **Estimator:** [definition if applicable]
 - **Main result(s):** [verbatim statement]
 - **Assumptions (summary):** [A1: sampling; A2: parallel trends; ...]
-- **Data structure:** [iid / panel / staggered / clustered]
-- **Paper type:** [econometric methods / theory+empirics / structural / methodological reduced-form]
+- **Data structure:** [if applicable]
+- **Paper type:** [theory-only / econometric methods / theory+empirics / structural / methodological reduced-form]
 
 ## Phase 2: Proof Validity
 **Assessment:** [VALID / GAPS / CRITICAL ERRORS]
@@ -179,7 +180,8 @@ Save to `quality_reports/[FILENAME]_theory_review.md`:
 
 ## Summary
 - **Overall assessment:** [SOUND / MINOR ISSUES / MAJOR ISSUES / CRITICAL ERRORS]
-- **Score:** XX / 100
+- **Score:** [XX/100 if available]
+- **Score status:** [final / provisional]
 - **Critical issues (must fix):** N
 - **Major issues (should fix):** N
 - **Minor issues (consider):** N

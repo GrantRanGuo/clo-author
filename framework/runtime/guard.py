@@ -9,7 +9,9 @@ from pathlib import Path
 from .context import Context, FILE_TOOLS, HookResult, SHELL_TOOLS
 from .paths import Change, absolute, file_changes, inside, overlaps, variants, case_insensitive
 from .shell import analyze
+from .overleaf import denial as overleaf_denial
 from .state import load_state
+from ..project_layout import load_layout
 
 PROTECTED_PATTERNS = ('settings.json', 'strategy-memo-*.md', 'referee-report-*.md', 'quality-score-*.json')
 OPERATION_SCRIPTS = {'promote.py', 'ingest_raw.py'}
@@ -35,6 +37,7 @@ def _operation(args, cwd, root):
 
 
 def _protected(ctx):
+    layout = load_layout(ctx.root)
     protections = [
         (ctx.root / 'data/mirror', 'The data mirror is read-only.'),
         (ctx.root / 'data/raw', 'Raw inputs are immutable. Add a new registered source with scripts/ingest_raw.py; clean data in data/cleaned/.'),
@@ -42,6 +45,11 @@ def _protected(ctx):
         (ctx.root / 'manuscript/figures', 'Use the PI-authorized scripts/promote.py operation for manuscript results.'),
         (ctx.root / 'manuscript/PROMOTIONS.md', 'The promotion ledger is maintained only by scripts/promote.py.'),
     ]
+    for key in ('tables', 'figures', 'ledger'):
+        protections.append((ctx.root / layout.paths()[key],
+                            'Use the PI-authorized scripts/promote.py operation for configured manuscript results.'))
+    protections.append((ctx.root / 'project-layout.json',
+                        'Project layout is project-owned. Change it only through an explicitly authorized, validated setup or migration.'))
     config = ctx.root / '.claude/state/data-mirror.json'
     if config.exists():
         try:
@@ -73,6 +81,9 @@ def evaluate(event: dict, ctx: Context) -> HookResult:
             changes = file_changes(event, cwd)
         else:
             shell = analyze(data.get('command', data.get('cmd')), cwd)
+            overleaf_reason = overleaf_denial(shell, cwd, ctx.root)
+            if overleaf_reason:
+                return HookResult('denied', 'protected_operation', overleaf_reason)
             if guards.get('careful', {}).get('active') and shell.destructive:
                 return HookResult('denied', 'careful', 'Careful mode blocks this destructive command. Use a reversible operation, or have the user explicitly disable careful mode for this session.')
             # Exceptions are capabilities of validated programs, never substrings.

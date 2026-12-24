@@ -1,77 +1,70 @@
-# Verifier Submission-Mode Audit: 10 Checks
+# Verification checklist
 
-Use `framework/agents/verifier.md` for execution and `framework/rules/quality.md` for states and scoring. Standard mode selects affected checks 1–4; submission mode covers all applicable checks 1–10. Record pending required checks and substantively justified exclusions.
+Use this numbering for every verification report. Standard mode selects the affected checks among 1–4. Submission mode covers 1–10 with justified exclusions. Follow `framework/agents/verifier.md` for execution and reporting, `framework/rules/content-invariants.md` for applicable safeguards and `framework/rules/quality.md` for states and scoring.
 
-## Standard Checks (When Applicable)
+## Standard checks
 
-### 1. LaTeX Compilation
-- Paper compiles cleanly via `latexmk`
-- No undefined citations
-- Count overfull `\hbox` warnings
-- PDF generated successfully
+### 1. Compilation of applicable manuscript or presentation artifacts
 
-### 2. Script Execution
-- All scripts run without errors
-- Output files created
-- File sizes > 0
+Inspect `python3 scripts/project_layout.py show`. Follow the project and venue configuration for the manuscript, bibliography, packages and build engine. For Beamer add `--talks --file NAME.tex` to the compile command. Use the actual project build for Quarto. In the verification copy, keep the full log and record the actual compiler exit status before displaying an excerpt.
 
-### 3. File Integrity
-- Every `\input{}` and `\include{}` resolves to an existing file
-- Every referenced table in `manuscript/tables/` exists
-- Every referenced figure in `manuscript/figures/` exists
+```sh
+if python3 scripts/project_layout.py compile > build.log 2>&1; then
+    build_status=0
+else
+    build_status=$?
+fi
+tail -30 build.log
+exit "$build_status"
+```
 
-### 3b. Promotion Ledger
-- Standard: `python3 scripts/promote.py verify`; submission: add `--strict`; record exit status and findings (INV-23)
-- Submission: every active promotion's `script` is under `scripts/` (replication-ready)
+Check undefined citations/references, layout warnings relevant to the change, and a newly generated PDF/output. An old PDF cannot establish success. Check applicable formatting requirements under INV-9 and INV-10. Record supported project or journal overrides without deducting for a different house style.
 
-### 4. Output Freshness
-- Output revisions/hashes and run evidence match the producing code/inputs; timestamps alone are insufficient
-- No stale outputs (generated before latest code change); no `STALE` promotions left undecided
+### 2. Script execution
 
-## Submission Checks (Additional)
+Use the language and entry point actually required by the project: Python for preparation, Stata for primary estimation, R for supplements, Julia when requested. Discover real Stata tools under the host adapter; do not guess an MCP name. Preserve the interpreter/tool return status and logs; verify expected outputs and numerical checks rather than only nonzero file sizes. If unavailable, mark execution pending and continue static checks. Check applicable INV-14 through INV-16 and INV-19, including RNG initialization and parallel substreams for stochastic work.
 
-### 5. Package Inventory
-- All scripts present and numbered sequentially
-- Master script exists (runs everything in order)
-- No orphan scripts (scripts not called by master)
+### 3. File integrity and promotion provenance
 
-### 6. Dependency Verification
-- Record environment versions for languages actually used: Python dependencies; Stata version/ado packages; R lock/session info; Julia project/manifest
-- Non-standard packages documented with install instructions
+Resolve referenced inputs, bibliography keys, tables, and figures. Apply `framework/rules/reference.md` even for nonempirical work. Check verification ledger rows and CORE PDFs. Fail submission checks for unverified citations or missing required CORE PDFs. Check INV-23 and INV-24, including actual PI authorization. For a project using promoted manuscript outputs:
 
-### 7. Data Provenance
-- Every dataset has a documented source
-- Access instructions for restricted data
-- No hardcoded paths
-- Data availability statement present
+```sh
+# Standard: integrity errors fail; source freshness warnings remain visible.
+python3 scripts/promote.py verify
+# Submission: source/script freshness and provenance are required too.
+python3 scripts/promote.py verify --strict
+```
 
-### 8. Execution Verification
-- Run master script end-to-end in an authorized isolated copy/output location; preserve production
-- Capture all output and errors
-- Report runtime
+For submission, check the current producer under `scripts/` and its recorded SHA-256. Separately trace that script, the input versions and the result to an actual execution log and the replication checks. File hashes alone cannot establish execution. Keep missing run evidence pending. Report legacy rows with missing producer hashes for PI review without editing the ledger.
 
-### 9. Output Cross-Reference
-- Every table and figure in the paper traced to a specific script
-- No orphan outputs (generated but not referenced)
-- No missing outputs (referenced but not generated)
+Use the flag for the selected mode, not both routinely. Report the exact command, exit status, and rows checked. A score or reviewer cannot authorize promotion. Only the promotion subcheck may be excluded when the paper uses no promoted results. Missing expected promotions fail.
 
-### 10. README Completeness (AEA Format)
-- Data availability statement
-- Computational requirements (software, packages, hardware, runtime)
-- Description of programs (numbered, with inputs/outputs)
-- Instructions for replication
-- List of tables and figures with generating scripts
+### 4. Output freshness
 
-## Content Invariants Checked
+Trace outputs to the script/input revision and actual run evidence. Check hashes/ledger where available. If linkage is unknown, mark the claim pending rather than infer freshness solely from modification times. Relevant production edits invalidate the affected prior review.
 
-The verifier also enforces these invariants (any violation is FAIL):
-- INV-9: `biblatex` + `biber`, not `natbib` + `bibtex`
-- INV-10: `hyperref` loaded second-to-last; `cleveref` after
-- INV-14: recorded RNG initialization and deterministic parallel substreams in the language used
-- INV-15: All packages loaded at top
-- INV-16: No absolute paths
-- INV-19: No prohibited functions (`setwd()`, `rm(list = ls())`, `install.packages()`, `attach()`)
+## Submission checks
 
-## Scoring
+### 5. Package inventory
 
-Apply the verifier mapping and weights in `framework/rules/quality.md`. Required unavailable or incomplete checks block readiness as pending; a provisional score is not final PASS.
+Identify the master entry point, component scripts and data documentation. Check execution order and dependencies. Account for unused scripts and missing components.
+
+### 6. Dependencies
+
+Verify versions and installation instructions for each language used, including the Python environment, Stata version and ado packages, R lockfile or session information and Julia project and manifest as applicable.
+
+### 7. Data provenance
+
+Verify source registrations, access restrictions, portable paths, dictionary and data availability statement. Keep restricted and raw data out of the package unless their distribution is authorized.
+
+### 8. Execution and reproduction
+
+Run the master pipeline in an authorized isolated environment. Capture status, logs and runtime. Missing access leaves execution pending. Compare regenerated samples, estimates, inference, tables and figure data to the approved results under documented criteria set before comparison. Check identifiers and counts exactly where required. Use justified absolute and relative numerical tolerances and investigate material or significance-boundary differences. See `framework/skills/analyze/workflow.md` for comparison guidance. Hash checks in item 3 apply to the frozen files and producers. Require regenerated byte identity only where the project specifies it.
+
+### 9. Output cross-reference
+
+Trace each paper result to the generating code, input versions, output and applicable promotion record. Resolve missing, mismatched and unused outputs. Trace literature claims to their verified sources.
+
+### 10. README completeness
+
+Check that access instructions, computational requirements, runtime, programs, inputs, outputs, replication instructions and the table and figure index agree with the actual package and target requirements.

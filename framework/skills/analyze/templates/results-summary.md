@@ -1,6 +1,6 @@
 # Results Summary
 
-Use for executed analysis. Omit sections that do not apply to the task and explain why; keep required but unexecuted specifications or reviews pending. Inspection and cleaning tasks can report their relevant data checks without an empty regression template. Every reported value must come from the linked output; never fill a blank with an invented result.
+Use for executed analysis. Keep **Result Sanity Checks** in every substantive results summary. Explain any other omissions and mark required but unexecuted specifications or reviews pending. Inspection and cleaning tasks can report their relevant data checks without an empty regression template. Link every reported value to its output. Never invent a missing result.
 
 **Project:** [project name]
 **Date:** [YYYY-MM-DD]
@@ -33,6 +33,40 @@ Use for executed analysis. Omit sections that do not apply to the task and expla
 - [One sentence: magnitude and direction of main effect]
 - [One sentence: economic significance — what does the coefficient mean in real terms?]
 - [One sentence: comparison to prior literature if available]
+
+---
+
+## Result Sanity Checks
+
+Compare each substantive finding with a justified benchmark from economic reasoning, an accounting identity, the design, comparable research or a verified prior run. Check that units, populations and estimands are comparable. If no credible benchmark exists, say so and check construction and inference directly.
+
+Compare estimates and uncertainty together. Across different specifications, crossing a significance cutoff alone does not warrant a warning. For cross-language replication of the same specification, still flag disagreements at significance thresholds under `framework/skills/analyze/config/replication-tolerances.json`.
+
+Place **WARNING [ID]** beside each affected finding while the concern is open. Record the following once per warning. If none arose, summarize the checks performed and link the evidence. Identify any pending checks separately.
+
+- **[ID] · [status]** — [specification, observed result and uncertainty, benchmark and source, why the difference matters]
+- **Coder investigation** — [trace from source through cleaning to estimation, checks run, findings and exact script, log or output references]
+- **Independent review** — [coder-critic report and evidence for this run, or pending]
+- **Disposition** — [implication for the finding, remaining question or action, and any correction and rerun references]
+
+Use the relevant checks below. Preserve the specified analysis and all findings. Never choose a sample, transformation or specification to recover a preferred sign or significance level.
+
+| Unexpected pattern | What to investigate |
+|---|---|
+| Unexpected sign | Variable direction, treatment coding, reference group, join keys, timing and sample selection |
+| Unusually large or small magnitude | Units, scaling, denominators, duplicate rows, outliers and winsorization |
+| Unexpected statistical significance or unusually narrow interval | Merge cardinality, repeated observations, sample changes, clustering and standard error calculation |
+| Unexpected lack or loss of significance | Measurement error, missingness, restrictive filters, remaining identifying variation and precision relative to the effect of interest |
+| Sensitivity across specifications | Changes in sample membership, construction, estimand or inference and the influence of individual observations. Compare on a common sample when appropriate |
+
+These statuses describe the investigation. Review states follow `framework/rules/quality.md`.
+
+| Status | Action |
+|---|---|
+| Warning raised | The Coder investigates and records evidence. Keep independent verification pending until reviewed. |
+| Investigated and verified | Cite the independent check and retain the result, even when its economic explanation remains open. |
+| Error confirmed | Mark the affected check failed. The authorized producer corrects the cause, reruns affected analyses and obtains fresh review. Retain the warning, mark the original result superseded and link the corrected result. |
+| Unresolved | Record the missing evidence or remaining concern and the next check. Keep affected verification pending for material concerns or incomplete required checks. |
 
 ---
 
@@ -73,7 +107,7 @@ Use for executed analysis. Omit sections that do not apply to the task and expla
 
 ## Flags and Anomalies
 
-- [Any unexpected patterns, data quality issues, convergence problems]
+- [Other data quality or convergence issues. Refer to warning IDs for issues already recorded above.]
 - [Any results that the writer should caveat or investigate further]
 - [Any deviations from the strategy memo and why]
 

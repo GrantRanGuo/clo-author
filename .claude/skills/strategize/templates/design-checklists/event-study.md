@@ -10,7 +10,7 @@
 
 ## Specification
 
-Standard event study:
+For a common adoption date among treated units and a never-treated comparison group, set every event indicator to zero for the comparison group. With an untreated baseline at −1, the specification is
 $$
 Y_{it} = \alpha_i + \gamma_t + \sum_{e \neq -1} \delta_e \cdot \mathbf{1}[t - G_i = e] + X_{it}'\beta + \varepsilon_{it}
 $$
@@ -31,20 +31,15 @@ If treatment timing varies across units, a heterogeneity-robust estimator is req
 | Sun-Abraham (2021) | Interaction-weighted | `fixest::sunab()` |
 | Borusyak-Jaravel-Spiess (2024) | Imputation | `didimputation` |
 
-**Never use naive TWFE event study with staggered treatment** -- it produces contaminated estimates (pre-treatment coefficients can be non-zero even if parallel trends holds).
+A pooled two-way fixed-effects event study with staggered adoption can mix different event times and contaminate leads when effects differ across cohorts. Report cohort support, aggregation weights and changing composition at each event time.
 
 ## Endpoint Binning
-- [ ] Bin distant leads: combine $e \leq -L$ into a single indicator
-- [ ] Bin distant lags: combine $e \geq K$ into a single indicator
-- [ ] Binning avoids multicollinearity and stabilizes estimates at extremes
-- [ ] Report which periods are binned
+- [ ] Justify any pooling of distant leads or lags, state the restrictions it imposes and show which periods contribute to each bin.
 
 ## Pre-Trends Assessment
-- [ ] **Visual:** Are pre-period coefficients close to zero?
-- [ ] **Formal test:** Joint F-test that all pre-period coefficients = 0
-- [ ] **Interpretation:** Pre-trends failure invalidates parallel trends assumption
-- [ ] **Nuance:** Absence of pre-trends does not prove parallel trends (power concern)
-- [ ] **Rambachan-Roth (2023) sensitivity analysis:** honest confidence intervals under violations of parallel trends. R: `HonestDiD`
+- [ ] State the reference period. Exclude the normalized coefficient from tests. A baseline contrast cannot diagnose anticipation in that period. Examine earlier unaffected periods and assignment timing.
+- [ ] Plot estimable leads with intervals and assess the joint null using their covariance. Report which economically relevant differences the data can rule out. If there are no estimable leads, disclose that limitation.
+- [ ] Investigate divergent preperiod paths, anticipation and selection. Neither test outcome establishes the counterfactual post-treatment path. Include sensitivity to plausible departures, with the restriction and target specified. See [Roth on pretesting](https://www.aeaweb.org/articles?id=10.1257/aeri.20210236).
 
 ## Post-Treatment Dynamics
 - [ ] Are effects immediate or gradual?
@@ -53,9 +48,9 @@ If treatment timing varies across units, a heterogeneity-robust estimator is req
 - [ ] Interpretation depends on the mechanism
 
 ## Inference
-- [ ] Cluster at unit level (or treatment assignment level)
-- [ ] Wild cluster bootstrap if <50 clusters
-- [ ] Simultaneous confidence bands (sup-t, Rambachan-Roth) for joint inference across event-time coefficients
+- [ ] Justify clustering from assignment, sampling, serial dependence and shared shocks.
+- [ ] Check effective cluster counts and the validity of any bootstrap under this design.
+- [ ] Distinguish pointwise intervals from simultaneous bands for the event path and from sensitivity intervals under trend violations.
 
 ## Presentation
 - [ ] Plot: point estimates with 95% CIs by event time

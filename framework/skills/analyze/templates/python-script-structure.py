@@ -4,7 +4,7 @@ Purpose: [one sentence]
 Project: [Project Name]
 Paper: [Author (Year)], Section [X]
 Inputs: [data/cleaned/analysis_data.parquet]
-Outputs: [data/cleaned/analysis_data.parquet, explorations/<slug>/output/...]
+Outputs: [data/cleaned/analysis_panel.dta, optional explorations/<slug>/output/objects/figure_data.csv]
 """
 
 # --- Packages ----------------------------------------------------------------
@@ -35,7 +35,7 @@ SEED = 12345
 rng = np.random.default_rng(SEED)
 
 # --- Paper-to-Code Naming Map -----------------------------------------------
-# (Include in 01_setup.py; reference here for quick lookup)
+# Reference the project's shared naming map.
 # Paper Symbol       | Code Name        | Description
 # Y_{it}             | outcome          | [outcome variable]
 # D_{it}             | treatment        | [treatment indicator]
@@ -57,8 +57,11 @@ print(f"Variables: {df.shape[1]}")
 # Choose formats for the downstream consumer; do not serialize every temporary
 # variable. Save reusable cleaned data to data/cleaned and computed objects here.
 # diagnostics.to_csv(OBJECT_DIR / "construction_checks.csv", index=False)
-# figure_data.to_parquet(OBJECT_DIR / "figure_data.parquet", index=False)
-# For Stata handoff, export .dta and verify schema/precision after Stata import.
+# For a Stata handoff, check names, types, dates, labels, missing codes and precision
+# before and after import. Supply the project's date and label mappings as needed.
+# df.to_stata(ROOT / "data" / "cleaned" / "analysis_panel.dta", write_index=False)
+# Optional descriptive plot data, with column definitions and units documented:
+# figure_data.to_csv(OBJECT_DIR / "figure_data.csv", index=False)
 
 # --- Export Tables -----------------------------------------------------------
 # Export bare tabular (no \begin{table} wrapper) -- INV-13

@@ -1,7 +1,7 @@
 ---
 name: "checkpoint"
-description: "Save a concise project handoff to SESSION_REPORT.md and the research journal when the user requests a checkpoint, wrap-up, or saved progress. Durable memory and external vault writes are separate, explicitly authorized destinations."
-argument-hint: "[--auto | --memory-only | --scaffold-only | --dry-run]"
+description: "Preview or save a session handoff in SESSION_REPORT.md, record agent outcomes in the research journal when applicable, or configure Obsidian locally. Durable memory and external vault writes each require explicit authorization."
+argument-hint: "[--auto | --memory-only | --scaffold-only | --dry-run | --setup-obsidian]"
 allowed-tools: "Read,Grep,Glob,Write,Edit,Bash"
 ---
 
@@ -23,7 +23,7 @@ Record concrete outputs and paths, verified results, consequential decisions and
 
 ## 2. Save the authorized project handoff
 
-Append one concise entry to `SESSION_REPORT.md`; create the file with `# Session Report — [Project Name]` when absent. Link detailed reports rather than copying them. Append relevant agent outcomes to `quality_reports/research_journal.md` only if they are not already recorded. Preserve prior entries and avoid duplicate checkpoints.
+Append one concise entry to `SESSION_REPORT.md`. Create the file with `# Session Report — [Project Name]` when absent. Keep the exact UTF-8 bytes of the new entry in memory for continuity, including its heading, body and final line ending. Leave the file header and earlier entries out of that selection. Link detailed reports. Append relevant agent outcomes to `quality_reports/research_journal.md` only if they are not already recorded. Preserve prior entries and avoid duplicate checkpoints.
 
 For an active multi-phase pipeline, update its existing `quality_reports/pipeline_state.json` only when the requested scope includes that state and the evidence supports the transition. Required checks still pending must remain pending. A completed producer task is not automatically a passed independent review.
 
@@ -47,7 +47,7 @@ Update only the named destinations: for example, the matched project note, dashb
 
 ## 4. Report the outcome
 
-State which requested records were saved, which remain pending or unavailable, and the next task. Report a failed destination independently while completing the other authorized saves. No required final confirmation or arbitrary completion-time target applies.
+State which requested records were saved, which remain pending or unavailable, and the next task. Report the handoff save and any session binding separately. A successful binding alone cannot establish that a native hook ran. Report a failed destination independently while completing the other authorized saves.
 
 ## Flags
 
@@ -65,7 +65,9 @@ Inspect `.claude/state/obsidian-config.md.example` if available. Preserve any ex
 
 ## Compaction continuity
 
-After saving an authorized project handoff, optionally bind that specific Markdown file with `python3 scripts/session_guards.py --host HOST --session ACTUAL_ID bind-checkpoint PATH`. Use the identity from the current hook context. The lifecycle hook captures only explicitly bound documents; it does not choose a recent report from another task or write durable host memory. If hook identity or loading is unavailable, the saved handoff remains usable directly. See `framework/runtime/README.md`.
+After saving the project handoff, use the current hook-provided host and session ID when available. From the project root, pass the exact saved entry on standard input to `python3 -B scripts/session_guards.py --host HOST --session ACTUAL_ID bind-checkpoint SESSION_REPORT.md --entry-stdin`. A successful selection replaces this session's previous checkpoint binding. Never select the first or last entry by position. For a standalone handoff dedicated to this task, `bind-checkpoint PATH` still binds the document.
+
+Skip binding for previews, memory-only requests and setup without a saved handoff. If the identity is unavailable or the saved text cannot be matched uniquely, retain the handoff and report the binding as unavailable. A failed selection leaves any prior binding intact. Avoid appending the entry a second time. See `framework/runtime/README.md` for verification, recovery and unbinding.
 
 ## Resources
 

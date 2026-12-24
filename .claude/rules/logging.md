@@ -17,6 +17,8 @@ For an authorized checkpoint or substantial session handoff, append to `SESSION_
 
 Use `framework/skills/checkpoint/templates/session-report-entry.md` when a template helps. A small completed task can be reported directly unless a handoff record is requested or needed by the active workflow. Do not pause productive work merely to produce a per-turn log.
 
+For compaction continuity, follow `framework/skills/checkpoint/workflow.md`. Bind only the exact entry saved for this session in a shared report. If recovery warns that the entry is unavailable, verify its source before rebinding. Never substitute a different session's entry.
+
 ## Research journal
 
 Append material agent outcomes, independent-review verdicts, and phase decisions to `quality_reports/research_journal.md` for an active research workflow. Avoid duplicate entries from a producer, orchestrator, and checkpoint for the same outcome. Routine worker messages and unchanged polls do not need separate journal entries.

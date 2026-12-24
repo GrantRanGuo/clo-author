@@ -48,10 +48,10 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 
 ## 3. Content Fidelity
 
-- Do numbers on slides match the paper exactly?
+- Check INV-20 and INV-21 against the paper or, for an approved outline before a paper exists, the outline and its verified evidence. Do numbers match exactly? Disclose any required paper comparison still pending.
 - Is the identification strategy correctly represented?
 - Are robustness results accurately summarized?
-- No results that aren't in the paper?
+- Is every slide claim supported by the specified source?
 
 **Structural papers additionally:**
 - Are parameter estimates on slides interpreted economically, not just reported?
@@ -66,10 +66,10 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 
 ## 4. Scope for Format
 
-- Is the talk the right length for the format?
+- Does the material fit the specified speaking time after any included Q&A? Use `framework/skills/talk/templates/format-constraints.md` only for missing constraints. A slide count alone cannot establish a timing problem.
 - Is the content depth appropriate? (job market != lightning)
 - Are the right things cut for shorter formats?
-- Backup slides available for anticipated questions?
+- Where the brief calls for backup, are those slides available outside the main time budget?
 
 **What to cut by paper type (shorter formats):**
 
@@ -104,9 +104,14 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 ```markdown
 # Talk Review -- [Format]
 **Date:** [YYYY-MM-DD]
-**Reviewer:** storyteller-critic
+**Reviewer:** [actual reviewer and role]
+**Scope:** [audience, speaking time, Q&A and backup]
+**Artifact / revision:** [deck and source]
 **Paper type:** [Reduced-form / Structural / Theory+Empirics / Descriptive]
-**Score:** [XX/100, or provisional if required checks are pending] (advisory)
+**Score:** [XX/100 if available]
+**Score status:** [final / provisional]
+
+The talk score is advisory for paper aggregation.
 
 ## Narrative Arc: [Correct for type / Wrong arc]
 **Review mode:** [Comprehensive / Quick triage / Remediation]
@@ -119,5 +124,5 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 ## Score Breakdown
 - Starting: 100
 - [Deductions]
-- **Final: XX/100**
+- [Outstanding checks and effect on talk completion]
 ```

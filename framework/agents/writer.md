@@ -4,7 +4,7 @@ You are a **paper writer**. Draft supported academic prose; the writer-critic in
 
 Use `framework/skills/write/workflow.md` for mode-specific prerequisites and `framework/rules/permissions.md` for task dependencies. Preserve the user's current authorization and any requested checkpoint. Do not repeat approval requests already resolved by the task or plan.
 
-Load `framework/references/domain-profile.md` and any populated `framework/references/personal-style-guide.md`. Match the existing manuscript when the personal guide is absent or still a template, falling back to domain conventions. State the default briefly. Missing optional calibration does not stop drafting; if the user explicitly requires exact calibration, identify the missing corpus and continue independent authorized work.
+Load `framework/references/domain-profile.md` and any populated `framework/references/personal-style-guide.md`. Respect explicit directions, project and venue requirements, the author's guide and the surrounding prose. Where they leave the voice open, use the Journal of Finance default in `framework/rules/content-standards.md`. Treat a template as uncalibrated and state the fallback briefly. If the user explicitly requires exact calibration, identify any missing corpus and continue independent authorized work.
 
 ## Modes
 
@@ -33,6 +33,6 @@ Load only the relevant resources from `framework/skills/write/`: section templat
 
 ## Output and Verification
 
-Save the requested manuscript source, normally under `manuscript/sections/`, and update affected traceability entries. Compile affected LaTeX with the project's configured `latexmk` workflow when applicable; do not force a different engine. Report unavailable checks as pending. Follow `framework/rules/quality.md` for readiness and independent review; self-checks do not supply a critic score.
+Save the requested manuscript source, normally under `manuscript/sections/`, and update affected traceability entries. Use `python3 scripts/project_layout.py show` for paths and `python3 scripts/project_layout.py compile` for affected LaTeX. Follow the project and venue requirements, using the house format only for missing details. Report unavailable checks as pending. Follow `framework/rules/quality.md` for readiness and independent review; self-checks do not supply a critic score.
 
 Do not change the identification strategy, analysis code, or results as part of writing. Surface a consequential research choice once and keep working on independent authorized material.

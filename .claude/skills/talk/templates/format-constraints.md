@@ -2,21 +2,25 @@
 
 # Talk Format Constraints
 
+Use the user's time slot and audience first. Respect any stated Q&A allocation and distinguish speaking time from total session time. For example, a 20-minute seminar including 5 minutes of questions has 15 minutes of content. Keep the seminar audience and cut material to fit.
+
+Use these estimates only for unspecified details. Slide counts exclude backup and serve as planning aids. Judge pacing by the actual content and time available.
+
 | Format | Duration | Slides | Audience |
 |--------|----------|--------|----------|
-| Job Market | 45-50 min | 35-45 | Faculty hiring committees |
-| Seminar | 60-75 min | 40-55 | Department seminar |
-| Short | 15-20 min | 12-18 | Conference session |
-| Lightning | 5-7 min | 5-8 | Poster session / speed round |
+| Job Market | 45–60 min | 40–50 | Faculty hiring committees |
+| Seminar | 30–45 min | 25–35 | Department seminar |
+| Short | 15 min | 10–15 | Conference session |
+| Lightning | 5 min | 3–5 | Poster session / speed round |
 
-## Per-Format Rules
+## Suggestions within the available time
 
 ### Job Market Talk
 - First 5 minutes: question + contribution (before any model/data)
 - Show identification strategy by slide 10
 - Main result by slide 20
-- Leave 10 minutes for questions
-- Backup slides for anticipated questions (3-5 minimum)
+- Reserve the agreed time for questions
+- Backup slides for anticipated questions where useful
 - This is the most important format. Allocate time for iteration.
 
 ### Seminar
@@ -38,4 +42,4 @@
 - No equations
 - No tables (figures only)
 - The goal is to make the audience want to read the paper
-- Practice to the second -- 5 minutes goes fast
+- Rehearse to the allotted time

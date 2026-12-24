@@ -61,28 +61,32 @@ These standards apply to all R code produced by the Coder agent. Derived from C+
 
 The C++ principle: **never trust implicit behavior with numbers.**
 
-### Float Comparison
-```r
-# WRONG
-if (x == 0.1 + 0.2) ...
+### Probability, quantiles and missingness
 
-# RIGHT
-if (abs(x - 0.3) < 1e-10) ...
-# or: all.equal(x, 0.3, tolerance = 1e-10)
-```
+Use a justified absolute tolerance near zero and relative tolerance at scale. CDF endpoints are valid. Require interior probabilities for finite normal quantiles. Reject material errors. If the method permits a roundoff correction, state its tolerance in advance and log the count and maximum change.
 
-### CDF Clamping
 ```r
-# CDF values must stay in [0, 1]
-F_hat <- pmin(pmax(F_hat, 0), 1)
-```
+checked_cdf <- function(f) {
+  stopifnot(is.numeric(f), length(f) > 0L, all(is.finite(f)),
+            all(f >= 0 & f <= 1), all(diff(f) >= 0))
+  f
+}
 
-### Inverse Link Guards
-```r
-# Guard against qnorm(0) = -Inf, qnorm(1) = Inf
-safe_link_inv <- function(p, link_inv = qnorm, eps = 1e-12) {
-  p_clamped <- pmin(pmax(p, eps), 1 - eps)
-  link_inv(p_clamped)
+finite_quantiles <- function(p) {
+  stopifnot(is.numeric(p), length(p) > 0L, all(is.finite(p)), all(p > 0 & p < 1))
+  x <- qnorm(p)
+  stopifnot(all(is.finite(x)))
+  x
+}
+
+observed_cdf <- function(outcomes, grid) {
+  # For a declared observed-case target, count source NA separately from NaN.
+  stopifnot(is.numeric(outcomes), !any(is.nan(outcomes)), is.numeric(grid),
+            length(grid) > 0L, all(is.finite(grid)), all(diff(grid) >= 0))
+  x <- outcomes[!is.na(outcomes)]
+  stopifnot(length(x) > 0L, all(is.finite(x)))
+  f <- vapply(grid, function(y) mean(x <= y), numeric(1))
+  list(cdf = checked_cdf(f), observed = length(x), missing = sum(is.na(outcomes)))
 }
 ```
 

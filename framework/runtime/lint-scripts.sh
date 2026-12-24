@@ -1,5 +1,5 @@
 #!/bin/bash
-# lint-scripts.sh — Mechanical grep-based linter for R, Python, Julia scripts.
+# lint-scripts.sh — Mechanical checks for R, Python and Julia. Stata gets the shared path check.
 # Catches prohibited patterns from coding standards before the coder-critic runs.
 # Exit code: always 0 (advisory). Output goes to stdout for agent consumption.
 #
@@ -26,7 +26,7 @@ else
 fi
 
 if [[ ${#FILES[@]} -eq 0 ]]; then
-  echo "LINT: No R/Python/Julia scripts found in $TARGET"
+  echo "LINT: No Python, Stata, R or Julia scripts found in $TARGET"
   exit 0
 fi
 

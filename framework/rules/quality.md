@@ -56,6 +56,20 @@ For applicable completed components compute `sum(weight * score) / sum(weight)`.
 
 Verifier maps to 100 only when all required checks pass, 0 if a required check fails, and no final numeric score while checks are pending. A theory-only paper may justify Data and Code as not applicable; a missing dataset in an empirical paper cannot. List every component, status, evidence path, score if available, and reason for exclusions. If a required component is pending or failed, report the gate as blocked even when displaying a provisional aggregate.
 
+## Checking referee evidence and readiness
+
+For full submission and any other readiness record that uses a referee, bind each applicable referee row to the original saved version 1 Markdown report. Use the readiness block in `templates/quality-report.md`. Match the paper title, paper type, review round, revision, reviewer role and recommendation. Record each report's SHA-256 from the checked `framework.referee_handoff` output. A missing save, unverified historical report, changed digest, conflicting assignment, incomplete checks or unresolved discrepancy cannot supply a passing score. Preserve previous records.
+
+Use the exact calculated referee scores. Report the printed totals, any copied scores, the calculations and warnings. A correction within the same recommendation band that leaves all thresholds unchanged can be used immediately. A changed band, individual minimum or submission outcome in either direction requires reconciliation, even for rounding. Preserve known failures. For ambiguous inputs or consequential discrepancies, verify the original with the referee, retain any corrected report separately, check the handoff again and save a new scorecard. Never replace the recommendation or infer editorial approval.
+
+After required verification, check the saved candidate from the project root. For example, for a first-round submission run
+
+```sh
+python3 -B -m framework.quality_gate quality_reports/quality_gate_2026-12-23.md --gate submission --revision 'manuscript/main.tex @ R17' --paper-type reduced-form
+```
+
+Use the actual file, current reviewed revision and assigned paper type. Add `--remediation` for that round. For a reviewed commit or PR use `--gate commit` or `--gate pr`. Only include referee inputs when applicable. Require exit 0 and `result` equal to `PASSED` for the requested gate. Report all warnings even on success. An absent check, command error, withheld score or other result prevents a readiness claim. Resolve stale evidence before rerunning. This check compares recorded identities and recalculates referee scores. Independently verify artifact currency, reviewer independence, coverage and the other evidence files. A saved page or prior pass cannot establish current readiness.
+
 ## Review severity and coverage
 
 Calibrate presentation to the stage: discovery reviews help explore feasibility, design reviews challenge assumptions, and execution/submission reviews demand supported claims and reproducibility. Use the selected rubric's deductions consistently. Never soften a factual, numerical, citation, or identification defect because a project is early, and never treat cautious language warranted by uncertainty as a defect.

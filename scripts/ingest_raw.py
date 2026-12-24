@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Append one registered input to data/raw/ without replacing any existing file.
 
-add SOURCE TARGET --source-id ID --source-url URL --description TEXT --license TEXT
+add SOURCE TARGET --source-id ID --source-url URL --origin TYPE --description TEXT --license TEXT
 
 TARGET is relative to data/raw/. The source is read, never modified. The existing
 SOURCES.md receives the input's provenance and the checksum of the bytes copied.
@@ -15,6 +15,7 @@ import datetime as dt
 import importlib.util
 import os
 from pathlib import Path
+import re
 import sys
 from urllib.parse import urlparse
 
@@ -23,6 +24,8 @@ _SPEC = importlib.util.spec_from_file_location("clo_protected_operations", Path(
 _ops = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_ops)
 ROOT = Path(__file__).resolve().parents[1]
+COLUMNS = ["source", "origin", "path", "acquired", "sha256 (raw files)", "license / access", "note", "source URL"]
+ORIGINS = ("download", "manual", "restricted", "unknown")
 
 
 def parse_args(argv=None):
@@ -33,6 +36,7 @@ def parse_args(argv=None):
     p.add_argument("target")
     p.add_argument("--source-id", required=True)
     p.add_argument("--source-url", required=True)
+    p.add_argument("--origin", choices=ORIGINS, help="acquisition method, independent of the locator")
     p.add_argument("--description", required=True)
     p.add_argument("--license", required=True)
     a = ap.parse_args(argv)
@@ -41,6 +45,14 @@ def parse_args(argv=None):
             ap.error("--" + field.replace("_", "-") + " must be nonempty")
     if not urlparse(a.source_url).scheme:
         ap.error("--source-url must include a URL scheme")
+    # Earlier guidance recorded origin explicitly at the start of the description.
+    legacy = re.match(r"^\s*origin\s*=\s*([\w-]+)\b", a.description, re.I)
+    if legacy:
+        stated = legacy[1].lower()
+        if stated not in ORIGINS or (a.origin and a.origin != stated):
+            ap.error("invalid or conflicting origin in description")
+        a.origin = stated
+    a.origin = a.origin or "unknown"
     return a
 
 
@@ -84,11 +96,10 @@ def main(argv=None, *, root=None):
             with _ops.directory_fd(target.parent, create=True) as parent:
                 staged, digest = _ops.stage_source(parent, source)
                 try:
-                    cells = [a.source_id, a.source_url, target.relative_to(actual_root).as_posix(),
+                    cells = [a.source_id, a.origin, target.relative_to(actual_root).as_posix(),
                              dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), digest,
-                             a.license, a.description]
-                    entry = "| " + " | ".join(_ops.esc(value) for value in cells) + " |\n"
-                    content = original + (b"\n" if original and not original.endswith(b"\n") else b"") + entry.encode("utf-8")
+                             a.license, a.description, a.source_url]
+                    content = _ops.append_record(original, COLUMNS, cells)
                     _ops.commit_pair(target, ledger, content, staged=staged, parent=parent)
                 finally:
                     try:

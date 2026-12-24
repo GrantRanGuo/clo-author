@@ -6,53 +6,23 @@ Launch the Discovery phase of research. Routes to the appropriate agents based o
 
 ---
 
+Use the requested scope and supplied facts. For full discovery, complete the requested reports and independent reviews. A focused lookup or interview does not automatically launch other modes. Record each material gap with its consequences and continue independent checks. Use `framework/rules/permissions.md` for report locations and legacy equivalents.
+
 ## Modes
 
 ### Default (no mode specified)
 Infer the mode from the request: literature search, data discovery, ideation, or an explicitly requested interview. If research intent is materially unclear, ask a focused question and continue independent discovery. Do not force an interview when the task is already specified.
 
 ### `/discover interview [topic]` — Research Interview
-Conduct a structured conversational interview to formalize a research idea.
+Conduct the requested interview directly. Use `templates/interview-flow.md` to cover the researcher's motivation, question, setting, evidence, expectations and contribution. Reuse answers already supplied. Ask one or two relevant questions at a time through the active host and wait for answers to dependent questions. Respect an explicit full interview without imposing an exchange count.
 
-**This is conversational.** Ask questions directly in your text responses, one or two at a time. Wait for the user to respond before continuing. Use the conversational interview style supported by the active host.
+**Research specification** — use `templates/research-spec.md` at `quality_reports/research_spec_[topic].md`. Distinguish hypotheses from established findings. Record unresolved choices and any limits on feasibility. Produce the following additional records when in scope.
 
-**Agents:** Direct conversation (no agent dispatch)
-**Output:** Research specification + domain profile
-
-Interview structure:
-1. **Big Picture** (1-2 questions): "What phenomenon are you trying to understand?" "Why does this matter?"
-2. **Theoretical Motivation** (1-2 questions): "What's your intuition for why X happens?" "What would standard theory predict?"
-3. **Data and Setting** (1-2 questions): "What data do you have access to?" "Is there a specific institutional setting?"
-4. **Identification** (1-2 questions): "Is there a natural experiment or policy change you can exploit?" "What's the biggest threat to causal interpretation?"
-5. **Expected Results** (1-2 questions): "What would you expect to find?" "What would surprise you?"
-6. **Contribution** (1 question): "How does this differ from what's been done? What gap are you filling?"
-
-Interview style:
-- **Be curious, not prescriptive.** Draw out the researcher's thinking, don't impose your own ideas.
-- **Probe weak spots gently.** "What would a skeptic say about...?" not "This won't work because..."
-- **Build on answers.** Each question should follow from the previous response.
-- **Know when to stop.** If the researcher has a clear vision after 4-5 exchanges, move to the specification.
-
-Once the interview provides enough information, produce the applicable outputs; do not require a fixed exchange count:
-
-**Output 1: Research Specification** → `quality_reports/research_spec_[topic].md`
-```markdown
-# Research Specification: [Title]
-## Research Question — [one sentence]
-## Motivation — [why this matters, theoretical context, policy relevance]
-## Hypothesis — [testable prediction with expected direction]
-## Empirical Strategy — [method, treatment, control, identifying assumption, robustness]
-## Data — [primary dataset, key variables, sample, unit of observation]
-## Expected Results — [what the researcher expects and why]
-## Contribution — [how this advances the literature]
-## Open Questions — [issues needing further thought]
-```
-
-**Output 2: Domain Profile** → `framework/references/domain-profile.md` (if still template)
+**Domain profile** → `framework/references/domain-profile.md` (if still template)
 Fill in field, target journals, common data sources, identification strategies, field conventions, seminal references, and referee concerns based on the interview.
 
-**Output 3: Decision Record** → `quality_reports/decisions/discovery_[topic].md`
-Using `templates/decision-record.md`, record:
+**Decision record** → `quality_reports/decisions/discovery_[topic].md`
+Document the decision and the evidence behind it. Include only choices and alternatives actually considered.
 - **Decision:** The research question chosen
 - **Alternatives:** Other angles, framings, or questions that came up during the interview
 - **Why rejected:** For each alternative, why this framing was preferred (scope, data availability, novelty, feasibility)
@@ -63,53 +33,30 @@ Using `templates/decision-record.md`, record:
 Search and synthesize academic literature.
 
 **Agents:** Librarian (collector) → librarian-critic (reviewer)
-**Output:** Annotated bibliography + BibTeX entries + frontier map
+**Output:** Annotated bibliography, BibTeX entries, frontier map and positioning
 
 Workflow:
 1. Read `framework/references/domain-profile.md` for field journals and seminal references
 2. Check `reference/papers/` for already-stored PDFs (named `<bibkey>.pdf`) and `reference/VERIFICATION.md` for what is already verified
-3. Read `bibliography_base.bib` for papers already in the project
+3. Run `python3 scripts/project_layout.py show` and inspect the configured bibliography for existing papers. The discovery export `references.bib` is separate. Preserve the project bibliography unless merging entries is in scope.
 4. Dispatch Librarian to search:
    - Top-5 journals (AER, Econometrica, QJE, JPE, REStud)
    - Field journals from domain-profile.md
    - NBER/SSRN/IZA working papers
    - **Citation chains** — forward and backward citation tracking from key papers. Follow: (a) backward citations (what do the key papers cite?), and (b) forward citations (who cites the key papers?). This is often the most productive search vector.
-5. Assign **proximity scores** to each paper:
-   - **1** — Directly competes (same question, similar method)
-   - **2** — Closely related (same question, different method or setting)
-   - **3** — Related (overlapping topic, different angle)
-   - **4** — Background (provides theory, method, or context)
-   - **5** — Tangentially related (useful framing only)
-6. Dispatch librarian-critic to check coverage, gaps, recency, scope
-7. If gaps found, re-dispatch Librarian for targeted search (max 1 round)
-8. Save to `quality_reports/lit_review_[topic].md`
-9. Generate interactive HTML bibliography and refresh dashboard:
-```bash
-python3 scripts/generate_html_report.py literature quality_reports/lit_review_[topic].md
-python3 scripts/generate_dashboard.py
-```
-Open the HTML report for the user: `open quality_reports/lit_review_[topic].html`
+5. Assign **proximity** using the number and category in `framework/rules/reference.md` (1 — Direct competitor through 5 — Tangential). Apply CORE verification to direct competitors, closely related papers and any relied-upon method, result or estimate. Preserve original legacy scores and labels. Interpret a number only if its convention is known.
+6. Save the full literature deliverable under `quality_reports/literature/{project}/`. Use `templates/lit-review-entry.md` for each paper in `annotated_bibliography.md`. Include the references, frontier map and positioning listed in the registry.
+7. Give the librarian-critic the actual files and scope. Inspect coverage, gaps, recency and citations. Record the independent review in `literature_review.md` alongside the bibliography. Follow `framework/rules/agents.md` for targeted follow-up and rechecks.
+8. Only when requested or part of the deliverable, run `python3 scripts/generate_html_report.py literature PATH_TO_ANNOTATED_BIBLIOGRAPHY` or `python3 scripts/generate_dashboard.py` as applicable. Use the actual printed path, which may be a separate preview. Open it only when in scope. Treat previews as summaries. Use the annotation and `reference/VERIFICATION.md` to establish actual verification.
 
 **Unverified citations:** If you cannot verify a citation, mark the BibTeX entry with `% UNVERIFIED`. Do NOT fabricate or guess citation details. Note when working papers have been published — cite the published version.
-
-Output format for each paper:
-
-```markdown
-### [Author (Year)] — [Short Title]
-- **Journal:** [venue]
-- **Proximity:** [1-5 score]
-- **Main contribution:** [1-2 sentences]
-- **Identification strategy:** [DiD / IV / RDD / SC / descriptive]
-- **Key finding:** [result with effect size]
-- **Relevance:** [why it matters for our research]
-```
 
 ### `/discover data [requirements]` — Data Discovery
 Find and assess datasets for the research question.
 
-**Step 0 — Intake question (once per project, also asked in `interview` mode):** ask the PI where the data comes from — **(a) in hand** (mirror or files: register in `data/SOURCES.md`, verify, skip discovery), **(b) discovery needed**, or **(c) both**. See `data-sourcing.md`.
+**Step 0 — Intake.** Use the request and registered sources to distinguish data in hand, discovery needed or both. Ask only when the answer changes the next action. Follow `framework/rules/data-sourcing.md`.
 
-**Step 0b — Mirror first:** if `.claude/state/data-mirror.json` exists, list `data/mirror/` and match project needs against it before any web search. Mirror-met needs are registered in `data/SOURCES.md` (origin=mirror). To request additions, use the active host adapter to find a confirmed reachable maintaining agent and send an authorized request with dataset, variables, period, and format. If the integration or authorization is unavailable, save the request in `quality_reports/data_requests.md`. The mirror is read-only — never write into it. (Agent messaging runs in the main session, not inside the Explorer subagent.)
+**Step 0b — Mirror first:** check actual configuration and read access. Match available mirror data against project needs before an external search. Report an inaccessible mirror as unverified coverage. Mirror-met needs are registered in `data/SOURCES.md` (origin=mirror). To request additions, use the active host adapter to find a confirmed reachable maintaining agent and send an authorized request with dataset, variables, period, and format. When contact is unavailable or unauthorized, record a local request in `quality_reports/data_requests.md` only if that record is in scope. The mirror is read-only — never write into it. (Agent messaging runs in the main session, not inside the Explorer subagent.)
 
 **Agents:** Explorer (finder) → explorer-critic (assessor)
 **Output:** Ranked data sources with feasibility grades
@@ -118,7 +65,7 @@ Workflow:
 1. Read research spec and strategy memo if they exist
 2. Read `framework/references/domain-profile.md` for common data sources in the field
 3. Understand what variables are needed: treatment, outcome, controls, time period, geography
-4. Dispatch Explorer to search across source categories:
+4. For unmet needs, dispatch Explorer to search relevant source categories.
    - Public microdata (CPS, ACS, NHIS, MEPS, etc.)
    - Administrative data (Medicare claims, tax records, court records)
    - Survey data (RAND HRS, PSID, Add Health, NLSY)
@@ -128,19 +75,9 @@ Workflow:
    - Name, provider, access level (public/restricted)
    - Key variables available
    - Coverage (time period, geography, sample size)
-   - **Feasibility grade:**
-     - **A** — Ready to use (public download, documented, standard format)
-     - **B** — Accessible with effort (application required, moderate cost, needs cleaning)
-     - **C** — Restricted but obtainable (FSRDC, data use agreement, IRB approval)
-     - **D** — Very difficult (proprietary, requires partnership, rare access)
-   - Strengths and limitations
-6. Dispatch explorer-critic to critique each proposed dataset using the **5-point assessment:**
-   1. **Measurement validity** — Does the variable actually measure what we need?
-   2. **Sample selection** — Who is in the data? Who is missing?
-   3. **External validity** — Can we generalize from this sample?
-   4. **Identification compatibility** — Does this data support the proposed design?
-   5. **Known issues** — Documented problems with this dataset in the literature
-7. Save exploration to `quality_reports/data_exploration_[topic].md`
+   - Feasibility and fit using `templates/data-assessment.md`, including limitations and unknowns
+6. Save `quality_reports/data-assessment/{project}/data_sources.md` and relevant supporting files per the registry. Include the five source questions in the assessment.
+7. Give the explorer-critic the actual files to check independently under `framework/skills/review/templates/data-review-6-categories.md`. Save `data_review.md` alongside the assessment.
 
 **Rejected datasets:** Include a rejection table:
 
@@ -180,10 +117,9 @@ Generate:
 
 - **Interview style:** Be curious, not prescriptive. Draw out the researcher's thinking.
 - **Literature honesty:** Never fabricate citations. Mark unverified as `% UNVERIFIED`.
-- **Proximity scoring:** Always assign 1-5 proximity scores to papers found.
+- **Proximity scoring** follows the named categories and legacy handling in `framework/rules/reference.md`.
 - **Citation chains:** Forward and backward citation tracking is an explicit search vector — do not skip it.
 - **Effect sizes matter:** Report magnitudes, not just signs. Note identification strategy for every paper.
-- **Data feasibility matters:** A perfect dataset you can't access is useless. Always assign A/B/C/D grades.
-- **5-point data critique:** Measurement validity, sample selection, external validity, identification compatibility, known issues. Never skip this.
+- In a data report, distinguish feasibility, measured coverage and research fit. Missing evidence stays unknown.
 - **Domain-profile aware:** Always read `framework/references/domain-profile.md` first for field calibration.
-- **Worker-critic pairing:** Librarian + librarian-critic, Explorer + explorer-critic. Never skip the critic.
+- Full literature and data reports require the independent critics in the registry. Report any unavailable review as pending.

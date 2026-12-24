@@ -91,10 +91,10 @@ def configuration(root, host):
 
 
 def runtime_check(root):
-    names = ["scripts/run_hook.py", "framework/runtime/receipts.py"]
-    names.extend("framework/runtime/" + n for n in sorted(package.RUNTIME) if n.endswith(".py"))
+    """Check readable paths only. Never import the selected project's runner."""
+    names = package.HOOK_RUNNER_FILES | package.HOOK_RECEIPT_FILES
     issues = {}
-    for name in names:
+    for name in sorted(names):
         try:
             path = package.safe(root, name)
             if not path.is_file():
@@ -103,7 +103,9 @@ def runtime_check(root):
                 issues[name] = "unreadable"
         except (OSError, package.PackageError):
             issues[name] = "unsafe_or_unreadable"
-    return {"checked_files": len(names), "issues": issues}
+    return {"checked_files": len(names), "issues": issues,
+            "runner_files": "incomplete" if issues.keys() & package.HOOK_RUNNER_FILES else "present",
+            "receipt_files": "incomplete" if issues.keys() & package.HOOK_RECEIPT_FILES else "present"}
 
 
 def session_report(session, rows, eligible):
@@ -188,7 +190,8 @@ def display(report):
     print("Project hook declarations and retained runner evidence ({}h).".format(report["window_hours"]))
     print("Host trust and effective settings require host inspection.")
     runtime = report["runtime"]
-    print("Shared runtime: {} paths checked, issues={}".format(runtime["checked_files"], runtime["issues"]))
+    print("Shared runtime: {} paths checked, runner files={}, receipt files={}, issues={}".format(
+        runtime["checked_files"], runtime["runner_files"], runtime["receipt_files"], runtime["issues"]))
     for h in report["hosts"]:
         print("\n{}  project config={}  receipt store={}".format(h["host"], h["project_config"], h["store"]))
         for event, status in h["declarations"].items():

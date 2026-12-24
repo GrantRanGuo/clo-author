@@ -38,17 +38,19 @@ All computed tables, figures, objects, and execution logs go to `explorations/<s
 
 For an analysis that produces estimates, write `explorations/<slug>/results_summary.md` with actual estimates, standard errors or other applicable uncertainty measures, sample sizes, diagnostics, required robustness results, source/output paths, and execution status. Include all reported specifications or link to their complete machine-readable results. Label unexecuted work as pending; do not invent results. A data inspection or cleaning task instead needs its relevant diagnostics and reproducibility record, not an empty regression-results template.
 
+Include **Result Sanity Checks** from `templates/results-summary.md` in every substantive results summary. Flag unexpected signs, magnitudes, significance or lack of significance, and material sensitivity across specifications against a justified benchmark. The Coder investigates each warning from data preparation through inference and records the evidence beside the results.
+
 ## 4. Verify and review the artifact
 
 Run task-appropriate execution and output checks before final evaluation. Dispatch coder-critic for substantive analysis or cleaning artifacts and for an explicitly requested independent audit, as defined in `quality.md`. Do not reproduce the critic's checklist or scores here. Supply the task/specification and reproducible inputs; the critic may recompute in an authorized temporary location without editing production sources.
 
 Save the report to `quality_reports/[artifact]_code_review.md`. Use the review mode requested: comprehensive audits finish every independent applicable check; remediation reviews verify specified repairs and relevant regressions. Missing required evidence or review remains pending and blocks the dependent gate, rather than becoming N/A. A fatal finding blocks approval while other independent checks continue.
 
-Address findings through the responsible producer, then rerun affected checks and request the necessary review. Follow the bounded revision policy in the shared workflow. Generate an HTML report or refresh the dashboard only when requested or when those artifacts are part of the active deliverable.
+For substantive results, have coder-critic independently check for missed warnings and verify each investigation. The Coder updates the summary from the review report. Address findings through the responsible producer, rerun affected analyses and checks, and obtain fresh review. Follow the bounded revision policy in the shared workflow. Generate an HTML report or refresh the dashboard only when requested or when those artifacts are part of the active deliverable.
 
 ## 5. Report results and remaining decisions
 
-Provide the verified finding, scripts and output paths, review status, and any unresolved dependency. Distinguish a producer's checks from independent review. Include a Promotion Request table only for manuscript candidates: candidate path, proposed manuscript target, producing script, and reason. Promotion requires the PI's explicit authorization of the specific result and the ledger/hash procedure in `framework/rules/explorations.md`; an analysis request or passing review does not grant it.
+Provide the verified finding, scripts and output paths, review status, and any unresolved dependency. Carry open material warnings into the user-facing report beside each affected finding. State what remains uncertain and what would resolve it. Distinguish a producer's checks from independent review. Include a Promotion Request table only for manuscript candidates: candidate path, proposed manuscript target, producing script, and reason. Promotion requires the PI's explicit authorization of the specific result and the ledger/hash procedure in `framework/rules/explorations.md`; an analysis request or passing review does not grant it.
 
 ## Cross-language mode
 

@@ -17,7 +17,7 @@ Making this distinction explicit prevents:
 
 ## How to Use This Template
 
-1. Copy this file to `.claude/rules/constitutional-governance.md`
+1. Record approved project conventions in `PROJECT.md` or a project-owned document referenced there. Follow `framework/CONTRACT.md` for authority. Keep generated host files untouched.
 2. Replace bracketed examples with YOUR non-negotiables
 3. Delete articles that don't apply to your workflow
 4. Add new articles as patterns emerge
@@ -46,7 +46,7 @@ Making this distinction explicit prevents:
 
 ### Article II: Plan-First Threshold
 
-Enter plan mode for tasks requiring [YOUR THRESHOLD: e.g., >3 files, >30 minutes, multi-step workflows].
+Record nontrivial plans in `quality_reports/plans/` per `framework/rules/workflow.md`. Use a native planning mode when useful and available.
 
 **Why this matters:** Prevents mid-implementation pivots and wasted effort.
 
@@ -89,9 +89,9 @@ All artifacts must [YOUR STANDARD: e.g., compile successfully, pass tests, rende
 
 **Example (notebook users):** One notebook per analysis; no code duplication across notebooks; shared functions go in modules.
 
-**Example (multi-language):** Language-specific subdirectories (`R/`, `python/`, `julia/`); no mixed-language files.
+For a multilingual pipeline, use `scripts/python/` for preparation and `scripts/stata/` for estimation. Number scripts in run order across directories. Use `scripts/R/` for relevant supplements and `scripts/julia/` when requested. See `framework/rules/language-policy.md`.
 
-**Example (literate programming):** All code lives in `.qmd` or `.Rmd` files; extracted `.R` scripts are derived artifacts.
+If the project uses literate programming, identify the authoritative source and the steps for reproducing derived scripts.
 
 **Why this matters:** Consistent structure enables navigation, collaboration, and automated tooling.
 
@@ -117,11 +117,7 @@ List patterns that ARE flexible and can vary by context:
 
 ## Requesting Amendment
 
-When a user asks to deviate from an article, ask:
-
-> "Are you **amending Article X** (permanent change) or **overriding for this task** (one-time exception)?"
-
-This preserves institutional memory while allowing flexibility.
+Follow the request within its stated scope. A task-specific choice leaves shared guidance unchanged. Ask only if the scope of a consequential amendment is unclear.
 
 **Amendment process:**
 1. User proposes amendment with rationale
@@ -146,7 +142,7 @@ Don't create articles for:
 
 ### Economics/Econometrics
 
-1. **Replication-First:** All empirical claims must have accompanying R/Python scripts
+1. Link empirical claims to the actual producing scripts, inputs, logs and approved outputs across all languages used.
 2. **Data Provenance:** All datasets documented with source, date, and processing steps
 3. **Robust Standard Errors:** Default to clustered SEs; justify if not used
 
@@ -191,4 +187,4 @@ Before finalizing your constitutional governance:
 - [ ] User preferences section populated with flexible patterns
 - [ ] Amendment process understood
 - [ ] Review cadence scheduled
-- [ ] File saved to `.claude/rules/constitutional-governance.md`
+- [ ] Approved conventions documented in or referenced from `PROJECT.md`

@@ -10,6 +10,8 @@ paths:
 
 # Explorations and Promotion: The Record vs. The Claim
 
+The manuscript paths below illustrate the defaults. Shared promotion and protection functions use the configured paths in project-owned `project-layout.json`; see `framework/project-layout.md`. Logical `tables/` and `figures/` promotion targets map to the configured result directories.
+
 **Explorations are the record; the manuscript is the claim.**
 
 Everything computed during the research process lives in `explorations/` and is kept (archived, never deleted). Nothing enters `manuscript/tables/` or `manuscript/figures/` except by explicit **promotion by the PI** of a specific artifact. Agents produce and request; the PI authorizes the specific promotion, which the coordinating assistant may execute through the promotion workflow. This keeps the manuscript free of orphans, makes provenance mechanical, and lets analysis churn without destabilising the paper.
@@ -23,14 +25,16 @@ explorations/
 ├── README.md                     # Index: one line per exploration + status
 ├── <slug>/                       # One folder per line of inquiry (kebab-case; the /analyze
 │   │                             #   pipeline uses e.g. main-analysis, robustness-clustering)
-│   ├── README.md                 # Goal, hypotheses, status, findings, promotion candidates
+│   ├── README.md                 # Goal, status, findings and any manuscript candidates
 │   ├── SESSION_LOG.md            # 2-3 lines per working session
-│   ├── R/ | python/ | julia/     # Exploration-only code (see §4 for where pipeline code lives)
+│   ├── python/ | stata/          # Preparation and estimation for this exploration
+│   ├── R/ | julia/               # R supplements, Julia only when requested
 │   ├── output/
 │   │   ├── tables/               # bare tabular .tex (INV-13)
 │   │   ├── figures/              # .pdf (+ .png for slides)
-│   │   └── objects/              # .rds / .pkl / .jld2 intermediates
-│   └── results_summary.md        # From framework/skills/analyze/templates/results-summary.md
+│   │   ├── objects/              # e.g. Stata .ster files and figure data
+│   │   └── logs/                 # Run logs, including Stata output
+│   └── results_summary.md        # When the analysis produces estimates (see §5)
 └── ARCHIVE/
     ├── completed_<slug>/         # Results promoted or question answered
     └── abandoned_<slug>/         # Stopped; README says why (templates/archive-readme.md)
@@ -66,6 +70,7 @@ Promotion is a **copy**, not a link: the manuscript holds its own frozen file so
 
 ```
 /promote <source> --reason "..." [--as tables/...|figures/...] [--script <path>]
+/promote correct <target> --source <source> --script <path> --reason "..."
 /promote revoke <target> [--reason "..."]
 /promote verify            # ledger <-> files <-> sources
 /promote list
@@ -75,14 +80,18 @@ Promotion is a **copy**, not a link: the manuscript holds its own frozen file so
 **What `add` does**
 1. Refuses unless `<source>` is under `explorations/`
 2. Copies to `manuscript/<target>` (default `tables/<basename>` for `.tex`, `figures/<basename>` for images)
-3. Refuses to overwrite a *different* existing file unless `--force`; identical file = no-op
-4. Appends a row to `manuscript/PROMOTIONS.md`: date · status · target · source · script · commit (`+dirty` if uncommitted) · sha256 · reason
+3. Requires `--force` to replace different output. An identical retry is a no-op only when source, script and hashes still agree. A replacement never inherits an earlier script.
+4. Appends the date, status, target, source, script, commit, result SHA-256, reason and script SHA-256 to `manuscript/PROMOTIONS.md`. A supplied producer must be an existing regular file under `scripts/` or `explorations/`.
+
+**What `correct` does** — with specific PI authorization, append a superseding active row for a verified attribution correction. The active target and proposed source must both match the recorded result hash. Check the producing run before recording the script. The operation leaves manuscript bytes and prior ledger entries intact. Neither a changed script nor a warning authorizes a correction.
 
 **What `revoke` does** — deletes the manuscript file, appends a `revoked` row (history is never erased).
 
-**What `verify` does** — for each active row: file exists (else FAIL `MISSING`), hash matches (else FAIL `MODIFIED`); source still exists and unchanged (else WARN `NO-SOURCE` / `STALE`); script recorded (else WARN `NO-SCRIPT`). Any file in `tables|figures/` without an active row → FAIL `UNLEDGERED`. Exit 1 on any FAIL (`--strict`: warnings fail too).
+**What `verify` does** — missing, modified and unledgered manuscript files fail. Missing or stale sources, missing producers, absent or changed script hashes, and producers outside `scripts/` generate warnings. Ordinary verification permits exploratory work. Submission uses `verify --strict`, which also fails on warnings. Legacy rows remain readable and have no script hash until a separately authorized correction supplies one.
 
-**Who authorizes promotion.** The PI explicitly chooses the result and operation. The coordinating assistant may execute that authorized `/promote` request; producers/critics otherwise list Promotion Requests. A stale-source warning does not authorize replacement.
+A matching hash confirms that the script's current bytes match those recorded at registration. At submission the verifier also checks the run record, input versions and independent reproduction against the approved result. Missing execution evidence leaves that check pending.
+
+**Who authorizes promotion.** The PI explicitly chooses the result and operation. The coordinating assistant may execute that authorized `/promote` request. A proposal, passing review or stale-source warning grants no authority to copy or replace a result.
 
 ---
 
@@ -94,10 +103,10 @@ Two different events, deliberately decoupled:
 |---|---|---|
 | What moves | a table/figure → `manuscript/` | a script → `scripts/<lang>/` (numbered pipeline) |
 | Trigger | PI decision (`/promote`) | artifact readiness under `quality.md`, relevant checks pass, replicates within tolerance |
-| Recorded in | `PROMOTIONS.md` | exploration README ("graduated to `scripts/R/05_robustness.R`") |
+| Recorded in | `PROMOTIONS.md` | exploration README ("graduated to `scripts/stata/05_robustness.do`") |
 
 - The orchestrated pipeline (`/analyze`) may write its scripts straight into `scripts/<lang>/` (numbered, master-runner layout) **but their outputs still go to `explorations/<slug>/output/`**.
-- Ad-hoc explorations keep code in `explorations/<slug>/<lang>/` until it graduates.
+- Ad-hoc explorations keep code in `explorations/<slug>/<lang>/` until it graduates. Follow `framework/rules/language-policy.md` for language choices and number pipeline scripts by run order across languages.
 - **At submission** the verifier requires that the `script` recorded for every active promotion lives under `scripts/` — a promoted result whose only producer is still inside an exploration is not replication-ready.
 
 ---
@@ -106,21 +115,25 @@ Two different events, deliberately decoupled:
 
 1. **Create** — `mkdir -p explorations/<slug>/{output/tables,output/figures,output/objects}`; README from `templates/exploration-readme.md`; add a line to `explorations/README.md`.
 2. **Develop** — use checks appropriate to the exploration and record uncertainty; do not invent a lower self-score gate. Research acceptance and code graduation use `quality.md`. Small explorations use §6 and concise task records.
-3. **Report** — Coder / Data-engineer end with `results_summary.md` **and a Promotion Request table**:
+3. **Report** — Record the work performed, output paths, review status and unresolved issues. Apply each condition independently.
+
+   - For inspection or cleaning, report the relevant diagnostics and enough detail to reproduce the work. For a merge check, include join cardinality and unmatched counts.
+   - When analysis produces estimates, write `results_summary.md` even if the findings stay exploratory. Use `framework/skills/analyze/templates/results-summary.md` for estimates, uncertainty, sample sizes, diagnostics, robustness and **Result Sanity Checks**. Report open material warnings beside the affected findings. Mark required work that has yet to run as pending.
+   - Include a Promotion Request table only for manuscript candidates. A descriptive figure can qualify without estimation. Use the exploration README or the results summary to record the proposal once.
 
    | Candidate (path under output/) | Proposed target | Producing script | Why it belongs in the paper |
    |---|---|---|---|
 
-   Candidates should already satisfy manuscript standards (INV-1..13) — promotion does not reformat.
-4. **Decide (PI)** — `/promote` each accepted candidate; ignore or reject the rest (they stay in the exploration).
-5. **Write** — project numerical findings use their specific approved promoted evidence and results summary. Other writing uses the sources relevant to its claims; see the mode-specific prerequisites in `permissions.md` and INV-22.
+   Check the applicable manuscript standards (INV-1..13) before proposing an artifact. Promotion preserves its formatting.
+4. **Decide (PI)** — Only the PI can authorize promotion of a specific candidate under §3. Leave unselected results in the exploration.
+5. **Write** — Trace numerical findings to their approved promoted evidence and use the results summary for estimates. See `permissions.md` and INV-22 for the evidence each claim needs.
 6. **Close** — record completion/abandonment in the exploration README. Preserve paths referenced by active promotions; do not move their sources or manually edit the ledger. An exploration with no active dependent promotion may be archived with its history and outcome note. Missing-source warnings remain unresolved provenance at submission.
 
 ---
 
 ## 6. Fast-Track (small explorations)
 
-For a quick check that fits in one session: research-value check ("does this improve the project?") → create folder → code immediately (must: runs, correct, goal documented; not needed: Roxygen, full tests, perfect style) → 2-3 lines in `SESSION_LOG.md` → decision point (keep / request promotion / archive). Kill switch at any point: archive with a one-line note. Exploration is inherently uncertain — abandoning is a normal outcome, not a failure.
+For a one-session check, document the goal, run the relevant checks and record the outcome in 2–3 lines in `SESSION_LOG.md`. A short record can cover the diagnostics and reproduction steps. Follow §5 for estimates, manuscript candidates and closing the exploration. Retain any required independent review and preserve paths used by active promotions.
 
 ---
 

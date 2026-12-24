@@ -29,15 +29,31 @@ Not here:
 - **Notes, outlines, research specs** → `quality_reports/` (specs/, plans/; results and discoveries)
 - **Analysis output** → `explorations/` (see `explorations.md`)
 
-Naming: `reference/papers/<bibkey>.pdf` where `<bibkey>` is the exact key in `Bibliography_base.bib`. One file per key. No loose, unkeyed PDFs — if it is worth storing, it is worth a bib entry.
+Naming: `reference/papers/<bibkey>.pdf` where `<bibkey>` is the exact key in the configured bibliography or the discovery export before integration. One file per key. No loose, unkeyed PDFs — if it is worth storing, it is worth a bib entry.
 
 ---
 
 ## 2. Verification Tiers
 
+### Proximity convention for new records
+
+Write the number and label together, for example `1 — Direct competitor`. The number measures distance from the research question. Use these categories consistently across annotations and reviews.
+
+| Rank | Label | Meaning |
+|---|---|---|
+| 1 | Direct competitor | Same question and similar approach |
+| 2 | Closely related | Same question with a different method or setting |
+| 3 | Related | Overlapping topic with a different question |
+| 4 | Background | Theory, method or institutional context |
+| 5 | Tangential | Peripheral framing |
+
+Older lists may use the reverse scale. Preserve original values and labels. Use the recorded convention or an unambiguous legend before interpreting a legacy number. If the convention is unknown, flag the rank as unresolved and assess the paper directly from its content and use. Never silently invert a score or downgrade verification from an ambiguous number.
+
+### Evidence required
+
 | Tier | Which papers | Evidence required |
 |---|---|---|
-| **CORE** | Proximity 1–2 (competing / closely related), plus any paper whose **result, method, or estimate the manuscript relies on** | PDF on disk at `reference/papers/<bibkey>.pdf` + metadata match + ledger row |
+| **CORE** | Direct competitor or closely related (1–2 on the new scale), plus **any relied-upon result, method or estimate at any rank** | PDF on disk at `reference/papers/<bibkey>.pdf` + metadata match + ledger row |
 | **STANDARD** | Everything else cited | DOI or stable URL resolves; title/authors/year/journal match the bib entry |
 | **UNVERIFIED** | Could not be confirmed | `% UNVERIFIED` comment on the bib entry; **may not be cited in the manuscript** |
 
@@ -67,8 +83,8 @@ A bib entry with no ledger row and no `% UNVERIFIED` mark is treated as unverifi
 
 ## 4. Gates
 
-- **Writer** — may `\cite{}` only keys that are in `Bibliography_base.bib` AND not `% UNVERIFIED`. CORE claims ("X shows that…", a borrowed estimate or method) require the PDF present.
-- **librarian-critic** — spot-checks the ledger: every CORE row's PDF exists and its first page matches; deducts for missing tiers or unledgered proximity 1–2 papers.
+- **Writer** — may `\cite{}` only verified keys in the configured manuscript bibliography (`python3 scripts/project_layout.py show`). Check the ledger. An entry in a discovery export alone is insufficient. CORE claims ("X shows that…", a borrowed estimate or method) require the PDF present.
+- **librarian-critic** — spot-checks the ledger: check CORE coverage using the categories and actual reliance, verify PDFs and metadata, and flag missing evidence. Keep legacy ranks unresolved if their meaning is unknown.
 - **`/tools validate-bib`** — beyond key consistency, reports: cited keys with no ledger row, CORE rows with missing PDFs, `% UNVERIFIED` keys cited in the manuscript.
 - **Verifier (submission mode)** — FAIL if any cited key is `% UNVERIFIED` or any CORE row lacks its PDF.
 
@@ -76,10 +92,10 @@ A bib entry with no ledger row and no `% UNVERIFIED` mark is treated as unverifi
 
 ## 5. Reading Large PDFs
 
-Chunked-reading workflow (pdfinfo → split → read 5-page chunks): `framework/skills/discover/references/pdf-processing.md`. Applies to every large PDF, wherever it lives — `reference/`, `data/docs/` (codebooks, data manuals), referee reports, etc.
+Follow `framework/skills/discover/references/pdf-processing.md` for papers, manuals and referee reports. Read directly where possible. Use targeted temporary extracts only where tools require them. Preserve requested coverage, page locators and any unresolved gaps.
 
 ---
 
 ## 6. Own-Work Corpus and the Shared Style Guide
 
-`reference/own-work/` in the **clo-author template repo** is the canonical corpus of the PI's prior papers. `/write style-guide` reads it and generates `framework/references/personal-style-guide.md`, which reaches every project via `/scaffold` (new projects) and `/tools upgrade` (existing ones). Per-project `reference/own-work/` starts empty — drop papers there only for a project-specific voice override.
+For `/write style-guide` use the authorized corpus, defaulting to `reference/own-work/` in the current project. Keep `framework/references/personal-style-guide.md` project-specific. When optional calibration is unavailable, preserve the manuscript's voice and use the prose default in `framework/rules/content-standards.md` for gaps. See `framework/skills/write/workflow.md` for extraction and exact calibration.

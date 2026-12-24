@@ -79,23 +79,15 @@ For the identified design, check all applicable identifying assumptions. The fol
 - [ ] Negative weights checked/discussed if using TWFE
 
 #### Instrumental Variables
-- [ ] First-stage F-statistic reported (Montiel Olea-Pflueger effective F preferred)
-- [ ] Exclusion restriction **argued**, not just stated -- WHY is it plausible?
-- [ ] Independence/relevance assumptions explicitly stated
-- [ ] LATE vs. ATE distinction made -- who are the compliers?
-- [ ] For weak instruments: Anderson-Rubin confidence sets or tF procedure
-- [ ] Monotonicity discussed if heterogeneous effects
-- [ ] Overidentification test if multiple instruments (Hansen J)
+- [ ] Check the first-stage rank and strength for all endogenous regressors, using diagnostics appropriate to the covariance model. Use valid weak-identification inference where needed.
+- [ ] Assess assignment independence and exclusion separately. Check alternative channels. A significant reduced form cannot establish exclusion.
+- [ ] State the estimand. For a complier effect, justify the required treatment, instrument, independence, exclusion, relevance and monotonicity conditions.
+- [ ] Count independent excluded instruments and endogenous regressors after controls. Assess overidentifying restrictions only when there are surplus restrictions and a valid test.
 
 #### Regression Discontinuity Design
-- [ ] Continuity assumption stated
-- [ ] McCrary density test (`rddensity`) run and reported
-- [ ] Bandwidth selection method documented (MSE-optimal via `rdrobust`, or CER-optimal)
-- [ ] Covariate balance at cutoff shown
-- [ ] Donut-hole robustness (exclude observations near cutoff)
-- [ ] Alternative bandwidth robustness (half, double)
-- [ ] Fuzzy vs. sharp distinction clear
-- [ ] Local linear preferred; higher polynomial orders justified
+- [ ] Verify the actual assignment score, cutoff rule and sharp or fuzzy interpretation. Examine sorting, coarsening, covariate balance and distinct support on both sides.
+- [ ] Match density tests, bandwidths, bias control and inference to support. For sparse discrete scores, assess extrapolation assumptions or justify local randomization. Repeated scores alone do not justify clustering.
+- [ ] Report sensitivity to plausible windows and the effect of any exclusions on the target contrast.
 
 #### Synthetic Control
 - [ ] Pre-treatment fit quality shown (RMSPE or visual)
@@ -109,7 +101,7 @@ For the identified design, check all applicable identifying assumptions. The fol
 #### Event Studies
 - [ ] Leads and lags specification clear
 - [ ] Normalization period explicit (typically $t = -1$)
-- [ ] Pre-event coefficients near zero (parallel trends evidence)
+- [ ] Examine estimable leads, joint uncertainty, power and possible anticipation. A normalized coefficient is fixed. Neither rejection nor non-rejection alone settles counterfactual trends.
 - [ ] Binning of distant endpoints documented
 - [ ] Confidence intervals plotted (not just point estimates)
 - [ ] For staggered settings: heterogeneity-robust event study used
@@ -201,19 +193,15 @@ _Use this checklist when the paper type is Descriptive / Measurement._
 **Inspect the available results before Phase 3.** Sanity checks can expose errors missed by formal specification checks. For a pre-analysis strategy memo with no results yet, assess the planned diagnostics and mark observed-result checks inapplicable to that stage; for a completed-results audit with missing output, those checks remain pending.
 
 **Reduced-form:**
-- [ ] **Sign:** Does the direction of the effect make economic sense? If a job training program reduces employment, that needs explanation.
-- [ ] **Magnitude:** Is the effect size plausible? A minimum wage increase that reduces employment by 50% is implausible. Use back-of-envelope reasoning.
-- [ ] **Dynamics (event studies):** Do pre-treatment coefficients look like noise around zero, or is there a clear pre-trend? Do post-treatment coefficients tell a coherent story (e.g., gradual phase-in, immediate jump, fade-out)?
-  - **Flag:** Pre-event coefficients trending toward the post-treatment effect -> parallel trends likely violated
-  - **Flag:** Post-treatment coefficients that bounce wildly with no pattern -> specification may be wrong
-  - **Flag:** Event study that "looks good" only because confidence intervals are enormous
-- [ ] **Consistency:** Do results across specifications tell a consistent story, or does the main result only survive one particular specification?
+- [ ] Verify sign, units, coding, reference categories, sample changes and uncertainty. Unexpected results trigger investigation and carry no automatic deduction.
+- [ ] Check event-time support, changes in cohort composition and uncertainty around the dynamic path.
+- [ ] Explain differences across specifications and identify any selective reporting or unsupported interpretation.
 
 **Structural:**
 - [ ] **Parameter values economically sensible?** Elasticities, risk aversion, discount factors -- do they fall in plausible ranges from the literature?
 - [ ] **Model fit:** Does the estimated model reproduce the data moments it wasn't fitted to? If model fit is poor, counterfactuals are not credible.
 - [ ] **Counterfactual magnitudes plausible?** A policy that eliminates 90% of welfare loss is suspicious. Back-of-envelope check.
-- [ ] **Sensitivity:** Do counterfactual results change dramatically with small parameter changes? If yes, the results depend on estimation precision more than economic forces.
+- [ ] **Sensitivity:** Evaluate how parameter uncertainty, functional form and equilibrium selection affect the counterfactual.
 
 **Theory + empirics:**
 - [ ] **Test results coherent?** Do the empirical findings tell a consistent story across predictions?
@@ -243,14 +231,11 @@ _Runs after Phase 2. If Phase 2 found critical issues, still review but flag tha
 ### Theory + Empirics Inference (when paper type is Theory + Empirics)
 - [ ] **Each test has appropriate inference** -- clustering, standard errors match the data structure
 - [ ] **Joint test of multiple predictions:** If testing several predictions, are they tested jointly or only marginally?
-- [ ] **Power assessment:** Could the data detect the predicted effect size? If power is low, a null result is uninformative.
+- [ ] **Power assessment:** Could the data detect the predicted effect size? State which predicted magnitudes the interval excludes and which remain plausible.
 
 ### Reduced-Form Standard Errors & Clustering
-- [ ] Clustering level justified (matches treatment assignment unit)
-- [ ] For DiD: cluster at treatment-group level, not individual
-- [ ] When few clusters ($\leq 50$): wild cluster bootstrap (`boottest`, `fwildclusterboot`)
-- [ ] When very few clusters ($\leq 10$): randomization inference or effective df adjustment
-- [ ] Conley spatial SEs if geographic spillovers possible
+- [ ] Justify dependence assumptions using sampling, treatment assignment and shared shocks. Report cluster counts, imbalance and treated clusters where applicable.
+- [ ] For few effective clusters, justify the approximation or alternative inference. Randomization inference needs a defensible assignment mechanism. Check any bootstrap's validity for the design.
 - [ ] Heteroskedasticity-robust SEs: HC1 vs HC2/HC3 (small-sample correction)
 
 ### Multiple Testing
@@ -307,7 +292,7 @@ The following R-package checks apply only to an R implementation or requested cr
 - `ivreg`, `ivpack` -- check instrument specification
 - `rdlocrand` -- check window selection for randomization inference RDD
 - `gsynth`, `augsynth` -- check factor model or augmented specifications
-- `sensemakr` -- Oster-style sensitivity for observational studies
+- `sensemakr` -- sensitivity to omitted confounding using partial R-squared measures
 - `wildrwolf`, `fwildclusterboot` -- check bootstrap parameters
 - `pwr`, `DeclareDesign` -- check power calculation assumptions
 
@@ -320,12 +305,12 @@ The following R-package checks apply only to an R implementation or requested cr
 _Runs for all applicable checks in a comprehensive audit, even with unresolved critical issues. Weight missing checks by their relevance to the actual claim, not by phase number alone._
 
 ### Reduced-Form Robustness Checks
-- [ ] Oster (2019) bounds: $\delta$ and $R^2_{\max}$ reported for key coefficients
-- [ ] Placebo tests: wrong treatment group, wrong treatment timing
+- [ ] State the assumptions for any applicable sensitivity analysis and show how conclusions vary across credible departures.
+- [ ] Justify each placebo's null and check the estimate, interval and power to detect a consequential violation.
 - [ ] Alternative specifications: varying controls, functional form
 - [ ] Alternative samples: dropping outliers, different time windows
 - [ ] Alternative clustering: robustness to different cluster levels
-- [ ] Coefficient stability: adding controls shouldn't drastically change estimates
+- [ ] Explain changes after adding controls, including sample shifts, conditioning on mediators or a changed estimand.
 - [ ] Leave-one-out: drop one state/country/industry at a time (for aggregate designs)
 
 ### Structural Robustness Checks
@@ -368,30 +353,34 @@ For methodological claims, verify correct citations:
 - [ ] Romano-Wolf: Romano & Wolf (2005, Econometrica; 2016)
 - [ ] Goodman-Bacon decomposition: Goodman-Bacon (2021, Journal of Econometrics)
 - [ ] Montiel Olea-Pflueger: (2013, Journal of Business & Economic Statistics)
-- [ ] Roth pre-trends test: Roth (2022, American Economic Review: Insights)
+- [ ] Limits of pretesting for parallel trends — Roth (2022, American Economic Review: Insights)
 - [ ] Synthetic control: Abadie, Diamond & Hainmueller (2010, JASA; 2015, AJPS)
 
-Cross-reference against `Bibliography_base.bib`.
+Cross-reference against the configured bibliography from `python3 scripts/project_layout.py show`.
 
-**Weight by relevance:** Not every paper needs every robustness check. A missing Oster bound is minor if the design is strong. A missing placebo test is more concerning if the identifying variation is novel.
+**Weight by relevance.** Explain which threat a missing analysis addresses and whether the omission affects a supported claim or a prespecified commitment.
 
 ---
 
 ## Report Format
 
-Save report to `quality_reports/[FILENAME]_strategy_review.md`:
+For a strategy memo, use `quality_reports/strategy/{project}/strategy_review.md` under `framework/rules/permissions.md`. For standalone paper or code reviews use `quality_reports/[FILENAME]_strategy_review.md`. Preserve earlier rounds.
+
+Use the score status field for the finality of the categorical assessment. Keep it provisional while any required check is outstanding. Use PENDING if there is no assessment yet. Repeat the numbered issue block in each phase for actual findings, omitting unused examples. Record missing checks separately from demonstrated defects.
 
 ```markdown
 # Strategy Review: [Filename]
 **Date:** [YYYY-MM-DD]
-**Reviewer:** strategist-critic
+**Reviewer:** [actual reviewer and role]
+**Artifact / revision:** [source path and revision]
+**Score status:** [final / provisional]
 **Review mode:** [Comprehensive / Quick triage / Remediation]
 **Coverage and evidence:** [Applicable checks, source locations, and calculations actually performed]
 **Pending or N/A:** [Missing required evidence/dependency, or substantive reason for inapplicability]
 
 ## Phase 1: Claim Identification
 - **Paper type:** [Reduced-form / Structural / Theory+Empirics / Descriptive]
-- **Design(s) or approach:** [DiD (staggered) / IV / RDD / BLP demand / Dynamic model / Propositions+tests / Measurement / etc.]
+- **Design:** [designs, model or measurement approach]
 - **Estimand or target:** [ATT / ATE / LATE / elasticity / welfare / stylized fact]
 - **Treatment or variation:** [description]
 - **Control or comparison:** [description]
@@ -409,21 +398,29 @@ Save report to `quality_reports/[FILENAME]_strategy_review.md`:
 - **Suggested fix:** [specific correction]
 
 ### Sanity Check
-- **Sign:** [plausible / questionable -- why]
-- **Magnitude:** [plausible / questionable -- back-of-envelope]
+- **Sign:** [coding direction and reference group checked, findings or open questions]
+- **Magnitude:** [scale, units, uncertainty and comparable benchmarks]
 - **Dynamics:** [coherent / concerning -- what pattern]
 - **Consistency:** [stable / fragile -- across what]
 
 ## Phase 3: Inference
 ### Issues Found: N
-[issues if any]
+##### Issue 3.1: [Brief title]
+- **Location:** [file and line]
+- **Severity:** [CRITICAL / MAJOR / MINOR]
+- **Problem:** [inference finding]
+- **Suggested fix:** [specific correction]
 
 ## Phase 4: Polish & Completeness
 ### Issues Found: N
-[issues if any -- note these are lower priority]
+##### Issue 4.1: [Brief title]
+- **Location:** [file and line]
+- **Severity:** [CRITICAL / MAJOR / MINOR]
+- **Problem:** [completeness finding]
+- **Suggested fix:** [specific correction]
 
 ## Summary
-- **Overall assessment:** [SOUND / MINOR ISSUES / MAJOR ISSUES / CRITICAL ERRORS]
+- **Overall assessment:** [SOUND / MINOR ISSUES / MAJOR ISSUES / CRITICAL ERRORS / PENDING]
 - **Critical issues (must fix):** N
 - **Major issues (should fix):** N
 - **Minor issues (consider):** N

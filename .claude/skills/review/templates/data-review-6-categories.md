@@ -41,6 +41,8 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 
 ## 5. Practical Feasibility
 
+Check the grade in `data_sources.md` against `framework/skills/discover/templates/data-assessment.md`. Distinguish access, coverage and fit. Record the actual source path and revision in `data_review.md` under `framework/rules/permissions.md`.
+
 - Access timeline realistic?
 - Computational resources sufficient?
 - IRB/ethics considerations?
@@ -58,7 +60,10 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 ## Report Format
 
 ```markdown
-# Data Assessment Review -- explorer-critic
+# Data Assessment Review
+**Reviewer:** [actual reviewer and role]
+**Artifact / revision:** [source path and revision]
+**Score status:** [final / provisional]
 **Date:** [YYYY-MM-DD]
 **Score:** [XX/100, or provisional if required checks are pending]
 
@@ -72,5 +77,5 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 ## Score Breakdown
 - Starting: 100
 - [Deductions]
-- **Final: XX/100**
+- [Outstanding checks and effect on readiness]
 ```

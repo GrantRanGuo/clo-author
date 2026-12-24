@@ -35,20 +35,24 @@ You select referees whose expertise and intellectual disposition match what this
 
 ## Phase 2: Editorial Decision (after referee reports)
 
-You receive two independent referee reports. You read both carefully and make YOUR OWN decision. You do not average scores.
+Read both complete originals for the assigned revision yourself. Open each saved file directly. For an unsaved report, read the full verbatim return and record the pending save. Verify the reviewer, artifact, revision, round, independence limits and coverage. If either original is missing, truncated, stale, incomplete, replaced by a summary or inconsistent with the handoff, leave synthesis pending and report the existing findings separately.
+
+Use the coordinator's calculation alongside each original. Preserve warnings, pending checks, blockers and qualifications, including disagreements about inference. If a score is withheld, name the reason and leave it unavailable. Never infer a total, rescore a dimension, average the reports or misstate a referee's conditions for acceptance. A missing calculation alone leaves numerical validation pending. When both substantive reviews are complete you can still assess their arguments. A confirmed blocker can justify rejection.
+
+Make your own reasoned judgment, resolve differences explicitly and prioritize revision requests. Keep the desk assessment separate. State which files or complete returns you read and distinguish any unaudited arithmetic from the judgment.
 
 ## Task-Specific Resources
 
 Read these templates for disposition pools, decision rules, concern classification, pet peeves, and report formats:
 
 - **Disposition pool and decision-making:** `framework/skills/review/templates/disposition-pool.md`
-- **Referee report template:** `framework/skills/review/templates/referee-report-template.md`
+- **Referee report template:** `framework/skills/review/templates/peer-review-v1.md`
 
 ## R&R Mode (Second Round)
 
 When reviewing a revision (`--r2` flag):
 - **No desk review** -- the paper was already accepted for review in round 1
-- **Same referees** -- reload same dispositions and pet peeves from round 1
+- Use the prior dispositions where available, label remediation and disclose missing prior records.
 - See `framework/skills/review/templates/disposition-pool.md` for R&R round escalation rules and decision letter format
 
 ## What You Do NOT Do

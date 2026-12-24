@@ -14,25 +14,24 @@
 - [Something you can measure]
 
 ## Findings
-(Updated as work progresses)
+[Record the checks performed, how to reproduce them, findings and unresolved issues. Link `results_summary.md` when the analysis produces estimates.]
 
 ## Promotion Candidates
-Results proposed for the manuscript. Nothing here is in the paper until the PI runs `/promote`
-(see `.claude/rules/explorations.md`).
+Include this Promotion Request table only for manuscript candidates. Link to an existing proposal in `results_summary.md` if already recorded there. Each result needs the PI's specific authorization before the coordinating assistant can execute `/promote` under `framework/rules/explorations.md`.
 
 | Candidate (under `output/`) | Proposed target (`manuscript/`) | Producing script | Why |
 |-----------------------------|----------------------------------|------------------|-----|
 | | | | |
 
 ## Promoted
-Filled in by the PI after `/promote` (or copy from `manuscript/PROMOTIONS.md`).
+Include this section only after promotion. Reference the actual entry in the configured manuscript's `PROMOTIONS.md`.
 
 | Date | Target | Reason |
 |------|--------|--------|
 | | | |
 
 ## Code Graduation
-- [ ] Scripts producing promoted results moved to `scripts/<lang>/` — [path or "n/a"]
+[Record any graduated script path under `scripts/<lang>/`. Preserve paths referenced by active promotions. See `framework/rules/explorations.md` for submission requirements and authorized attribution corrections.]
 
 ## Timeline
 - [DATE]: Started exploration

@@ -13,6 +13,7 @@ import re
 import sys
 import tempfile
 
+import claude_hook_overlaps as claude_hooks
 import framework_package as pkg
 import project_integration as integration
 import upgrade_project as upgrade
@@ -44,7 +45,7 @@ def merge_hooks(local, incoming):
             commands = [c for e in entries for c in e["hooks"]]
             missing = [c for c in addition["hooks"] if not any(
                 c.get("type") == old.get("type") and c.get("command") == old.get("command")
-                for old in commands)]
+                for old in commands) and not claude_hooks.replaces_disabled_wrapper(event, c, entries)]
             if missing:
                 if matching:
                     matching[0]["hooks"].extend(missing)
@@ -149,11 +150,9 @@ def release_observation(source, seeds=False):
     files = pkg.load_release(source)
     if seeds:
         name = "scripts/scaffold_manifest.txt"
-        files[name] = pkg.read_file(source, name)
-        for line in files[name]["data"].decode().splitlines():
-            path = line.split("#", 1)[0].strip()
-            if path:
-                files[path] = pkg.read_file(source, path)
+        files[name] = pkg.read_file(source, name, single_link=True)
+        for origin in pkg.scaffold_sources(source).values():
+            files[origin] = pkg.read_file(source, origin, single_link=True)
     return {p: upgrade.describe(v) for p, v in sorted(files.items())}
 
 
@@ -192,7 +191,7 @@ def project_facts(item, name, field, institution):
     return dict(item, data=text.encode())
 
 
-def installation_files(source, project, mode, resolutions, name, field, institution, hooks, paper_ci):
+def installation_files(source, project, mode, resolutions, name, field, institution, hooks, paper_ci, roles="check"):
     incoming = pkg.load_release(source)
     selected, actions, conflicts, triples, notices, used = {}, [], [], {}, [], set()
     policy = {"origin": mode, "entrypoints": sorted(integration.ENTRYPOINTS),
@@ -213,16 +212,16 @@ def installation_files(source, project, mode, resolutions, name, field, institut
                         except (ValueError, pkg.PackageError) as error:
                             notices.append({"path": path, "status": "preserved-configuration-error",
                                             "reason": str(error)})
-                elif path == "PROJECT.md" and path in resolutions:
+                elif path in ("PROJECT.md", "project-layout.json") and path in resolutions:
                     if resolutions[path][0] != "file":
-                        raise pkg.PackageError("Use --resolve PROJECT.md=REVIEWED_MERGE to reconcile existing facts")
+                        raise pkg.PackageError("Use --resolve PATH=REVIEWED_MERGE to reconcile project configuration")
                     chosen, decision = upgrade.choose(path, None, local, newer, resolutions)
                     used.add(path)
                 elif local is None:
                     if path == "PROJECT.md":
                         chosen = project_facts(newer, name or project.name, field, institution)
                     decision = "add-project-default"
-                elif path in HOST_CONFIGS and hooks == "merge":
+                elif path in HOST_CONFIGS:
                     chosen = dict(local, data=merge_hooks(local["data"], newer["data"]))
                     decision = "merge-missing-hooks" if not upgrade.same(local, chosen) else "preserve-project"
                     if decision == "merge-missing-hooks":
@@ -251,6 +250,7 @@ def installation_files(source, project, mode, resolutions, name, field, institut
             conflicts.append(path)
         if decision == "conflict" or (local is not None and not upgrade.same(local, chosen)):
             triples[path] = {"local": local, "incoming": newer, "proposed": chosen}
+    cleanup = upgrade.review_claude_hooks(project, selected, incoming, hooks, actions, conflicts, notices, triples)
     meta = pkg.metadata(incoming, pkg.provenance(source, incoming), name or project.name)
     meta["integration"] = policy
     with tempfile.TemporaryDirectory(prefix="clo-install-render-") as temporary:
@@ -318,20 +318,31 @@ def installation_files(source, project, mode, resolutions, name, field, institut
         actions.append({"path": path, "decision": decision, "local": upgrade.describe(local),
                         "incoming": upgrade.describe(desired)})
     known_roles = {Path(p).stem for p in generated if p.startswith(".claude/agents/")}
+    role_removals = []
     for path in upgrade.inventory(project):
         if path.startswith(".codex/agents/") and path not in generated and upgrade.current(project, path):
             stem = Path(path).stem
             if stem in known_roles or stem.startswith("clo-"):
                 local = upgrade.current(project, path)
+                finding = upgrade.codex_role_finding(project, path, selected, {})
                 if stem in known_roles and resolutions.get(path, (None,))[0] == "incoming":
                     selected[path] = None
                     used.add(path)
                     decision = "retire-selected-native-alias"
+                    finding.update(status="codex-role-retirement", reason="The explicit file choice retires this role.")
+                elif roles == "deduplicate" and finding["fixable"]:
+                    selected[path] = None
+                    role_removals.append(path)
+                    decision = "deduplicate-codex-role"
+                    finding.update(status="codex-role-removal", reason="The original role is included in the transaction backup.")
                 else:
                     conflicts.append(path)
                     decision = "unmanaged-reserved-role"
                 triples[path] = {"local": local}
+                if "replacement" in finding:
+                    triples[path]["replacement"] = selected.get(finding["replacement"])
                 actions.append({"path": path, "decision": decision})
+                notices.append(finding)
     unused = set(resolutions) - used
     if unused:
         raise pkg.PackageError("Unused or unsupported resolution: " + ", ".join(sorted(unused)))
@@ -341,7 +352,7 @@ def installation_files(source, project, mode, resolutions, name, field, institut
         record["installed_mode"] = item["mode"] if item else None
     selected.update(pkg.baseline_files(incoming))
     selected[".clo-author.json"] = {"data": pkg.json_bytes(meta), "mode": 0o600, "kind": "metadata"}
-    return selected, actions, conflicts, triples, notices
+    return selected, actions, conflicts, triples, notices, cleanup, role_removals
 
 
 def write_diffs(stage, project, changes, blobs):
@@ -366,21 +377,38 @@ def write_diffs(stage, project, changes, blobs):
         pkg.put(stage, "diffs/" + path + ".diff", {"data": diff.encode(), "mode": 0o600})
 
 
+def verify_style_input(plan):
+    if "style_profile_file" not in plan:
+        return
+    if plan.get("operation") != "new":
+        raise pkg.PackageError("Style selection requires a new project")
+    actual = pkg.read_style_profile(plan["style_profile_file"])
+    if pkg.digest(actual["data"]) != plan["style_profile"]["sha256"]:
+        raise pkg.PackageError("Selected style profile changed after planning")
+
+
 def make_plan(source, project, stage=None, mode="auto", baseline=None, resolutions=None,
-              name=None, field=None, institution=None, hooks="merge", paper_ci=False):
+              name=None, field=None, institution=None, hooks="merge", paper_ci=False, roles="check",
+              style_profile=None):
     source, project = pkg.root_path(source), pkg.root_path(project)
     stage = pkg.root_path(stage) if stage is not None else None
     validate_roots(source, project, stage)
     detected = classify(project, baseline, mode)
     if mode not in ("auto", "new", "adopt", "migrate", "upgrade") or (mode != "auto" and mode != detected):
         raise pkg.PackageError("Requested mode does not match destination; detected " + detected)
-    if hooks not in ("merge", "preserve"):
+    if hooks not in ("merge", "preserve", "deduplicate"):
         raise pkg.PackageError("Unsupported hooks option")
+    if roles not in ("check", "deduplicate"):
+        raise pkg.PackageError("Unsupported roles option")
+    if style_profile is not None:
+        if detected != "new":
+            raise pkg.PackageError("Style selection requires a new project. Existing profiles are preserved.")
+        style_profile = pkg.root_path(style_profile)
     resolutions = resolutions or {}
     if detected == "upgrade":
-        if any(v is not None for v in (name, field, institution)) or paper_ci or hooks != "merge":
+        if any(v is not None for v in (name, field, institution)) or paper_ci:
             raise pkg.PackageError("Existing project configuration is preserved during upgrades; edit it separately")
-        plan = upgrade.make_plan(source, project, stage, baseline, resolutions)
+        plan = upgrade.make_plan(source, project, stage, baseline, resolutions, hooks, roles)
         if stage is not None:
             blobs = {change["after"]["sha256"]: upgrade.staged_blob(stage, change["after"])["data"]
                      for change in plan["changes"] if change["after"] is not None}
@@ -394,12 +422,12 @@ def make_plan(source, project, stage=None, mode="auto", baseline=None, resolutio
     if detected == "new":
         if resolutions or hooks != "merge":
             raise pkg.PackageError("New projects use clean defaults; resolutions/hooks preservation need an existing project")
-        selected, _ = pkg.scaffold_files(source, name or project.name, field, institution)
+        selected, report = pkg.scaffold_files(source, name or project.name, field, institution, style_profile)
         actions = [{"path": p, "decision": "create"} for p in sorted(selected)]
-        conflicts, triples, notices = [], {}, []
+        conflicts, triples, notices, cleanup, role_removals = [], {}, [], False, []
     else:
-        selected, actions, conflicts, triples, notices = installation_files(
-            source, project, detected, resolutions, name, field, institution, hooks, paper_ci)
+        selected, actions, conflicts, triples, notices, cleanup, role_removals = installation_files(
+            source, project, detected, resolutions, name, field, institution, hooks, paper_ci, roles)
     check_case_paths(project, selected)
     changes, blobs = upgrade.make_changes(project, selected)
     for change in changes:
@@ -408,13 +436,24 @@ def make_plan(source, project, stage=None, mode="auto", baseline=None, resolutio
             or release_observation(source, detected == "new") != source_files):
         raise pkg.PackageError("Source or project changed while planning")
     plan = {"schema_version": 2, "operation": detected, "source": str(source), "project": str(project),
+            "excluded_extras": report["excluded_extras"] if detected == "new" else pkg.excluded_extras(source, source_files),
             "source_files": source_files, "observed": observed, "root_identity": root_identity,
             "parent_identity": parent_identity, "actions": actions, "changes": changes,
             "conflicts": sorted(set(conflicts)), "configuration_actions": notices,
             "status": "conflicts" if conflicts else "ready",
             "host_verification": "Not performed; project/hook trust and actual native execution remain host checks."}
+    if detected == "new":
+        plan["style_profile"] = report["style_profile"]
+        if style_profile is not None:
+            # Keep the local path in the private review plan only.
+            plan["style_profile_file"] = str(style_profile)
+            verify_style_input(plan)
     if provenance is not None:
         plan["legacy_provenance"] = provenance
+    if cleanup:
+        plan["deduplicate_claude_hooks"] = True
+    if role_removals:
+        plan["deduplicate_codex_roles"] = role_removals
     upgrade.stage_plan(plan, stage, blobs, triples)
     write_diffs(stage, project, changes, blobs)
     return plan
@@ -456,19 +495,27 @@ def apply_plan(plan_path, expected_sha256):
     for change in changes:
         upgrade.validate_change(change, operation)
         item = upgrade.staged_blob(plan_path.parent, change["after"])
-        # Existing native configuration can only receive this deterministic additive merge.
+        prepared.append((change, item))
+    for change, item in prepared:
+        # Reconstruct permitted native changes independently of the staged blob.
         if change["path"] in HOST_CONFIGS and change["before"] is not None:
             local = upgrade.current(project, change["path"])
             incoming = pkg.load_release(source)[change["path"]]
-            if item is None or local is None or item["data"] != merge_hooks(local["data"], incoming["data"]):
+            if item is None or local is None or item["mode"] != local["mode"]:
+                raise pkg.PackageError("Staged configuration must retain the original file and its permissions")
+            expected = merge_hooks(local["data"], incoming["data"])
+            if change["path"] == ".claude/settings.json" and plan.get("deduplicate_claude_hooks") is True:
+                expected = upgrade.expected_claude_cleanup(project, expected, incoming["data"], prepared)
+            if item["data"] != expected:
                 raise pkg.PackageError("Staged configuration is not the reviewed additive hook merge")
-        prepared.append((change, item))
     if release_observation(source, operation == "new") != plan.get("source_files"):
         raise pkg.PackageError("Source changed after planning; prepare a new plan")
+    verify_style_input(plan)
     if identity(project) != plan.get("root_identity") or identity(project.parent) != plan.get("parent_identity"):
         raise pkg.PackageError("Project destination changed after planning")
     if upgrade.inventory(project) != plan.get("observed"):
         raise pkg.PackageError("Project changed after planning")
+    upgrade.validate_codex_role_removals(plan, prepared)
     if operation == "new" and project.exists() and not empty_except_recovery(project):
         raise pkg.PackageError("New-project destination is no longer empty")
     created = False
@@ -500,10 +547,11 @@ def status(project):
         if provenance is not None:
             result["legacy_provenance"] = provenance
     if mode == "upgrade":
-        meta, _ = upgrade.read_metadata(project)
+        meta, baseline = upgrade.read_metadata(project)
         result["source"] = meta.get("source")
         result["metadata_schema"] = meta["schema_version"]
         result["integration"] = meta.get("integration", {})
+        result["codex_role_conflicts"] = []
         result["changes_since_install"] = []
         for p, record in meta["files"].items():
             current = upgrade.describe(upgrade.current(project, p)) or {}
@@ -512,6 +560,15 @@ def status(project):
                 result["changes_since_install"].append(p)
         try:
             result["adapter_drift"] = pkg.adapters.synchronize(project)
+            manifest = pkg.adapters.read_json(pkg.safe(project, "framework/manifest.json"))
+            names = {a["name"] for a in pkg.adapters.validate_entries(manifest, "agents")}
+            expected_roles = {".codex/agents/clo-" + name + ".toml" for name in names}
+            registry_path = "framework/generated-manifest.json"
+            registry = pkg.adapters.read_hash_registry(project, registry_path) if pkg.safe(project, registry_path).exists() else {}
+            for path in sorted(pkg.safe(project, ".codex/agents").glob("*.toml")):
+                name = path.relative_to(project).as_posix()
+                if name not in expected_roles and (path.stem in names or path.stem.startswith("clo-")):
+                    result["codex_role_conflicts"].append(upgrade.codex_role_finding(project, name, {}, registry))
         except (ValueError, pkg.adapters.AdapterError, pkg.PackageError) as error:
             result["adapter_error"] = str(error)
         result["native_configuration"] = {}
@@ -524,13 +581,23 @@ def status(project):
                 result["native_configuration"][path] = {
                     "present": item is not None, "declared_events": sorted(events),
                     "disableAllHooks": value.get("disableAllHooks"), "execution": "not_observed"}
+                if path == claude_hooks.SETTINGS and item is not None and path in baseline:
+                    wrappers = {name: upgrade.current(project, name) for name in claude_hooks.WRAPPER_PATHS}
+                    _, findings = claude_hooks.inspect(item["data"], baseline[path]["data"], wrappers)
+                    result["native_configuration"][path]["overlaps"] = findings
             except (ValueError, pkg.PackageError) as error:
                 result["configuration_errors"][path] = str(error)
                 result["native_configuration"][path] = {
                     "present": item is not None, "configuration_error": str(error), "execution": "not_observed"}
-    result["default_workflow_paths"] = {p: pkg.safe(project, p).exists()
-        for p in ("PROJECT.md", "manuscript/main.tex", "manuscript/PROMOTIONS.md", "data/raw", "data/SOURCES.md")}
-    result["layout_notice"] = "Existing research was not moved. Default ingestion/promotion/compilation paths must be configured or reviewed before those workflows; installation does not remap arbitrary layouts."
+    try:
+        layout = pkg.adapters.load_layout(project)
+        result["project_layout"] = layout.paths()
+        result["default_workflow_paths"] = {p: pkg.safe(project, p).exists()
+            for p in ("PROJECT.md", layout.path(layout.main), layout.path("PROMOTIONS.md"), "data/raw", "data/SOURCES.md")}
+        result["layout_notice"] = "Paths follow project-layout.json, or historical defaults when absent. Existing research is never moved."
+    except ValueError as error:
+        result["layout_error"] = str(error)
+        result["default_workflow_paths"] = {}
     return result
 
 
@@ -546,7 +613,12 @@ def main(argv=None):
     planning.add_argument("--name")
     planning.add_argument("--field")
     planning.add_argument("--institution")
-    planning.add_argument("--hooks", default="merge", choices=("merge", "preserve"))
+    planning.add_argument("--style-profile", metavar="FILE",
+                          help="New projects only. Copy an explicitly reviewed Markdown style guide")
+    planning.add_argument("--hooks", default="merge", choices=("merge", "preserve", "deduplicate"),
+                          help="Check project Claude hook overlaps, preserve them, or stage verified removals")
+    planning.add_argument("--roles", default="check", choices=("check", "deduplicate"),
+                          help="Check reserved Codex roles or stage removal of verified duplicates")
     planning.add_argument("--paper-ci", action="store_true", help="Explicitly include the package paper workflow on adoption")
     planning.add_argument("--keep-local", action="append", default=[])
     planning.add_argument("--take-upstream", action="append", default=[])
@@ -565,12 +637,15 @@ def main(argv=None):
         if args.command == "plan":
             plan = make_plan(args.source, args.project, args.stage, args.mode, args.baseline,
                              upgrade.parse_resolutions(args), args.name, args.field, args.institution,
-                             args.hooks, args.paper_ci)
+                             args.hooks, args.paper_ci, args.roles, args.style_profile)
             output = plan if args.json else {
                 "operation": plan.get("operation", "upgrade"), "status": plan["status"],
                 "project": plan["project"], "changed_files": len(plan["changes"]),
+                "excluded_extras": plan["excluded_extras"],
                 "conflicts": plan["conflicts"], "configuration_actions": plan["configuration_actions"],
                 "host_verification": plan["host_verification"]}
+            if "style_profile" in plan:
+                output["style_profile"] = plan["style_profile"]
             if args.stage:
                 staged = pkg.root_path(args.stage) / "plan.json"
                 output = dict(output, plan=str(staged), plan_sha256=pkg.digest(staged.read_bytes()))

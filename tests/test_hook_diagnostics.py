@@ -77,6 +77,68 @@ class HookDiagnosticsTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(ROOT / "scripts/hook_status.py"), "--root", str(self.root), *args],
                               capture_output=True, text=True, env=self.environment, timeout=4)
 
+    def install_status(self):
+        for name in ("hook_status.py", "framework_package.py", "sync_adapters.py", "project_integration.py"):
+            shutil.copy2(ROOT / "scripts" / name, self.root / "scripts" / name)
+
+    def local_status(self):
+        return subprocess.run([sys.executable, str(self.root / "scripts/hook_status.py"), "--json"],
+                              cwd=self.root, env=self.environment, capture_output=True, text=True, timeout=4)
+
+    def test_missing_guard_imports_are_named_locally_and_from_an_intact_installation(self):
+        self.install_status()
+        overleaf, layout = "framework/runtime/overleaf.py", "framework/project_layout.py"
+        for missing in ((overleaf,), (layout,), (overleaf, layout), ()):
+            for path in (overleaf, layout):
+                if path in missing:
+                    (self.root / path).unlink(missing_ok=True)
+                else:
+                    shutil.copy2(ROOT / path, self.root / path)
+            for location in ("local", "external"):
+                with self.subTest(missing=missing, location=location):
+                    result = self.local_status() if location == "local" else self.cli("--json")
+                    self.assertEqual(0, result.returncode, result.stderr)
+                    report = json.loads(result.stdout)
+                    runtime = report["runtime"]
+                    self.assertEqual(dict.fromkeys(missing, "missing_or_nonregular"), runtime["issues"])
+                    self.assertEqual("incomplete" if missing else "present", runtime["runner_files"])
+                    self.assertEqual("present", runtime["receipt_files"])
+                    self.assertEqual("unverified", report["host_trust"])
+                    for host in report["hosts"]:
+                        self.assertEqual("matches_package", host["declarations"]["PreToolUse"])
+                        self.assertFalse(host["sessions"])
+        self.assertFalse((self.root / ".clo-author").exists())
+
+    def test_past_runner_evidence_does_not_mask_a_missing_import(self):
+        denied = self.invoke("codex", "PreToolUse", {"tool_name": "Write",
+                                                   "tool_input": {"file_path": "data/raw/input.csv"}})
+        self.assertEqual(2, denied.returncode)
+        (self.root / "framework/runtime/overleaf.py").unlink()
+        report = json.loads(self.cli("--host", "codex", "--json").stdout)
+        self.assertEqual("incomplete", report["runtime"]["runner_files"])
+        self.assertEqual("unverified", report["host_trust"])
+        pre = report["hosts"][0]["sessions"][0]["events"]["PreToolUse"]
+        self.assertEqual({"denied": 1}, pre["outcomes"])
+        self.assertEqual("runner_entry_observed", pre["exposure"])
+        self.assertIn("runner files=incomplete", self.cli().stdout)
+
+    def test_status_does_not_load_guard_dependencies_or_follow_their_links(self):
+        self.install_status()
+        marker = self.root / "executed"
+        target = self.root / "unexpected.py"
+        target.write_text("from pathlib import Path\nPath(__file__).resolve().with_name('executed').touch()\nraise RuntimeError()\n")
+        for name in ("framework/runtime/overleaf.py", "framework/project_layout.py"):
+            path = self.root / name
+            path.unlink()
+            path.symlink_to(target)
+        for result in (self.local_status(), self.cli("--json")):
+            self.assertEqual(0, result.returncode, result.stderr)
+            status = json.loads(result.stdout)["runtime"]
+            self.assertEqual({"framework/runtime/overleaf.py": "unsafe_or_unreadable",
+                              "framework/project_layout.py": "unsafe_or_unreadable"}, status["issues"])
+            self.assertEqual("incomplete", status["runner_files"])
+        self.assertFalse(marker.exists())
+
     def test_status_is_read_only_and_reports_empty_scope_for_both_adapters(self):
         out = self.cli("--json")
         self.assertEqual(0, out.returncode, out.stderr)
@@ -151,6 +213,34 @@ class HookDiagnosticsTests(unittest.TestCase):
         self.assertIn("could not be accessed safely", result.stdout)
         last = self.view("claude")["sessions"][0]["events"]["PreCompact"]["last"]
         self.assertEqual(("error", "state_unavailable"), (last["outcome"], last["reason"]))
+
+    def test_checkpoint_revalidation_is_advisory_and_receipts_exclude_entry_content(self):
+        report = self.root / "SESSION_REPORT.md"
+        shutil.copy2(ROOT / "scripts/session_guards.py", self.root / "scripts/session_guards.py")
+        for host in receipts.HOST_CONFIG:
+            entry = "## Private handoff Z23\n"
+            report.write_text("## Unrelated\n" + entry)
+            bind = subprocess.run(
+                [sys.executable, "-B", "scripts/session_guards.py", "--host", host, "--session", self.session,
+                 "bind-checkpoint", report.name, "--entry-stdin"],
+                cwd=self.root, text=True, input=entry, capture_output=True, timeout=4)
+            self.assertEqual(0, bind.returncode, bind.stderr)
+            digest = json.loads(bind.stdout)["checkpoint"]["sha256"]
+            self.assertEqual(0, self.invoke(host, "PreCompact", {}).returncode)
+            result = self.invoke(host, "SessionStart", {"source": "compact"})
+            self.assertIn(entry.strip(), result.stdout)
+            self.assertNotIn("Unrelated", result.stdout)
+            report.write_text("## Unrelated\n## Changed handoff Z23\n")
+            for event in ("SessionStart", "PreCompact"):
+                result = self.invoke(host, event, {"source": "resume"})
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertIn("unavailable", result.stdout)
+                self.assertNotIn("Z23\n", result.stdout)
+                last = self.view(host)["sessions"][0]["events"][event]["last"]
+                self.assertEqual(("error", "document_unavailable"), (last["outcome"], last["reason"]))
+            raw = (self.path(host) / receipts.CURRENT).read_text()
+            for private in (report.name, "Z23", digest):
+                self.assertNotIn(private, raw)
 
     def test_configuration_reports_absent_custom_disabled_invalid_and_local(self):
         main = self.configs["claude"]
@@ -297,15 +387,16 @@ class HookDiagnosticsTests(unittest.TestCase):
         denied = self.invoke("claude", "PreToolUse", {"tool_name": "Edit", "tool_input": {"file_path": "data/raw/input.csv"}})
         self.assertEqual(2, denied.returncode)
         self.assertIn("immutable", denied.stderr)
-        for name in ("hook_status.py", "framework_package.py", "sync_adapters.py", "project_integration.py"):
-            shutil.copy2(ROOT / "scripts" / name, self.root / "scripts" / name)
-        own = subprocess.run([sys.executable, str(self.root / "scripts/hook_status.py")],
-                             env=self.environment, text=True, capture_output=True, timeout=4)
+        self.install_status()
+        own = self.local_status()
         self.assertEqual(2, own.returncode)
         self.assertIn("--root", own.stderr)
         self.assertNotIn("Traceback", own.stderr)
         external = json.loads(self.cli("--json").stdout)
         self.assertEqual("missing_or_nonregular", external["runtime"]["issues"]["framework/runtime/receipts.py"])
+        self.assertEqual("present", external["runtime"]["runner_files"])
+        self.assertEqual("incomplete", external["runtime"]["receipt_files"])
+        self.assertIn("receipt files=incomplete", self.cli().stdout)
 
     def test_release_requires_new_diagnostics_files_without_changing_older_baselines(self):
         release = package.load_release(ROOT)
@@ -315,14 +406,20 @@ class HookDiagnosticsTests(unittest.TestCase):
             package.put(self.root, name, item)
         manifest = self.root / "framework/distribution.json"
         settings = json.loads(manifest.read_text())
-        settings["exclude"].append("framework/runtime/receipts.py")
-        manifest.write_text(json.dumps(settings))
-        with self.assertRaisesRegex(package.PackageError, "Required runtime dependency omitted"):
-            package.load_release(self.root)
+        current = ("framework/runtime/receipts.py", "framework/runtime/overleaf.py", "framework/project_layout.py")
+        for name in current:
+            with self.subTest(omitted=name):
+                omitted = dict(settings, managed=[p for p in settings["managed"] if p != name])
+                manifest.write_text(json.dumps(omitted))
+                with self.assertRaisesRegex(package.PackageError, "Required runtime dependency omitted: " + name):
+                    package.load_release(self.root)
         settings.pop("required_files")
         settings["managed"].remove("scripts/hook_status.py")
+        settings.update(schema_version=2, exclude=list(current))
         manifest.write_text(json.dumps(settings))
-        self.assertNotIn("scripts/hook_status.py", package.load_release(self.root, baseline=True))
+        baseline = package.load_release(self.root, baseline=True)
+        self.assertNotIn("scripts/hook_status.py", baseline)
+        self.assertTrue(set(current).isdisjoint(baseline))
 
     def test_status_with_external_root_uses_that_projects_defaults_and_matchers(self):
         default = self.root / "framework/distribution/codex-defaults.json"
@@ -341,8 +438,7 @@ class HookDiagnosticsTests(unittest.TestCase):
         self.assertEqual({"acted": 1}, report["sessions"][0]["events"]["PostToolUse"]["outcomes"])
 
     def test_first_status_invocation_does_not_write_bytecode_or_state(self):
-        for name in ("hook_status.py", "framework_package.py", "sync_adapters.py", "project_integration.py"):
-            shutil.copy2(ROOT / "scripts" / name, self.root / "scripts" / name)
+        self.install_status()
         before = set(self.root.rglob("*"))
         env = self.environment.copy()
         env.pop("PYTHONDONTWRITEBYTECODE", None)

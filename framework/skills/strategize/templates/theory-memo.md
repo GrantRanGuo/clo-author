@@ -1,6 +1,6 @@
 # Theory Memo Template
 
-**Purpose:** Prose overview produced by the theorist agent. Accompanies the formal LaTeX files (assumptions.tex, results.tex, proofs.tex). Explains what is proved, under what assumptions, and what remains open.
+**Purpose:** Prose overview produced by the theorist agent. Reference any formal LaTeX files included in the requested scope. Explains what is proved, under what assumptions, and what remains open.
 
 ---
 
@@ -10,7 +10,7 @@
 # Theory Memo: [Project Name]
 
 **Date:** [YYYY-MM-DD]
-**Paper type:** [econometric methods / theory+empirics / structural / methodological reduced-form]
+**Paper type:** [theory-only / econometric methods / theory+empirics / structural / methodological reduced-form]
 
 ---
 
@@ -23,6 +23,8 @@
 ---
 
 ## 2. Theoretical Objects Produced
+
+[Keep applicable rows only. Replace example locators with actual locations, including statements in this memo.]
 
 | Object | Status | Where |
 |--------|--------|-------|
@@ -57,7 +59,7 @@
 
 ---
 
-## 5. Linkage to Empirical Strategy
+## 5. Linkage to Empirical Strategy (when applicable)
 
 | Assumption | Application Interpretation | Credibility Assessment |
 |-----------|---------------------------|----------------------|
@@ -75,6 +77,8 @@
 ---
 
 ## 7. Output Files
+
+[Keep only actual deliverables and give their paths. Omit this section for a standalone memo.]
 
 | File | Contents |
 |------|----------|

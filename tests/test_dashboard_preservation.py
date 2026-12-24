@@ -153,7 +153,7 @@ class DashboardPreservationTests(unittest.TestCase):
     def test_both_views_render_recorded_states_and_nullable_scores(self):
         gate = self.write("quality_reports/quality_gate_current.md", "")
         for overall, data_score, status, points, expected in [
-            ("PASSED", "98.5/100", "passed", "90/100", "PASSED"),
+            ("PASSED", "98.5/100", "passed", "90/100", "PENDING"),
             ("BLOCKED", "99", "pending", "—", "BLOCKED"), ("passed", "99", "failed", "0/100", "BLOCKED"),
             ("passed", "99", "stale", "90", "STALE"), ("PENDING", "—", "pending", "—", "PENDING"),
             ("PASS", "—", "passed", "95", "UNKNOWN"), ("PASS", "101", "passed", "95", "UNKNOWN"),
@@ -165,6 +165,7 @@ class DashboardPreservationTests(unittest.TestCase):
                     result = self.run_cli("quality-gate", gate, detail=True) if detail else self.run_cli()
                     self.assertEqual(0, result.returncode, result.stderr)
                     page = Page(Path(result.stdout.strip().split(": ", 1)[1]))
+                    self.assertEqual(overall, page.data["recorded_result"])
                     self.assertEqual(expected, page.data["result" if detail else "gate_result"])
                     self.assertIn("12.5%", page.words)
                     self.assertIn("NOT APPLICABLE", page.words)
@@ -196,8 +197,10 @@ class DashboardPreservationTests(unittest.TestCase):
             report()+"\n### Blocking issues\n- Required verification pending\n")))
         self.assertEqual("UNKNOWN", dashboard.gate_status(dashboard.parse_quality_gate(
             report().replace("Descriptive study", ""))))
-        self.assertEqual("PASSED", dashboard.gate_status(dashboard.parse_quality_gate(
-            report()+"\n## Blocking issues\nNone.\n")))
+        legacy = dashboard.parse_quality_gate(report()+"\n## Blocking issues\nNone.\n")
+        self.assertEqual("PASSED", legacy["result"])
+        self.assertEqual([], legacy["blocking"])
+        self.assertEqual("PENDING", dashboard.gate_status(legacy))  # Missing verification and evidence
 
     def test_inventory_presence_does_not_establish_readiness(self):
         self.write("data/cleaned/failed_manifest.json", '{"error":true}')

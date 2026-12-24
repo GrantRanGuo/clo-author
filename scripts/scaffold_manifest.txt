@@ -1,32 +1,35 @@
 # New-project seeds only; never owned or replaced by an upgrade.
-# One exact file per line. Missing files and directories are errors.
-# Framework/runtime/native defaults come from framework/distribution.json.
-# Local settings, mirror links, state, real datasets, corpus PDFs and arbitrary
-# files in these directories are not distributed.
-Bibliography_base.bib
-manuscript/.gitkeep
-manuscript/latexmkrc
-manuscript/quarto/custom.scss
-manuscript/talks/.gitkeep
-manuscript/talks/latexmkrc
-manuscript/figures/.gitkeep
-manuscript/tables/.gitkeep
-manuscript/sections/.gitkeep
-manuscript/preambles/.gitkeep
-manuscript/replication/.gitkeep
-manuscript/supplementary/.gitkeep
-data/raw/.gitkeep
-data/cleaned/.gitkeep
-data/docs/.gitkeep
-scripts/python/.gitkeep
-scripts/R/.gitkeep
-scripts/stata/.gitkeep
-explorations/README.md
-explorations/ARCHIVE/.gitkeep
-reference/VERIFICATION.md
-reference/papers/.gitkeep
-reference/slides/.gitkeep
-reference/own-work/.gitkeep
-quality_reports/plans/.gitkeep
-quality_reports/session_logs/.gitkeep
-quality_reports/merges/.gitkeep
+# Exact destination <- curated source. All sources stay under scaffold/.
+# Missing files, duplicate destinations and mixed legacy/mapped entries are errors.
+# Historical releases may use one project-relative path per line.
+# Working research, local history/state and native settings are not seed inputs.
+Bibliography_base.bib <- scaffold/Bibliography_base.bib
+manuscript/.gitkeep <- scaffold/manuscript/.gitkeep
+manuscript/latexmkrc <- scaffold/manuscript/latexmkrc
+manuscript/quarto/custom.scss <- scaffold/manuscript/quarto/custom.scss
+manuscript/talks/.gitkeep <- scaffold/manuscript/talks/.gitkeep
+manuscript/talks/latexmkrc <- scaffold/manuscript/talks/latexmkrc
+manuscript/figures/.gitkeep <- scaffold/manuscript/figures/.gitkeep
+manuscript/tables/.gitkeep <- scaffold/manuscript/tables/.gitkeep
+manuscript/sections/.gitkeep <- scaffold/manuscript/sections/.gitkeep
+manuscript/preambles/.gitkeep <- scaffold/manuscript/preambles/.gitkeep
+manuscript/replication/.gitkeep <- scaffold/manuscript/replication/.gitkeep
+manuscript/supplementary/.gitkeep <- scaffold/manuscript/supplementary/.gitkeep
+data/raw/.gitkeep <- scaffold/data/raw/.gitkeep
+data/cleaned/.gitkeep <- scaffold/data/cleaned/.gitkeep
+data/docs/.gitkeep <- scaffold/data/docs/.gitkeep
+scripts/python/.gitkeep <- scaffold/scripts/python/.gitkeep
+scripts/R/.gitkeep <- scaffold/scripts/R/.gitkeep
+scripts/stata/.gitkeep <- scaffold/scripts/stata/.gitkeep
+explorations/README.md <- scaffold/explorations/README.md
+explorations/ARCHIVE/.gitkeep <- scaffold/explorations/ARCHIVE/.gitkeep
+reference/VERIFICATION.md <- scaffold/reference/VERIFICATION.md
+reference/papers/.gitkeep <- scaffold/reference/papers/.gitkeep
+reference/slides/.gitkeep <- scaffold/reference/slides/.gitkeep
+reference/own-work/.gitkeep <- scaffold/reference/own-work/.gitkeep
+coauthor_meetings/README.md <- scaffold/coauthor_meetings/README.md
+coauthor_meetings/reports/.gitkeep <- scaffold/coauthor_meetings/reports/.gitkeep
+coauthor_meetings/minutes/.gitkeep <- scaffold/coauthor_meetings/minutes/.gitkeep
+quality_reports/plans/.gitkeep <- scaffold/quality_reports/plans/.gitkeep
+quality_reports/session_logs/.gitkeep <- scaffold/quality_reports/session_logs/.gitkeep
+quality_reports/merges/.gitkeep <- scaffold/quality_reports/merges/.gitkeep

@@ -17,6 +17,17 @@ paths:
 
 Apply the standards for the artifact being produced. A file inspection, cleaning task, or infrastructure edit does not require an unrelated publication table, figure, or manuscript build. `content-invariants.md` retains the applicable evidence and format requirements; journal and project customizations refine the defaults.
 
+## Journal of Finance prose
+
+Use Journal of Finance (JF) style for unspecified manuscript prose. Follow the user's directions and applicable project and venue requirements first. Apply a populated personal guide where it speaks to the passage. When extending or editing a draft, preserve its established voice and notation. An empty guide or a template, including its example text, supplies no author preferences.
+
+- Open with the economic question and what is at stake. Explain who makes the decision, what constraint matters and how the answer changes our understanding. State the main contribution early.
+- Give each paragraph one purpose. Use concrete subjects and verbs. Write for a broad finance audience, explaining institutional details that drive the argument. In other fields, use the field's own terms and audience.
+- In empirical work, make the comparison clear. Explain what identifies a causal effect when claiming one. Interpret supported magnitudes in meaningful units, over the relevant horizon and against a defensible benchmark. Keep uncertainty and alternative explanations visible.
+- In theory, introduce the players, timing and information before the notation. Follow the formal result with the economic intuition and the assumptions it depends on.
+
+This is a house preference for exposition. It sets no target journal, submission format, citation system, personal calibration or scoring criterion. Use `working-paper-format.md` for layout and formatting.
+
 ## Tables
 
 Generated table files contain bare `tabular`, with no float wrapper, caption, or notes. The manuscript adds those around the promoted fragment. Use booktabs rules, no vertical lines, human-readable variable labels, and clearly defined uncertainty and sample information. Hand-written manuscript tables may use `talltblr` with its caption and note keys.

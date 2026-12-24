@@ -18,6 +18,8 @@
   - Weights (why this weighting?)
   - Aggregation level (why this unit?)
 - [ ] **Sample restrictions:** Document every restriction with counts
+- [ ] Define the eligible roster, unit of observation, numerator, denominator and coverage before calculating a rate. Reconcile rows and distinct units across joins. Keep duplicates, unmatched units, missing values and verified zeros separate.
+- [ ] State what identifies a negative observation. Report undefined rates for empty denominators and bound or qualify any generalization beyond observed units.
 
 ## Validation Plan
 

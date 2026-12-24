@@ -18,7 +18,10 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from typing import List, Optional
+from typing import List, NamedTuple, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from framework.project_layout import load_layout
 
 INPUT = re.compile(r"\\(?:input|include|subfile)\s*\{([^{}]+)\}")
 LABEL = re.compile(r"\\label\s*\{([^{}]+)\}")
@@ -30,8 +33,10 @@ ENV = re.compile(r"\\(begin|end)\s*\{([^{}]+)\}")
 NUM_TEXT = r"(?:[+\-−][ \t]*)?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)"
 NUMBER = re.compile(r"(?<![\w.])" + NUM_TEXT + r"(?!\w|[.,]\d)")
 CELL = re.compile(r"(?P<paren>\()?\s*(?P<num>" + NUM_TEXT + r")\s*(?P<unit>\\?%|percent(?:age points?)?)?\s*(?P<stars>\*{1,3})?\s*(?P<close>\))?", re.I)
-TABLE_ENVS = {"table", "table*", "longtable", "tabular", "tabular*", "tabularx", "tabulary", "tblr", "longtblr"}
 PARSED_TABLE_ENVS = {"tabular", "tabular*", "tabularx", "longtable"}
+TABULARRAY_ENVS = {"tblr", "longtblr", "talltblr"}
+UNPARSED_TABLE_ENVS = TABULARRAY_ENVS | {"tabulary"}
+TABLE_ENVS = {"table", "table*"} | PARSED_TABLE_ENVS | UNPARSED_TABLE_ENVS
 MATH_ENVS = {"equation", "align", "gather", "multline", "eqnarray", "displaymath", "math", "alignat", "flalign"}
 VERBATIM_BEGIN = re.compile(r"\\begin\{(verbatim\*?|lstlisting|minted|comment)\}")
 INLINE_VERB = re.compile(r"\\verb\*?(?![A-Za-z])([^\s])")
@@ -273,20 +278,55 @@ class Document:
         self.finding(check, *self.location(offset), message, **details)
 
 
-def environments(doc):
-    stack, spans = [], []
-    for match in ENV.finditer(doc.text):
+class Environment(NamedTuple):
+    name: str
+    start: int
+    end: int
+    body_start: int
+    body_end: Optional[int]
+
+
+def environment_spans(text):
+    """Locate literal environments in a comment- and verbatim-masked source."""
+    stack, spans, gaps = [], [], []
+    for match in ENV.finditer(text):
         action, name = match.groups()
         if action == "begin":
             stack.append((name, match.start(), match.end()))
         elif stack and stack[-1][0] == name:
             _, start, body = stack.pop()
-            spans.append((name, start, match.end(), body, match.start()))
+            spans.append(Environment(name, start, match.end(), body, match.start()))
         else:
-            doc.add_gap(*doc.location(match.start()), "unbalanced environment: " + name)
-    for name, start, _ in stack:
-        doc.add_gap(*doc.location(start), "unclosed environment: " + name)
-    return sorted(spans, key=lambda s: s[1])
+            gaps.append((match.start(), "unbalanced environment: " + name))
+    for name, start, body in stack:
+        gaps.append((start, "unclosed environment: " + name))
+        if name in TABLE_ENVS:
+            # No reliable closing boundary. Keep the remaining cells out of prose.
+            spans.append(Environment(name, start, len(text), body, None))
+    return sorted(spans, key=lambda s: s.start), gaps
+
+
+def tabularray_labels(text, span):
+    """Read literal label keys in outer options, skipping commas inside captions and notes."""
+    opening = re.compile(r"\s*\[").match(text, span.body_start, span.body_end)
+    if not opening:
+        return []
+    labels, depth, start = [], 0, opening.end()
+    for token in re.compile(r"\\.|[{},\]]").finditer(text, start, span.body_end):
+        char = token.group()
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        elif not depth and char in (",", "]"):
+            field = text[start:token.start()]
+            match = re.fullmatch(r"\s*(label)\s*=\s*(?:\{\s*([\w:./+-]+)\s*\}|([\w:./+-]+))\s*", field)
+            if match:
+                labels.append((start + match.start(1), match.group(2) or match.group(3)))
+            if char == "]":
+                return labels
+            start = token.end()
+    return []
 
 
 def parse_cells(body):
@@ -333,30 +373,57 @@ def parse_cells(body):
     return rows, numbers, unsupported
 
 
-def tables(doc, spans):
-    outer = [s for s in spans if s[0] in TABLE_ENVS and not any(t[0] in TABLE_ENVS and t[1] < s[1] and t[2] > s[2] for t in spans)]
+def tables(doc, spans, definitions):
+    # A float and its panels count once. A standalone table starts its own group.
+    groups = []
+    for span in spans:
+        if span.name in TABLE_ENVS:
+            if not groups or span.start >= groups[-1][0].end:
+                groups.append([])
+            groups[-1].append(span)
     result = []
-    for env, start, end, body_start, body_end in outer:
-        labels = [m.group(1).strip() for m in LABEL.finditer(doc.text[start:end])]
-        parsed = [s for s in spans if s[0] in PARSED_TABLE_ENVS and s[1] >= start and s[2] <= end]
+    for group in groups:
+        outer = group[0]
+        labels = [key for pos, key in definitions if outer.start <= pos < outer.end]
+        opaque = [s for s in group if s.name in UNPARSED_TABLE_ENVS or s.body_end is None]
         rows, nums, unsupported = [], [], 0
-        for _, _, _, a, b in parsed:
-            r, n, u = parse_cells(doc.text[a:b])
+        for panel in group:
+            if panel.name not in PARSED_TABLE_ENVS:
+                continue
+            # Only independent panels are safe to parse next to an unsupported one.
+            if any(panel.start < s.end and s.start < panel.end for s in opaque):
+                continue
+            r, n, u = parse_cells(doc.text[panel.body_start:panel.body_end])
             rows.extend(r)
             nums.extend(n)
             unsupported += u
-        file, line = doc.location(start)
-        status = "parsed" if nums and not unsupported else "partial" if nums else "unparsed"
-        result.append(dict(labels=labels, file=file, line=line, status=status, numbers=nums, rows=rows, unsupported_numeric_cells=unsupported, start=start, end=end))
-        if status != "parsed":
+        file, line = doc.location(outer.start)
+        status = "parsed" if nums else "unparsed"
+        if nums and (opaque or unsupported):
+            status = "partial"
+        result.append(dict(labels=labels, file=file, line=line, status=status, numbers=nums, rows=rows,
+                           unsupported_numeric_cells=unsupported if not opaque else None))
+        for panel in opaque:
+            doc.add_gap(*doc.location(panel.start), f"Skipped {panel.name} cells. Numerical coverage for this table is {status}.")
+        if not opaque and status != "parsed":
             doc.add_gap(file, line, "table numerical coverage is " + status)
     return result
 
 
 def mask_spans(text, spans):
-    for start, end in sorted(spans, reverse=True):
-        text = text[:start] + blank(text[start:end]) + text[end:]
-    return text
+    parts, pos = [], 0
+    for start, end in sorted(spans):
+        start = max(pos, start)
+        if end > start:
+            parts.extend((text[pos:start], blank(text[start:end])))
+            pos = end
+    return "".join(parts) + text[pos:]
+
+
+def mask_nonprose(text, spans):
+    excluded = [(s.start, s.end) for s in spans if s.name in TABLE_ENVS
+                or s.name.rstrip("*") in MATH_ENVS or s.name.rstrip("*") == "figure"]
+    return mask_spans(text, excluded)
 
 
 def mask_math(text, scalar=False):
@@ -369,17 +436,14 @@ def mask_math(text, scalar=False):
     return re.sub(r"(?<!\\)\$\$.*?(?<!\\)\$\$|\\\[.*?\\\]|\\\(.*?\\\)|(?<!\\)\$[^$]*?(?<!\\)\$", replace, text, flags=re.S)
 
 
-def prose_view(doc, spans):
-    excluded = [(a, b) for env, a, b, _, _ in spans if env in TABLE_ENVS or env.rstrip("*") in MATH_ENVS or env.rstrip("*") == "figure"]
-    text = mask_spans(doc.text, excluded)
+def prose_view(text):
     begin = re.search(r"\\begin\{document\}", text)
     if begin:
         text = blank(text[:begin.end()]) + text[begin.end():]
-    text = mask_math(text, scalar=True)
-    return text
+    return mask_math(text, scalar=True)
 
 
-def check_numbers(doc, spans, table_docs, scope, proportion_labels):
+def check_numbers(doc, text, table_docs, scope, proportion_labels):
     label_map = {}
     for table in table_docs:
         for label in table["labels"]:
@@ -391,11 +455,12 @@ def check_numbers(doc, spans, table_docs, scope, proportion_labels):
         if set(table["labels"]) & set(proportion_labels) and any(c["unit"] == "percent" for c in table["numbers"] if c["kind"] == "estimate"):
             raise ValueError("--proportion-table contradicts explicit percent cells: " + ", ".join(table["labels"]))
     claims = []
-    text = prose_view(doc, spans)
+    partial_table_referenced = False
     for paragraph in re.finditer(r"\S[\s\S]*?(?=\n[ \t]*\n|\Z)", text):
         raw = paragraph.group(0)
         refs = [k for m in REF.finditer(raw) for k in keys(m)]
         selected = [t for k in refs for t in label_map.get(k, [])]
+        incomplete = sorted({t["status"] for t in selected if t["status"] != "parsed"})
         clean = raw
         for regex in (REF, CITE, LABEL, GRAPHIC, BIB):
             clean = regex.sub(lambda m: blank(m.group(0)), clean)
@@ -432,8 +497,11 @@ def check_numbers(doc, spans, table_docs, scope, proportion_labels):
                 reason = "no explicit reference to an indexed table in this paragraph"
             elif any(len(label_map.get(k, [])) > 1 for k in refs):
                 reason = "ambiguous duplicate table label"
-            elif not any(t["numbers"] for t in selected):
-                reason = "referenced tables have no parsed numeric cells"
+            elif incomplete:
+                # A match in another panel cannot settle a claim tied to incomplete evidence.
+                if "partial" in incomplete:
+                    partial_table_referenced = True
+                reason = "At least one referenced table is " + " or ".join(incomplete) + ". Check the cited panels manually."
             if reason:
                 claim.update(status="not_checked", reason=reason)
             else:
@@ -447,20 +515,29 @@ def check_numbers(doc, spans, table_docs, scope, proportion_labels):
                     doc.finding("numbers", file, line, "No matching signed, same-kind cell in the parsed referenced table(s); inspect units, row, column, and source output.", claim=number)
             claims.append(claim)
     checked = sum(c["status"] != "not_checked" for c in claims)
-    status = "not_checked" if not checked else "partial" if doc.gaps or checked < len(claims) else "checked_candidates_only"
+    # Partial cell coverage can coexist with zero eligible claim comparisons.
+    status = "checked_candidates_only" if checked else "not_checked"
+    if partial_table_referenced or (checked and (doc.gaps or checked < len(claims))):
+        status = "partial"
     return {"status": status, "detected_candidates": len(claims), "compared": checked, "candidate_matches": sum(c["status"] == "candidate_match" for c in claims), "unmatched": sum(c["status"] == "unmatched" for c in claims), "not_checked": len(claims) - checked, "claims": claims}
 
 
 def scan(root, main, scope=None, abstract_limit=150, floats_at_end=False, table1_treated_control=False, proportion_labels=()):
     doc = Document(root, main)
-    spans = environments(doc)
-    table_docs = tables(doc, spans)
+    spans, gaps = environment_spans(doc.text)
+    for offset, reason in gaps:
+        doc.add_gap(*doc.location(offset), reason)
+    definitions = [(m.start(), m.group(1).strip()) for m in LABEL.finditer(doc.text)]
+    for span in spans:
+        if span.name in TABULARRAY_ENVS and span.body_end is not None:
+            definitions.extend(tabularray_labels(doc.text, span))
+    definitions.sort()
+    table_docs = tables(doc, spans, definitions)
     labels = {}
-    for match in LABEL.finditer(doc.text):
-        key = match.group(1).strip()
-        labels.setdefault(key, []).append(match.start())
+    for offset, key in definitions:
+        labels.setdefault(key, []).append(offset)
         if len(labels[key]) > 1:
-            doc.at("labels", match.start(), "Duplicate label: " + key)
+            doc.at("labels", offset, "Duplicate label: " + key)
     for match in REF.finditer(doc.text):
         for key in keys(match):
             if key not in labels:
@@ -509,24 +586,26 @@ def scan(root, main, scope=None, abstract_limit=150, floats_at_end=False, table1
             if name not in doc.sources or target.suffix != ".tex":
                 raise ValueError("scope is not a reachable TeX source: " + item)
             scope_names.add(name)
+    text = mask_nonprose(doc.text, spans)
+    prose = prose_view(text)
     for env, a, b, body_a, body_b in spans:
         if env == "abstract" and abstract_limit:
-            words = re.findall(r"\b[\w'-]+\b", mask_math(re.sub(r"\\[A-Za-z]+(?:\{[^{}]*\})?", " ", doc.text[body_a:body_b])))
+            words = re.findall(r"\b[\w'-]+\b", mask_math(re.sub(r"\\[A-Za-z]+(?:\{[^{}]*\})?", " ", text[body_a:body_b])))
             if len(words) > abstract_limit:
                 doc.at("abstract_length", a, f"Approximate abstract length {len(words)} exceeds configured limit {abstract_limit}.")
         if floats_at_end and env.rstrip("*") in {"figure", "table"}:
-            tail = prose_view(doc, spans)[b:]
+            tail = prose[b:]
             tail = re.sub(r"\\[A-Za-z]+(?:\[[^\]]*\])?(?:\{[^{}]*\})?", " ", tail)
             if len(re.findall(r"\b[A-Za-z]{2,}\b", tail)) > 25:
                 doc.at("optional_floats_at_end", a, "Prose follows this float; inspect the requested floats-at-end convention.")
     if table1_treated_control and table_docs:
         table = table_docs[0]
         header = " ".join(" ".join(r) for r in table["rows"][:2]).lower()
-        if not table["numbers"]:
-            doc.add_gap(table["file"], table["line"], "optional Table 1 convention not checked: unparsed table")
+        if table["status"] != "parsed":
+            doc.add_gap(table["file"], table["line"], "optional Table 1 convention not checked: " + table["status"] + " table")
         elif "treated" not in header or "control" not in header or any(len(r) != 3 for r in table["rows"] if len(r) > 1):
             doc.finding("optional_table1", table["file"], table["line"], "Inspect requested treated/control-only Table 1 convention (two data columns).")
-    numerical = check_numbers(doc, spans, table_docs, scope_names, proportion_labels)
+    numerical = check_numbers(doc, prose, table_docs, scope_names, proportion_labels)
     findings = [f for f in doc.findings if not scope_names or f["file"] in scope_names]
     gaps = [g for g in doc.gaps if not scope_names or g["file"] in scope_names]
     return dict(schema_version=1, status="completed_advisory", main=main.relative_to(root).as_posix(), scope=sorted(scope_names) if scope_names else "reachable manuscript", sources=doc.sources,
@@ -534,23 +613,25 @@ def scan(root, main, scope=None, abstract_limit=150, floats_at_end=False, table1
                 coverage=dict(source_graph="partial" if doc.gaps else "literal_sources_scanned", global_gaps=doc.gaps, scoped_gaps=gaps,
                               tables=dict(total=len(table_docs), parsed=sum(t["status"] == "parsed" for t in table_docs), partial=sum(t["status"] == "partial" for t in table_docs), unparsed=sum(t["status"] == "unparsed" for t in table_docs)),
                               declared_bibliographies=sorted(set(bibfiles)), numerical=numerical),
-                tables=[{k: v for k, v in t.items() if k not in {"start", "end", "rows"}} for t in table_docs], findings=findings, limitations=LIMITATIONS)
+                tables=[{k: v for k, v in t.items() if k != "rows"} for t in table_docs], findings=findings, limitations=LIMITATIONS)
 
 
 def markdown(report):
     coverage = report["coverage"]
     nums = coverage["numerical"]
-    lines = ["# Manuscript coherence — advisory", "", f"Source: `{report['main']}`. No readiness verdict or result authorization.", "",
-             f"- Source coverage: {coverage['source_graph']}; {len(report['sources'])} source files.",
-             f"- Tables: {coverage['tables']}",
-             f"- Numerical coverage: {nums['status']}; {nums['compared']}/{nums['detected_candidates']} detected candidates compared, {nums['unmatched']} unmatched.",
+    counts = coverage["tables"]
+    lines = ["# Manuscript coherence — advisory", "", f"Scanned `{report['main']}`. No readiness verdict or result authorization.", "",
+             f"- Source coverage is `{coverage['source_graph']}`. Files scanned — {len(report['sources'])}.",
+             f"- Tables ({counts['total']} total) — {counts['parsed']} parsed, {counts['partial']} partial, {counts['unparsed']} unparsed.",
+             f"- Numerical coverage is `{nums['status']}`. Compared {nums['compared']} of {nums['detected_candidates']} detected candidates. "
+             f"{nums['unmatched']} unmatched and {nums['not_checked']} unchecked.",
              "", "## Findings", ""]
     lines.extend(f"- `{f['file']}:{f['line']}` [{f['check']}] {f['message']}" for f in report["findings"])
     if not report["findings"]:
         lines.append("No findings from the performed checks. Unchecked material remains unverified.")
     lines.extend(["", "## Coverage gaps", ""])
     lines.extend(f"- `{g['file']}:{g['line']}` {g['reason']}" for g in coverage["global_gaps"])
-    lines.extend(f"- `{c['file']}:{c['line']}` `{c['raw']}`: {c['reason']}" for c in nums["claims"] if c["status"] == "not_checked")
+    lines.extend(f"- `{c['file']}:{c['line']}` `{c['raw']}` [not_checked] {c['reason']}" for c in nums["claims"] if c["status"] == "not_checked")
     if not coverage["global_gaps"] and not nums["not_checked"]:
         lines.append("No additional gaps detected within the literal scanner's limited scope.")
     lines.extend(["", "## Limits", ""] + ["- " + s for s in report["limitations"]])
@@ -588,8 +669,8 @@ def write_report(path, data):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".", help="Project root; all relative paths resolve here")
-    parser.add_argument("--paper", default="manuscript", help="Manuscript directory under root")
-    parser.add_argument("--main", default="main.tex", help="Main TeX file, relative to --paper")
+    parser.add_argument("--paper", help="Manuscript directory under root; defaults to project-layout.json")
+    parser.add_argument("--main", help="Main TeX file, relative to --paper; defaults to the configured main")
     parser.add_argument("--scope", action="append", help="Reachable .tex path relative to root; repeatable. Definitions remain global.")
     parser.add_argument("--abstract-limit", type=int, default=150, help="Advisory approximate word limit; 0 disables")
     parser.add_argument("--floats-at-end", action="store_true", help="Opt-in house-style check")
@@ -600,7 +681,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         root = Path(args.root).resolve(strict=True)
-        main_path = (root / args.paper / args.main).resolve(strict=True)
+        layout = load_layout(root)
+        main_path = (root / (args.paper or layout.directory) / (args.main or layout.main)).resolve(strict=True)
         if not root.is_dir() or not inside(main_path, root) or main_path.suffix != ".tex":
             raise ValueError("main must be a .tex file inside the project root")
         if args.abstract_limit < 0:

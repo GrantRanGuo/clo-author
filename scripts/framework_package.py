@@ -21,22 +21,33 @@ class PackageError(Exception):
     """Unsafe path, incomplete distribution, or incompatible package metadata."""
 
 
-CUSTOM = frozenset(("PROJECT.md", ".gitignore", ".claude/settings.json", ".codex/hooks.json",
+OPTIONAL_CUSTOM = frozenset(("project-layout.json",))
+STYLE_PROFILE = "framework/references/personal-style-guide.md"
+CUSTOM = OPTIONAL_CUSTOM | frozenset(("PROJECT.md", ".gitignore", ".claude/settings.json", ".codex/hooks.json",
                     "framework/references/domain-profile.md",
                     "framework/references/journal-profiles.md",
-                    "framework/references/personal-style-guide.md"))
+                    STYLE_PROFILE))
 LEGACY_SCRIPTS = frozenset(("framework_package.py", "upgrade_project.py", "sync_adapters.py",
                      "generate_dashboard.py", "generate_html_report.py", "promote.py",
                      "ingest_raw.py", "session_guards.py", "run_hook.py"))
 SCRIPTS = LEGACY_SCRIPTS | {"project_integration.py", "apply_clo_author.py"}
 # Optional additions must not make valid older schema-2 releases unreadable.
-OPTIONAL_SCRIPTS = frozenset(("paper_coherence.py", "style_metrics.py", "explainer_status.py", "hook_status.py"))
+OPTIONAL_SCRIPTS = frozenset(("paper_coherence.py", "style_metrics.py", "explainer_status.py", "hook_status.py",
+                              "claude_hook_overlaps.py", "codex_role_duplicates.py", "overleaf_sync.py", "project_layout.py"))
 HOOKS = frozenset(("session-guard.py", "lint-scripts.sh", "post-compact-restore.py",
                    "pre-compact.py", "post-merge.sh", "protect-files.sh",
                    "post-edit-lint.sh", "session-end.py"))
 RUNTIME = frozenset(("README.md", "__init__.py", "context.py", "guard.py", "lifecycle.py",
                      "lint-scripts.sh", "lint.py", "paths.py", "shell.py", "state.py"))
+# RUNTIME is the historical release minimum. Current runner imports also include
+# release-specific files declared in distribution.json. Recording is best effort.
+HOOK_RUNNER_FILES = frozenset("framework/runtime/" + n for n in RUNTIME if n.endswith(".py")) | {
+    "scripts/run_hook.py", "framework/runtime/overleaf.py", "framework/project_layout.py",
+}
+HOOK_RECEIPT_FILES = frozenset(("framework/runtime/__init__.py", "framework/runtime/context.py",
+                                "framework/runtime/receipts.py"))
 SCHEMA = 3
+DISTRIBUTION_SCHEMA = 3
 
 
 def digest(data):
@@ -122,11 +133,14 @@ def permitted(relative, generated=False, internal=False):
     return False
 
 
-def read_file(root, name, kind="managed"):
+def read_file(root, name, kind="managed", *, single_link=False):
     path = safe(root, name)
     if not path.is_file():
         raise PackageError("Missing regular package file: " + name)
-    return {"data": path.read_bytes(), "mode": path.stat().st_mode & 0o777,
+    info = path.stat()
+    if single_link and info.st_nlink != 1:
+        raise PackageError("Release input has another hard link: " + name)
+    return {"data": path.read_bytes(), "mode": info.st_mode & 0o777,
             "kind": kind}
 
 
@@ -179,32 +193,81 @@ def fingerprint(files):
                                    "kind": v["kind"]} for p, v in sorted(files.items())}))
 
 
+def validate_layout(root, data, *, validate_locations=True):
+    # Keep file diagnostics usable even when this runner dependency is missing.
+    from framework.project_layout import Layout, decode
+    Layout(root, decode(data), validate_locations=validate_locations)
+
+
+def excluded_extras(source, release):
+    """Preview local names under the package trees. Never read or descend into extras."""
+    source = root_path(source)
+    known = set(release) | {"framework/generated-manifest.json", "framework/skills/scaffold"}
+    parents = {p.as_posix() for name in known for p in Path(name).parents}
+    extras = []
+    pending = ["framework", "templates"]
+    while pending:
+        folder = pending.pop()
+        with os.scandir(safe(source, folder)) as entries:
+            for entry in entries:
+                name = folder + "/" + entry.name
+                if (name in known or entry.name in ("__pycache__", ".DS_Store")
+                        or entry.name.endswith(".pyc")):
+                    continue
+                if entry.is_dir(follow_symlinks=False):
+                    if name in parents:
+                        pending.append(name)
+                    else:
+                        extras.append(name + "/")
+                else:
+                    extras.append(name)
+    return sorted(extras)
+
+
 def load_release(source, baseline=False):
     source = root_path(source)
-    manifest = adapters.read_json(safe(source, "framework/distribution.json"))
-    supported = (1, 2) if baseline else (2,)
-    if not isinstance(manifest, dict) or manifest.get("schema_version") not in supported:
+    manifest = strict_json(read_file(source, "framework/distribution.json", single_link=not baseline)["data"])
+    version = manifest.get("schema_version")
+    supported = (1, 2, DISTRIBUTION_SCHEMA) if baseline else (DISTRIBUTION_SCHEMA,)
+    if type(version) is not int or version not in supported:
         raise PackageError("Unsupported distribution schema; use the matching release's upgrade tool")
+    exact = version == DISTRIBUTION_SCHEMA
     if (not isinstance(manifest.get("managed"), list) or
             not isinstance(manifest.get("preserve"), dict) or
-            not isinstance(manifest.get("exclude"), list)):
+            (exact and "exclude" in manifest) or
+            (not exact and not isinstance(manifest.get("exclude"), list))):
         raise PackageError("Malformed distribution manifest")
     files = {}
-    excluded = manifest["exclude"]
+    excluded = manifest.get("exclude", [])
     for p in excluded:
         safe(source, p)
     for entry in manifest["managed"]:
-        for p in walk_files(source, entry):
+        # Only historical baseline reconstruction can expand a directory.
+        names = (entry,) if exact else walk_files(source, entry)
+        for p in names:
             if any(p == x or p.startswith(x + "/") for x in excluded):
                 continue
-            if not permitted(p) or p in CUSTOM or p in files:
-                raise PackageError("Invalid or duplicate managed destination: " + p)
-            files[p] = read_file(source, p)
-    if set(manifest["preserve"]) != CUSTOM:
+            if (not isinstance(p, str) or not permitted(p) or p in CUSTOM or p in files
+                    or any(ord(c) < 32 or ord(c) == 127 for c in p)
+                    or (exact and (p.casefold() == "framework/generated-manifest.json"
+                                   or p.casefold().startswith("framework/skills/scaffold/")))):
+                raise PackageError("Invalid or duplicate managed destination: " + str(p))
+            files[p] = read_file(source, p, single_link=exact)
+    expected = (CUSTOM,) if exact else (CUSTOM, CUSTOM - OPTIONAL_CUSTOM)
+    if set(manifest["preserve"]) not in expected:
         raise PackageError("Distribution must declare exactly the protected customization inputs")
     for dest, origin in manifest["preserve"].items():
-        safe(source, dest)
-        files[dest] = read_file(source, origin, "preserve")
+        if exact:
+            if (not isinstance(origin, str) or not origin.startswith("framework/distribution/")
+                    or origin not in files):
+                raise PackageError("Missing curated default for " + dest)
+            files[dest] = dict(files[origin], kind="preserve")
+        else:
+            safe(source, dest)
+            files[dest] = read_file(source, origin, "preserve")
+        if dest == "project-layout.json":
+            # Defaults describe the new project, not the author's working manuscript.
+            validate_layout(source, files[dest]["data"], validate_locations=False)
         if dest in (".claude/settings.json", ".codex/hooks.json"):
             value = strict_json(files[dest]["data"])
             if not isinstance(value, dict) or set(value) != {"hooks"} or not isinstance(value["hooks"], dict):
@@ -214,7 +277,7 @@ def load_release(source, baseline=False):
     if len(folded) != len(set(folded)):
         raise PackageError("Case-colliding distribution paths")
     required = {"framework/manifest.json", "framework/CONTRACT.md", "framework/distribution.json"}
-    required.update("scripts/" + name for name in (SCRIPTS if manifest["schema_version"] == 2 else LEGACY_SCRIPTS))
+    required.update("scripts/" + name for name in (SCRIPTS if version >= 2 else LEGACY_SCRIPTS))
     if "framework/skills/coherence/workflow.md" in files:
         required.update(("scripts/paper_coherence.py", "scripts/style_metrics.py"))
     if "framework/skills/explain/workflow.md" in files:
@@ -292,22 +355,77 @@ def text_field(value, label):
     return value
 
 
-def scaffold_files(source, name, field=None, institution=None):
+SCAFFOLD_GENERATED = frozenset(("README.md", "MEMORY.md", "SESSION_REPORT.md", "data/SOURCES.md",
+                              "manuscript/PROMOTIONS.md", ".clo-author.json", "AGENTS.md", "CLAUDE.md"))
+
+
+def scaffold_sources(source):
+    """Map new-project destinations to curated inputs; accept historical path-only lists."""
+    source = root_path(source)
+    manifest = read_file(source, "scripts/scaffold_manifest.txt", single_link=True)["data"].decode("utf-8")
+    inputs, folded, formats = {}, set(), set()
+    for number, line in enumerate(manifest.splitlines(), 1):
+        entry = line.split("#", 1)[0].strip()
+        if not entry:
+            continue
+        parts = entry.split(" <- ")
+        if len(parts) not in (1, 2):
+            raise PackageError("Invalid scaffold mapping on line " + str(number))
+        destination, origin = parts[0], parts[-1]
+        components = destination.split("/")
+        if ("\\" in destination or any(p in ("", ".", "..") for p in components)
+                or any(ord(c) < 32 or ord(c) == 127 for c in destination)):
+            raise PackageError("Unsafe seed destination: " + destination)
+        reserved = {".git", ".claude", ".codex", ".agents", ".clo-author", "framework", "templates", "scaffold"}
+        lowered = destination.casefold()
+        reserved_files = {p.casefold() for p in SCAFFOLD_GENERATED | CUSTOM}
+        if (components[0].casefold() in reserved or ".git" in {p.casefold() for p in components}
+                or any(lowered == p or lowered.startswith(p + "/") or p.startswith(lowered + "/")
+                       for p in reserved_files)):
+            raise PackageError("Invalid seed destination: " + destination)
+        if len(parts) == 2 and origin != "scaffold/" + destination:
+            raise PackageError("Mapped scaffold inputs must use scaffold/<destination>: " + origin)
+        # Only actual source locations are inspected; mapped destinations are lexical.
+        safe(source, origin)
+        if any(lowered == p or lowered.startswith(p + "/") or p.startswith(lowered + "/") for p in folded):
+            raise PackageError("Duplicate, overlapping or case-colliding scaffold destination: " + destination)
+        inputs[destination] = origin
+        folded.add(lowered)
+        formats.add(len(parts))
+    if len(formats) > 1:
+        raise PackageError("Do not mix curated mappings and historical scaffold paths")
+    if not inputs:
+        raise PackageError("Scaffold manifest must contain at least one seed")
+    return inputs
+
+
+def read_style_profile(path):
+    """Import a single explicitly chosen Markdown document as a private project input."""
+    path = root_path(path)
+    if path.suffix.lower() != ".md" or not path.is_file() or path.stat().st_nlink != 1:
+        raise PackageError("A style profile must be a regular, unlinked Markdown file")
+    data = path.read_bytes()
+    if not data.decode("utf-8-sig").strip() or b"\0" in data:
+        raise PackageError("A style profile must contain Markdown text")
+    return {"data": data, "mode": 0o600, "kind": "preserve"}
+
+
+def scaffold_files(source, name, field=None, institution=None, style_profile=None):
     """Construct the same complete payload for the wrapper and reviewed installer."""
     source = root_path(source)
     text_field(name, "Project name")
     if name in (".", "..") or "/" in name or "\\" in name:
         raise PackageError("Project name must be one ordinary directory name")
     files = load_release(source)
+    distribution = strict_json(files["framework/distribution.json"]["data"])
     source_info = provenance(source, files)
-    seed_text = safe(source, "scripts/scaffold_manifest.txt").read_text()
-    for line in seed_text.splitlines():
-        path = line.split("#", 1)[0].strip()
-        if not path:
-            continue
-        if path in files or path.startswith((".git/", ".claude/", ".codex/", ".agents/", ".clo-author/")):
+    extras = excluded_extras(source, files)
+    reserved = {p.casefold() for p in files} | {p.casefold() for p in SCAFFOLD_GENERATED}
+    for path, origin in scaffold_sources(source).items():
+        lowered = path.casefold()
+        if any(lowered == p or lowered.startswith(p + "/") or p.startswith(lowered + "/") for p in reserved):
             raise PackageError("Invalid seed destination: " + path)
-        files[path] = read_file(source, path, "seed")
+        files[path] = read_file(source, origin, "seed", single_link=True)
     project = files["PROJECT.md"]["data"].decode()
     values = {"Project": name, "Field": field, "Institution": institution}
     for key, value in values.items():
@@ -318,13 +436,28 @@ def scaffold_files(source, name, field=None, institution=None):
             if count != 1:
                 raise PackageError("PROJECT.md must have exactly one " + key + " field")
     files["PROJECT.md"] = dict(files["PROJECT.md"], data=project.encode())
-    owned = {p: v for p, v in files.items() if v["kind"] != "seed"}
+    # A selected voice belongs to this project. Only the neutral release template
+    # belongs in the portable baseline, just as on adoption of an existing profile.
+    baseline = {p: v for p, v in files.items() if v["kind"] != "seed"}
+    record = metadata(baseline, source_info, name)
+    if style_profile is not None:
+        files[STYLE_PROFILE] = read_style_profile(style_profile)
+        record["files"][STYLE_PROFILE].update(installed_sha256=digest(files[STYLE_PROFILE]["data"]),
+                                              installed_mode=files[STYLE_PROFILE]["mode"])
     with tempfile.TemporaryDirectory(prefix="clo-scaffold-check-") as temporary:
         candidate = Path(temporary)
-        for p, item in owned.items():
-            put(candidate, p, item)
+        for p in baseline:
+            put(candidate, p, files[p])
         files.update(render(candidate))
-    report = {"source": source_info, "files": len(files),
+    profile = {"source": "selected" if style_profile is not None else "neutral",
+               "sha256": record["files"][STYLE_PROFILE]["installed_sha256"]}
+    # Older releases may supply an uncalibrated template without a named prose default.
+    if "prose_fallback" in distribution:
+        fallback = distribution["prose_fallback"]
+        if not isinstance(fallback, str):
+            raise PackageError("Prose fallback must be text")
+        profile["prose_fallback"] = text_field(fallback, "Prose fallback")
+    report = {"source": source_info, "excluded_extras": extras, "style_profile": profile,
               "native_skills_per_host": sum(p.startswith(".claude/skills/") and p.endswith("/SKILL.md") for p in files),
               "notice": "Native project/hooks trust must be reviewed in each host."}
     extra = {
@@ -339,21 +472,21 @@ def scaffold_files(source, name, field=None, institution=None):
         "SESSION_REPORT.md": "# Session report — " + name + "\n\n" + date.today().isoformat() +
         ": Scaffolded from the source and content hashes recorded in `.clo-author.json`.\n",
         "data/SOURCES.md": "# Data sources\n\nRegister original sources with scripts/ingest_raw.py.\n\n"
-        "| source | origin | path / URL | acquired | sha256 (raw files) | license / access | note |\n"
-        "|---|---|---|---|---|---|---|\n",
-        "manuscript/PROMOTIONS.md": "# Promotion ledger\n\nUse scripts/promote.py only after specific PI authorization.\n\n"
-        "| date | status | target | source | script | commit | sha256 | reason |\n"
+        "| source | origin | path | acquired | sha256 (raw files) | license / access | note | source URL |\n"
         "|---|---|---|---|---|---|---|---|\n",
+        "manuscript/PROMOTIONS.md": "# Promotion ledger\n\nUse scripts/promote.py only after specific PI authorization.\n\n"
+        "| date | status | target | source | script | commit | sha256 | reason | script_sha256 |\n"
+        "|---|---|---|---|---|---|---|---|---|\n",
     }
     files.update({p: {"data": text.encode(), "mode": 0o644, "kind": "seed"} for p, text in extra.items()})
-    files.update(baseline_files(owned))
-    files[".clo-author.json"] = {"data": json_bytes(metadata(owned, source_info, name)),
+    files.update(baseline_files(baseline))
+    files[".clo-author.json"] = {"data": json_bytes(record),
                                 "mode": 0o644, "kind": "metadata"}
     report["files"] = len(files)
     return files, report
 
 
-def scaffold(source, name, parent, field=None, institution=None, dry_run=False):
+def scaffold(source, name, parent, field=None, institution=None, dry_run=False, style_profile=None):
     source, parent = root_path(source), root_path(parent)
     text_field(name, "Project name")
     if name in (".", "..") or "/" in name or "\\" in name:
@@ -363,7 +496,7 @@ def scaffold(source, name, parent, field=None, institution=None, dry_run=False):
     target = safe(parent, name)
     if target.exists():
         raise PackageError("Destination already exists; scaffolding never overlays a project")
-    files, report = scaffold_files(source, name, field, institution)
+    files, report = scaffold_files(source, name, field, institution, style_profile)
     report.update(project=str(target), dry_run=dry_run)
     if dry_run:
         return report
@@ -389,6 +522,8 @@ def scaffold_cli():
     parser.add_argument("--dest", default=os.environ.get("CLO_PROJECTS_DIR", str(Path(__file__).resolve().parents[2])))
     parser.add_argument("--field")
     parser.add_argument("--institution")
+    parser.add_argument("--style-profile", metavar="FILE",
+                        help="Copy this reviewed Markdown style guide into the new project only")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--git", action="store_true", help="Explicitly initialize and commit the new project")
     group.add_argument("--no-git", action="store_true", help="Do not initialize Git (default)")
@@ -400,7 +535,7 @@ def scaffold_cli():
         parser.error("--github requires Git; do not combine with --no-git")
     try:
         result = scaffold(Path(__file__).resolve().parents[1], args.name, args.dest,
-                          args.field, args.institution, args.dry_run)
+                          args.field, args.institution, args.dry_run, args.style_profile)
         print(json.dumps(result, indent=2))
         if not args.dry_run and (args.git or args.github):
             target = result["project"]

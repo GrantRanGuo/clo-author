@@ -12,7 +12,7 @@
 # Strategy Decision Record: [Project Name]
 
 **Date:** [YYYY-MM-DD]
-**Decision type:** [identification-strategy / theory-approach / estimation-method]
+**Decision type:** [measurement / identification-strategy / theory-approach / estimation-method]
 
 ---
 
@@ -58,13 +58,14 @@ Example: "We use a staggered difference-in-differences design with Callaway-Sant
 
 ---
 
-## What Would Invalidate This Strategy
+## Diagnostics and limits on the claim
 
-- [Finding 1]: [e.g., "Pre-trends test shows significant pre-period coefficients"]
-- [Finding 2]: [e.g., "First-stage F < 10"]
-- [Finding 3]: [e.g., "Manipulation detected at the RDD cutoff"]
+Record the concern, investigation, remaining uncertainty and response for each relevant case.
 
-If any of these occur, the fallback is: [what we would do instead]
+- If preperiod paths diverge, assess timing, composition and sensitivity to plausible counterfactual departures. A p-value alone does not determine validity.
+- If instruments may be weak, assess rank and use appropriate weak-identification inference. Report uninformative sets honestly.
+- If sorting or sparse support compromises a cutoff contrast, state the extra assumptions needed or narrow the claim.
+- If missingness is selective, show coverage and bounds and distinguish the measured population from the target population.
 
 ---
 

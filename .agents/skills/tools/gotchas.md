@@ -2,10 +2,12 @@
 
 # Tools Skill -- Gotchas
 
-- `latexmk` handles multi-pass compilation automatically -- don't run xelatex/biber manually unless debugging.
-- `validate-bib` checks for common issues but doesn't verify that citation keys match the .bib file.
-- Journal selection (`$tools journal`) reads journal-profiles.md -- if the target field isn't profiled, results will be generic.
+- Use `scripts/project_layout.py compile` with project-specific `latexmk` settings for papers and Beamer.
+- `validate-bib` checks citation keys against the configured bibliography and inspects verification records. A key match alone cannot establish support for a claim.
+- `$tools journal` builds the research timeline. Use `$submit target` for journal recommendations.
 - Commit requests use the applicable checks in `framework/rules/quality.md`; readiness does not authorize unrelated push, PR, or merge actions.
 - The lint subcommand is advisory (exit 0 always). It catches grep-able violations; the coder-critic handles judgment calls.
 - `upgrade` stages per-file baseline/local/incoming comparisons. Apply requires the reviewed plan hash; local configuration, research files, and unrelated custom files are preserved. Never replace a host directory wholesale.
+- A Claude hook overlap in `.claude/settings.json` can be resolved with `plan --hooks deduplicate`. Review the settings diff and apply its plan hash. Custom overlaps require inspection. Use `--hooks preserve` to retain intentional registrations. See [the repair procedure](../../../framework/distribution/INSTALLATION.md#resolve-duplicate-claude-hooks).
+- For duplicate imported Codex roles, use `plan --roles deduplicate`. Review the role diffs and apply their plan hash. The updater verifies the complete supported definition and backs up each removed file. Custom variants require review. See [the role repair procedure](../../../framework/distribution/INSTALLATION.md#resolve-duplicate-codex-roles).
 - Never stage `.env`, credentials, or `.claude/state/` files in commits.

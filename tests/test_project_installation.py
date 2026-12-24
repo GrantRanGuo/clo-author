@@ -29,10 +29,8 @@ class InstallationTests(unittest.TestCase):
             self.write(self.source, name, item["data"], item["mode"])
         manifest = (ROOT / "scripts/scaffold_manifest.txt").read_bytes()
         self.write(self.source, "scripts/scaffold_manifest.txt", manifest)
-        for line in manifest.decode().splitlines():
-            path = line.split("#", 1)[0].strip()
-            if path:
-                self.write(self.source, path, (ROOT / path).read_bytes())
+        for origin in pkg.scaffold_sources(ROOT).values():
+            self.write(self.source, origin, (ROOT / origin).read_bytes())
         self.project = self.root / "Existing Research"
         self.project.mkdir()
         self.write(self.project, "paper.tex", b"Existing scientific content.\n", 0o600)
@@ -64,6 +62,13 @@ class InstallationTests(unittest.TestCase):
         folder = self.root / ("review " + str(self.counter))
         plan = install.make_plan(self.source, target or self.project, folder, **kwargs)
         return plan, folder, pkg.digest((folder / "plan.json").read_bytes())
+
+    def add_release_asset(self, name, data):
+        self.write(self.source, name, data)
+        manifest = self.source / "framework/distribution.json"
+        release = json.loads(manifest.read_text())
+        release["managed"].append(name)
+        manifest.write_bytes(pkg.json_bytes(release))
 
     def apply(self, target=None, **kwargs):
         plan, folder, sha = self.stage(target, **kwargs)
@@ -100,6 +105,49 @@ class InstallationTests(unittest.TestCase):
         self.assertFalse(new.exists())
         self.assertEqual(listing, set(self.root.iterdir()))
         self.assertEqual(before, self.snapshot(self.project, True))
+
+    def test_selected_voice_survives_update_and_cannot_override_existing_projects(self):
+        target = self.root / "New Study"
+        voice = self.write(self.root, "Shared voice.md", b"# Reviewed voice\nPROJECT_VOICE\n")
+        profile = "framework/references/personal-style-guide.md"
+        self.apply(target, style_profile=voice)
+        self.assertEqual(voice.read_bytes(), (target / profile).read_bytes())
+        self.assertIn(b"PROJECT_VOICE", (target / ".claude/references/personal-style-guide.md").read_bytes())
+        for path in (profile, ".claude/references/personal-style-guide.md"):
+            self.assertEqual(0o600, (target / path).stat().st_mode & 0o777)
+        original = self.snapshot(target)
+        voice.write_text("Different style\n")
+        for existing in (self.project, target):
+            with self.subTest(existing=existing), self.assertRaisesRegex(pkg.PackageError, "new project"):
+                install.make_plan(self.source, existing, style_profile=voice)
+        self.write(self.source, "templates/requirements-spec.md", b"Reviewed upstream revision.\n")
+        self.write(self.source, "templates/unlisted.md", b"UNLISTED_ORIGIN\n")
+        self.write(self.source, profile, b"WORKING_VOICE\n")
+        plan, folder, sha = self.stage(target)
+        self.assertIn("templates/unlisted.md", plan["excluded_extras"])
+        result = install.apply_plan(folder / "plan.json", sha)
+        self.assertEqual(b"# Reviewed voice\nPROJECT_VOICE\n", (target / profile).read_bytes())
+        self.assertFalse((target / "templates/unlisted.md").exists())
+        self.assertFalse(any(b"WORKING_VOICE" in p.read_bytes() for p in target.rglob("*") if p.is_file()))
+        self.assertEqual([], pkg.adapters.synchronize(target))
+        upgrade.rollback(target, result["backup"])
+        self.assertEqual(original, self.snapshot(target))
+
+    def test_adoption_keeps_project_profiles_and_ignores_working_defaults(self):
+        profiles = ["framework/references/" + name + ".md" for name in
+                    ("domain-profile", "journal-profiles", "personal-style-guide")]
+        for name in profiles:
+            self.write(self.source, name, b"PRIVATE_WORKING_PROFILE\n")
+            self.write(self.project, name, ("Project preference for " + name).encode(), 0o600)
+        self.write(self.source, "framework/skills/write/local.md", b"PRIVATE_WORKING_PROFILE\n")
+        before = self.snapshot(self.project)
+        plan, folder, sha = self.stage()
+        self.assertIn("framework/skills/write/local.md", plan["excluded_extras"])
+        result = install.apply_plan(folder / "plan.json", sha)
+        self.assert_preserved(before)
+        self.assertFalse(any(b"PRIVATE_WORKING_PROFILE" in p.read_bytes() for p in self.project.rglob("*") if p.is_file()))
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(before, self.snapshot(self.project))
 
     def test_provenance_git_reads_disable_optional_index_writes(self):
         failure = subprocess.CompletedProcess([], 1, stdout="", stderr="not a repository")
@@ -229,6 +277,85 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(0o600, (self.project / ".claude/settings.json").stat().st_mode & 0o777)
         self.assertEqual([], install.make_plan(self.source, self.project)["changes"])
 
+    @staticmethod
+    def legacy_guard():
+        return {"matcher": "Edit|Write", "hooks": [{"type": "command", "timeout": 5,
+                "command": '"$CLAUDE_PROJECT_DIR"/.claude/hooks/protect-files.sh'}]}
+
+    def test_hook_cleanup_upgrade_is_reviewed_idempotent_and_reversible(self):
+        self.apply()
+        path = ".claude/settings.json"
+        config = json.loads((self.project / path).read_bytes())
+        config["permissions"] = {"deny": ["Write(private/**)"]}
+        expected = pkg.json_bytes(config)
+        config["hooks"]["PreToolUse"].insert(0, self.legacy_guard())
+        original = pkg.json_bytes(config)
+        self.write(self.project, path, original, 0o600)
+        plan, _, _ = self.stage()
+        self.assertEqual([path], plan["conflicts"])
+        self.assertEqual("hook-overlap", plan["configuration_actions"][0]["status"])
+        self.assertEqual(1, len(install.status(self.project)["native_configuration"][path]["overlaps"]))
+        keep, _, _ = self.stage(hooks="preserve")
+        self.assertFalse(keep["conflicts"])
+        self.assertNotIn(path, [c["path"] for c in keep["changes"]])
+        plan, folder, sha = self.stage(hooks="deduplicate")
+        self.assertEqual({path, ".clo-author.json"}, {c["path"] for c in plan["changes"]})
+        self.assertIn(b"protect-files.sh", (folder / "diffs/.claude/settings.json.diff").read_bytes())
+        self.write(self.project, path, original + b"\n", 0o600)
+        with self.assertRaisesRegex(pkg.PackageError, "Project changed"):
+            install.apply_plan(folder / "plan.json", sha)
+        self.write(self.project, path, original, 0o600)
+        result = install.apply_plan(folder / "plan.json", sha)
+        self.assertEqual(expected, (self.project / path).read_bytes())
+        self.assertEqual(0o600, (self.project / path).stat().st_mode & 0o777)
+        repeat = install.make_plan(self.source, self.project)
+        self.assertFalse(repeat["changes"] or repeat["conflicts"] or repeat["configuration_actions"])
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(original, (self.project / path).read_bytes())
+        self.assertEqual(0o600, (self.project / path).stat().st_mode & 0o777)
+
+    def test_hook_cleanup_keeps_custom_wrapper_and_requires_review(self):
+        self.apply()
+        path = ".claude/settings.json"
+        config = json.loads((self.project / path).read_bytes())
+        config["hooks"]["PreToolUse"].append(self.legacy_guard())
+        raw = pkg.json_bytes(config)
+        self.write(self.project, path, raw)
+        wrapper = self.project / ".claude/hooks/protect-files.sh"
+        wrapper.write_bytes(wrapper.read_bytes() + b"\n# Project-owned guard implementation.\n")
+        plan, folder, sha = self.stage(hooks="deduplicate")
+        self.assertEqual([path], plan["conflicts"])
+        self.assertIn("hook-overlap-review", [n["status"] for n in plan["configuration_actions"]])
+        with self.assertRaisesRegex(pkg.PackageError, "conflict-free"):
+            install.apply_plan(folder / "plan.json", sha)
+        keep, _, _ = self.stage(hooks="preserve")
+        self.assertFalse(keep["conflicts"])
+        self.assertNotIn(path, [c["path"] for c in keep["changes"]])
+        self.assertEqual(raw, (self.project / path).read_bytes())
+
+    def test_first_install_checks_proposed_hooks_and_preserves_disabled_alias(self):
+        path = ".claude/settings.json"
+        alias = self.legacy_guard()
+        config = {"permissions": {"deny": ["Write(private/**)"]}, "hooks": {"PreToolUse": [alias]}}
+        alias["hooks"][0]["disabled"] = True
+        self.write(self.project, path, pkg.json_bytes(config), 0o600)
+        plan, folder, _ = self.stage(hooks="deduplicate")
+        self.assertFalse(plan["conflicts"])
+        settings = next(c for c in plan["changes"] if c["path"] == path)
+        after = json.loads(upgrade.staged_blob(folder, settings["after"])["data"])
+        self.assertEqual([alias], after["hooks"]["PreToolUse"])
+        del alias["hooks"][0]["disabled"]
+        original = pkg.json_bytes(config)
+        self.write(self.project, path, original, 0o600)
+        self.assertIn(path, self.stage()[0]["conflicts"])
+        result = self.apply(hooks="deduplicate")
+        after = json.loads((self.project / path).read_bytes())
+        defaults = json.loads((self.source / "framework/distribution/claude-defaults.json").read_bytes())
+        self.assertEqual(defaults["hooks"], after["hooks"])
+        self.assertEqual(config["permissions"], after["permissions"])
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(original, (self.project / path).read_bytes())
+
     def test_preserve_hooks_option_does_not_enable_missing_local_hooks(self):
         raw = b'{"hooks": {}, "disableAllHooks": true}\n'
         self.write(self.project, ".claude/settings.json", raw)
@@ -340,6 +467,146 @@ class InstallationTests(unittest.TestCase):
         self.assertFalse((self.project / path).exists())
         upgrade.rollback(self.project, result["backup"])
         self.assertTrue((self.project / path).exists())
+
+    def add_duplicate_role(self, name="coder"):
+        managed = (self.project / (".codex/agents/clo-" + name + ".toml")).read_bytes()
+        alias = managed.replace(('name = "clo-' + name + '"').encode(), ('name = "' + name + '"').encode(), 1)
+        path = ".codex/agents/" + name + ".toml"
+        self.write(self.project, path, alias, 0o600)
+        return path, alias
+
+    def test_duplicate_role_upgrade_backs_up_repeats_and_rolls_back(self):
+        self.apply()
+        path, raw = self.add_duplicate_role()
+        original = self.snapshot(self.project)
+        plan, _, _ = self.stage()
+        self.assertEqual([path], plan["conflicts"])
+        self.assertEqual("duplicate-codex-role", plan["configuration_actions"][0]["status"])
+        self.assertEqual([path], [r["path"] for r in install.status(self.project)["codex_role_conflicts"]])
+        plan, folder, sha = self.stage(roles="deduplicate")
+        self.assertEqual([path], plan["deduplicate_codex_roles"])
+        self.assertEqual([path], [c["path"] for c in plan["changes"]])
+        self.assertIn(b'-name = "coder"', (folder / ("diffs/" + path + ".diff")).read_bytes())
+        result = install.apply_plan(folder / "plan.json", sha)
+        backup = self.project / ".clo-author/upgrades" / result["backup"]
+        self.assertEqual(raw, (backup / "before" / pkg.digest(raw)).read_bytes())
+        repeat = install.make_plan(self.source, self.project, roles="deduplicate")
+        self.assertFalse(repeat["conflicts"] or repeat["changes"] or repeat["configuration_actions"])
+        self.assertEqual([], install.status(self.project)["codex_role_conflicts"])
+        self.write(self.project, path, b"later user edit", 0o600)
+        with self.assertRaisesRegex(pkg.PackageError, "Concurrent edit"):
+            upgrade.rollback(self.project, result["backup"])
+        (self.project / path).unlink()
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(original, self.snapshot(self.project))
+
+    def test_duplicate_role_first_install_creates_the_managed_replacement(self):
+        native = pkg.adapters.build_outputs(self.source)[1][".codex/agents/clo-coder.toml"][0]
+        path = ".codex/agents/coder.toml"
+        alias = native.replace(b'name = "clo-coder"', b'name = "coder"', 1)
+        self.write(self.project, path, alias, 0o600)
+        self.assertIn(path, self.stage()[0]["conflicts"])
+        result = self.apply(roles="deduplicate")
+        self.assertFalse((self.project / path).exists())
+        self.assertEqual(native, (self.project / ".codex/agents/clo-coder.toml").read_bytes())
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(alias, (self.project / path).read_bytes())
+        self.assertEqual(0o600, (self.project / path).stat().st_mode & 0o777)
+
+    def test_duplicate_role_with_new_upstream_prompt_matches_registered_previous_role(self):
+        self.apply()
+        path, _ = self.add_duplicate_role()
+        body = self.source / "framework/agents/coder.md"
+        body.write_bytes(body.read_bytes() + b"\nNew upstream guidance.\n")
+        plan, folder, sha = self.stage(roles="deduplicate")
+        self.assertFalse(plan["conflicts"])
+        finding = next(a for a in plan["configuration_actions"] if a["path"] == path)
+        self.assertEqual("installed", finding["reference"])
+        install.apply_plan(folder / "plan.json", sha)
+        self.assertFalse((self.project / path).exists())
+        self.assertIn(b"New upstream guidance.", (self.project / ".codex/agents/clo-coder.toml").read_bytes())
+
+    def test_custom_or_unsupported_role_requires_review_and_unrelated_roles_survive(self):
+        self.apply()
+        path, original = self.add_duplicate_role()
+        other = ".codex/agents/project-expert.toml"
+        self.write(self.project, other, b'custom = "retained"\n')
+        for raw in (original + b'model = "project-model"\n',
+                    original.replace(b'You are a research coder.', b'You are a project-specific coder.'),
+                    b'name = "coder"\n'):
+            with self.subTest(raw=raw[-50:]):
+                self.write(self.project, path, raw, 0o600)
+                plan, folder, sha = self.stage(roles="deduplicate")
+                self.assertEqual([path], plan["conflicts"])
+                self.assertFalse(next(a for a in plan["configuration_actions"] if a["path"] == path)["fixable"])
+                with self.assertRaisesRegex(pkg.PackageError, "conflict-free"):
+                    install.apply_plan(folder / "plan.json", sha)
+                self.assertEqual(raw, (self.project / path).read_bytes())
+        self.write(self.project, path, original, 0o600)
+        self.apply(roles="deduplicate")
+        self.assertEqual(b'custom = "retained"\n', (self.project / other).read_bytes())
+
+    def test_duplicate_role_plan_refuses_stale_alias_and_forged_replacement(self):
+        self.apply()
+        path, original = self.add_duplicate_role()
+        plan, folder, sha = self.stage(roles="deduplicate")
+        self.write(self.project, path, original + b"\n", 0o600)
+        with self.assertRaisesRegex(pkg.PackageError, "Project changed"):
+            install.apply_plan(folder / "plan.json", sha)
+        self.write(self.project, path, original, 0o600)
+        managed = ".codex/agents/clo-coder.toml"
+        before = self.snapshot(self.project)
+        forged = dict(plan, changes=plan["changes"] + [{
+            "path": managed, "before": upgrade.describe(upgrade.current(self.project, managed)), "after": None}])
+        (folder / "plan.json").write_bytes(pkg.json_bytes(forged))
+        with self.assertRaisesRegex(pkg.PackageError, "verified duplicate"):
+            install.apply_plan(folder / "plan.json", pkg.digest((folder / "plan.json").read_bytes()))
+        self.assertEqual(before, self.snapshot(self.project))
+
+    def test_duplicate_role_failed_apply_restores_each_original(self):
+        self.apply()
+        first, _ = self.add_duplicate_role()
+        second, _ = self.add_duplicate_role("writer")
+        original = self.snapshot(self.project)
+        _, folder, sha = self.stage(roles="deduplicate")
+        unlink = Path.unlink
+        def fail_second(file, *args, **kwargs):
+            if file == self.project / second:
+                raise OSError("injected alias removal failure")
+            return unlink(file, *args, **kwargs)
+        with patch.object(Path, "unlink", fail_second):
+            with self.assertRaisesRegex(OSError, "injected alias"):
+                install.apply_plan(folder / "plan.json", sha)
+        self.assertEqual(original, self.snapshot(self.project))
+        self.assertTrue((self.project / first).is_file())
+
+    def test_hook_and_role_repairs_can_share_one_transaction(self):
+        self.apply()
+        alias, _ = self.add_duplicate_role()
+        settings_path = ".claude/settings.json"
+        config = json.loads((self.project / settings_path).read_bytes())
+        config["hooks"]["PreToolUse"].append(self.legacy_guard())
+        self.write(self.project, settings_path, pkg.json_bytes(config), 0o600)
+        before = self.snapshot(self.project)
+        plan, folder, sha = self.stage(roles="deduplicate", hooks="deduplicate")
+        self.assertFalse(plan["conflicts"])
+        self.assertEqual({alias, settings_path, ".clo-author.json"}, {c["path"] for c in plan["changes"]})
+        result = install.apply_plan(folder / "plan.json", sha)
+        repeat = install.make_plan(self.source, self.project)
+        self.assertFalse(repeat["conflicts"] or repeat["changes"])
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(before, self.snapshot(self.project))
+
+    def test_edited_managed_role_cannot_certify_an_alias_as_installed_duplicate(self):
+        self.apply()
+        alias, raw = self.add_duplicate_role()
+        managed = ".codex/agents/clo-coder.toml"
+        custom = raw.replace(b"You are a research coder.", b"You are a custom coder.")
+        self.write(self.project, alias, custom)
+        self.write(self.project, managed, custom.replace(b'name = "coder"', b'name = "clo-coder"', 1))
+        plan, _, _ = self.stage(roles="deduplicate", resolutions={managed: ("incoming", None)})
+        self.assertEqual([alias], plan["conflicts"])
+        self.assertFalse(next(n for n in plan["configuration_actions"] if n["path"] == alias)["fixable"])
 
     def test_historical_claude_fixture_migrates_then_updates_and_rolls_back(self):
         fixture = ROOT / "tests/fixtures/legacy-clo-author"
@@ -498,6 +765,11 @@ class InstallationTests(unittest.TestCase):
     def test_schema2_project_updates_and_old_tools_refuse_schema3(self):
         old = self.root / "old source"
         shutil.copytree(self.source, old)
+        # Historical tooling used path-only seed lists and project-shaped sources.
+        inputs = pkg.scaffold_sources(self.source)
+        for destination, origin in inputs.items():
+            self.write(old, destination, (self.source / origin).read_bytes())
+        self.write(old, "scripts/scaffold_manifest.txt", ("\n".join(inputs) + "\n").encode())
         fixture = ROOT / "tests/fixtures/schema2-runtime"
         for name, sha in json.loads((fixture / "fixture.json").read_text())["sha256"].items():
             data = (fixture / name).read_bytes()
@@ -527,17 +799,73 @@ class InstallationTests(unittest.TestCase):
         deleted_name = deleted.relative_to(self.project).as_posix()
         deleted.unlink()
         new_path = "templates/new-package-file.md"
-        self.write(self.source, new_path, b"New package asset.\n")
+        self.add_release_asset(new_path, b"New package asset.\n")
         ci = self.source / blocks.PAPER_CI
         ci.write_bytes(ci.read_bytes() + b"\n# New CI revision\n")
         self.apply()
+        self.assertEqual(b"New package asset.\n", (self.project / new_path).read_bytes())
         self.assertFalse(deleted.exists())
         self.assertIn(b"Local change.", local.read_bytes())
         self.assertFalse((self.project / blocks.PAPER_CI).exists())
         (self.source / new_path).unlink()
+        manifest = self.source / "framework/distribution.json"
+        release = json.loads(manifest.read_text())
+        release["managed"].remove(new_path)
+        manifest.write_bytes(pkg.json_bytes(release))
         self.apply()
         self.assertFalse((self.project / new_path).exists())
         self.assertFalse((self.project / deleted_name).exists())
+
+    def test_layout_migration_preserves_research_and_rolls_back(self):
+        self.apply()
+        original = self.snapshot(self.project)
+        config = json.loads((self.project / "project-layout.json").read_text())
+        config["manuscript"].update(directory="paper", figures="Figures", bibliography="paper/references.bib")
+        resolution = self.write(self.root, "reviewed-layout.json", json.dumps(config).encode())
+        self.write(self.project, "paper/main.tex", b"Existing manuscript bytes\n")
+        self.write(self.project, "paper/Figures/original.pdf", b"Existing exhibit bytes\n")
+        research = {p: (self.project / p).read_bytes() for p in ("paper/main.tex", "paper/Figures/original.pdf", "manuscript/PROMOTIONS.md")}
+        result = self.apply(resolutions={"project-layout.json": ("file", str(resolution))})
+        self.assertEqual(config, json.loads((self.project / "project-layout.json").read_text()))
+        self.assertFalse((self.project / "paper/PROMOTIONS.md").exists())
+        self.assertIn('"paper/Figures/**"', (self.project / ".claude/rules/explorations.md").read_text())
+        self.assertIn("paper/main.tex", (self.project / "AGENTS.md").read_text())
+        self.assertEqual("paper/main.tex", install.status(self.project)["project_layout"]["main"])
+        self.assertFalse(self.stage()[0]["changes"])
+        upgrade.rollback(self.project, result["backup"])
+        self.assertEqual(original["project-layout.json"], self.snapshot(self.project)["project-layout.json"])
+        self.assertEqual([], pkg.adapters.synchronize(self.project))
+        self.assertEqual(research, {p: (self.project / p).read_bytes() for p in research})
+
+    def test_layout_preserved_when_upstream_defaults_change(self):
+        config = json.loads((ROOT / "framework/distribution/project-layout-defaults.json").read_text())
+        config["manuscript"].update(directory="paper", figures="Figures", bibliography="paper/references.bib")
+        self.write(self.project, "project-layout.json", json.dumps(config).encode())
+        self.apply()
+        expected = (self.project / "project-layout.json").read_bytes()
+        path = self.source / "framework/distribution/project-layout-defaults.json"
+        defaults = json.loads(path.read_text()); defaults["manuscript"]["main"] = "new-default.tex"
+        path.write_text(json.dumps(defaults))
+        self.add_release_asset("templates/layout-update-test.md", b"Upstream addition\n")
+        self.apply()
+        self.assertEqual(expected, (self.project / "project-layout.json").read_bytes())
+        self.assertTrue((self.project / "templates/layout-update-test.md").is_file())
+        plan, _, _ = self.stage()
+        self.assertFalse(plan["conflicts"])
+        self.assertFalse(plan["changes"])
+        with self.assertRaisesRegex(pkg.PackageError, "never replaced"):
+            self.stage(resolutions={"project-layout.json": ("incoming", None)})
+
+    def test_invalid_layout_migration_refused_before_project_changes(self):
+        self.apply()
+        before = self.snapshot(self.project, True)
+        resolution = self.write(self.root, "invalid-layout.json", b'{"schema_version":2}')
+        plan, folder, sha = self.stage(resolutions={"project-layout.json": ("file", str(resolution))})
+        self.assertEqual("conflicts", plan["status"])
+        self.assertTrue(plan["conflicts"])
+        with self.assertRaises(pkg.PackageError):
+            install.apply_plan(folder / "plan.json", sha)
+        self.assertEqual(before, self.snapshot(self.project, True))
 
     def test_overlapping_package_and_local_edits_are_conflicts(self):
         self.apply()

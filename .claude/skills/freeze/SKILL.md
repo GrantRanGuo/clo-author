@@ -1,6 +1,7 @@
 ---
 name: "freeze"
-description: "Block edits outside specified directories for this session. Protects files from accidental changes during focused work. Activate with /freeze [dirs], deactivate with /freeze off."
+description: "Use /freeze with existing directories to restrict supported edits and recognized shell writes in this session. Use /freeze off to lift this restriction. Enforcement requires enabled, trusted hooks and a hook session ID."
+argument-hint: "<directory> [directory ...] | off"
 user-invocable: true
 ---
 

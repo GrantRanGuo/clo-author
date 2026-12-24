@@ -9,9 +9,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True  # A binding preview should leave a clean project untouched.
 
 from framework.runtime.context import context_from_event
-from framework.runtime.lifecycle import bound_document
+from framework.runtime.lifecycle import MAX_ENTRY_BYTES, bind_checkpoint, bound_document
 from framework.runtime.state import DEFAULT_TTL, load_state, update_state
 
 
@@ -29,6 +31,10 @@ def main(argv=None) -> int:
     for name in ("bind-plan", "bind-checkpoint"):
         bind = subcommands.add_parser(name)
         bind.add_argument("path", help="Existing project Markdown document, or off")
+        bind.add_argument("--dry-run", action="store_true", help="Preview without creating or changing session state")
+        if name == "bind-checkpoint":
+            bind.add_argument("--entry-stdin", action="store_true",
+                              help="Match one exact saved UTF-8 entry from stdin, including line endings (up to 1 MiB)")
     args = parser.parse_args(argv)
     try:
         ctx = context_from_event({"cwd": os.getcwd(), "session_id": args.session}, args.host, args.root)
@@ -37,15 +43,25 @@ def main(argv=None) -> int:
         if args.command == "status":
             print(json.dumps(load_state(ctx), indent=2, sort_keys=True))
             return 0
+        # Select the entry outside the short state lock. Capture rechecks the saved bytes.
+        binding = None
+        if args.command == "bind-checkpoint":
+            if args.entry_stdin and args.path == "off":
+                raise ValueError("Cannot combine --entry-stdin with off")
+            if args.path != "off":
+                entry = sys.stdin.buffer.read(MAX_ENTRY_BYTES + 1) if args.entry_stdin else None
+                binding = bind_checkpoint(ctx, args.path, entry)
+        elif args.command == "bind-plan" and args.path != "off":
+            binding = str(bound_document(ctx, args.path))
         now = time.time()
 
         def mutate(state):
             if args.command in ("bind-plan", "bind-checkpoint"):
                 key = "bound_plan" if args.command == "bind-plan" else "checkpoint"
-                if args.path == "off":
+                if binding is None:
                     state.pop(key, None)
                 else:
-                    state[key] = str(bound_document(ctx, args.path))
+                    state[key] = binding
                 state.pop("snapshot", None)
                 return
             guard = {"active": True, "expires_at": now + DEFAULT_TTL}
@@ -64,9 +80,17 @@ def main(argv=None) -> int:
             state.setdefault("guards", {})[args.command] = guard
             state["expires_at"] = now + DEFAULT_TTL
 
-        state = update_state(ctx, mutate, now=now)
-        print(json.dumps({"host": ctx.host, "session_id": ctx.session_id, "guards": state.get("guards", {}),
-                          "bound_plan": state.get("bound_plan"), "checkpoint": state.get("checkpoint")}, sort_keys=True))
+        dry_run = getattr(args, "dry_run", False)
+        if dry_run:
+            state = load_state(ctx, now=now)
+            mutate(state)
+        else:
+            state = update_state(ctx, mutate, now=now)
+        report = {"host": ctx.host, "session_id": ctx.session_id, "guards": state.get("guards", {}),
+                  "bound_plan": state.get("bound_plan"), "checkpoint": state.get("checkpoint")}
+        if dry_run:
+            report["dry_run"] = True
+        print(json.dumps(report, sort_keys=True))
         return 0
     except (OSError, ValueError, TypeError) as exc:
         print("clo-author: " + str(exc), file=sys.stderr)

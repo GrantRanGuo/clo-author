@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -43,6 +44,10 @@ class EvidenceTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(ROOT / "scripts/explainer_status.py"),
                                "--root", str(self.root), *args], capture_output=True, text=True, timeout=10)
 
+    def snapshot(self):
+        return {p.relative_to(self.root): p.read_bytes() if p.is_file() else None
+                for p in self.root.rglob("*")}
+
     def test_same_names_and_identical_bytes_do_not_share_identity(self):
         paths = [self.script, "scripts/python/main.py", "scripts/stata/main.do", "scripts/R/main.R"]
         records = []
@@ -68,6 +73,16 @@ class EvidenceTests(unittest.TestCase):
         paths_before_check = sorted(p.relative_to(self.root) for p in self.root.rglob("*"))
         self.check(first)
         self.assertEqual(paths_before_check, sorted(p.relative_to(self.root) for p in self.root.rglob("*")))
+
+    def test_failed_record_write_keeps_draft_and_prior_version_without_partial_copy(self):
+        self.capture()
+        self.put(self.draft, "# Revised explanation\n")
+        before = self.snapshot()
+        # Fail after the versioned Markdown copy has been created.
+        with patch.object(explain.json, "dump", side_effect=PermissionError("record write denied")):
+            with self.assertRaises(PermissionError):
+                self.capture()
+        self.assertEqual(before, self.snapshot())
 
     def test_declared_dependency_roles_and_explanation_changes_are_stale(self):
         evidence = []
@@ -207,6 +222,36 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(2, self.cli("check", "missing.json", "--script", self.script).returncode)
         self.assertEqual(2, self.cli("capture", "--script", "missing.py", "--explanation", self.draft).returncode)
 
+    def test_cli_version_paths_and_read_only_check_results(self):
+        gap = "Intermediate count not recorded"
+        saved = self.cli("capture", "--script", self.script, "--explanation", self.draft,
+                         "--evidence", "log=evidence/run.log", "--run-context", "run A",
+                         "--unknown", gap, "--json")
+        self.assertEqual(0, saved.returncode, saved.stderr)
+        record = json.loads(saved.stdout)["record"]
+        self.assertFalse(Path(record).is_absolute())
+        self.assertEqual("evidence.json", Path(record).name)
+        copy = Path(record).with_name("explanation.md")
+        self.assertEqual((self.root / self.draft).read_bytes(), (self.root / copy).read_bytes())
+
+        other = "scripts/other.py"
+        self.put(other, (self.root / self.script).read_text())
+        self.put("evidence/run.log", "revised\n")
+        before = self.snapshot()
+        checked = self.cli("check", record, "--script", self.script, "--json")
+        self.assertEqual(0, checked.returncode, checked.stderr)
+        result = json.loads(checked.stdout)
+        self.assertEqual("STALE", result["status"])
+        self.assertTrue(result["incomplete"])
+        self.assertEqual([gap], result["unknowns"])
+        copies = [a["path"] for a in result["artifacts"] if a["role"] == "explanation"]
+        self.assertEqual([copy.as_posix()], copies)
+        wrong = self.cli("check", record, "--script", other, "--json")
+        self.assertEqual(2, wrong.returncode)
+        self.assertEqual("", wrong.stdout)
+        self.assertIn("another script", wrong.stderr)
+        self.assertEqual(before, self.snapshot())
+
 
 class ExplainerPackageTests(unittest.TestCase):
     def test_distribution_contains_helper_role_and_skill_resources(self):
@@ -236,12 +281,15 @@ class ExplainerPackageTests(unittest.TestCase):
                 package.load_release(root)
             # Older schema-2 packages need not contain the newly optional workflow/helper.
             (root / "framework/skills/explain/workflow.md").unlink()
+            data["managed"].remove("framework/skills/explain/workflow.md")
+            data.update(schema_version=2, exclude=[])
+            manifest.write_text(json.dumps(data))
             registry = root / "framework/manifest.json"
             prior = json.loads(registry.read_text())
             prior["skills"] = [x for x in prior["skills"] if x["name"] != "explain"]
             prior["agents"] = [x for x in prior["agents"] if x["name"] != "explainer"]
             registry.write_text(json.dumps(prior))
-            self.assertNotIn("scripts/explainer_status.py", package.load_release(root))
+            self.assertNotIn("scripts/explainer_status.py", package.load_release(root, baseline=True))
 
 
 if __name__ == "__main__":

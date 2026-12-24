@@ -1,7 +1,7 @@
 ---
 name: "submit"
-description: "Submission pipeline — journal targeting, replication package, audit, and final gate. Replaces /submit, /target-journal, /audit-replication, /data-deposit."
-argument-hint: "[mode: target | package | audit | final] [journal name (optional)]"
+description: "Select a target journal, build or audit a replication package, or assess final submission readiness. Sending a paper or depositing files requires separate authorization."
+argument-hint: "target | package | audit | final [journal]"
 allowed-tools: "Read,Grep,Glob,Write,Bash,Task"
 ---
 
@@ -30,33 +30,24 @@ Output: Ranked list of 3 target journals with rationale.
 Save to `quality_reports/journal_recommendations_[date].md`
 
 ### `/submit package` — Build Replication Package
-Assemble AEA-compliant replication package.
+Prepare the requested replication package using the target requirements or the AEA template as a starting point.
 
-**Agents:** Coder + Verifier
+The Coder assembles the package. The coder-critic independently reviews substantive new or changed code. The Verifier checks the actual package and execution evidence.
 
 Produces:
 - Master script that runs all analyses end-to-end
 - README with data sources, computational requirements, instructions
 - Data documentation and codebook
-- Organized file structure per AEA standards
-Save to `manuscript/replication/`
+- A program and output index, including any supplementary steps
+
+Save under `replication/` in the configured manuscript directory unless the project specifies another location. Verify before claiming compliance.
 
 ### `/submit audit` — Audit Replication Package
 Verify replication package completeness.
 
 **Agent:** Verifier (submission mode — 10 checks)
 
-Checks:
-1. Master script exists and runs
-2. All tables reproduce
-3. All figures reproduce
-4. README complete
-5. Data documentation present
-6. Numbered script order
-7. Dependencies listed
-8. Runtime documented
-9. Output paths match paper references
-10. No hardcoded paths
+Use the numbered checks in `framework/skills/submit/templates/audit-10-checks.md`. Report check IDs, revision, status, evidence, blockers and reasons for exclusions in `quality_reports/verification_report.md` or the requested report. An audit alone leaves the package unchanged.
 
 ### `/submit final [journal]` — Final Submission Gate
 Full verification + score enforcement + submission checklist.
@@ -64,15 +55,10 @@ Full verification + score enforcement + submission checklist.
 Workflow:
 1. Identify applicable components under `framework/rules/quality.md`; reuse reviews only when their evidence matches the current artifacts, and complete missing or invalidated reviews
 2. Run replication audit
-3. After verification, evaluate the submission gate in `framework/rules/quality.md`; required missing, stale, or incomplete checks remain pending and block readiness
-4. Save gate summary to `quality_reports/quality_gate_[date].md`
-5. Generate HTML quality gate report and refresh dashboard:
-```bash
-python3 scripts/generate_html_report.py quality-gate quality_reports/quality_gate_[date].md
-python3 scripts/generate_dashboard.py
-```
-6. If PASS: generate cover letter draft + submission checklist
-7. If failed or pending: list blocking checks and continue independent authorized repairs or draft preparation; do not label the package submission-ready
+3. After verification, use the full submission policy in `framework/rules/quality.md`. Check each original report against the current artifacts. Keep required missing, stale or incomplete checks pending. Save a candidate `quality_reports/quality_gate_[date].md` from `templates/quality-report.md`, including the original referee paths, SHA-256 values from `framework.referee_handoff`, recommendations and exact scores. Preserve the review scope, revision, checks and exclusions.
+4. Always run `python3 -B -m framework.quality_gate quality_reports/quality_gate_[date].md --gate submission --revision '<current reviewed revision>' --paper-type '<assigned-type>'` from project root, even without HTML. Substitute the actual values verified against the assignment and include `--remediation` for that round. Report the recorded decision, checked result, warnings, calculations and evidence limits. Require exit 0 and `PASSED` for the current revision. On a conflict, preserve the record and reconcile under `quality.md` before rechecking. A missing or failed command leaves readiness unverified.
+5. Include the submission checklist and a draft cover letter for a passing final review when in scope. Mark unconfirmed declarations explicitly and obtain author confirmation before presenting them as facts. A failed or pending gate blocks readiness. Report blockers and continue independent authorized preparation.
+6. Generate HTML or refresh a dashboard only when requested or part of the active deliverable. For those outputs use `python3 scripts/generate_html_report.py quality-gate quality_reports/quality_gate_[date].md` or `python3 scripts/generate_dashboard.py` as appropriate. Use the actual printed path. Open a browser only within scope.
 
 ---
 
@@ -82,7 +68,7 @@ python3 scripts/generate_dashboard.py
 |----------|------|------|
 | Submission checklist | `templates/submission-checklist.md` | `/submit final` — pre-submission verification |
 | Cover letter | `templates/cover-letter.tex` | `/submit final` — draft cover letter |
-| Replication README | `templates/replication-readme.md` | `/submit package` — AEA-compliant README |
+| Replication README | `templates/replication-readme.md` | `/submit package` — replication documentation |
 | Audit checklist | `templates/audit-10-checks.md` | `/submit audit` — verifier submission mode |
 | Gotchas | `gotchas.md` | Always — known failure points |
 

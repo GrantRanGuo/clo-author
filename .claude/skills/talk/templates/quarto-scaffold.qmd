@@ -5,7 +5,8 @@ institute: "[Institution]"
 date: "[Date/Venue]"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    # When the project supplies custom.scss beside this deck, use [default, "custom.scss"].
+    theme: default
     slide-number: true
     navigation-mode: linear
     controls: true
@@ -14,15 +15,15 @@ format:
     center: false
     auto-stretch: true
     fig-align: center
-    fig-format: pdf
+    fig-format: png
     code-fold: true
     scrollable: false
     smaller: false
     transition: none
     width: 1600
     height: 900
-bibliography: ../../Bibliography_base.bib
-csl: apa.csl
+# Enable citations with the project's bibliography relative to this deck.
+# bibliography: "../../Bibliography_base.bib"
 ---
 
 ## Research Question {.center}
@@ -30,6 +31,8 @@ csl: apa.csl
 ::: {.callout-note appearance="minimal"}
 [One-sentence research question]
 :::
+
+<!-- [@example] -->
 
 ## What We Find
 
@@ -56,7 +59,7 @@ csl: apa.csl
 
 ## [Motivating Fact or Puzzle]
 
-![](../../manuscript/figures/fig_motivation.pdf){fig-align="center" width="80%"}
+<!-- ![Describe the figure](<../figures/figure.png>){fig-align="center" width="80%"} -->
 
 ::: {.notes}
 Speaker notes go here.
@@ -108,7 +111,7 @@ $$
 
 ## Main Result
 
-![](../../manuscript/figures/fig_main_result.pdf){fig-align="center" width="80%"}
+[Insert the verified main exhibit and explain the comparison.]
 
 ## [Result Interpretation]
 
@@ -126,7 +129,7 @@ $$
 
 ## [Robustness Check 1]
 
-![](../../manuscript/figures/fig_robustness.pdf){fig-align="center" width="80%"}
+[Explain what changes under this check and what remains uncertain.]
 
 ---
 
@@ -154,4 +157,4 @@ $$
 
 [Content for Q&A]
 
-## References
+<!-- ## References -->

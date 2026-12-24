@@ -29,8 +29,19 @@ Python 3.9 is the package compatibility floor. Use a maintained Python release
 for new environments. The commands above exercise the checkout on the local
 operating system. Hosted CI results require a separate hosted run.
 
+`test_talk_examples.py` renders the bundled examples in temporary directories.
+It uses Quarto for RevealJS and latexmk, XeLaTeX, Beamer, kpsewhich and pdftotext
+for PDF checks. The citation examples additionally use biblatex and Biber.
+An unavailable dependency leaves the corresponding build pending as a reported
+skip. Check the skip list before claiming coverage of both engines. These tests
+inspect output files and resource links. Visual review and rehearsal are separate.
+
 `test_project_installation.py` exercises the unified installer. The fixtures under
 `fixtures/` retain exact hashes and provenance: four original Claude-era guidance
 files are treated as data, and the captured schema-2 runtime tests format migration
 and old-tool refusal. These are representative compatibility fixtures, not a
 claim that every historical fork or native host has been tested.
+
+Use generic project names, bibliography filenames and synthetic content in new fixtures. Preserve alternate layouts, capitalization, spaces and nested-path coverage without copying a real research project's identity or data. Historical compatibility fixtures remain hash-checked evidence and are not rewritten to change their provenance.
+
+`test_scaffold_templates.py` checks that only explicit curated templates seed new projects, local research/history/state stay out of the payload, unsafe mappings and missing templates fail closed, and template changes invalidate staged creation. It also checks historical path-only manifest support. Project-specific migration reports belong in the separate non-distributed history area, indexed by `quality_reports/PROJECT_HISTORY.md`.

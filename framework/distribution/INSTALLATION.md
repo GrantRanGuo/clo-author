@@ -2,6 +2,40 @@
 
 Use the selected local release's `scripts/apply_clo_author.py`. It detects a new project, first-time adoption, a supported older Claude layout, or a versioned update. Both hosts use the same planner and recovery engine. Installation performs no download, Git write, native host invocation, or global configuration change.
 
+New-project skeletons use the exact `destination <- scaffold/destination` mappings in `scripts/scaffold_manifest.txt`. The curated files under `scaffold/` supply clean indices, ledgers and build examples. Working research files, local session state and migration reports are not seed sources. Missing templates stop creation rather than falling back to local files. The reviewed plan binds the real template bytes; adoption and upgrades do not copy these seeds over existing research.
+
+## Installation prerequisites
+
+Use a complete local release with [distribution schema 3](#destination-modes), Python 3.9 or later and a POSIX filesystem. Prefer a maintained Python release. The `new_research_project.sh` wrapper also needs Bash. The local planner works before you sign in to either host. Install research tools such as Stata or LaTeX only for tasks that use them.
+
+### Check the client for your chosen model
+
+Run `python3 --version` and, for the host you use, `codex --version` or `claude --version` in the terminal that will start the session. A desktop application can bundle a different client. If a model is missing, check the active executable with `command -v codex` or `command -v claude`, then confirm access in the intended account and workspace.
+
+| Model and sign-in | Documented client minimum | Version tested with this package |
+|---|---|---|
+| GPT-6.3 Astra with ChatGPT sign-in | [Codex CLI 0.177.1](https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits) | 0.180.0 |
+| Claude Fable 5.2 | [Claude Code 2.1.321](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan) | 2.1.353 |
+
+These model-specific examples were checked on 24 December 2026. Follow the linked provider guidance for later changes. The package inherits your host's model and reasoning settings. You can use another supported model. Installing the package leaves clients, subscriptions and model selections unchanged.
+
+## Writing profile for a new project
+
+Omit `--style-profile` to start with [Journal of Finance prose](../rules/content-standards.md#journal-of-finance-prose) and a blank personal guide. Explicit author, project and venue instructions, a populated guide and the manuscript's established voice take precedence. The prose default leaves the field, target journal and submission format open.
+
+To share an existing voice, select a Markdown file you have reviewed for this audience. Check examples, quotations and source paths before sharing. Both creation commands accept this option.
+
+```sh
+bash scripts/new_research_project.sh "Example study" --dest /path/to/projects --style-profile "/path/to/Reviewed voice.md" --dry-run
+python3 scripts/apply_clo_author.py plan --source . --project "/path/to/projects/Example study" --style-profile "/path/to/Reviewed voice.md" --stage /tmp/example-study-review
+```
+
+In the preview, `style_profile.source` identifies the personal guide. `neutral` means the uncalibrated template and `selected` means the file you supplied. The SHA-256 covers that file. `style_profile.prose_fallback` names the shared default for any choices left open.
+
+A staged plan records the local input path and verifies the digest again on apply. Keep the review directory private because it contains the selected content. If the guide changes, prepare a fresh plan. Existing projects retain their profiles during adoption, migration and upgrade. The option is available only for new projects.
+
+The selected guide is copied once into `framework/references/personal-style-guide.md`. Codex reads this project file and Claude uses the generated `.claude/references/personal-style-guide.md`. Both start with owner-only access and may travel with the project through Git or file sharing. The portable baseline holds the neutral release template. Metadata records the installed hash and permissions separately. Subsequent edits to the original guide do not sync to this project.
+
 ## Preview and apply
 
 ```sh
@@ -18,6 +52,8 @@ Application requires a conflict-free plan whose source, destination, and staged 
 
 ## Destination modes
 
+`project-layout.json` holds project-owned manuscript paths (see `framework/project-layout.md`). Ordinary updates preserve it. For an explicitly authorized setup or path migration, add `--resolve project-layout.json=/absolute/path/to/reviewed.json` to the plan command. The staged configuration is validated and native entrypoints/rule scopes are regenerated in the same transaction; existing research is never moved. This scoped exception does not permit replacing other project configuration during an upgrade.
+
 | Detected operation | Behavior |
 |---|---|
 | `new` | Missing or empty directory: create both adapters, the research skeleton, and version records. `--name`, `--field`, and `--institution` supply facts. The destination basename is the default name. |
@@ -25,7 +61,9 @@ Application requires a conflict-free plan whose source, destination, and staged 
 | `migrate` | Older Claude layout with `CLAUDE.md`, both workflow/agent rule files, and the `new-project` skill: expose overlaps for explicit resolution. These markers identify a compatible layout, not ownership or an exact historical version. |
 | `upgrade` | Valid recorded ancestry: compare old package, current local, and selected incoming content. Reuse the established three-way updater. |
 
-`--mode new|adopt|migrate|upgrade` asserts intent and refuses a mismatch. Malformed metadata, unsupported schemas, and missing/corrupt claimed baselines never silently become adoption. An older shared-source project without a recorded baseline may supply `--baseline /path/to/old-distribution`; a version string or commit label alone does not supply the old bytes. Distribution schema 1 is accepted only in this explicit baseline role. Install/update sources use distribution schema 2 with all required current runtime files.
+`--mode new|adopt|migrate|upgrade` asserts intent and refuses a mismatch. Malformed metadata, unsupported schemas, and missing/corrupt claimed baselines never silently become adoption.
+
+For a new installation or update, use a source with **distribution schema 3** in `framework/distribution.json` and all required runtime files. If an older shared-source project lacks a recorded baseline, supply the complete old distribution with `--baseline /path/to/old-distribution`. The installer accepts distribution schemas 1 and 2 only for this explicit baseline reconstruction. A version string or commit label alone cannot supply the old files.
 
 Historical scaffolder records are also supported for `migrate`: `.clo-author.json` must contain the five string fields `scaffolded_from`, `clo_author_commit`, `clo_author_commit_date`, `scaffolded_on`, and `project_name`, with only an optional string `note`. Values must be nonempty single-line text; the commit must be 7–40 hexadecimal characters and both dates valid `YYYY-MM-DD` dates. There must be no schema/file-ownership claims, shared manifest, generated registry, or nonempty baseline directory, and all four legacy-layout anchors must exist. Empty baseline directories left after rollback do not establish ancestry. Other historical formats still require separate assessment; removing metadata is not a migration procedure.
 
@@ -45,9 +83,53 @@ Resolve exact affected paths in a **new** plan:
 
 Native output customizations usually belong in the corresponding canonical source; resolving only the generated file would be undone by the next render. Existing project profiles remain protected. Unknown extensions are not deleted. Invalid existing project facts require a merged file with the required fields; the tool does not discard the old document. Legacy instructions require an explicit retain-or-merge choice because old package defaults may conflict with new guidance.
 
-First installation merges missing hook declarations into existing native configuration and preserves unrelated keys, permissions, disabled flags, and changed matchers. The same command is not added again under a broader matcher. `--hooks preserve` retains existing configuration, including its absence; malformed retained settings are reported as configuration errors in the plan and status. Invalid incoming hook defaults prevent planning. Neither option enables native trust. Later upgrades preserve configuration and report changed package hook defaults for a separate configuration edit.
+First installation merges missing hook declarations into existing native configuration and preserves unrelated keys, permissions, disabled flags, and changed matchers. Later upgrades retain existing configuration and report changed package defaults for review.
+
+### Resolve duplicate Claude hooks
+
+The normal preview checks the proposed `.claude/settings.json` for overlapping registrations of the same package handler within each event. For example, an older `protect-files.sh` and the current guard can both run on `Edit`. The preview lists the event, matcher and commands under `configuration_actions` and identifies the settings file as a conflict.
+
+```sh
+python3 /path/to/clo-author/scripts/apply_clo_author.py plan --source /path/to/clo-author --project '/path/to/Research Project' --hooks deduplicate --stage /tmp/clo-hook-review
+```
+
+Review `diffs/.claude/settings.json.diff` and apply the staged plan with its printed hash. The repair keeps an enabled package registration that covers the duplicate's matcher. It removes redundant direct registrations and known forwarding wrappers with verified contents and options. Use the same updater's `rollback` command and the returned backup ID to restore the original settings and permissions. A repeat preview checks the result.
+
+Overlapping custom matchers, changed wrappers and conditional commands can require manual review. To retain the project's registrations deliberately, use `--hooks preserve`. This also preserves absent and disabled configurations. The check covers the shared project settings file. Local overrides, plugins and user-level hooks have their own scopes. Use actual Claude events to verify dispatch.
+
+### Resolve duplicate Codex roles
+
+The normal preview reports unregistered roles that collide with package role names. It compares an unprefixed role such as `.codex/agents/coder.toml` with its managed `clo-coder.toml` replacement. The findings under `configuration_actions` show whether the definition is a verified duplicate. `status` also lists these findings under `codex_role_conflicts`.
+
+```sh
+python3 /path/to/clo-author/scripts/apply_clo_author.py plan --source /path/to/clo-author --project '/path/to/Research Project' --roles deduplicate --stage /tmp/clo-role-review
+```
+
+Review the role deletions in `diffs/.codex/agents/` and the retained replacements in `comparisons/`. Apply the reviewed plan hash with the ordinary `apply` command. The transaction backs up each original file and records its permissions. Use the returned backup ID with `rollback` to restore it. Repeating `plan` verifies that the role conflicts are resolved.
+
+Automatic repair requires matching names, descriptions and instructions after the known importer formatting and host command conversions. It accepts the package's generated strings and the importer's multiline strings. Extra fields, edited instructions and other TOML layouts require review. During a versioned update, comparison can also use a hash-verified installed role while its managed replacement receives new upstream guidance. Unrelated project roles retain their existing files.
+
+Both `apply_clo_author.py` and `upgrade_project.py` support the option. `--hooks deduplicate --roles deduplicate` can stage both repairs together. The original path-specific `--take-upstream` role-retirement option remains available during adoption or legacy migration.
 
 An existing `.github/workflows/compile-paper.yml` remains project-owned during default adoption. `--paper-ci` explicitly includes that package feature; differing existing content still requires resolution. New scaffolds retain their existing paper-workflow default. Adoption's CI exclusion persists through later package updates.
+
+## Check an existing project
+
+Before applying an update, inspect preserved files alongside the proposed changes. Try the update in a disposable project with representative configuration and synthetic research files. Run the checks below from the updated project's root.
+
+- **Exploration index.** Existing projects keep `explorations/README.md`. Compare its workflow paragraphs with the [current exploration rule](../rules/explorations.md) and the incoming template's `scaffold/explorations/README.md`. Earlier instructions can mention a 60/100 threshold or require a summary and promotion table every time. Preserve the project index and local decisions. If a correction is authorized, reconcile just the outdated guidance. Record diagnostics for inspection or cleaning, summarize estimates and include a Promotion Request table only for manuscript candidates.
+- **Promotion history.** If the project has a promotion ledger, check its location with `python3 scripts/project_layout.py show`. Run `python3 scripts/promote.py verify` from the project root and inspect warnings even on exit 0. Run `python3 scripts/promote.py verify --strict` to check the stricter outcome. A warning such as `NO-SCRIPT-HASH` makes strict verification exit 1. Check the original producing run and inputs. Today’s script hash alone cannot identify the version used in an earlier run. Leave unresolved attribution open and preserve the ledger. An append-only correction requires the PI's explicit authorization for that result and operation.
+- **Local configuration.** Review custom profiles, permissions, disabled hooks, role conflicts and layout paths. Keep the backup ID from an authorized apply and repeat the preview. Investigate any unexpected changes before continuing. See [recovery](#status-updates-and-recovery) if a transaction was interrupted.
+
+## Check native operation
+
+Start the host in the installed project root. Review the hook commands and [runtime coverage](../runtime/README.md) before trusting them.
+
+1. **Codex.** Review folder trust first. A skill can load while project hooks and roles are unavailable. Then use `/hooks` to inspect the sources and review each new or changed definition. [Codex tracks hook trust separately](https://learn.chatgpt.com/docs/hooks). Preserve disabled and custom settings. Never bypass hook review.
+2. **Claude Code.** Review project settings, local overrides and applicable host policy. Natural-language routing may request permission to invoke a skill. For an explicit explanation task you can name `/explain` at the outset. If permission is withheld, stop the affected action and report what remains pending. Do not retry through another route.
+3. **Either host.** In a fresh session, run `python3 scripts/hook_status.py` from the project root. Match observations to the current host and session. `matches_package` describes the declaration. Confirm actual execution with native events and matching receipts. A startup receipt alone leaves tool protection unverified. On a disposable project, a harmless edit through a covered native file tool should produce a pre-tool guard receipt and a matching post-tool receipt. Check the individual tool result and file even when the turn reports success.
+
+The installer never grants permission to change raw inputs, promote results or upload a draft. Keep raw inputs immutable. Require explicit PI authorization for a specific promotion and [separate approval for every Overleaf push](../overleaf.md) after showing the exact draft diff, destination and plan.
 
 ## Status, updates, and recovery
 

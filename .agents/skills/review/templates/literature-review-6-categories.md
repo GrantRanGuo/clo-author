@@ -8,6 +8,8 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 
 ---
 
+Check the actual `quality_reports/literature/{project}/annotated_bibliography.md` or recorded equivalent against `framework/skills/discover/templates/lit-review-entry.md`. Cite its revision and paths in `literature_review.md` alongside the new bibliography under `framework/rules/permissions.md`. Keep the discovery BibTeX export separate from the configured manuscript bibliography.
+
 ## 1. Coverage Gaps
 
 - Missing subfields or adjacent literatures
@@ -42,7 +44,7 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 
 ## 5. Categorization Quality
 
-- Proximity scores reasonable?
+- Do new records pair a rank with its category under `framework/rules/reference.md` (1 closest)? Preserve ambiguous legacy values until the original convention is known. Check CORE evidence for direct competitors, closely related papers and any relied-upon method, estimate or result, regardless of rank.
 - Literature organized in a way that supports the paper's argument?
 - Frontier map accurately identifies gaps?
 
@@ -59,7 +61,10 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 ## Report Format
 
 ```markdown
-# Literature Review -- librarian-critic
+# Literature Review
+**Reviewer:** [actual reviewer and role]
+**Artifact / revision:** [source path and revision]
+**Score status:** [final / provisional]
 **Date:** [YYYY-MM-DD]
 **Score:** [XX/100, or provisional if required checks are pending]
 
@@ -73,5 +78,5 @@ Apply `../references/review-contract.md`: complete applicable checks, retain pen
 ## Score Breakdown
 - Starting: 100
 - [Deductions]
-- **Final: XX/100**
+- [Outstanding checks and effect on readiness]
 ```

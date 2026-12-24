@@ -21,11 +21,24 @@ import argparse
 import json
 import os
 import re
+import stat
 import sys
 from datetime import datetime
+from decimal import Decimal
 from html import escape
 from pathlib import Path
-from textwrap import dedent
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from framework.quality_gate import REFERENCE_DIRS, gate_status, parse_quality_gate as read_scorecard
+from framework.referee_reports import read_referee, referee_role, report_fields
+from framework.review_records import (
+    field as extract_field, literature_entries, report_lines, review_metadata,
+    review_state, section as extract_section,
+)
+from scripts.generate_dashboard import (
+    build_quality_panel, directory_handle, file_info,
+    publish_dashboard, read_local_text, referee_details, score_color, score_pill_class, status_pill_class,
+)
 
 
 def find_base_dir():
@@ -34,8 +47,8 @@ def find_base_dir():
 
 def load_base_assets():
     base = find_base_dir()
-    css = (base / "styles.css").read_text() if (base / "styles.css").exists() else ""
-    js = (base / "components.js").read_text() if (base / "components.js").exists() else ""
+    css = read_local_text(base / "styles.css")
+    js = read_local_text(base / "components.js")
     return css, js
 
 
@@ -43,46 +56,26 @@ def load_base_assets():
 
 def md_to_html(text):
     """Minimal markdown to HTML: bold, italic, code, links, paragraphs."""
+    text = escape(text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'\*(.+?)\*', r'<em>\1</em>', text)
     text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', text)
+    text = re.sub(r'\[([^\]]+)\]\(((?:https?://|#|\.{1,2}/)[^)]+)\)', r'<a href="\2">\1</a>', text)
     paragraphs = text.strip().split("\n\n")
     return "".join(f"<p>{p.strip()}</p>" for p in paragraphs if p.strip())
 
 
-def extract_field(text, field):
-    m = re.search(rf'\*\*{re.escape(field)}:\*\*\s*(.+)', text)
-    return m.group(1).strip() if m else ""
 
-
-def extract_section(text, heading):
-    pattern = rf'^##\s+{re.escape(heading)}\s*\n(.*?)(?=\n##\s|\Z)'
-    m = re.search(pattern, text, re.MULTILINE | re.DOTALL)
-    return m.group(1).strip() if m else ""
-
-
-def extract_table_rows(text):
-    rows = []
-    for line in text.split("\n"):
-        if "|" in line and "---" not in line:
-            cols = [c.strip() for c in line.split("|") if c.strip()]
-            if cols and not cols[0].lower().startswith("dimension") and not cols[0].lower().startswith("---"):
-                rows.append(cols)
-    return rows
 
 
 def parse_major_comments(text):
     comments = []
-    parts = re.split(r'\n(\d+)\.\s+\*\*', text)
-    if len(parts) < 2:
-        parts = re.split(r'\n(\d+)\.\s+', text)
-
+    parts = re.split(r'^(\d+)[.)][ \t]+', text, flags=re.M)
     i = 1
     while i < len(parts) - 1:
         num = parts[i]
         body = parts[i + 1] if i + 1 < len(parts) else ""
-        title_match = re.match(r'(.+?)\*\*\s*\n?(.*)', body, re.DOTALL)
+        title_match = re.match(r'\*\*([^\n]+?)\*\*\s*(.*)', body, re.DOTALL)
         if title_match:
             title = title_match.group(1).strip()
             rest = title_match.group(2).strip()
@@ -91,15 +84,7 @@ def parse_major_comments(text):
             title = lines[0].strip().rstrip("*").strip()
             rest = lines[1].strip() if len(lines) > 1 else ""
 
-        cwcm_match = re.search(
-            r'\*\*What would change my mind:\*\*\s*(.*?)(?=\n\d+\.\s|\Z)',
-            rest, re.DOTALL
-        )
-        if not cwcm_match:
-            cwcm_match = re.search(
-                r'- \*\*What would change my mind:\*\*\s*(.*?)(?=\n\d+\.\s|\Z)',
-                rest, re.DOTALL
-            )
+        cwcm_match = re.search(r'(?:-+ )?\*\*What would change my mind:\*\*\s*(.*)', rest, re.DOTALL)
 
         main_text = rest
         cwcm_text = ""
@@ -143,125 +128,62 @@ def parse_bullet_list(text):
 
 # ---------- Peer Review Parser ----------
 
+def _parse_referee(text, role):
+    data = read_referee(text, role)
+    clean = "\n".join(report_lines(text))
+    if data["score_audit"]["format"] == "legacy":
+        data["legacy_text"] = clean
+    major = extract_section(clean, "Major Comments") or extract_section(clean, "Major Issues")
+    minor = extract_section(clean, "Minor Comments") or extract_section(clean, "Minor Issues")
+    data.update(summary=extract_section(clean, "Summary"), major_comments=parse_major_comments(major),
+                minor_comments=parse_numbered_list(minor),
+                questions=parse_numbered_list(extract_section(clean, "Questions for the Authors")),
+                strengths=extract_section(clean, "What the Paper Gets Right"),
+                remediation=extract_section(clean, "R&R Mode Addendum"))
+    return data
+
+
 def parse_methods_referee(text):
-    data = {
-        "date": extract_field(text, "Date"),
-        "paper": extract_field(text, "Paper"),
-        "paper_type": extract_field(text, "Paper type"),
-        "design": extract_field(text, "Design"),
-        "recommendation": extract_field(text, "Recommendation"),
-        "score": 0,
-        "summary": "",
-        "dimensions": [],
-        "sanity_checks": [],
-        "major_comments": [],
-        "minor_comments": [],
-        "technical_suggestions": [],
-        "questions": [],
-    }
-
-    score_str = extract_field(text, "Overall Score")
-    m = re.match(r'(\d+)', score_str)
-    if m:
-        data["score"] = int(m.group(1))
-
-    data["summary"] = extract_section(text, "Summary")
-
-    dim_section = extract_section(text, "Dimension Scores")
-    for row in extract_table_rows(dim_section):
-        if len(row) >= 4 and row[0] != "**Weighted**" and "Weighted" not in row[0]:
-            try:
-                data["dimensions"].append({
-                    "name": row[0].strip("*").strip(),
-                    "weight": row[1].strip().rstrip("%"),
-                    "score": int(re.search(r'\d+', row[2]).group()),
-                    "notes": row[3] if len(row) > 3 else "",
-                })
-            except (ValueError, AttributeError):
-                pass
-
-    sanity_section = extract_section(text, "Sanity Check Results")
-    for line in sanity_section.split("\n"):
-        m = re.match(r'- \*\*(\w+):\*\*\s*(\w+)\.?\s*(.*)', line)
-        if m:
-            data["sanity_checks"].append({
-                "name": m.group(1),
-                "status": m.group(2),
-                "detail": m.group(3).strip(),
-            })
-
-    major_section = extract_section(text, "Major Comments")
-    data["major_comments"] = parse_major_comments(major_section)
-
-    minor_section = extract_section(text, "Minor Comments")
-    data["minor_comments"] = parse_numbered_list(minor_section)
-
-    tech_section = extract_section(text, "Technical Suggestions")
-    data["technical_suggestions"] = parse_bullet_list(tech_section)
-
-    q_section = extract_section(text, "Questions for the Authors")
-    data["questions"] = parse_numbered_list(q_section)
-
+    data = _parse_referee(text, "methods")
+    data["design"] = extract_field(text, "Design/Approach") or extract_field(text, "Design")
+    data["technical_suggestions"] = parse_bullet_list(extract_section(text, "Technical Suggestions"))
+    data["sanity_checks"] = []
+    notes = []
+    for line in extract_section(text, "Sanity Check Results").splitlines():
+        match = re.match(r'- \*\*([^:]+):\*\*\s*(\w+)\.?\s*(.*)', line)
+        if match:
+            data["sanity_checks"].append(dict(name=match[1], status=match[2], detail=match[3].strip()))
+        else:
+            notes.append(line)
+    data["sanity_notes"] = "\n".join(notes)
     return data
 
 
 def parse_domain_referee(text):
-    data = {
-        "date": extract_field(text, "Date"),
-        "paper": extract_field(text, "Paper"),
-        "field": extract_field(text, "Field"),
-        "calibrated_to": extract_field(text, "Calibrated to"),
-        "recommendation": extract_field(text, "Recommendation"),
-        "score": 0,
-        "summary": "",
-        "dimensions": [],
-        "major_comments": [],
-        "minor_comments": [],
-        "missing_literature": [],
-        "questions": [],
-    }
-
-    score_str = extract_field(text, "Overall Score")
-    m = re.match(r'(\d+)', score_str)
-    if m:
-        data["score"] = int(m.group(1))
-
-    data["summary"] = extract_section(text, "Summary")
-
-    dim_section = extract_section(text, "Dimension Scores")
-    for row in extract_table_rows(dim_section):
-        if len(row) >= 4 and "Weighted" not in row[0]:
-            try:
-                data["dimensions"].append({
-                    "name": row[0].strip("*").strip(),
-                    "weight": row[1].strip().rstrip("%"),
-                    "score": int(re.search(r'\d+', row[2]).group()),
-                    "notes": row[3] if len(row) > 3 else "",
-                })
-            except (ValueError, AttributeError):
-                pass
-
-    major_section = extract_section(text, "Major Comments")
-    data["major_comments"] = parse_major_comments(major_section)
-
-    minor_section = extract_section(text, "Minor Comments")
-    data["minor_comments"] = parse_numbered_list(minor_section)
-
-    lit_section = extract_section(text, "Missing Literature")
-    data["missing_literature"] = parse_bullet_list(lit_section)
-
-    q_section = extract_section(text, "Questions for the Authors")
-    data["questions"] = parse_numbered_list(q_section)
-
+    data = _parse_referee(text, "domain")
+    data["field"] = extract_field(text, "Field")
+    data["calibrated_to"] = extract_field(text, "Calibrated to")
+    data["missing_literature"] = parse_bullet_list(extract_section(text, "Missing Literature"))
     return data
 
 
 def parse_editorial_decision(text):
+    fields = report_fields(text)
+    identifiers = [extract_field(fields, key, conflict="Conflicting values")
+                   for key in ("Artifact / revision", "Revision", "Artifact", "Paper", "Round", "Decision")]
     data = {
-        "date": extract_field(text, "Date"),
-        "journal": extract_field(text, "Journal"),
-        "paper": extract_field(text, "Paper"),
-        "decision": extract_field(text, "Decision"),
+        "conflict": "Conflicting values" in identifiers,
+        "revision": (extract_field(fields, "Artifact / revision") or extract_field(fields, "Revision")
+                     or extract_field(fields, "Artifact")),
+        "limits": extract_section(text, "Calculation and evidence limits"),
+        "sources": extract_field(fields, "Reports"),
+        "round": extract_field(fields, "Round"),
+        "remaining": extract_section(text, "Remaining Concerns"),
+        "rationale": extract_section(text, "Decision Rationale"),
+        "date": extract_field(fields, "Date"),
+        "journal": extract_field(fields, "Journal"),
+        "paper": extract_field(fields, "Paper"),
+        "decision": review_metadata(fields)["decision"],
         "assessment": "",
         "referee_summary": "",
         "must_address": [],
@@ -271,7 +193,8 @@ def parse_editorial_decision(text):
         "timeline": "",
     }
 
-    data["assessment"] = extract_section(text, "Editor's Assessment")
+    data["assessment"] = (extract_section(text, "Editor's Assessment")
+                          or extract_section(text, "Editor's Assessment of the Revision"))
     data["referee_summary"] = extract_section(text, "Referee Summary")
 
     concerns = extract_section(text, "Concerns Classification")
@@ -294,27 +217,29 @@ def parse_editorial_decision(text):
 
 # ---------- Peer Review HTML Builder ----------
 
-def score_color(score):
-    if score >= 90: return "var(--accept)"
-    if score >= 80: return "var(--minor-rev)"
-    if score >= 65: return "var(--major-rev)"
-    return "var(--reject)"
+def report_json(data):
+    return json.dumps(data).replace("<", "\\u003c")
 
 
-def score_pill_class(score):
-    if score >= 90: return "pill-accept"
-    if score >= 80: return "pill-minor"
-    if score >= 65: return "pill-major"
-    return "pill-reject"
+def score_label(data):
+    if data["score"] is None:
+        return "Not reported"
+    return f'{data["score"]:g}/100' + (" (provisional)" if data.get("provisional") else "")
+
+
+def review_context(data):
+    fields = (("status", "Status"), ("assignment", "Assignment"),
+              ("scope", "Scope"), ("revision", "Revision"), ("mode", "Review mode"),
+              ("evidence", "Evidence"), ("pending", "Pending or excluded"),
+              ("numerical", "Numerical discipline"), ("escalation", "Completion and escalation"))
+    return "".join(f"<p><strong>{label}</strong> {escape(data[key])}</p>"
+                   for key, label in fields if data.get(key))
 
 
 def decision_pill_class(decision):
-    d = decision.lower()
-    if "accept" in d and "major" not in d and "minor" not in d: return "pill-accept"
-    if "minor" in d: return "pill-minor"
-    if "major" in d: return "pill-major"
-    if "reject" in d: return "pill-reject"
-    return "pill-neutral"
+    return {"accept": "pill-accept", "minor": "pill-minor", "minor revisions": "pill-minor",
+            "major": "pill-major", "major revisions": "pill-major", "reject": "pill-reject"
+            }.get(decision.strip().lower(), "pill-neutral")
 
 
 def sanity_pill_class(status):
@@ -327,16 +252,19 @@ def sanity_pill_class(status):
 def build_dimension_bars(dimensions):
     html = ""
     for d in dimensions:
-        color = score_color(d["score"])
-        pct = d["score"]
+        points = d["score"]
+        valid = re.fullmatch(r"\d+(?:\.\d+)?", points) and Decimal(points) <= 100
+        pct = points if valid else "0"
+        color = score_color(Decimal(points) if valid else None)
+        weight = escape(d["weight"]) + "%" if d["weight"] else "Weight unavailable"
         html += f"""
       <div style="margin-bottom:14px">
         <div class="flex-between" style="margin-bottom:4px">
           <div>
             <span style="font-size:13.5px;color:var(--slate);font-weight:500">{escape(d['name'])}</span>
-            <span style="font-family:var(--mono);font-size:11px;color:var(--g500)">{d['weight']}%</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--g500)">{weight}</span>
           </div>
-          <span style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--slate)">{d['score']}</span>
+          <span style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--slate)">{escape(points or "Missing")}</span>
         </div>
         <div class="score-bar-track">
           <div class="score-bar-fill" style="width:{pct}%;background:{color}"></div>
@@ -386,7 +314,7 @@ def build_sanity_checks_html(checks):
           <span style="font-weight:600;font-size:14px;color:var(--slate)">{escape(ch['name'])}</span>
           <span class="pill {pcls}">{escape(ch['status'])}</span>
         </div>
-        <div style="font-size:12.5px;color:var(--g700);line-height:1.5">{escape(ch['detail'][:200])}</div>
+        <div style="font-size:12.5px;color:var(--g700);line-height:1.5">{escape(ch['detail'])}</div>
       </div>"""
     html += "</div>"
     return html
@@ -397,6 +325,12 @@ def build_editorial_tab(ed):
 
     assessment_html = md_to_html(ed["assessment"]) if ed["assessment"] else ""
     ref_summary_html = md_to_html(ed["referee_summary"]) if ed["referee_summary"] else ""
+    sources = "".join(f"<p><strong>{label}</strong> {escape(ed[key])}</p>"
+                      for key, label in (("revision", "Revision"), ("round", "Round"), ("sources", "Reports"))
+                      if ed.get(key))
+    revision_html = "".join(f"<h3>{label}</h3>{md_to_html(ed[key])}"
+                            for key, label in (("remaining", "Remaining Concerns"), ("rationale", "Decision Rationale"))
+                            if ed.get(key))
 
     must_html = ""
     if ed["must_address"]:
@@ -458,18 +392,22 @@ def build_editorial_tab(ed):
         {'background:#fce4e4;border:1.5px solid #f5b0b0' if 'reject' in ed['decision'].lower() else
          'background:#fdecd7;border:1.5px solid var(--oat)' if 'major' in ed['decision'].lower() else
          'background:#fef8e1;border:1.5px solid #f5e6a3' if 'minor' in ed['decision'].lower() else
-         'background:#e8f5e9;border:1.5px solid #c3e6cb'}">
+         'background:#e8f5e9;border:1.5px solid #c3e6cb' if dcls == 'pill-accept' else
+         'background:var(--g100);border:1.5px solid var(--g300)'}">
         <div style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--g500);margin-bottom:4px">Decision</div>
-        <div style="font-family:var(--serif);font-size:24px;font-weight:500;color:var(--slate)">{escape(ed['decision'])}</div>
+        <div style="font-family:var(--serif);font-size:24px;font-weight:500;color:var(--slate)">{escape(ed['decision'] or ed.get('qualification') or 'No editorial decision recorded')}</div>
         <div style="font-size:13px;color:var(--g500);margin-top:4px">{escape(ed['journal'])}</div>
       </div>
 
+      {sources}
       <h3>Editor's Assessment</h3>
       <div style="font-size:14.5px;color:var(--g700);line-height:1.65;margin-bottom:28px">{assessment_html}</div>
 
       {"<h3>Referee Summary</h3><div style='font-size:14px;color:var(--g700);line-height:1.6;margin-bottom:28px'>" + ref_summary_html + "</div>" if ref_summary_html else ""}
+      {"<h3>Calculation and evidence limits</h3>" + md_to_html(ed["limits"]) if ed.get("limits") else ""}
 
-      <h3>Concerns Classification</h3>
+      {revision_html}
+      {"<h3>Concerns Classification</h3>" if must_html or should_html or may_html else ""}
       {must_html}
       {should_html}
       {may_html}
@@ -479,11 +417,11 @@ def build_editorial_tab(ed):
     </div>"""
 
 
-def build_referee_tab(data, tab_id, is_methods=False):
-    scls = score_pill_class(data["score"])
-    color = score_color(data["score"])
+def build_referee_tab(data, tab_id, is_methods=False, active=False):
+    final = data["score_audit"]["score"]
+    color = score_color(Decimal(final) if final else None)
     rec = data["recommendation"]
-    rcls = decision_pill_class(rec)
+    rcls = "pill-neutral" if data["provisional"] else decision_pill_class(rec)
 
     badges = f'<span class="pill {rcls}">{escape(rec)}</span>'
     if is_methods:
@@ -495,8 +433,9 @@ def build_referee_tab(data, tab_id, is_methods=False):
     dims_html = build_dimension_bars(data.get("dimensions", []))
 
     sanity_html = ""
-    if is_methods and data.get("sanity_checks"):
+    if is_methods and (data.get("sanity_checks") or data.get("sanity_notes")):
         sanity_html = f"<h3>Sanity Checks</h3>{build_sanity_checks_html(data['sanity_checks'])}"
+        sanity_html += md_to_html(data["sanity_notes"])
 
     major_html = ""
     if data.get("major_comments"):
@@ -513,19 +452,26 @@ def build_referee_tab(data, tab_id, is_methods=False):
         extra_sections += f"<h3>Missing Literature</h3>{build_simple_list(data['missing_literature'], ordered=False)}"
     if data.get("questions"):
         extra_sections += f"<h3>Questions for the Authors</h3>{build_simple_list(data['questions'])}"
+    for key, label in (("strengths", "What the Paper Gets Right"), ("remediation", "R&amp;R Mode Addendum")):
+        if data.get(key):
+            extra_sections += f"<h3>{label}</h3>{md_to_html(data[key])}"
+    if data.get("legacy_text"):
+        extra_sections += ('<details><summary>Legacy report text · excludes quotes and code blocks</summary>'
+                           '<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'
+                           + escape(data["legacy_text"]) + '</pre></details>')
 
     return f"""
-    <div id="{tab_id}" class="tab-content">
+    <div id="{tab_id}" class="tab-content{' active' if active else ''}">
       <div class="flex-between" style="margin-bottom:20px">
         <div>{badges}</div>
         <div style="text-align:right">
-          <span style="font-family:var(--mono);font-size:32px;font-weight:700;color:{color}">{data['score']}</span>
-          <span style="font-family:var(--mono);font-size:13px;color:var(--g500)">/100</span>
+          <span style="font-family:var(--mono);font-size:22px;font-weight:700;color:{color}">{escape(final + '/100' if final else 'Score withheld')}</span>
         </div>
       </div>
 
       <div style="font-size:14.5px;color:var(--g700);line-height:1.65;margin-bottom:28px">{md_to_html(data.get('summary', ''))}</div>
 
+      {review_context(data)}
       <h3>Dimension Scores</h3>
       <div style="margin-bottom:8px">{dims_html}</div>
 
@@ -536,63 +482,102 @@ def build_referee_tab(data, tab_id, is_methods=False):
     </div>"""
 
 
+def _pair_warning(reviews, editorial):
+    """Only compare explicitly combined records. History has no implicit pairs."""
+    if editorial.get("conflict"):
+        return "Conflicting editorial metadata."
+    records = [*reviews, editorial]
+    if len({r["revision"] for r in records if r.get("revision")}) > 1:
+        return "Revision labels differ. The reports may refer to different versions."
+    if len({" ".join(r["paper"].casefold().split()) for r in records if r.get("paper")}) > 1:
+        return "Paper titles differ."
+    current = [r["score_audit"] for r in reviews if r["score_audit"]["format"] == "v1"]
+    if len({(a["paper_type"], a["remediation"]) for a in current}) > 1:
+        return "Different paper types or review rounds supplied."
+    if current and editorial.get("decision"):
+        label = editorial.get("round", "")
+        revised = re.search(r"R&R|remediation|second round|round [2-9]\b", label, re.I)
+        initial = re.search(r"first[- ]round|round 1\b|new submission", label, re.I)
+        if (revised and not current[0]["remediation"]) or (initial and current[0]["remediation"]):
+            return "Editorial and referee rounds differ."
+        if any(not a["checks_complete"] for a in current):
+            return "Incomplete or stale referee review."
+    return ""
+
+
+def _unpaired(review, warning):
+    if review is None:
+        return None
+    audit = review["score_audit"]
+    state = "pending" if audit["state"] == "calculated" else audit["state"]
+    return dict(review, score=None, provisional=True, score_audit=dict(
+        audit, state=state, score=None, reconciliation_required=True,
+        warnings=[*audit["warnings"], warning + " Check the original assignments."]))
+
+
 def build_peer_review_html(domain, methods, editorial):
     css, js = load_base_assets()
 
-    paper_title = editorial.get("paper") or methods.get("paper") or (domain.get("paper") if domain else "")
-    date = editorial.get("date") or methods.get("date") or ""
+    recorded = editorial.get("decision", "")
+    warning = _pair_warning([r for r in (domain, methods) if r], editorial)
+    if warning:
+        domain, methods = _unpaired(domain, warning), _unpaired(methods, warning)
+        editorial = dict(editorial, decision="", qualification="Editorial record unmatched")
+    reviews = [item for item in (domain, methods) if item]
+    paper_title = editorial.get("paper") or next((r["paper"] for r in reviews if r["paper"]), "")
+    date = editorial.get("date") or next((r["date"] for r in reviews if r["date"]), "")
     journal = editorial.get("journal", "")
     decision = editorial.get("decision", "")
 
     has_domain = domain is not None
     has_methods = methods is not None
 
-    avg_score = None
-    scores = []
-    if has_domain and domain.get("score"):
-        scores.append(domain["score"])
-    if has_methods and methods.get("score"):
-        scores.append(methods["score"])
-    if scores:
-        avg_score = sum(scores) / len(scores)
+    # Retain the old JSON mean solely for archives containing only headlines.
+    archive = all(r["score_audit"]["format"] == "legacy" and not r["dimensions"] for r in reviews)
+    scores = [r["score"] for r in reviews if archive and r["score"] is not None]
+    avg_score = sum(scores) / len(scores) if scores else None
+    provisional = any(r["provisional"] for r in reviews)
 
-    tabs = ['<button class="tab active" data-target="editorial">Editorial Decision</button>']
+    show_editor = bool(recorded or editorial.get("assessment") or editorial.get("referee_summary")
+                       or editorial.get("limits") or not reviews)
+    tabs = []
+    if show_editor:
+        tabs.append(("editorial", "Editorial Decision"))
     if has_domain:
-        tabs.append('<button class="tab" data-target="domain">Domain Referee</button>')
+        tabs.append(("domain", "Domain Referee"))
     if has_methods:
-        tabs.append('<button class="tab" data-target="methods">Methods Referee</button>')
+        tabs.append(("methods", "Methods Referee"))
 
-    tab_bar = f'<nav class="tab-bar">{"".join(tabs)}</nav>'
+    buttons = "".join(f'<button class="tab{" active" if i == 0 else ""}" data-target="{key}">{label}</button>'
+                      for i, (key, label) in enumerate(tabs))
+    tab_bar = f'<nav class="tab-bar">{buttons}</nav>'
 
-    editorial_tab = build_editorial_tab(editorial)
-    domain_tab = build_referee_tab(domain, "domain", is_methods=False) if has_domain else ""
-    methods_tab = build_referee_tab(methods, "methods", is_methods=True) if has_methods else ""
+    editorial_tab = build_editorial_tab(editorial) if show_editor else ""
+    domain_tab = build_referee_tab(domain, "domain", active=not show_editor) if has_domain else ""
+    methods_tab = build_referee_tab(methods, "methods", True, not show_editor and not has_domain) if has_methods else ""
 
     dcls = decision_pill_class(decision)
 
-    score_summary = ""
-    if scores:
-        parts = []
-        if has_domain:
-            dc = score_color(domain["score"])
-            parts.append(f'<span style="font-family:var(--mono);font-size:13px">Domain <strong style="color:{dc}">{domain["score"]}</strong></span>')
-        if has_methods:
-            mc = score_color(methods["score"])
-            parts.append(f'<span style="font-family:var(--mono);font-size:13px">Methods <strong style="color:{mc}">{methods["score"]}</strong></span>')
-        if avg_score is not None:
-            ac = score_color(avg_score)
-            parts.append(f'<span style="font-family:var(--mono);font-size:13px">Avg <strong style="color:{ac}">{avg_score:.0f}</strong></span>')
-        score_summary = f'<div style="display:flex;gap:20px;margin-top:8px">{"".join(parts)}</div>'
+    audits = {r["score_audit"]["role"]: r["score_audit"] for r in reviews}
+    score_summary = "".join(referee_details(audit) for audit in audits.values())
+    if warning and recorded:
+        score_summary += (f'<p class="alert alert-warning">Unmatched editorial record '
+                          f'{escape(editorial["revision"])} — {escape(recorded)}</p>')
 
-    json_data = json.dumps({
+    json_data = report_json({
         "type": "peer-review",
         "generated": datetime.now().isoformat()[:19],
         "paper": paper_title,
         "journal": journal,
         "decision": decision,
+        "recorded_decision": recorded,
+        "pair_warning": warning,
+        "referee_scores": audits,
         "domain_score": domain["score"] if has_domain else None,
         "methods_score": methods["score"] if has_methods else None,
-        "avg_score": round(avg_score, 1) if avg_score else None,
+        "avg_score": avg_score, "provisional": provisional,
+        "domain_recommendation": domain["recommendation"] if has_domain else None,
+        "methods_recommendation": methods["recommendation"] if has_methods else None,
     })
 
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -614,17 +599,17 @@ def build_peer_review_html(domain, methods, editorial):
         <div>
           <h1 style="max-width:700px">{escape(paper_title)}</h1>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <span class="pill {dcls}">{escape(decision)}</span>
+            <span class="pill {dcls}">{escape(decision or editorial.get("qualification") or "No editorial decision recorded")}</span>
             {"<span class='pill pill-neutral'>" + escape(journal) + "</span>" if journal else ""}
             {"<span class='pill pill-neutral'>" + escape(date) + "</span>" if date else ""}
           </div>
-          {score_summary}
         </div>
         <div class="toolbar">
           <button class="toolbar-btn" id="dark-toggle">Dark</button>
           <button class="toolbar-btn" id="print-btn">Print</button>
         </div>
       </div>
+      {score_summary}
     </header>
 
     {tab_bar}
@@ -646,32 +631,25 @@ def build_peer_review_html(domain, methods, editorial):
 
 def parse_code_audit(text):
     data = {
+        **review_metadata(text, code=True),
         "title": "",
         "date": extract_field(text, "Date"),
         "reviewer": extract_field(text, "Reviewer"),
         "paper_type": extract_field(text, "Paper type"),
-        "score": 0,
-        "mode": extract_field(text, "Mode"),
         "alignment": {"status": "", "detail": ""},
         "code_map": [],
         "sanity_checks": [],
         "numerical": "",
         "robustness": {"done": 0, "total": 0, "checks": []},
-        "quality_matrix": [],
         "score_breakdown": [],
         "escalation": "",
         "recommendations": [],
     }
 
     first_line = text.strip().split("\n")[0]
-    m = re.match(r'#\s*Code Audit\s*[—–-]\s*(.*)', first_line)
+    m = re.match(r'#\s*Code Audit\s*[—–-]+\s*(.*)', first_line)
     if m:
         data["title"] = m.group(1).strip()
-
-    score_str = extract_field(text, "Score")
-    sm = re.match(r'(\d+)', score_str)
-    if sm:
-        data["score"] = int(sm.group(1))
 
     align_section = extract_section(text, "Code-Strategy Alignment")
     if align_section:
@@ -706,14 +684,6 @@ def parse_code_audit(text):
         if m:
             data["robustness"]["checks"].append({"done": m.group(1) == "x", "label": m.group(2).strip()})
 
-    quality_section = extract_section(text, "Code Quality")
-    for row in extract_table_rows(quality_section):
-        if len(row) >= 4:
-            try:
-                data["quality_matrix"].append({"num": row[0], "category": row[1], "status": row[2], "issues": row[3]})
-            except IndexError:
-                pass
-
     breakdown_section = extract_section(text, "Score Breakdown")
     for line in breakdown_section.split("\n"):
         line = line.strip()
@@ -725,7 +695,9 @@ def parse_code_audit(text):
                 if bracket:
                     data["score_breakdown"][-1]["note"] = bracket.group(1)
 
-    data["escalation"] = extract_section(text, "Escalation Status")
+    data["escalation"] = extract_section(text, "Completion and Escalation") or extract_section(text, "Escalation Status")
+    data["sanity_evidence"] = sanity_section
+    data["robustness"]["description"] = robust_section
 
     rec_section = extract_section(text, "Recommendations")
     for m in re.finditer(r'(\d+)\.\s+\*\*\[(\w+)\]\*\*\s+(.*?)(?=\n\d+\.|\Z)', rec_section, re.DOTALL):
@@ -737,11 +709,12 @@ def parse_code_audit(text):
 def build_code_audit_html(data):
     css, js = load_base_assets()
     score = data["score"]
-    scls = score_pill_class(score)
-    color = score_color(score)
+    final_score = None if data["provisional"] else score
+    scls = score_pill_class(final_score)
+    color = score_color(final_score)
 
     align_status = data["alignment"]["status"].upper()
-    align_cls = "pill-fail" if align_status == "DEVIATION" else "pill-pass"
+    align_cls = {"MATCH": "pill-pass", "DEVIATION": "pill-fail"}.get(align_status, "pill-neutral")
 
     code_map_html = ""
     if data["code_map"]:
@@ -753,16 +726,12 @@ def build_code_audit_html(data):
       <table class="report-table"><thead><tr><th>Paper Symbol</th><th>Variable</th><th>Script</th></tr></thead><tbody>{rows}</tbody></table>"""
 
     sanity_html = ""
-    if data["sanity_checks"]:
-        items = ""
-        for ch in data["sanity_checks"]:
-            scls2 = "pill-pass" if ch["status"] == "PASS" else ("pill-fail" if ch["status"] == "FAIL" else "pill-warn")
-            items += f"""<div class="card" style="margin-bottom:0;padding:12px 16px">
-        <div class="flex-between" style="margin-bottom:4px"><span style="font-weight:600;font-size:13px;color:var(--slate)">{escape(ch['name'])}</span><span class="pill {scls2}">{ch['status']}</span></div>
-        <div style="font-size:12px;color:var(--g700);line-height:1.5">{escape(ch['detail'])}</div></div>"""
-        sanity_html = f'<h3>Sanity Checks</h3><div class="grid-2" style="margin-bottom:20px">{items}</div>'
-
+    # Preserve the complete warning record, including free-form evidence and pending checks.
+    if data["sanity_evidence"]:
+        sanity_html = f'<h3>Sanity Checks</h3><div style="white-space:pre-wrap">{escape(data["sanity_evidence"])}</div>'
     robust_html = ""
+    if data["robustness"]["description"]:
+        robust_html = f'<h3>Robustness</h3>{escape(data["robustness"]["description"])}'
     if data["robustness"]["total"] > 0:
         pct = data["robustness"]["done"] / data["robustness"]["total"] * 100
         checks_li = ""
@@ -780,8 +749,8 @@ def build_code_audit_html(data):
         rows = ""
         for q in data["quality_matrix"]:
             st = q["status"].upper()
-            stcls = "pill-pass" if st == "OK" else ("pill-warn" if st == "WARN" else "pill-fail")
-            rows += f"<tr><td class='mono' style='font-size:12px;color:var(--g500)'>{q['num']}</td><td style='font-weight:500;color:var(--slate);font-size:13px'>{escape(q['category'])}</td><td><span class='pill {stcls}'>{st}</span></td><td style='font-size:12px;color:var(--g700)'>{escape(q['issues'])}</td></tr>"
+            stcls = sanity_pill_class(st) if st in {"OK", "WARN"} else status_pill_class(review_state(st))
+            rows += f"<tr><td class='mono' style='font-size:12px;color:var(--g500)'>{escape(q['num'])}</td><td style='font-weight:500;color:var(--slate);font-size:13px'>{escape(q['category'])}</td><td><span class='pill {stcls}'>{escape(st)}</span></td><td style='font-size:12px;color:var(--g700)'>{escape(q['issues'])}</td></tr>"
         quality_html = f"""
       <h3>Code Quality</h3>
       <table class="report-table"><thead><tr><th>#</th><th>Category</th><th>Status</th><th>Issues</th></tr></thead><tbody>{rows}</tbody></table>"""
@@ -794,7 +763,7 @@ def build_code_audit_html(data):
             delta_color = "var(--accept)" if bd["delta"] > 0 else "var(--reject)"
             sign = "+" if bd["delta"] > 0 else ""
             items += f'<div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g700)">{escape(bd["item"])}</span><span style="color:{delta_color}">{sign}{bd["delta"]}</span></div>'
-        items += f'<div class="flex-between" style="padding:8px 0;font-weight:700;font-size:15px"><span style="color:var(--slate)">Final</span><span style="color:{color}">{score}/100</span></div></div>'
+        items += f'<div class="flex-between" style="padding:8px 0;font-weight:700;font-size:15px"><span style="color:var(--slate)">Reported score</span><span style="color:{color}">{score_label(data)}</span></div></div>'
         breakdown_html = f"<h3>Score Breakdown</h3>{items}"
 
     recs_html = ""
@@ -808,7 +777,9 @@ def build_code_audit_html(data):
         <div style="font-size:13.5px;color:var(--g700);line-height:1.55">{md_to_html(r['text'])}</div></div>"""
         recs_html = f"<h3>Recommendations</h3>{items}"
 
-    json_data = json.dumps({"type": "code-audit", "generated": datetime.now().isoformat()[:19], "score": score, "paper_type": data["paper_type"]})
+    json_data = report_json({"type": "code-audit", "generated": datetime.now().isoformat()[:19],
+                             "score": score, "provisional": data["provisional"], "status": data["status"],
+                             "paper_type": data["paper_type"]})
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     return f"""<!DOCTYPE html>
@@ -828,7 +799,7 @@ def build_code_audit_html(data):
         <div>
           <h1 style="max-width:700px">{escape(data['title'] or 'Code Audit')}</h1>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <span class="pill {scls}">{score}/100</span>
+            <span class="pill {scls}">{score_label(data)}</span>
             <span class="pill pill-neutral">{escape(data['paper_type'])}</span>
             <span class="pill pill-neutral">{escape(data['date'])}</span>
           </div>
@@ -841,9 +812,10 @@ def build_code_audit_html(data):
     </header>
 
     <section>
+      {review_context(data)}
       <h3>Code-Strategy Alignment</h3>
-      <div class="card {'card-red' if align_status == 'DEVIATION' else 'card-green'}">
-        <div style="margin-bottom:6px"><span class="pill {align_cls}">{align_status}</span></div>
+      <div class="card {'card-red' if align_status == 'DEVIATION' else 'card-green' if align_status == 'MATCH' else ''}">
+        <div style="margin-bottom:6px"><span class="pill {align_cls}">{escape(align_status or 'Not reported')}</span></div>
         <div style="font-size:14px;color:var(--g700);line-height:1.6">{md_to_html(data['alignment']['detail'])}</div>
       </div>
     </section>
@@ -927,6 +899,9 @@ def parse_strategy_review(text):
         if m:
             data["summary"][m.group(1).strip().lower()] = m.group(2).strip()
 
+    meta = review_metadata(text)
+    data["summary"]["overall assessment"] = meta["assessment"]
+    data.update(meta)
     rec_section = extract_section(text, "Priority Recommendations")
     for rm in re.finditer(r'(\d+)\.\s+\*\*\[(\w+)\]\*\*\s+(.*?)(?=\n\d+\.|\Z)', rec_section, re.DOTALL):
         data["recommendations"].append({"num": rm.group(1), "severity": rm.group(2), "text": rm.group(3).strip()})
@@ -940,9 +915,12 @@ def parse_strategy_review(text):
 def build_strategy_review_html(data):
     css, js = load_base_assets()
 
-    overall = data["summary"].get("overall assessment", "").upper()
-    overall_cls = "pill-reject" if "MAJOR" in overall else ("pill-warn" if "MINOR" in overall else "pill-pass")
+    overall = data["summary"].get("overall assessment", "")
+    overall_cls = {"CRITICAL ERRORS": "pill-reject", "MAJOR ISSUES": "pill-reject",
+                   "MINOR ISSUES": "pill-warn", "SOUND": "pill-pass"}.get(overall.upper(), "pill-neutral")
 
+    if data["provisional"] and overall_cls == "pill-pass":
+        overall_cls = "pill-warn"
     claim_html = ""
     if data["claim"]:
         items = "".join(f'<div style="margin-bottom:6px"><span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--g500)">{escape(k.replace("_"," "))}</span><br><span style="font-size:13.5px;color:var(--slate)">{escape(v)}</span></div>' for k, v in data["claim"].items())
@@ -999,7 +977,8 @@ def build_strategy_review_html(data):
         items = "".join(f'<li style="margin-bottom:8px;font-size:13.5px;color:var(--g700);line-height:1.55">{md_to_html(p)}</li>' for p in data["positives"])
         positives_html = f'<div class="card card-green" style="margin-top:20px"><h3 style="margin-top:0;color:var(--accept)">Positive Findings</h3><ul style="padding-left:20px;margin:8px 0">{items}</ul></div>'
 
-    json_data = json.dumps({"type": "strategy-review", "generated": datetime.now().isoformat()[:19], "overall": overall})
+    json_data = report_json({"type": "strategy-review", "generated": datetime.now().isoformat()[:19],
+                             "overall": overall, "provisional": data["provisional"]})
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     return f"""<!DOCTYPE html>
@@ -1019,7 +998,7 @@ def build_strategy_review_html(data):
         <div>
           <h1 style="max-width:700px">{escape(data['title'] or 'Strategy Review')}</h1>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <span class="pill {overall_cls}">{escape(overall or 'Review')}</span>
+            <span class="pill {overall_cls}">{escape(overall or 'Unrated')}{' (provisional)' if data['provisional'] else ''}</span>
             <span class="pill pill-neutral">{escape(data['claim'].get('paper_type', ''))}</span>
             <span class="pill pill-neutral">{escape(data['claim'].get('design', ''))}</span>
             <span class="pill pill-neutral">{escape(data['date'])}</span>
@@ -1033,6 +1012,7 @@ def build_strategy_review_html(data):
     </header>
 
     <section>
+      {review_context(data)}
       <h3>Claim Identification</h3>
       {claim_html}
     </section>
@@ -1060,58 +1040,29 @@ def build_strategy_review_html(data):
 # ---------- CLI ----------
 
 def cmd_peer_review(args):
-    domain_text = None
-    methods_text = None
-    editorial_text = None
+    inputs = {}
 
     for fpath in args.files:
         p = Path(fpath)
         if not p.exists():
             print(f"Warning: {fpath} not found, skipping", file=sys.stderr)
             continue
-        text = p.read_text(errors="replace")
-        fname = p.name.lower()
+        text = read_report(p)
+        role = referee_role(text, p.stem) or ("editorial" if "editor" in p.stem.lower() else "")
+        if not role:
+            print(f"Warning: Could not classify {fpath}, skipping", file=sys.stderr)
+            continue
+        if role in inputs:
+            raise ValueError(f"Multiple {role} reports supplied. Select one revision per role.")
+        inputs[role] = text
 
-        if "domain" in fname or "Domain Referee" in text[:200]:
-            domain_text = text
-        elif "methods" in fname or "Methods Referee" in text[:200]:
-            methods_text = text
-        elif "editorial" in fname or "editor" in fname or "Editorial Decision" in text[:200]:
-            editorial_text = text
-        else:
-            first_line = text.strip().split("\n")[0].lower()
-            if "methods" in first_line:
-                methods_text = text
-            elif "domain" in first_line:
-                domain_text = text
-            elif "editorial" in first_line or "decision" in first_line:
-                editorial_text = text
-            else:
-                print(f"Warning: Could not classify {fpath}, skipping", file=sys.stderr)
-
-    if not editorial_text and not methods_text:
-        print("Error: Need at least an editorial decision or methods referee report.", file=sys.stderr)
+    if not inputs:
+        print("Error: Need an editorial decision or referee report.", file=sys.stderr)
         sys.exit(1)
 
-    domain = parse_domain_referee(domain_text) if domain_text else None
-    methods = parse_methods_referee(methods_text) if methods_text else None
-
-    if editorial_text:
-        editorial = parse_editorial_decision(editorial_text)
-    else:
-        editorial = {
-            "date": methods["date"] if methods else "",
-            "journal": "",
-            "paper": methods["paper"] if methods else (domain["paper"] if domain else ""),
-            "decision": methods["recommendation"] if methods else "",
-            "assessment": "",
-            "referee_summary": "",
-            "must_address": [],
-            "should_address": [],
-            "may_push_back": [],
-            "disagreements": "",
-            "timeline": "",
-        }
+    domain = parse_domain_referee(inputs["domain"]) if "domain" in inputs else None
+    methods = parse_methods_referee(inputs["methods"]) if "methods" in inputs else None
+    editorial = parse_editorial_decision(inputs.get("editorial", ""))
 
     html = build_peer_review_html(domain, methods, editorial)
 
@@ -1123,17 +1074,14 @@ def cmd_peer_review(args):
         prefix = date_prefix.group(1) + "_" if date_prefix else ""
         out = first_file.parent / f"{prefix}peer_review.html"
 
-    out.write_text(html)
-    print(f"Peer review report generated: {out}")
-    return out
+    return publish_report("Peer review report", out, html, args.output)
 
 
 # ---------- Quality Gate Parser + Builder ----------
 
-def parse_quality_gate(text):
-    from generate_dashboard import parse_quality_gate as read_scorecard
-
-    data = read_scorecard(text)
+def parse_quality_gate(text, *, root=None):
+    data = read_scorecard(text, root=root)
+    text = "\n".join(report_lines(text))
     data.update(date=extract_field(text, "Date"), paper=extract_field(text, "Paper"),
                 phase=extract_field(text, "Pipeline phase"), gate_requested=extract_field(text, "Gate requested"),
                 blocking_details=[], passing=[])
@@ -1155,13 +1103,13 @@ def parse_quality_gate(text):
 
 
 def build_quality_gate_html(data):
-    from generate_dashboard import build_quality_panel, gate_status, read_local_text
-
     base = find_base_dir()
     css, js = read_local_text(base / "styles.css"), read_local_text(base / "components.js")
     overall = data["overall"]
     result = gate_status(data)
     scorecard = build_quality_panel(data, show_blockers=not data["blocking_details"])
+    metadata = "".join(f'<span class="pill pill-neutral">{escape(data[field])}</span>'
+                       for field in ("phase", "gate_requested", "date") if data[field])
 
     blocking_html = ""
     if data["blocking_details"]:
@@ -1175,7 +1123,7 @@ def build_quality_gate_html(data):
         blocking_html = f"<h3>Blocking Components</h3>{items}"
 
     passing_html = ""
-    if data["passing"]:
+    if data["passing"] and result == "PASSED":
         items = ""
         for p in data["passing"]:
             items += f"""
@@ -1186,14 +1134,15 @@ def build_quality_gate_html(data):
         passing_html = f"<h3>Passing Components</h3>{items}"
 
     action_html = ""
-    if data["action"]:
+    if data["action"] and result == "PASSED":
         action_html = f'<div class="alert alert-info" style="margin-top:24px"><strong>Recommended Action</strong><div style="margin-top:6px;font-size:13.5px;line-height:1.6">{escape(data["action"])}</div></div>'
 
     escalation_html = ""
     if data["escalation"]:
         escalation_html = f'<h3>Escalation Log</h3><div style="font-size:13px;color:var(--g700);line-height:1.6">{escape(data["escalation"])}</div>'
 
-    json_data = json.dumps({"type": "quality-gate", "generated": datetime.now().isoformat()[:19], "overall": overall, "result": result})
+    json_data = report_json({"type": "quality-gate", "generated": datetime.now().isoformat()[:19], "overall": overall, "result": result,
+                             "recorded_result": data["recorded_result"], "review_record": data})
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     return f"""<!DOCTYPE html>
@@ -1213,9 +1162,7 @@ def build_quality_gate_html(data):
         <div>
           <h1 style="max-width:700px">{escape(data['paper'] or 'Quality Gate Summary')}</h1>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <span class="pill pill-neutral">{escape(data['phase'])}</span>
-            <span class="pill pill-neutral">{escape(data['gate_requested'])}</span>
-            <span class="pill pill-neutral">{escape(data['date'])}</span>
+            {metadata}
           </div>
         </div>
         <div class="toolbar">
@@ -1260,102 +1207,10 @@ def parse_literature(text):
     if m:
         data["title"] = m.group(1).strip()
 
-    total_str = extract_field(text, "Papers reviewed")
-    tm = re.match(r'(\d+)', total_str)
-    if tm:
-        data["total"] = int(tm.group(1))
-
-    categories = [
-        "Directly Related",
-        "Same Method, Different Context",
-        "Same Context, Different Method",
-        "Theoretical Foundations",
-        "Methods Papers",
-    ]
-
-    for cat in categories:
-        pattern = rf'^##\s+{re.escape(cat)}\s*\n(.*?)(?=\n##\s[^#]|\Z)'
-        sec = re.search(pattern, text, re.MULTILINE | re.DOTALL)
-        if not sec:
-            continue
-        body = sec.group(1)
-
-        entries = re.split(r'(?:^|\n)###\s+', body)
-        for entry in entries:
-            entry = entry.strip()
-            if not entry:
-                continue
-
-            header_match = re.match(r'(.+?)(?:\s*[—–-]\s*)(.+?)(?:\n|$)', entry)
-            if header_match:
-                author_year = header_match.group(1).strip()
-                short_title = header_match.group(2).strip()
-            else:
-                first = entry.split("\n")[0].strip()
-                author_year = first
-                short_title = ""
-
-            year_match = re.search(r'\((\d{4})\)', author_year)
-            year = int(year_match.group(1)) if year_match else 0
-
-            author_only = re.sub(r'\s*\(\d{4}\)', '', author_year).strip()
-
-            journal = ""
-            jm = re.search(r'\*\*Journal:\*\*\s*(.+)', entry)
-            if jm:
-                journal = jm.group(1).strip()
-
-            proximity = 0
-            pm = re.search(r'\*\*Proximity:\*\*\s*(\d)', entry)
-            if pm:
-                proximity = int(pm.group(1))
-
-            contribution = ""
-            cm = re.search(r'\*\*Main contribution:\*\*\s*(.+)', entry)
-            if cm:
-                contribution = cm.group(1).strip()
-
-            strategy = ""
-            sm = re.search(r'\*\*Identification strategy:\*\*\s*(.+)', entry)
-            if sm:
-                strategy = sm.group(1).strip()
-
-            finding = ""
-            fm = re.search(r'\*\*Key finding:\*\*\s*(.+)', entry)
-            if fm:
-                finding = fm.group(1).strip()
-
-            relevance = ""
-            rm = re.search(r'\*\*Relevance:\*\*\s*(.+)', entry)
-            if rm:
-                relevance = rm.group(1).strip()
-
-            data["papers"].append({
-                "category": cat,
-                "author_year": author_year,
-                "author_only": author_only,
-                "short_title": short_title,
-                "year": year,
-                "journal": journal,
-                "proximity": proximity,
-                "contribution": contribution,
-                "strategy": strategy,
-                "finding": finding,
-                "relevance": relevance,
-            })
-
-    if not data["total"]:
-        data["total"] = len(data["papers"])
-
+    data["papers"] = literature_entries(text)
+    data["total"] = len(data["papers"])
+    data["reported_total"] = extract_field(text, "Papers reviewed")
     return data
-
-
-def proximity_pill_class(prox):
-    if prox >= 5: return "pill-accent"
-    if prox >= 4: return "pill-pass"
-    if prox >= 3: return "pill-warn"
-    if prox >= 2: return "pill-neutral"
-    return "pill-neutral"
 
 
 def category_short(cat):
@@ -1401,13 +1256,13 @@ def build_literature_html(data):
             methods_present.append(s)
             seen_methods.add(s)
 
-    proximities_present = sorted(set(p["proximity"] for p in papers if p["proximity"]), reverse=True)
+    proximities_present = sorted(set(p["proximity"] for p in papers if p["proximity"]))
 
     cat_counts = {}
     for p in papers:
         cat_counts[p["category"]] = cat_counts.get(p["category"], 0) + 1
 
-    avg_prox = 0
+    avg_prox = None
     prox_vals = [p["proximity"] for p in papers if p["proximity"]]
     if prox_vals:
         avg_prox = sum(prox_vals) / len(prox_vals)
@@ -1426,8 +1281,8 @@ def build_literature_html(data):
       </div>"""
     stats_html += f"""
       <div class="stat-card">
-        <div class="stat-number">{avg_prox:.1f}</div>
-        <div class="stat-label">Avg Proximity</div>
+        <div class="stat-number">{"—" if avg_prox is None else f"{avg_prox:.1f}"}</div>
+        <div class="stat-label">Mean of resolved ranks</div>
       </div>
     </div>"""
 
@@ -1470,7 +1325,10 @@ def build_literature_html(data):
     cards_html = '<div id="paper-list">'
     for p in papers:
         cat_s = category_short(p["category"])
-        prox_cls = proximity_pill_class(p["proximity"])
+        prox_cls = "pill-accent" if p["proximity"] == 1 else "pill-neutral"
+        prox_label = p["proximity_label"] or "Not reported"
+        if p["proximity_label"] and p["proximity"] is None:
+            prox_label += " (rank unresolved)"
         method_lower = p["strategy"].lower() if p["strategy"] else ""
 
         body_parts = []
@@ -1485,8 +1343,8 @@ def build_literature_html(data):
 
         cards_html += f"""
       <div class="card paper-card" data-filterable
-           data-category="{cat_s}"
-           data-proximity="{p['proximity']}"
+           data-category="{escape(cat_s)}"
+           data-proximity="{p['proximity'] or ''}"
            data-method="{escape(method_lower)}"
            data-year="{p['year']}"
            data-author="{escape(p['author_only'].lower())}">
@@ -1499,7 +1357,7 @@ def build_literature_html(data):
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
           {"<span class='pill pill-neutral'>" + escape(p['journal']) + "</span>" if p['journal'] else ""}
-          <span class="pill {prox_cls}">Prox {p['proximity']}</span>
+          <span class="pill {prox_cls}">{escape(prox_label)}</span>
           {"<span class='pill pill-neutral'>" + escape(p['strategy']) + "</span>" if p['strategy'] else ""}
           <span class="pill pill-neutral">{escape(category_label(p['category']))}</span>
         </div>
@@ -1564,7 +1422,7 @@ def build_literature_html(data):
     var arr = Array.prototype.slice.call(cards());
     arr.sort(function(a, b) {
       if (key === 'proximity') {
-        return parseInt(b.getAttribute('data-proximity') || '0') - parseInt(a.getAttribute('data-proximity') || '0');
+        return Number(a.dataset.proximity || Infinity) - Number(b.dataset.proximity || Infinity);
       } else if (key === 'year') {
         return parseInt(b.getAttribute('data-year') || '0') - parseInt(a.getAttribute('data-year') || '0');
       } else if (key === 'author') {
@@ -1587,12 +1445,12 @@ def build_literature_html(data):
 })();
 """
 
-    json_data = json.dumps({
+    json_data = report_json({
         "type": "literature",
         "generated": datetime.now().isoformat()[:19],
         "topic": data["topic"],
         "total": total,
-        "avg_proximity": round(avg_prox, 2),
+        "avg_proximity": round(avg_prox, 2) if avg_prox is not None else None,
     })
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
 
@@ -1644,77 +1502,56 @@ def build_literature_html(data):
 
 # ---------- CLI ----------
 
-def cmd_code_audit(args):
-    p = Path(args.file)
-    if not p.exists():
-        print(f"Error: {args.file} not found", file=sys.stderr)
-        sys.exit(1)
-    data = parse_code_audit(p.read_text(errors="replace"))
-    html = build_code_audit_html(data)
-    if args.output:
-        out = Path(args.output)
-    else:
-        out = p.with_suffix(".html")
-    out.write_text(html)
-    print(f"Code audit report generated: {out}")
-    return out
-
-
-def cmd_strategy_review(args):
-    p = Path(args.file)
-    if not p.exists():
-        print(f"Error: {args.file} not found", file=sys.stderr)
-        sys.exit(1)
-    data = parse_strategy_review(p.read_text(errors="replace"))
-    html = build_strategy_review_html(data)
-    if args.output:
-        out = Path(args.output)
-    else:
-        out = p.with_suffix(".html")
-    out.write_text(html)
-    print(f"Strategy review report generated: {out}")
-    return out
-
-
-def cmd_quality_gate(args):
-    import stat
-    from generate_dashboard import directory_handle, publish_dashboard
-
-    p = Path(os.path.abspath(args.file))
-    try:
-        with directory_handle(p.parent) as parent:
-            mode = os.stat(p.name, dir_fd=parent, follow_symlinks=False).st_mode
-            if not stat.S_ISREG(mode):
+def read_report(path):
+    """Open a regular report through its pinned directory. Never follow a substituted link."""
+    p = Path(os.path.abspath(path))
+    with directory_handle(p.parent) as parent:
+        mode = os.stat(p.name, dir_fd=parent, follow_symlinks=False).st_mode
+        if not stat.S_ISREG(mode):
+            raise ValueError("Choose a regular Markdown report")
+        fd = os.open(p.name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
+        with os.fdopen(fd, encoding="utf-8", errors="replace") as report:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise ValueError("Choose a regular Markdown report")
-            fd = os.open(p.name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
-            with os.fdopen(fd, encoding="utf-8", errors="replace") as report:
-                if not stat.S_ISREG(os.fstat(fd).st_mode):
-                    raise ValueError("Choose a regular Markdown report")
-                data = parse_quality_gate(report.read())
-        out = Path(args.output) if args.output else p.with_suffix(".html")
-        published = publish_dashboard(out, build_quality_gate_html(data), exact=bool(args.output))
-    except (OSError, ValueError) as exc:
-        print(f"Quality gate report: {exc}", file=sys.stderr)
-        sys.exit(2)
-    print(f"Quality gate report: {published}")
+            return report.read()
+
+
+def publish_report(label, out, html, explicit, *, create_parent=False):
+    published = publish_dashboard(out, html, exact=bool(explicit), create_parent=create_parent)
+    print(f"{label}: {published}")
     return published
 
 
-def cmd_literature(args):
+def single_report(args, label, parse, build):
     p = Path(args.file)
-    if not p.exists():
-        print(f"Error: {args.file} not found", file=sys.stderr)
-        sys.exit(1)
-    data = parse_literature(p.read_text(errors="replace"))
-    html = build_literature_html(data)
-    if args.output:
-        out = Path(args.output)
-    else:
-        out = p.with_suffix(".html")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html)
-    print(f"Literature report generated: {out}")
-    return out
+    target = Path(args.output) if args.output else p.with_suffix(".html")
+    return publish_report(label, target, build(parse(read_report(p))), args.output,
+                          create_parent=parse is parse_literature)
+
+
+def cmd_code_audit(args):
+    return single_report(args, "Code audit report", parse_code_audit, build_code_audit_html)
+
+
+def cmd_strategy_review(args):
+    return single_report(args, "Strategy review report", parse_strategy_review, build_strategy_review_html)
+
+
+def cmd_quality_gate(args):
+    path = Path(os.path.abspath(args.file))
+    folders = [p for p in path.parents if p.name.casefold() == "quality_reports"]
+    folder = folders[0] if len(folders) == 1 else None
+    root = None
+    info = file_info(path)
+    if (folder and folder.name == "quality_reports" and path.suffix == ".md" and info and info.st_nlink == 1
+            and not REFERENCE_DIRS.intersection(p.casefold() for p in path.relative_to(folder).parts[:-1])):
+        root = folder.parent
+    return single_report(args, "Quality gate report", lambda text: parse_quality_gate(text, root=root),
+                         build_quality_gate_html)
+
+
+def cmd_literature(args):
+    return single_report(args, "Literature report", parse_literature, build_literature_html)
 
 
 def main():
@@ -1742,18 +1579,16 @@ def main():
     lit.add_argument("--output", "-o", help="Output HTML file path")
 
     args = parser.parse_args()
-    if args.command == "peer-review":
-        cmd_peer_review(args)
-    elif args.command == "code-audit":
-        cmd_code_audit(args)
-    elif args.command == "strategy-review":
-        cmd_strategy_review(args)
-    elif args.command == "quality-gate":
-        cmd_quality_gate(args)
-    elif args.command == "literature":
-        cmd_literature(args)
-    else:
+    commands = {"peer-review": cmd_peer_review, "code-audit": cmd_code_audit,
+                "strategy-review": cmd_strategy_review, "quality-gate": cmd_quality_gate,
+                "literature": cmd_literature}
+    if not args.command:
         parser.print_help()
+        return
+    try:
+        commands[args.command](args)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

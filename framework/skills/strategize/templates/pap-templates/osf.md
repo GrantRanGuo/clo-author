@@ -2,7 +2,7 @@
 
 **Registry:** [OSF Registries](https://osf.io/registries/)
 **Format:** Flexible. Good for observational studies, natural experiments, and archival research.
-**Versioning:** Supports iterative updates with version history.
+Record registration dates, prior outcome access, work already performed and later deviations. Distinguish a prospective preregistration from a later registration under [OSF guidance](https://help.osf.io/article/770-registrations).
 
 ---
 
@@ -18,7 +18,7 @@
 [Abstract: what you plan to do and why. 300 words or fewer.]
 
 ### Hypotheses
-List each hypothesis with a number. Specify direction (one-sided or two-sided).
+For a descriptive study, list measurement targets and precision goals. For each hypothesis test, specify direction and rationale.
 
 1. **H1:** [hypothesis]
    - Direction: [positive / negative / two-sided]
@@ -46,7 +46,7 @@ List each hypothesis with a number. Specify direction (one-sided or two-sided).
 [Describe the research design: between-subjects, within-subjects, mixed, etc. For observational: describe the data structure and comparison strategy.]
 
 ### Randomization (if applicable)
-[How treatment is assigned. For observational studies: describe the source of exogenous variation.]
+[For a randomized study, specify assignment. For other designs, record that randomization is inapplicable.]
 
 ---
 
@@ -97,64 +97,31 @@ List each hypothesis with a number. Specify direction (one-sided or two-sided).
 ## 5. Analysis Plan
 
 ### Statistical models
-[For each hypothesis, specify the statistical test or model.]
+[For each claim, define the estimand, eligible observations, estimator or construction, uncertainty and interpretation. Use the design-specific specification in the strategy memo.]
 
-**H1 test:**
-$$
-Y_i = \alpha + \beta D_i + X_i'\gamma + \varepsilon_i
-$$
-- Estimator: [OLS / 2SLS / DiD / RDD / etc.]
-- Standard errors: [robust / clustered at {level}]
-- Fixed effects: [list]
+### Measurement and coverage
+[Define source coverage, unit, numerator, denominator, unknown statuses, validation and sensitivity to construction choices.]
 
-**H2 test:**
-[same structure]
+### Identification for causal claims only
+[Specify the contrast, assignment process, assumptions, evidence and threats. Give each falsification test's logic, meaningful departures and planned assessment of precision.]
 
-### Identification strategy (observational studies)
-- Source of variation: [describe]
-- Key assumption: [state]
-- Why credible: [justify]
-- Threats: [list]
-
-### Transformations
-[Any planned variable transformations: log, standardize, winsorize, etc.]
+### Transformations and exclusions
+[Document variable transformations, thresholds and exclusion rules. Distinguish prespecified choices from changes after data inspection.]
 
 ### Inference criteria
-- Significance threshold: [0.05 / 0.01 / other]
-- Multiple testing correction: [method, if applicable]
-- One-sided vs. two-sided: [specify for each hypothesis]
-
-### Exclusion criteria
-[Rules for excluding observations from analysis. Specify before seeing data.]
+[For each hypothesis give the test, covariance model, sidedness, significance threshold and any multiplicity adjustment. Give the precision criterion for descriptive estimates.]
 
 ### Missing data
-[How missing data will be handled: listwise deletion, imputation, bounds.]
+[Specify handling, such as bounds, complete cases or imputation, and how assumptions affect the target.]
 
 ### Exploratory analysis
-[Any analyses that are NOT pre-specified. Label clearly as exploratory.]
+[Label unplanned analyses and changes relative to prior analyses.]
 
 ---
 
 ## 6. Observational Study Adaptations
 
-*(Include this section for non-experimental designs)*
-
-### Source of exogenous variation
-[What creates the "as-if random" variation in treatment?]
-
-### Comparison group
-[Who is compared to whom and why?]
-
-### Identification assumptions
-| Assumption | Statement | Credibility | Test |
-|-----------|-----------|-------------|------|
-| [A1] | [formal/informal] | [why believable] | [how to check] |
-
-### Placebo and falsification tests
-| Test | Logic | Expected result |
-|------|-------|-----------------|
-| [Placebo outcome] | [should not be affected] | [null effect] |
-| [Placebo timing] | [fake treatment date] | [null effect] |
+[Specify data vintage, prior access, selection and linkage. For descriptive work, give limits to generalization. For causal work, justify the comparison group, source of variation and sensitivity to confounding.]
 
 ### Pre-committed specification choices
 - Bandwidth: [value or selection method]

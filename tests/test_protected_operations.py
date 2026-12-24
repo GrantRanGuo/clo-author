@@ -314,6 +314,8 @@ class ProtectedOperationsTests(unittest.TestCase):
         scripts = self.root / "scripts"
         for name in ("promote.py", "ingest_raw.py"):
             shutil.copyfile(REPO / "scripts" / name, scripts / name)
+        (self.root / "framework").mkdir()
+        shutil.copyfile(REPO / "framework/project_layout.py", self.root / "framework/project_layout.py")
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
         processes = [subprocess.Popen([sys.executable, str(scripts / "ingest_raw.py"), "add", str(self.incoming),
                                       target, *RAW_ARGS], cwd=self.root, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)

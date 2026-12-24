@@ -2,11 +2,14 @@
 
 # Referee Response Tracker
 
+Use the categories in `framework/rules/revision.md`. Repeat the entry for each comment and report counts by referee.
+
 ## Summary
 | Category | Count | Status |
 |----------|-------|--------|
 | NEW ANALYSIS | | |
 | CLARIFICATION | | |
+| REWRITE | | |
 | DISAGREE | | |
 | MINOR | | |
 | **Total** | | |
@@ -14,24 +17,8 @@
 ## Referee 1
 
 ### Comment R1.1: [Brief description]
-**Classification:** [NEW ANALYSIS / CLARIFICATION / DISAGREE / MINOR]
-**Routed to:** [Agent]
-**Status:** [Pending / In Progress / Complete]
-**Response:** [Brief summary of what was done]
-**Files changed:** [list]
-
-### Comment R1.2: [Brief description]
-**Classification:** [NEW ANALYSIS / CLARIFICATION / DISAGREE / MINOR]
-**Routed to:** [Agent]
-**Status:** [Pending / In Progress / Complete]
-**Response:** [Brief summary of what was done]
-**Files changed:** [list]
-
-## Referee 2
-
-### Comment R2.1: [Brief description]
-**Classification:** [NEW ANALYSIS / CLARIFICATION / DISAGREE / MINOR]
-**Routed to:** [Agent]
-**Status:** [Pending / In Progress / Complete]
-**Response:** [Brief summary of what was done]
-**Files changed:** [list]
+**Classification:** [category above]
+**Proposed action and owner:** [include any PI decision needed]
+**Status:** [pending / proposed / in progress / completed]
+**Response:** [if drafted]
+**Evidence:** [actual changes, locations, runs and review status if available]

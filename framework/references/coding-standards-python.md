@@ -59,6 +59,7 @@ These standards apply to all Python code produced by the Coder agent. Derived fr
 ```python
 from typing import Callable
 import numpy as np
+import pandas as pd
 from numpy.typing import NDArray
 
 FloatArray = NDArray[np.float64]
@@ -79,25 +80,30 @@ def estimate_att(
 ## 4. Numerical Discipline
 
 ### NumPy Discipline
-- All numerical computation through NumPy arrays, never Python lists
+- Use NumPy arrays for vectorized work. Ordinary list append is appropriate for variable-length collection.
 - Use `np.float64` explicitly
 - `np.sum()`, `np.min()`, `np.max()` — never Python builtins on arrays
 
-### Float Safety
-```python
-def safe_link_inv(
-    p: FloatArray, link_inv: LinkFunction, eps: float = 1e-12
-) -> FloatArray:
-    """Apply inverse link with boundary clamping."""
-    p_clamped = np.clip(p, eps, 1.0 - eps)
-    return link_inv(p_clamped)
-```
+### Probability and quantile checks
 
-### CDF Monotonicity
+A CDF on an increasing grid may reach 0 or 1. A finite normal quantile requires an interior probability. These examples reject invalid values. If a method permits correcting roundoff, define a tolerance justified by its numerical error before the run, record the count and largest correction, and reject larger errors. Preserve original diagnostics. For approximate comparisons choose absolute tolerance near zero and relative tolerance at scale.
+
 ```python
-def enforce_monotone(f: FloatArray) -> FloatArray:
-    """Enforce non-decreasing constraint on CDF values."""
-    return np.maximum.accumulate(f)
+def checked_cdf(f: FloatArray) -> FloatArray:
+    if f.ndim != 1 or f.size == 0 or not np.isfinite(f).all():
+        raise ValueError("Expected a finite, nonempty CDF vector")
+    if np.any((f < 0) | (f > 1)) or np.any(np.diff(f) < 0):
+        raise ValueError("Invalid CDF range or ordering")
+    return f
+
+
+def finite_quantiles(p: FloatArray, quantile: LinkFunction) -> FloatArray:
+    if p.size == 0 or not np.all((p > 0) & (p < 1)):
+        raise ValueError("Expected probabilities strictly between 0 and 1")
+    values = quantile(p)
+    if not np.isfinite(values).all():
+        raise ValueError("Non-finite quantile")
+    return values
 ```
 
 ### Reproducibility
@@ -118,7 +124,7 @@ boot_results = np.empty((n_grid, N_BOOT), dtype=np.float64)
 for b in range(N_BOOT):
     boot_results[:, b] = estimate_weighted(...)
 
-# WRONG: growing a list
+# Variable-length results may use ordinary append
 results = []
 for b in range(N_BOOT):
     results.append(estimate_weighted(...))
@@ -156,13 +162,35 @@ def estimate_att(
 ```
 
 ### Fail Fast
+
+This observed-case example treats recorded missing values as excluded and reports them separately. Validate the source types and precision before importing the panel. Keep large integer values in their exact representation when a floating-point conversion would change a comparison.
+
 ```python
-def ecdf_panel(data: pd.DataFrame, g: int, t: int, y_grid: FloatArray) -> FloatArray:
+def ecdf_panel(
+    data: pd.DataFrame, g: int, t: int, y_grid: FloatArray
+) -> tuple[FloatArray, int, int]:
+    """Observed-case CDF, observed count and missing count for a panel cell."""
+    if data[["group", "time"]].isna().any().any():
+        raise ValueError("Resolve missing panel keys before grouping")
     mask = (data["group"] == g) & (data["time"] == t)
-    outcomes = data.loc[mask, "outcome"].to_numpy()
-    if len(outcomes) == 0:
-        raise ValueError(f"No observations for group {g}, time {t}")
-    return np.array([np.mean(outcomes <= y) for y in y_grid])
+    cell = data.loc[mask, "outcome"]
+    values = cell.dropna()
+    if pd.api.types.is_integer_dtype(values.dtype):
+        if any(abs(int(x)) > 2**53 for x in values):
+            raise ValueError("Use exact integer comparisons for large outcomes")
+    elif str(values.dtype) not in {"float64", "Float64"}:
+        raise TypeError("Expected integer or float64 outcomes")
+    if y_grid.dtype != np.float64:
+        raise TypeError("Expected a float64 grid")
+    observed = values.to_numpy(dtype=np.float64)
+    if not observed.size or not np.isfinite(observed).all():
+        raise ValueError(f"No observations or infinite value for group {g}, time {t}")
+    if y_grid.ndim != 1 or not y_grid.size or not np.isfinite(y_grid).all():
+        raise ValueError("Expected a nonempty finite evaluation grid")
+    if np.any(np.diff(y_grid) < 0):
+        raise ValueError("Expected a sorted evaluation grid")
+    values = np.array([np.mean(observed <= y) for y in y_grid])
+    return checked_cdf(values), observed.size, len(cell) - observed.size
 ```
 
 ---
@@ -203,6 +231,6 @@ if np.any(np.isnan(estimates)) or np.any(np.isinf(estimates)):
 | `from module import *` | Namespace pollution | Explicit imports |
 | Python `sum/min/max` on arrays | Slow, wrong semantics | `np.sum`, `np.min`, `np.max` |
 | `np.random.seed()` global state | Not thread-safe, not parallel-safe | `np.random.default_rng(seed)` |
-| Growing lists in loops | O(n²) for large n | Pre-allocate `np.empty()` |
+| Repeatedly copying growing numerical arrays | Reallocates prior results | Preallocate for known shapes or collect and concatenate once |
 | `except:` bare | Swallows all errors | `except SpecificError:` |
 | Mutable default arguments | Shared state bug | `None` default + create inside |

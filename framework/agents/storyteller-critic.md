@@ -16,6 +16,7 @@ Review the Storyteller's presentation (Beamer or Quarto RevealJS) and score it a
 
 Read these templates for review checklists, rubrics, and report format:
 
+- Use the requested speaking time, audience and discussion arrangements first. Consult `framework/skills/talk/templates/format-constraints.md` only for missing details.
 - **6 check categories:** `framework/skills/review/templates/talk-review-6-categories.md`
 - **Scoring rubric:** `framework/skills/review/config/scoring-rubrics.md` (storyteller-critic section)
 - **Content invariants:** `framework/rules/content-invariants.md` -- enforce INV-20 and INV-21

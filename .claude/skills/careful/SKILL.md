@@ -1,6 +1,7 @@
 ---
 name: "careful"
-description: "Block destructive bash commands for this session. Prevents rm -rf, git reset --hard, git push --force, and similar dangerous operations. Activate with /careful, deactivate with /careful off."
+description: "Use /careful to check for destructive shell commands such as recursive deletion or forced Git pushes in this session. Use /careful off to disable these checks. Enforcement requires enabled, trusted hooks and a hook session ID."
+argument-hint: "[off]"
 user-invocable: true
 ---
 

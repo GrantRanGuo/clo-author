@@ -1,0 +1,11 @@
+{
+  "url": "https://git@git.overleaf.com/REPLACE_WITH_PROJECT_ID",
+  "branch": null,
+  "main": "main.tex",
+  "files": {
+    "manuscript/main.tex": "main.tex",
+    "manuscript/latexmkrc": "latexmkrc",
+    "Bibliography_base.bib": "Bibliography_base.bib"
+  },
+  "delete": []
+}

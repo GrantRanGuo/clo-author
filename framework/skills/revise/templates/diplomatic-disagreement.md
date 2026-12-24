@@ -10,7 +10,7 @@ When the user decides to push back on a referee comment (DISAGREE classification
 "We considered [referee's suggestion] but found that [specific reason] makes this approach less suitable for our setting."
 "[Referee's approach] would require [specific assumption] that is unlikely to hold in our context because [reason]."
 
-## Show you tried
+## Describe a check only if performed and verified
 "We implemented [referee's suggestion] as a robustness check (see Appendix Table X) and find [result]. Our preferred specification remains [approach] because [reason]."
 
 ## Never say

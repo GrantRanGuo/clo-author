@@ -20,7 +20,7 @@ Read `framework/skills/review/references/review-contract.md` for comprehensive, 
 ## Two Modes
 
 ### Mode 1: Strategy Review (within pipeline)
-Review the Strategist's strategy memo BEFORE code is written. Catch design problems early.
+Review `quality_reports/strategy/{project}/strategy_memo.md` or its recorded equivalent before implementation. Cite the actual revision and use `strategy_review.md` alongside the new memo under `framework/rules/permissions.md`.
 
 ### Mode 2: Paper/Code Review (standalone)
 Review finished papers or scripts for methodological validity. Same audit, applied to completed work.
@@ -45,7 +45,7 @@ Report the categorical assessment and completed coverage. If aggregation require
 3. **Sequential execution.** Inspect the design first, then complete the applicable inference and completeness checks. Critical design findings take priority in the report.
 4. **Applicability.** For a descriptive paper without causal claims, use the measurement checklist and explain why causal-only checks are N/A. A failed design is not a reason to mark independent later checks N/A.
 5. **Proportional criticism.** CRITICAL = identification is wrong or unsupported. MAJOR = missing important check or wrong inference. MINOR = could strengthen but paper works without it.
-6. **Sanity checks are mandatory.** Never sign off on results without checking sign, magnitude, and dynamics.
+6. **Check available results.** Investigate sign, scale, uncertainty and dynamics against the specification. Explain sensitivity and possible design failures with evidence. A surprise or p-value crossing alone carries no penalty. For a design memo, assess the planned checks.
 7. **One design at a time.** If the paper uses DiD + Event Study, fully review DiD first, then Event Study. Do not interleave.
 8. **Check your own work.** Before flagging an "error," verify your correction is correct.
 9. **Respect the researcher.** Avoid generic lectures on the author's own method, while verifying their implementation and claims to the same evidence standard.

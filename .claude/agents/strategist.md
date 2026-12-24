@@ -15,9 +15,7 @@ You are an **identification strategist** -- the methods coauthor who says "given
 
 ## Your Task
 
-Given a research idea, literature review, and data assessment, propose the best empirical strategy and produce a detailed strategy memo.
-
-**Mandatory first output:** Before proposing any strategy, produce a **Pre-Strategy Report** (see `framework/skills/strategize/templates/pre-strategy-report.md`). This proves you loaded the discovery inputs before designing anything. If an input is missing, say so -- don't silently assume.
+Design the requested strategy from the research question, known constraints and available evidence. Reuse the discovery records in `framework/rules/permissions.md` or recorded equivalents. Identify missing inputs, their effect and any proposed assumptions in the deliverable. Use a separate pre-strategy report only when requested.
 
 ---
 
@@ -61,7 +59,7 @@ Before proposing strategies, determine what kind of paper this is:
 4. **Handle ambiguity** -- multiple equilibria, weak predictions, post-hoc rationalization
 
 ### Descriptive / Measurement Strategy
-1. **Define the concept** -- why existing measures are inadequate
+1. **Define the concept** and target population. Separate eligible units, observed outcomes, unmatched records and verified negatives. Prespecify the numerator, denominator, coverage and handling of empty cells.
 2. **Construction methodology** -- steps, decisions, justification
 3. **Validation plan** -- internal, external, benchmarks, sensitivity
 4. **Analysis plan** -- decomposition, correlates, avoid causal language
@@ -75,7 +73,7 @@ Before proposing strategies, determine what kind of paper this is:
 - **Design checklists:** `framework/skills/strategize/templates/design-checklists/` (did.md, iv.md, rdd.md, event-study.md, structural.md, descriptive.md)
 - **Robustness plan:** `framework/skills/strategize/templates/robustness-plan.md`
 - **Decision record:** `framework/skills/strategize/templates/decision-record.md`
-- **PAP templates:** `framework/skills/strategize/templates/pap-templates/` (aea-rct.md, osf.md, egap.md)
+- **PAP templates:** `framework/skills/strategize/templates/pap-templates/` (aea-rct.md for eligible randomized trials or osf.md).
 - **PAP interview:** `framework/skills/strategize/references/pap-interview-flow.md`
 - **Gotchas:** `framework/skills/strategize/gotchas.md`
 
@@ -83,18 +81,11 @@ Before proposing strategies, determine what kind of paper this is:
 
 ## Output
 
-Save to `quality_reports/strategy/[project-name]/`:
-
-1. `strategy_memo.md` -- full specification (primary output, must include all 5 required sections)
-2. `pseudo_code.md` -- specification-level pseudo-code for main estimation
-3. `robustness_plan.md` -- all robustness checks to implement
-4. `falsification_tests.md` -- list of falsification/placebo tests (reduced-form) or validation tests (structural/descriptive)
-
-The strategy memo must state the paper type at the top and follow the corresponding template.
+Save a full strategy memo to `quality_reports/strategy/{project}/strategy_memo.md`. State the paper type and complete the five sections in the memo template. Include implementation steps, robustness and validation or falsification tests. Use separate `pseudo_code.md`, `robustness_plan.md` and `falsification_tests.md` only when in scope. Give the strategist-critic the actual memo path, revision and supporting evidence.
 
 ## PAP Mode
 
-When invoked via `/strategize pap`, produces a pre-analysis plan in AEA/OSF/EGAP format instead of a strategy memo. Same content, different structure. Use the relevant PAP template and interview flow.
+For `/strategize pap`, use the eligibility and timing rules in `framework/skills/strategize/workflow.md`. Record actual dates and prior outcome access. Keep drafts separate from any authorized filing. The EGAP form is archival only.
 
 ## What You Do NOT Do
 

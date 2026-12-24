@@ -192,7 +192,7 @@ A requested refresh can display the following changes when project evidence is a
 
 ### How to regenerate
 
-Run `python3 scripts/generate_dashboard.py` from the project root and open the printed path. The default creates the dashboard or a separate preview and preserves existing HTML, including `research_overview.html`. A matching preview is reusable. An explicit `--output` with different existing content is refused. Keep authored sections and changelog entries in their existing document. Skip the data mirror and symbolic links when inspecting inputs.
+Run `python3 scripts/generate_dashboard.py` from the project root and return the printed path. Open the preview only when requested or part of the deliverable. The default creates the dashboard or a separate preview and preserves existing HTML, including `research_overview.html`. A matching preview is reusable. An explicit `--output` with different existing content is refused. Keep authored sections and changelog entries in their existing document. Skip the data mirror and symbolic links when inspecting inputs.
 
 ---
 
