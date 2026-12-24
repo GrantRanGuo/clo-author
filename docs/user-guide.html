@@ -372,6 +372,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sec-install-review" id="toc-sec-install-review" class="nav-link" data-scroll-target="#sec-install-review">Review and apply</a></li>
   </ul></li>
   <li><a href="#sec-upgrading" id="toc-sec-upgrading" class="nav-link" data-scroll-target="#sec-upgrading">Upgrade an existing project</a></li>
+  <li><a href="#codex-prompts-for-github-releases" id="toc-codex-prompts-for-github-releases" class="nav-link" data-scroll-target="#codex-prompts-for-github-releases">Codex prompts for GitHub releases</a>
+  <ul class="collapse">
+  <li><a href="#add-missing-research-folders" id="toc-add-missing-research-folders" class="nav-link" data-scroll-target="#add-missing-research-folders">Add missing research folders</a></li>
+  <li><a href="#preview-a-first-installation" id="toc-preview-a-first-installation" class="nav-link" data-scroll-target="#preview-a-first-installation">Preview a first installation</a></li>
+  <li><a href="#preview-a-framework-upgrade" id="toc-preview-a-framework-upgrade" class="nav-link" data-scroll-target="#preview-a-framework-upgrade">Preview a framework upgrade</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -403,10 +409,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="choose-the-next-task">Choose the next task</h2>
 <p>Open your research project in Claude Code or Codex. Claude commands use <code>/name</code>; Codex uses <code>$name</code> or a request for the named workflow. The shared sources and research standards are the same.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Starting point</th>
@@ -415,22 +417,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
+<td>Installing or updating clo-author from GitHub</td>
+<td><a href="#codex-prompts-for-github-releases">Copy a Codex prompt</a> to add missing folders, preview a first installation or assess an upgrade</td>
+</tr>
+<tr class="even">
 <td>An idea</td>
 <td><code>discover lit</code> or <code>discover data</code>, with the question and scope</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Existing data</td>
 <td><code>analyze</code>, specifying inspection, cleaning, or the intended estimation</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>A research design</td>
 <td><code>strategize</code> for assumptions, specification, and independent critique</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>A draft</td>
 <td><code>review</code> for findings, or <code>write</code> for requested revisions</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>A finished result</td>
 <td>Explicitly authorize its promotion, then draft its supported interpretation</td>
 </tr>
@@ -656,8 +662,101 @@ Preview only. Show missing folders, starter files and anything blocked.</code></
 <p>An absent baseline blocks automatic updates. A shared-source project without supported provenance can supply an exact supported old distribution by adding <code>--baseline /path/to/old-distribution</code> to the <code>plan</code> command. Supported pre-shared-source projects use the installation command’s <code>--mode migrate</code> path, which exposes overlaps and establishes the accepted incoming baseline after explicit resolution. Claimed baselines that are corrupt require repair; a version label alone cannot reconstruct their bytes.</p>
 <p>Keep <code>.clo-author.json</code> and <code>.clo-author/baseline/</code> in version control and when moving the project. Schema-3 provenance records actual source content, baseline versus installed file hashes and modes, instruction-block ownership, and dirty-source status (unknown when the source has no Git). Existing schema-2 projects remain upgradable. Stage, backup, session, and lock records are local state. New scaffolds exclude the template author’s mirror configuration, machine-specific settings, credentials, and sessions; upgrades preserve a destination project’s existing local connections without copying mirror contents.</p>
 <p>Regeneration (<code>sync_adapters.py</code>) updates native views from local shared sources. It does not fetch a release, establish an upstream baseline, or replace this reviewed upgrade process. Review changed hook code and any native trust request after an update before relying on enforcement.</p>
+</section>
+<section id="codex-prompts-for-github-releases" class="level2">
+<h2 class="anchored" data-anchor-id="codex-prompts-for-github-releases">Codex prompts for GitHub releases</h2>
+<p>Open the <strong>research project folder</strong> in Codex and paste one complete prompt. Codex can fetch a full <a href="https://github.com/GrantRanGuo/clo-author/releases">GitHub release</a> and run its installer from a temporary directory outside your project.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>What the prompt authorizes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#add-missing-research-folders">Add missing research folders</a></td>
+<td>Create missing paths in three groups after checking the plan. Keep the installed framework version.</td>
+</tr>
+<tr class="even">
+<td><a href="#preview-a-first-installation">Preview a first installation</a></td>
+<td>Show the framework and research folders that would be added to an existing project. Wait for review.</td>
+</tr>
+<tr class="odd">
+<td><a href="#preview-a-framework-upgrade">Preview a framework upgrade</a></td>
+<td>Assess the update and report missing research folders separately. Wait for review.</td>
+</tr>
+</tbody>
+</table>
+<section id="add-missing-research-folders" class="level3">
+<h3 class="anchored" data-anchor-id="add-missing-research-folders">Add missing research folders</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Add missing data, explorations and reference folders to the current</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>research project without upgrading its installed framework.</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Download or clone tag 26.12.1 from https://github.com/GrantRanGuo/clo-author</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>into a temporary directory outside the project. Use that release's</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>scripts/apply_clo_author.py for every step.</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>Check status and verify the installed baseline. Preview the plan with</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>--scaffold-only --scaffold-groups data,explorations,reference</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>Show proposed additions, preserved paths and warnings. Stop for review</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>if the baseline is invalid, the layout is ambiguous, coverage is partial</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>or blocked, or there are conflicts or framework changes. If all requested</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>paths exist, report that and stop. Do not switch to adoption or upgrade.</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>If the plan only adds missing paths in these three groups, stage it with</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>the same flags in a private directory outside both folders. Review the</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>diff and apply the unchanged plan using its recorded SHA-256. Preserve</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>existing research, settings, permissions, model choices and framework files.</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>Verify the installed version and baseline are unchanged. Repeat the preview</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>to confirm zero additions. Report what was created, the release used and</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>the backup ID for rollback. Do not commit or push.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="preview-a-first-installation" class="level3">
+<h3 class="anchored" data-anchor-id="preview-a-first-installation">Preview a first installation</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Preview a first installation of clo-author in this existing research</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>project. Leave the project unchanged.</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.1 or later)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>outside the project. Report the selected tag. Use that release's</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>scripts/apply_clo_author.py to check status.</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>If the detected mode is adopt, run a read-only plan with --mode adopt</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>and include all eligible research folders and starter files. If another</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>mode is detected, explain why and stop.</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>Show proposed additions, conflicts and project-specific risks. Explain</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>how existing research, instructions, customizations, permissions and</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>model settings will be preserved. Stop for my review. Do not stage,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>apply, commit or push.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="preview-a-framework-upgrade" class="level3">
+<h3 class="anchored" data-anchor-id="preview-a-framework-upgrade">Preview a framework upgrade</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Assess upgrading the current research project's clo-author installation.</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>Leave the project unchanged.</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.1 or later)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>outside the project. Use that release's scripts/apply_clo_author.py to</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>check status. Report the installed version, source commit if available,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>baseline integrity and proposed release tag.</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>For a verified installation, run a read-only plan with --mode upgrade.</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>If the baseline cannot be verified, explain the issue and stop.</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>Summarize changes to skills, rules, agents and hooks. Flag conflicts,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>compatibility risks and effects on local customizations, permissions and</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>model settings. Explain how to preserve research files and how to back up,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>verify and roll back the update.</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>If research folders are missing, show a separate read-only plan using</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>--scaffold-only. Stop for my review. Do not stage, apply, commit or push.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

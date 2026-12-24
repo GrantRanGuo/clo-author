@@ -8,6 +8,8 @@ The package contains 22 research roles and 18 skills; new research projects rece
 
 Current documentation source: [`guide/`](guide/). The [published upstream guide](https://hugosantanna.github.io/clo-author/) may describe an earlier release.
 
+**Using Codex in an existing project?** [Copy a prompt for GitHub releases](#codex-prompts-for-github-releases) to add missing folders, preview a first installation or assess an upgrade.
+
 ## Start a research project
 
 Check the [installation prerequisites](framework/distribution/INSTALLATION.md#installation-prerequisites) for the local runtime and the client version required by your chosen model. For an update, also [review preserved project guidance and promotion records](framework/distribution/INSTALLATION.md#check-an-existing-project).
@@ -224,6 +226,89 @@ Apply validates the reviewed inputs, backs up changes, and records recovery info
 Keep `.clo-author.json` and `.clo-author/baseline/` with the project in version control and when moving it. Backups under `.clo-author/upgrades/<BACKUP_ID>/` and the lock at `.clo-author/upgrades/upgrade.lock` are local recovery state. The tool's lock coordinates its writers; it cannot make arbitrary external edits race-free. Adapter regeneration updates local views; it does not fetch an upstream release or substitute for a reviewed upgrade.
 
 Codex’s native importer can create extra unprefixed roles alongside the package’s `clo-*` roles. If duplicates appear, preserve their contents and inspect the native import history before resolving drift. Automatic import preferences are user-owned. [Adapter ownership](framework/README.md)
+
+## Codex prompts for GitHub releases
+
+Open the **research project folder** in Codex and paste one complete prompt. Codex can fetch a full [GitHub release](https://github.com/GrantRanGuo/clo-author/releases) and run its installer from a temporary directory outside your project.
+
+| Goal | What the prompt authorizes |
+|---|---|
+| [Add missing research folders](#add-missing-research-folders) | Create missing paths in three groups after checking the plan. Keep the installed framework version. |
+| [Preview a first installation](#preview-a-first-installation) | Show the framework and research folders that would be added to an existing project. Wait for review. |
+| [Preview a framework upgrade](#preview-a-framework-upgrade) | Assess the update and report missing research folders separately. Wait for review. |
+
+### Add missing research folders
+
+```text
+Add missing data, explorations and reference folders to the current
+research project without upgrading its installed framework.
+
+Download or clone tag 26.12.1 from https://github.com/GrantRanGuo/clo-author
+into a temporary directory outside the project. Use that release's
+scripts/apply_clo_author.py for every step.
+
+Check status and verify the installed baseline. Preview the plan with
+--scaffold-only --scaffold-groups data,explorations,reference
+
+Show proposed additions, preserved paths and warnings. Stop for review
+if the baseline is invalid, the layout is ambiguous, coverage is partial
+or blocked, or there are conflicts or framework changes. If all requested
+paths exist, report that and stop. Do not switch to adoption or upgrade.
+
+If the plan only adds missing paths in these three groups, stage it with
+the same flags in a private directory outside both folders. Review the
+diff and apply the unchanged plan using its recorded SHA-256. Preserve
+existing research, settings, permissions, model choices and framework files.
+
+Verify the installed version and baseline are unchanged. Repeat the preview
+to confirm zero additions. Report what was created, the release used and
+the backup ID for rollback. Do not commit or push.
+```
+
+### Preview a first installation
+
+```text
+Preview a first installation of clo-author in this existing research
+project. Leave the project unchanged.
+
+Download or clone the latest stable GitHub Release (26.12.1 or later)
+from https://github.com/GrantRanGuo/clo-author into a temporary directory
+outside the project. Report the selected tag. Use that release's
+scripts/apply_clo_author.py to check status.
+
+If the detected mode is adopt, run a read-only plan with --mode adopt
+and include all eligible research folders and starter files. If another
+mode is detected, explain why and stop.
+
+Show proposed additions, conflicts and project-specific risks. Explain
+how existing research, instructions, customizations, permissions and
+model settings will be preserved. Stop for my review. Do not stage,
+apply, commit or push.
+```
+
+### Preview a framework upgrade
+
+```text
+Assess upgrading the current research project's clo-author installation.
+Leave the project unchanged.
+
+Download or clone the latest stable GitHub Release (26.12.1 or later)
+from https://github.com/GrantRanGuo/clo-author into a temporary directory
+outside the project. Use that release's scripts/apply_clo_author.py to
+check status. Report the installed version, source commit if available,
+baseline integrity and proposed release tag.
+
+For a verified installation, run a read-only plan with --mode upgrade.
+If the baseline cannot be verified, explain the issue and stop.
+
+Summarize changes to skills, rules, agents and hooks. Flag conflicts,
+compatibility risks and effects on local customizations, permissions and
+model settings. Explain how to preserve research files and how to back up,
+verify and roll back the update.
+
+If research folders are missing, show a separate read-only plan using
+--scaffold-only. Stop for my review. Do not stage, apply, commit or push.
+```
 
 ## Requirements and verification
 
