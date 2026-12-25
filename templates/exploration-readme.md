@@ -23,6 +23,8 @@ Include this Promotion Request table only for manuscript candidates. Link to an 
 |-----------------------------|----------------------------------|------------------|-----|
 | | | | |
 
+For Stata estimates, remind the PI to preserve the original, clean up a separate replication copy and request B1 to verify unchanged results. Record or link the note from `framework/rules/explorations.md` §3 with the two paths, pending work, B1 status and any report. Run B1 only on explicit request.
+
 ## Promoted
 Include this section only after promotion. Reference the actual entry in the configured manuscript's `PROMOTIONS.md`.
 

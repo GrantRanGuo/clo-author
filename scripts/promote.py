@@ -422,6 +422,25 @@ def producer_path(root: Path, value: str) -> Path:
     return path
 
 
+def remind_stata_replication(script: Path | None) -> None:
+    """Advise after a committed copy without changing the receipt or ledger."""
+    if sys.stderr is None or (script is not None and script.suffix.lower() not in {".do", ".ado"}):
+        return
+    lead = "If Stata produced this result, keep" if script is None else "Keep"
+    message = (f"{lead} the original Stata code and run evidence. Clean up a separate replication copy "
+               "and request B1 (tools stata-reproduce) to check that results are unchanged. "
+               "Promotion did not run B1.\n")
+    try:
+        if sys.stderr is sys.__stderr__:
+            # Avoid a second buffered write to a closed pipe at interpreter shutdown.
+            os.write(sys.stderr.fileno(), message.encode("ascii"))
+        else:
+            sys.stderr.write(message)
+    except (OSError, ValueError):
+        # A closed diagnostic stream cannot undo a committed promotion.
+        pass
+
+
 def check_target_aliases(directory: Path, active: dict, requested=None) -> None:
     """Case and normalization aliases must not create two active names for one result."""
     identities = {}
@@ -573,6 +592,7 @@ def run(a, root: Path, description):
                         except FileNotFoundError:
                             pass
                 print("promoted " + row["source"] + " -> " + prefix + target + "\nsha256 " + row["sha256"])
+                remind_stata_replication(script)
             else:
                 if not current and not dst.exists():
                     raise Refused("target is neither present nor in the ledger")

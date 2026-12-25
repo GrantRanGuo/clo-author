@@ -39,6 +39,8 @@ Dispatch the Data-engineer only for the requested preparation scope. Use Python 
 
 ## 3. Implement and run the specified analysis
 
+For every new Stata estimation do-file, apply **B1 readiness** in `framework/references/coding-standards-stata.md` from the first run. Adapt `templates/stata-script-structure.do` to save the attempt log, each successful fit's `.ster` and live `e(sample)` keys, and the ordered mapping to exported results. Check the files and report gaps. Run the paired B1 comparison only on explicit request.
+
 For substantive estimates, follow `references/specification-history.md`. Wire `scripts/spec_history.py` or an equivalent existing record into the driver before estimation. Capture every attempt, including unreported or null results, failed fits, later additions and retries. Separate the specification, execution outcome and reporting decision. Keep legacy coverage limits explicit. Inspection or cleaning alone needs no estimation history.
 
 The Coder implements the agreed main specification and required diagnostics and robustness checks. Preserve the Python-preparation/Stata-estimation policy; discover the actual available Stata runner rather than assuming a tool name is callable. R is supplemental; Julia requires a user request. Document justified deviations under the language policy.

@@ -1,6 +1,6 @@
 # Clo-Author
 
-[Fork version 26.12.2 · December 24, 2026](CHANGELOG.md)
+[Fork version 26.12.3 · December 25, 2026](CHANGELOG.md)
 
 A research scaffold for **Claude Code and Codex**: literature search, data preparation, estimation, writing, independent review, and submission preparation. Both hosts use the same editable research guidance in `framework/` and project facts in `PROJECT.md`.
 
@@ -117,6 +117,8 @@ Required missing or stale evidence stays **pending**. A failed component blocks 
 
 All computed tables, figures, and objects go to `explorations/<slug>/output/`. Existing raw inputs and configured data mirrors remain immutable. Research files and source registrations make the analysis reproducible.
 
+New Stata estimation do-files follow the [Stata standard](framework/references/coding-standards-stata.md). They save a native fit and the actual estimation sample keys for each successful model, then map reported columns to their run IDs. To check a refactor, request [`$tools stata-reproduce CONFIG --run DIR`](framework/skills/tools/references/stata-reproduce.md) in Codex or `/tools stata-reproduce CONFIG --run DIR` in Claude Code. The comparison uses separate copies and requires Stata MCP.
+
 For substantive estimation, [record each attempt](framework/skills/analyze/references/specification-history.md), including null results, failed fits and retries. Reconcile the record with the plan and an independent execution log. For a headline number repeated in a paper or talk, use the [claim-source map](framework/skills/write/templates/claim-source-map.md) to check each appearance against the original value at its own units and precision.
 
 After the PI explicitly authorizes a particular result:
@@ -128,6 +130,8 @@ python3 scripts/promote.py list
 ```
 
 Promotion copies the result and records its source and SHA-256 in `manuscript/PROMOTIONS.md`. Producers otherwise present a promotion request. Direct writes into manuscript result folders or manual ledger edits are prohibited. Trusted hooks check supported operations; native sandbox and filesystem controls cover the limits described in [the runtime contract](framework/runtime/README.md).
+
+For a Stata result, the [promotion reminder](framework/rules/explorations.md#stata-reminder-at-promotion) prompts you to preserve the original do-file, clean up a separate replication copy and request [B1](framework/skills/tools/references/stata-reproduce.md) to verify unchanged results. Promotion leaves the code untouched. The paired comparison runs only on request.
 
 ## Project layout
 
@@ -247,7 +251,7 @@ Open the **research project folder** in Codex and paste one complete prompt. Cod
 Add missing data, explorations and reference folders to the current
 research project without upgrading its installed framework.
 
-Download or clone the latest stable GitHub Release (26.12.2 or later)
+Download or clone the latest stable GitHub Release (26.12.3 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Use a release at least as new as the installation.
 Report the selected tag. Use that release's scripts/apply_clo_author.py
@@ -277,7 +281,7 @@ the backup ID for rollback. Do not commit or push.
 Preview a first installation of clo-author in this existing research
 project. Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.2 or later)
+Download or clone the latest stable GitHub Release (26.12.3 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Report the selected tag. Use that release's
 scripts/apply_clo_author.py to check status.
@@ -298,7 +302,7 @@ apply, commit or push.
 Assess upgrading the current research project's clo-author installation.
 Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.2 or later)
+Download or clone the latest stable GitHub Release (26.12.3 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Use that release's scripts/apply_clo_author.py to
 check status. Report the installed version, source commit if available,

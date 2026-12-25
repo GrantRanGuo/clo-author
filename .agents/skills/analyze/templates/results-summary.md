@@ -76,6 +76,8 @@ These statuses describe the investigation. Review states follow `framework/rules
 
 Link the run history, specification plan and independent dispatch log once. Give the reconciliation result and scope. Cite run IDs for reported estimates. Account for missing, failed, interrupted, superseded and excluded attempts, including nulls. Identify which choices followed outcome inspection and why they changed. Separate different estimands and summarize sensitivity within each group. Preserve earlier results and note incomplete historical coverage. See `framework/skills/analyze/references/specification-history.md`.
 
+For new Stata estimates, link the ordered model-to-output map and give the paths or naming patterns for each attempt log, `.ster` and sample file. Name the key fields and record the membership checks and any gaps. Report a paired B1 verdict only if requested and actually checked.
+
 ## Robustness
 
 | Check | Result | Consistent with main? | Table/Figure |
@@ -146,5 +148,7 @@ Include this section only for manuscript candidates. Each result needs the PI's 
 |-----------------------------|----------------------------------|------------------|-----------------------------|
 | `tables/[name].tex` | `tables/[name].tex` | `scripts/stata/04_estimation.do` | [main specification / headline result] |
 | `figures/[name].pdf` | `figures/[name].pdf` | `scripts/R/06_figures.R` | [...] |
+
+For Stata estimates, remind the PI to preserve the original, clean up a separate replication copy and request B1 to verify unchanged results. Record or link the note from `framework/rules/explorations.md` §3 with the two paths, pending work, B1 status and any report. Run B1 only on explicit request.
 
 Suggested command after specific authorization: `$promote explorations/[slug]/output/tables/[name].tex --script scripts/stata/04_estimation.do --reason "..."`

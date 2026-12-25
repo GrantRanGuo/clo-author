@@ -208,6 +208,7 @@ python3 scripts/generate_dashboard.py
 | `commit [message]` | Commit the relevant authorized changes after applicable checks |
 | `compile [file]` | Compile the specified paper or talk |
 | `validate-bib` | Check citation keys and verification records |
+| `stata-reproduce CONFIG --run DIR` | Compare two isolated Stata runs on request and report the evidence for each model |
 | `lint [file\|directory]` | Advisory manual R/Python/Julia checks |
 | `journal` | Project timeline from relevant reports and git evidence |
 | `context` | Actual host-visible context information and recovery pointers |
@@ -219,6 +220,12 @@ python3 scripts/generate_dashboard.py
 | `deploy` | Explicitly requested guide publication; separate from local rendering |
 
 Use the staged upgrade CLI described in [Upgrading](user-guide.qmd#sec-upgrading). It does not delete and replace host directories or infer a source from an author's machine path. Commit, push, merge, and publication are separate authorized actions.
+
+### Compare Stata runs {#sec-stata-compare}
+
+Use `$tools stata-reproduce CONFIG --run DIR` in Codex or `/tools stata-reproduce CONFIG --run DIR` in Claude Code. Supply the original and candidate do-files, root mapping, prepared inputs, expected model IDs, sample keys and exports. See `framework/skills/tools/references/stata-reproduce.md` for the JSON format and `framework/skills/analyze/templates/stata-script-structure.do` for an example of live sample capture.
+
+The workflow stages copies in a new private directory, reviews both runners and executes each complete do-file through Stata MCP. The comparison writes `result/report.md` and `result/report.json`. A complete check also saves `result/evidence.json`. The comparison exits with 0 for a match, 1 for differences or 2 for incomplete or invalid evidence. Keep the original evidence and inspect each discrepancy before adopting a revision.
 
 ## `checkpoint`
 

@@ -1,7 +1,7 @@
 ---
 name: "tools"
-description: "Install or upgrade clo-author, add missing research folders, or run project utilities such as compile, validate-bib, lint, dashboard, journal, context, learn, commit, deploy and Overleaf sync. Every Overleaf push needs explicit PI approval for that draft and destination."
-argument-hint: "[dashboard | commit | compile | overleaf | validate-bib | lint | journal | context | deploy | learn | install | upgrade] [args]"
+description: "Install or upgrade clo-author, add missing research folders, compare two Stata do-files on request with stata-reproduce, or run project utilities such as compile, validate-bib, lint, dashboard, journal, context, learn, commit, deploy and Overleaf sync. Every Overleaf push needs explicit PI approval for that draft and destination."
+argument-hint: "[dashboard | commit | compile | overleaf | validate-bib | stata-reproduce | lint | journal | context | deploy | learn | install | upgrade] [args]"
 allowed-tools: "Read,Grep,Glob,Task"
 ---
 
@@ -64,6 +64,10 @@ Read `framework/overleaf.md` and use `scripts/overleaf_sync.py`. Configure an ex
 Check all citation keys in the paper and talks against the configured bibliography (`python3 scripts/project_layout.py show`). Include the actual project commands, such as `\citep` or `\textcite`, and Quarto `@key` citations where applicable.
 Report: missing entries, unused entries, duplicate keys.
 Then check `reference/VERIFICATION.md` (see `reference.md`): cited keys with no ledger row, CORE rows whose `reference/papers/<bibkey>.pdf` is missing, `% UNVERIFIED` keys cited in the manuscript.
+
+### `/tools stata-reproduce CONFIG --run DIR` — Compare two Stata runs
+
+Only run this check on explicit request. Follow `references/stata-reproduce.md` to preview the inputs and output paths, run both isolated copies through Stata MCP, then independently compare their sample keys, estimates, uncertainty and exports. Report any differences or missing evidence. Leave the production scripts and outputs unchanged.
 
 ### `/tools lint [file|dir]` — Mechanical Code Linting
 Run the shared manual linter from the project root. It checks selected absolute paths in Python, Stata, R and Julia files. The extra language checks below apply to Python, R and Julia. For Stata, inspect the do-file and execution log separately under `framework/rules/language-policy.md`.
@@ -164,6 +168,7 @@ First installation merges missing hook declarations. `--hooks preserve` keeps ab
 | Resource | Path | When |
 |----------|------|------|
 | Gotchas | `gotchas.md` | Relevant subcommand pitfalls |
+| Stata reproducibility | `references/stata-reproduce.md` | Requested comparison of two do-files |
 
 ---
 

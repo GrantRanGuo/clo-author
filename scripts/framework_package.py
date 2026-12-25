@@ -33,7 +33,7 @@ LEGACY_SCRIPTS = frozenset(("framework_package.py", "upgrade_project.py", "sync_
 SCRIPTS = LEGACY_SCRIPTS | {"project_integration.py", "apply_clo_author.py"}
 # Optional additions must not make valid older schema-2 releases unreadable.
 OPTIONAL_SCRIPTS = frozenset(("paper_coherence.py", "style_metrics.py", "explainer_status.py", "hook_status.py",
-                              "spec_history.py",
+                              "spec_history.py", "stata_reproduce.py",
                               "claude_hook_overlaps.py", "codex_role_duplicates.py", "overleaf_sync.py", "project_layout.py"))
 HOOKS = frozenset(("session-guard.py", "lint-scripts.sh", "post-compact-restore.py",
                    "pre-compact.py", "post-merge.sh", "protect-files.sh",

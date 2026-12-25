@@ -319,7 +319,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#r26122" id="toc-r26122" class="nav-link active" data-scroll-target="#r26122">26.12.2 — December 24, 2026</a>
+  <li><a href="#r26123" id="toc-r26123" class="nav-link active" data-scroll-target="#r26123">26.12.3 — December 25, 2026</a>
+  <ul class="collapse">
+  <li><a href="#read-and-reproduce-stata-regressions" id="toc-read-and-reproduce-stata-regressions" class="nav-link" data-scroll-target="#read-and-reproduce-stata-regressions">Read and reproduce Stata regressions</a></li>
+  </ul></li>
+  <li><a href="#r26122" id="toc-r26122" class="nav-link" data-scroll-target="#r26122">26.12.2 — December 24, 2026</a>
   <ul class="collapse">
   <li><a href="#trace-estimates-from-the-first-fit-to-submission" id="toc-trace-estimates-from-the-first-fit-to-submission" class="nav-link" data-scroll-target="#trace-estimates-from-the-first-fit-to-submission">Trace estimates from the first fit to submission</a></li>
   </ul></li>
@@ -415,6 +419,19 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Monthly releases use <code>YY.MM</code>. Maintenance patches append a number, starting at <code>YY.MM.1</code>.</p>
 <hr>
+<section id="r26123" class="level1">
+<h1>26.12.3 — December 25, 2026</h1>
+<section id="read-and-reproduce-stata-regressions" class="level2">
+<h2 class="anchored" data-anchor-id="read-and-reproduce-stata-regressions">Read and reproduce Stata regressions</h2>
+<ul>
+<li>New estimation do-files <a href="./user-guide.html#sec-stata-reproduce">save the evidence for each column</a>. The worked example shows the model, sample and units alongside the estimates.</li>
+<li>The optional <a href="./reference.html#sec-stata-compare"><code>tools stata-reproduce</code> workflow</a> compares two isolated Stata runs, including sample membership, estimates, uncertainty and exported results.</li>
+<li>A <a href="./user-guide.html#sec-promotion">promotion reminder</a> asks you to keep the original evidence and verify a cleaned copy. Only an explicit request starts the comparison.</li>
+<li>Use the complete 26.12.3 installer or a later compatible release with 26.12.3 projects. Older installers may reject the new Stata script.</li>
+</ul>
+<hr>
+</section>
+</section>
 <section id="r26122" class="level1">
 <h1>26.12.2 — December 24, 2026</h1>
 <section id="trace-estimates-from-the-first-fit-to-submission" class="level2">

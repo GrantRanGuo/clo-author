@@ -4,6 +4,7 @@ import hashlib
 import io
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -57,6 +58,94 @@ class ProducerTests(unittest.TestCase):
     def correction(self, source=None, script=None):
         return ["correct", "tables/example.tex", "--source", source or self.source,
                 "--script", script or self.producer, "--reason", "Synthetic provenance correction"]
+
+    def test_stata_reminder_preserves_receipt_original_and_strict_verification(self):
+        script = "scripts/stata/04_estimation.DO"
+        producer = self.write(script, "* Original estimation\n")
+        original = producer.read_bytes()
+        receipt, advice = io.StringIO(), io.StringIO()
+        args = ["add", self.source, "--script", script, "--reason", "PI selection"]
+        with mock.patch.object(promote, "git_commit", return_value="fixture"), \
+                mock.patch.object(promote.subprocess, "run") as external, \
+                contextlib.redirect_stdout(receipt), contextlib.redirect_stderr(advice):
+            self.assertEqual(0, promote.main(args, root=self.root))
+            external.assert_not_called()
+        result = (self.root / self.source).read_bytes()
+        self.assertEqual(result, self.target.read_bytes())
+        self.assertEqual(original, producer.read_bytes())
+        self.assertEqual([f"promoted {self.source} -> manuscript/tables/example.tex",
+                          "sha256 " + hashlib.sha256(result).hexdigest()], receipt.getvalue().splitlines())
+        self.assertIn("separate replication copy", advice.getvalue())
+        self.assertIn("tools stata-reproduce", advice.getvalue())
+        self.assertIn("did not run B1", advice.getvalue())
+        self.assertEqual(script, self.active()["script"])
+        self.assertEqual(hashlib.sha256(original).hexdigest(), self.active()["script_sha256"])
+        self.assertEqual("PI selection", self.active()["reason"])
+        self.assertNotIn("B1", self.ledger.read_text())
+        status, output = self.verify()
+        self.assertEqual(0, status)
+        self.assertNotIn("B1", output)
+
+    def test_stata_reminder_only_after_new_or_replacement_copy(self):
+        script = "explorations/a/stata/main.do"
+        self.write(script, "* Full model run\n")
+        self.assertNotIn("B1", self.add(self.producer)[1])
+        self.assertNotIn("B1", invoke(promote, self.root, *self.correction(script=script))[1])
+        self.assertNotIn("B1", self.add(script)[1])  # Identical retry.
+        self.write(self.source, "result B\n")
+        status, refused = self.add(script)
+        self.assertEqual(1, status)
+        self.assertNotIn("B1", refused)
+        status, copied = self.add(script, force=True)
+        self.assertEqual(0, status)
+        self.assertEqual(1, copied.count("tools stata-reproduce"))
+        self.assertEqual("result B\n", self.target.read_text())
+        self.assertNotIn("B1", invoke(promote, self.root, "list")[1])
+        self.assertNotIn("B1", invoke(promote, self.root, "revoke", "tables/example.tex")[1])
+
+    def test_conditional_reminder_does_not_infer_a_missing_producer(self):
+        status, output = self.add()
+        self.assertEqual(0, status)
+        self.assertIn("If Stata produced this result", output)
+        self.assertEqual("", self.active()["script"])
+        self.assertEqual("", self.active()["script_sha256"])
+        status, verification = self.verify()
+        self.assertEqual(1, status)
+        self.assertIn("NO-SCRIPT", verification)
+
+    def test_unavailable_advice_stream_does_not_change_promotion_success(self):
+        script = "scripts/stata/export.ado"
+        self.write(script, "* Table export\n")
+        broken = mock.Mock()
+        broken.write.side_effect = BrokenPipeError()
+        closed = io.StringIO()
+        closed.close()
+        for i, stream in enumerate((broken, closed, None)):
+            self.write(self.source, f"revision {i}\n")
+            args = ["add", self.source, "--reason", "PI selection", "--script", script, "--force"]
+            with contextlib.redirect_stdout(io.StringIO()) as receipt, contextlib.redirect_stderr(stream):
+                self.assertEqual(0, promote.main(args, root=self.root))
+            self.assertNotIn("B1", receipt.getvalue())
+            self.assertEqual(f"revision {i}\n", self.target.read_text())
+            self.assertEqual(0, self.verify()[0])
+        broken.write.assert_called_once()
+
+    def test_closed_diagnostic_pipe_cannot_turn_a_commit_into_a_failed_process(self):
+        script = "scripts/stata/fit.do"
+        self.write(script, "* Original producer\n")
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            code = "import promote, sys; sys.exit(promote.main(sys.argv[1:], root='.'))"
+            env = dict(os.environ, PYTHONPATH=str(Path(promote.__file__).parent))
+            process = subprocess.run([sys.executable, "-B", "-c", code, "add", self.source,
+                                      "--reason", "PI selection", "--script", script],
+                                     cwd=self.root, env=env, stdout=subprocess.PIPE, stderr=writer)
+        finally:
+            os.close(writer)
+        self.assertEqual(0, process.returncode)
+        self.assertEqual(self.target.read_bytes(), (self.root / self.source).read_bytes())
+        self.assertEqual(0, self.verify()[0])
 
     def test_explicit_correction_is_ledger_only_and_idempotent(self):
         self.assertEqual(0, self.add()[0])

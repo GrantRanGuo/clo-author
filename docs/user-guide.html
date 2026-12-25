@@ -360,6 +360,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#inspect-prepare-and-analyze-data" id="toc-inspect-prepare-and-analyze-data" class="nav-link" data-scroll-target="#inspect-prepare-and-analyze-data">Inspect, prepare, and analyze data</a>
   <ul class="collapse">
   <li><a href="#sec-spec-history" id="toc-sec-spec-history" class="nav-link" data-scroll-target="#sec-spec-history">Keep a specification history</a></li>
+  <li><a href="#sec-stata-reproduce" id="toc-sec-stata-reproduce" class="nav-link" data-scroll-target="#sec-stata-reproduce">Check a revised Stata do-file</a></li>
   </ul></li>
   <li><a href="#sec-promotion" id="toc-sec-promotion" class="nav-link" data-scroll-target="#sec-promotion">Put an approved result in the paper</a></li>
   <li><a href="#coordinate-a-complete-project" id="toc-coordinate-a-complete-project" class="nav-link" data-scroll-target="#coordinate-a-complete-project">Coordinate a complete project</a></li>
@@ -483,6 +484,16 @@ Codex:  $write intro</code></pre>
 <p>Before the first substantive fit, connect the estimation driver to <code>scripts/spec_history.py</code> or an equivalent existing record. Give each design a specification ID and each attempt a run ID. A retry keeps the specification ID. A different sample rule gets a new one. Record when you chose each design relative to seeing the outcomes, including unknown timing for older work.</p>
 <p>Keep null results, failures and retries. For each successful fit, record the reporting decision and reason separately. Compare the history with the plan and an independent log of dispatched attempts. Link the history from the results summary and flag any gaps. The helper’s <code>RECONCILED</code> result cannot detect a run omitted from both logs or verify an estimate. Inspection and cleaning alone need no fit history.</p>
 </section>
+<section id="sec-stata-reproduce" class="level3">
+<h3 class="anchored" data-anchor-id="sec-stata-reproduce">Check a revised Stata do-file</h3>
+<p>New estimation do-files save the native estimates (<code>.ster</code>) and the actual observation keys for each fit while <code>e(sample)</code> is live. A column map links each reported result to its run. Saving this evidence is the default. The paired comparison, called B1, runs on request.</p>
+<p>For example, after simplifying a table script, ask the assistant to check the revision.</p>
+<blockquote class="blockquote">
+<p>Compare the original loan regressions with my cleaned copy using B1. Check both columns, the loan IDs and the exported table. Keep the original files unchanged.</p>
+</blockquote>
+<p>The assistant uses the original design to identify the expected fits, inputs and exports. It reviews the paths and runs both versions in separate directories through Stata MCP. B1 compares retained keys, coefficient names and order, estimates, standard errors, full covariance matrices, model settings, stored scalars and declared exports. Two samples can have the same size and contain different loans.</p>
+<p>Read the <a href="./reference.html#sec-stata-compare">comparison report</a> for a match, differences or missing evidence. A match applies to the specified runs and inputs. It cannot establish whether the research design is valid.</p>
+</section>
 </section>
 <section id="sec-promotion" class="level2">
 <h2 class="anchored" data-anchor-id="sec-promotion">Put an approved result in the paper</h2>
@@ -491,6 +502,7 @@ Codex:  $write intro</code></pre>
 <p>Promote <code>explorations/deposit-insurance/output/tables/main.tex</code> as <code>tables/main.tex</code> for the headline specification.</p>
 </blockquote>
 <p>The promotion skill uses <code>scripts/promote.py</code> to copy the artifact and record source paths, reason, and SHA-256 in <code>manuscript/PROMOTIONS.md</code>. The exploration output remains available. A score or a general “looks good” is not specific promotion authorization.</p>
+<p>For Stata results, promotion reminds you to keep the original do-file and run evidence. Clean up a separate copy for replication and request <a href="#sec-stata-reproduce">B1</a> to verify that the results are unchanged. Promotion neither rewrites the code nor runs B1. The ledger still identifies the original producer.</p>
 <p>Read-only checks are available directly:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/promote.py verify <span class="at">--strict</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/promote.py list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -722,7 +734,7 @@ Preview only. Show missing folders, starter files and anything blocked.</code></
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Add missing data, explorations and reference folders to the current</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>research project without upgrading its installed framework.</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.2 or later)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.3 or later)</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>outside the project. Use a release at least as new as the installation.</span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>Report the selected tag. Use that release's scripts/apply_clo_author.py</span>
@@ -750,7 +762,7 @@ Preview only. Show missing folders, starter files and anything blocked.</code></
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Preview a first installation of clo-author in this existing research</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>project. Leave the project unchanged.</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.2 or later)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.3 or later)</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>outside the project. Report the selected tag. Use that release's</span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>scripts/apply_clo_author.py to check status.</span>
@@ -769,7 +781,7 @@ Preview only. Show missing folders, starter files and anything blocked.</code></
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Assess upgrading the current research project's clo-author installation.</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>Leave the project unchanged.</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.2 or later)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>Download or clone the latest stable GitHub Release (26.12.3 or later)</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>from https://github.com/GrantRanGuo/clo-author into a temporary directory</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>outside the project. Use that release's scripts/apply_clo_author.py to</span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>check status. Report the installed version, source commit if available,</span>

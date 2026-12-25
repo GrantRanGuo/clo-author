@@ -7,6 +7,17 @@ Monthly releases use `YY.MM`. Maintenance patches append a number, starting at `
 
 ---
 
+# 26.12.3 — December 25, 2026 {#r26123}
+
+## Read and reproduce Stata regressions
+
+- New estimation do-files [save the evidence for each column](user-guide.qmd#sec-stata-reproduce). The worked example shows the model, sample and units alongside the estimates.
+- The optional [`tools stata-reproduce` workflow](reference.qmd#sec-stata-compare) compares two isolated Stata runs, including sample membership, estimates, uncertainty and exported results.
+- A [promotion reminder](user-guide.qmd#sec-promotion) asks you to keep the original evidence and verify a cleaned copy. Only an explicit request starts the comparison.
+- Use the complete 26.12.3 installer or a later compatible release with 26.12.3 projects. Older installers may reject the new Stata script.
+
+---
+
 # 26.12.2 — December 24, 2026 {#r26122}
 
 ## Trace estimates from the first fit to submission

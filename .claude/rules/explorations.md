@@ -93,6 +93,18 @@ A matching hash confirms that the script's current bytes match those recorded at
 
 **Who authorizes promotion.** The PI explicitly chooses the result and operation. The coordinating assistant may execute that authorized `/promote` request. A proposal, passing review or stale-source warning grants no authority to copy or replace a result.
 
+### Stata reminder at promotion
+
+When proposing a table or figure based on Stata estimates, and when reporting a successful copy or replacement, remind the PI to **clean up a separate replication do-file and request B1 to verify unchanged results**. Include Stata estimates passed through a wrapper or rendered by another language. Use the run record to identify the producer. If its role is unclear, make the reminder conditional. Skip it for known non-Stata results.
+
+- **Keep the original.** Preserve the actual producing code at its recorded path, the input versions, attempt history, native estimates, sample keys and exports. Keep the original evidence available even after the code graduates.
+- **Prepare a separate copy when requested.** Follow the [Stata standard](../references/coding-standards-stata.md). Organize the code by exhibit and column. Move repeated setup into shared helpers where useful. Omit unrelated exploratory branches only from the copy. Preserve the design, sample rules, project conventions and B1 evidence capture.
+- **Check the copy on explicit request.** Use [B1](../skills/tools/references/stata-reproduce.md) (`tools stata-reproduce`) on isolated copies of the original and cleaned programs with identical inputs. Specify the promoted models and exports in advance. Compare actual sample keys, coefficients, standard errors, full covariance matrices and the exported exhibit with its labels, units and column order. Relate the baseline run to the approved result. A match covers only the declared evidence.
+
+Keep one short note with the proposal in the exploration README or results summary. Name the original and the clean copy (or mark it pending). Give the B1 status as **not run**, **incomplete**, **different** or **match**, with scope and report path when available. Only claim unchanged results for a documented match covering these versions and the approved exhibit. Report discrepancies or missing evidence.
+
+This reminder is advisory. Proceed with an authorized promotion even if cleanup or B1 is pending. Promotion does not trigger a rewrite or a comparison. `promote.py verify` checks file integrity and cannot establish B1 equivalence. A match grants no authority to replace a result or change the producer recorded in the ledger.
+
 ---
 
 ## 4. Code: Graduation Is Separate from Promotion
@@ -120,7 +132,7 @@ Two different events, deliberately decoupled:
    - For inspection or cleaning, report the relevant diagnostics and enough detail to reproduce the work. For a merge check, include join cardinality and unmatched counts.
    - When analysis produces estimates, write `results_summary.md` even if the findings stay exploratory. Use `framework/skills/analyze/templates/results-summary.md` for estimates, uncertainty, sample sizes, diagnostics, robustness and **Result Sanity Checks**. Report open material warnings beside the affected findings. Mark required work that has yet to run as pending.
    - Link the history of substantive estimation attempts, including nulls, failed runs and reporting decisions, under `framework/skills/analyze/references/specification-history.md`. Reconcile required and attempted specifications with the available evidence. State any limits to coverage.
-   - Include a Promotion Request table only for manuscript candidates. A descriptive figure can qualify without estimation. Use the exploration README or the results summary to record the proposal once.
+   - Include a Promotion Request table only for manuscript candidates. A descriptive figure can qualify without estimation. Use the exploration README or the results summary to record the proposal once. For Stata estimates include the cleanup and B1 reminder in §3.
 
    | Candidate (path under output/) | Proposed target | Producing script | Why it belongs in the paper |
    |---|---|---|---|

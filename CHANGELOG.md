@@ -6,6 +6,17 @@ Monthly releases use `YY.MM`. Maintenance patches append a number, starting at `
 
 ---
 
+## 26.12.3 — December 25, 2026
+
+### Read and reproduce Stata regressions
+
+- **New estimation do-files.** The [Stata standard](framework/references/coding-standards-stata.md) puts model choices, sample rules and units next to the relevant columns. Each successful fit saves native estimates and the observation keys from live `e(sample)`. An ordered map connects the table to the runs.
+- **On-demand B1 comparison.** Ask for [`tools stata-reproduce`](framework/skills/tools/references/stata-reproduce.md) to run two isolated copies through Stata MCP. Compare actual samples, coefficients, clustered or other standard errors, full covariance matrices, stored scalars and declared exports. Missing evidence produces an incomplete check.
+- **Promotion.** The [Stata reminder](framework/rules/explorations.md#stata-reminder-at-promotion) prompts the author to retain the original code and evidence, clean up a separate replication copy and request B1. Promotion leaves the original producer and its attribution intact. It never starts the paired check.
+- **Installer compatibility.** Use the complete 26.12.3 release or a later compatible installer with 26.12.3 projects. The previous installer does not recognize `scripts/stata_reproduce.py`.
+
+---
+
 ## 26.12.2 — December 24, 2026
 
 ### Trace estimates from analysis to submission

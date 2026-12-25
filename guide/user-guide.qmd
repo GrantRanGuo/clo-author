@@ -59,6 +59,18 @@ Before the first substantive fit, connect the estimation driver to `scripts/spec
 
 Keep null results, failures and retries. For each successful fit, record the reporting decision and reason separately. Compare the history with the plan and an independent log of dispatched attempts. Link the history from the results summary and flag any gaps. The helper’s `RECONCILED` result cannot detect a run omitted from both logs or verify an estimate. Inspection and cleaning alone need no fit history.
 
+### Check a revised Stata do-file {#sec-stata-reproduce}
+
+New estimation do-files save the native estimates (`.ster`) and the actual observation keys for each fit while `e(sample)` is live. A column map links each reported result to its run. Saving this evidence is the default. The paired comparison, called B1, runs on request.
+
+For example, after simplifying a table script, ask the assistant to check the revision.
+
+> Compare the original loan regressions with my cleaned copy using B1. Check both columns, the loan IDs and the exported table. Keep the original files unchanged.
+
+The assistant uses the original design to identify the expected fits, inputs and exports. It reviews the paths and runs both versions in separate directories through Stata MCP. B1 compares retained keys, coefficient names and order, estimates, standard errors, full covariance matrices, model settings, stored scalars and declared exports. Two samples can have the same size and contain different loans.
+
+Read the [comparison report](reference.qmd#sec-stata-compare) for a match, differences or missing evidence. A match applies to the specified runs and inputs. It cannot establish whether the research design is valid.
+
 ## Put an approved result in the paper {#sec-promotion}
 
 The PI explicitly authorizes a specific result. For example:
@@ -66,6 +78,8 @@ The PI explicitly authorizes a specific result. For example:
 > Promote `explorations/deposit-insurance/output/tables/main.tex` as `tables/main.tex` for the headline specification.
 
 The promotion skill uses `scripts/promote.py` to copy the artifact and record source paths, reason, and SHA-256 in `manuscript/PROMOTIONS.md`. The exploration output remains available. A score or a general “looks good” is not specific promotion authorization.
+
+For Stata results, promotion reminds you to keep the original do-file and run evidence. Clean up a separate copy for replication and request [B1](#sec-stata-reproduce) to verify that the results are unchanged. Promotion neither rewrites the code nor runs B1. The ledger still identifies the original producer.
 
 Read-only checks are available directly:
 
@@ -276,7 +290,7 @@ Open the **research project folder** in Codex and paste one complete prompt. Cod
 Add missing data, explorations and reference folders to the current
 research project without upgrading its installed framework.
 
-Download or clone the latest stable GitHub Release (26.12.2 or later)
+Download or clone the latest stable GitHub Release (26.12.3 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Use a release at least as new as the installation.
 Report the selected tag. Use that release's scripts/apply_clo_author.py
@@ -306,7 +320,7 @@ the backup ID for rollback. Do not commit or push.
 Preview a first installation of clo-author in this existing research
 project. Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.2 or later)
+Download or clone the latest stable GitHub Release (26.12.3 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Report the selected tag. Use that release's
 scripts/apply_clo_author.py to check status.
@@ -327,7 +341,7 @@ apply, commit or push.
 Assess upgrading the current research project's clo-author installation.
 Leave the project unchanged.
 
-Download or clone the latest stable GitHub Release (26.12.2 or later)
+Download or clone the latest stable GitHub Release (26.12.3 or later)
 from https://github.com/GrantRanGuo/clo-author into a temporary directory
 outside the project. Use that release's scripts/apply_clo_author.py to
 check status. Report the installed version, source commit if available,

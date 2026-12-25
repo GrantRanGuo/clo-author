@@ -384,7 +384,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#utilities-and-handoffs" id="toc-utilities-and-handoffs" class="nav-link" data-scroll-target="#utilities-and-handoffs">Utilities and handoffs</a>
   <ul class="collapse">
   <li><a href="#dashboard" id="toc-dashboard" class="nav-link" data-scroll-target="#dashboard"><code>dashboard</code></a></li>
-  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools"><code>tools</code></a></li>
+  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools"><code>tools</code></a>
+  <ul class="collapse">
+  <li><a href="#sec-stata-compare" id="toc-sec-stata-compare" class="nav-link" data-scroll-target="#sec-stata-compare">Compare Stata runs</a></li>
+  </ul></li>
   <li><a href="#checkpoint" id="toc-checkpoint" class="nav-link" data-scroll-target="#checkpoint"><code>checkpoint</code></a></li>
   <li><a href="#freeze-and-careful" id="toc-freeze-and-careful" class="nav-link" data-scroll-target="#freeze-and-careful"><code>freeze</code> and <code>careful</code></a></li>
   </ul></li>
@@ -808,44 +811,53 @@ Codex:  $analyze inspect data/cleaned/panel.dta</code></pre>
 <td>Check citation keys and verification records</td>
 </tr>
 <tr class="even">
+<td><code>stata-reproduce CONFIG --run DIR</code></td>
+<td>Compare two isolated Stata runs on request and report the evidence for each model</td>
+</tr>
+<tr class="odd">
 <td><code>lint [file\|directory]</code></td>
 <td>Advisory manual R/Python/Julia checks</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>journal</code></td>
 <td>Project timeline from relevant reports and git evidence</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>context</code></td>
 <td>Actual host-visible context information and recovery pointers</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>dashboard</code></td>
 <td>Refresh the project overview</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>learn</code></td>
 <td>Evidence-backed reusable guidance under memory/policy authorization</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>install</code></td>
 <td>Preview installation, including safe missing paths on adoption. Use <code>--framework-only</code> to omit them.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>install --scaffold-only</code></td>
 <td>Add missing paths to a verified installation. Optionally select <code>--scaffold-groups data,explorations,reference</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>upgrade</code></td>
 <td>Update the framework from a verified baseline. Leave missing research paths alone.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>deploy</code></td>
 <td>Explicitly requested guide publication; separate from local rendering</td>
 </tr>
 </tbody>
 </table>
 <p>Use the staged upgrade CLI described in <a href="./user-guide.html#sec-upgrading">Upgrading</a>. It does not delete and replace host directories or infer a source from an author’s machine path. Commit, push, merge, and publication are separate authorized actions.</p>
+<section id="sec-stata-compare" class="level3">
+<h3 class="anchored" data-anchor-id="sec-stata-compare">Compare Stata runs</h3>
+<p>Use <code>$tools stata-reproduce CONFIG --run DIR</code> in Codex or <code>/tools stata-reproduce CONFIG --run DIR</code> in Claude Code. Supply the original and candidate do-files, root mapping, prepared inputs, expected model IDs, sample keys and exports. See <code>framework/skills/tools/references/stata-reproduce.md</code> for the JSON format and <code>framework/skills/analyze/templates/stata-script-structure.do</code> for an example of live sample capture.</p>
+<p>The workflow stages copies in a new private directory, reviews both runners and executes each complete do-file through Stata MCP. The comparison writes <code>result/report.md</code> and <code>result/report.json</code>. A complete check also saves <code>result/evidence.json</code>. The comparison exits with 0 for a match, 1 for differences or 2 for incomplete or invalid evidence. Keep the original evidence and inspect each discrepancy before adopting a revision.</p>
+</section>
 </section>
 <section id="checkpoint" class="level2">
 <h2 class="anchored" data-anchor-id="checkpoint"><code>checkpoint</code></h2>

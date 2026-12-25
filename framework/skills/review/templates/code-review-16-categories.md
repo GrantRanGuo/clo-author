@@ -116,6 +116,7 @@ For each warning, cite the evidence, disposition and affected check in your repo
 ### 14. Comment Quality
 - Comments explain consequential choices and reference implemented equations where useful
 - No misleading stale comments or dead code
+- For Stata, read the do-file as a coauthor. Can you explain the observation unit, variable construction and units, eligibility and the reason for each material change between models? Cite the lines where an unexplained choice, misleading name or chain of macros obscures the comparison. Allow concise loops for repeated work.
 
 ### 15. Error Handling
 - Reject invalid inputs with informative diagnostics
@@ -126,6 +127,9 @@ For each warning, cite the evidence, disposition and affected check in your repo
 ### 16. Language-Specific Risks
 - **Python preparation:** Validate merge cardinality and match rates, dtypes/missingness, grouping and index alignment, and file exports for the Stata consumer.
 - **Stata estimation:** Check sample/weights, estimator and clustering options, saved results/logs, and return-code handling. Broad `capture` must not hide a failed estimation.
+- **B1 readiness for new Stata estimation do-files.** Trace every attempt to its ID, log and return code. For each successful fit, verify a distinct `.ster`, keys saved from live `e(sample)` before the next fit or reload, unique complete keys, retained count against `e(N)` and an ordered mapping to the actual exports. Check unreported fits too. Flag missing or unsupported evidence as incomplete. For unexecuted code, review the capture steps and leave runtime verification pending. Run the paired B1 comparison only on explicit request.
+- **Stata columns.** Trace each relevant column to the named fit and export. Identify changes in controls, fixed effects, weights, sample rules and inference. Verify the output order, labels and units against the actual models. Distinguish eligibility from realized membership using live `e(sample)` or saved observation keys. Matching counts alone leave membership unverified.
+- **Stata refactors.** Apply `framework/references/coding-standards-stata.md`. Compare sample keys, estimates, uncertainty and downstream outputs from the same inputs and entry point before and after the edit. Mark missing comparisons pending. Use the existing rubric once per evidenced defect. Style preferences alone carry no deduction.
 - **R supplement:** Read `../references/r-code-checks.md` only for R files.
 - **Julia:** Only when requested; validate types, mutation, RNG use, allocation, and numerical domains in the actual implementation.
 - Verify unfamiliar library/package behavior from its documentation rather than inventing an API or penalizing a valid alternative.

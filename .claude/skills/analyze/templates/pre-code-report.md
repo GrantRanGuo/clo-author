@@ -35,6 +35,7 @@ Use this record for new or materially changed analysis. It may be a section of t
 ## Output and validation plan
 
 - **Scripts and run order:** [paths]
+- **New Stata estimates** — [model and attempt IDs, log and `.ster` paths, live sample keys, result files and column or row mapping]
 - **Reusable data:** [`data/cleaned/` outputs, if any]
 - **Computed results:** [`explorations/<slug>/output/`; project output organization]
 - **Checks:** [appropriate execution, numerical, schema, and output checks]

@@ -42,6 +42,9 @@ WRITERS = {
      "b8c29959cd247b62b99a99a336291f0cbaf20cb0f5106b56590d7530dfbbb639"): 7,
     ("651bbfeea3e9c38cd08c8ea35f5a7f542a9d9d166c6d06f81f30b6da9cef6c97",
      "143c9986e8e8739cdab1637658673b3189509c049859642ad6eaf56fa3543521"): 8,
+    # The Stata reminder changes only the promotion command's user feedback.
+    ("651bbfeea3e9c38cd08c8ea35f5a7f542a9d9d166c6d06f81f30b6da9cef6c97",
+     "61298d1999437ef3c85c0040dd50bed33059addac1c192091b9461f98a43a615"): 8,
 }
 
 

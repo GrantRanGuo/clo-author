@@ -44,10 +44,17 @@ class Step1IntegrationTests(unittest.TestCase):
 
     def test_installed_analysis_history_and_verification_report(self):
         for resource in ("analyze/references/specification-history.md",
+                         "tools/references/stata-reproduce.md",
                          "submit/templates/verification-report.md"):
             for base in ("framework/skills", ".agents/skills", ".claude/skills"):
                 self.assertTrue((self.project / base / resource).is_file(), (base, resource))
-        for args in (["scripts/spec_history.py"], ["-m", "framework.verification_report"],
+        for host, command in ((".agents", "$tools"), (".claude", "/tools")):
+            tools = (self.project / host / "skills/tools/SKILL.md").read_text()
+            self.assertIn(command + " stata-reproduce CONFIG --run DIR", tools)
+            self.assertIn("references/stata-reproduce.md", tools)
+        self.assertTrue((self.project / "framework/stata_evidence.py").is_file())
+        for args in (["scripts/spec_history.py"], ["scripts/stata_reproduce.py"],
+                     ["-m", "framework.verification_report"],
                      ["-m", "framework.quality_gate"]):
             result = subprocess.run([sys.executable, "-B", *args, "--help"], cwd=self.project,
                                     capture_output=True, text=True, timeout=10)

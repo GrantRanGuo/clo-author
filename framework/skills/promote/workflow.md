@@ -29,7 +29,14 @@ Paths above illustrate the defaults. `scripts/promote.py` reads project-owned `p
    ```
 2. **If the script refuses** (target exists and differs), show the refusal verbatim and ask whether to `--force`. Never delete or edit the manuscript file yourself.
 3. **Missing or changed attribution.** Check the exploration log, inputs, script and result. Report the evidence and identify anything unresolved. For an unchanged target, execute `python3 scripts/promote.py correct <target> --source <source> --script <path> --reason "<reason>"` only when the PI specifically authorizes that correction. A retry of `add` cannot silently change attribution.
-4. **After a successful add**, remind the PI (one line) that the claim-source map (`quality_reports/claim_source_map_{project}.md`) should reference the actual configured target path; offer to update it if the map exists.
+4. **After a successful add or replacement**, remind the PI that the claim-source map (`quality_reports/claim_source_map_{project}.md`) should reference the actual configured target path. Offer to update it if the map exists.
+
+   For a result based on Stata estimates, include the Stata reminder from `framework/rules/explorations.md` §3, even when a wrapper produced the final exhibit. If the producer is unknown, phrase it conditionally. Skip known non-Stata results. Give the reminder once, adapting the command-line message to the actual status. For example, when both steps are pending, say
+
+   > Keep the original do-file and evidence. Clean up a separate copy for replication, then request B1 (`tools stata-reproduce`) to check that the results are unchanged. B1 has not run.
+
+   If a comparison exists, report its scope, verdict and evidence path for these versions. Flag any differences or gaps. This is a reminder only. Run B1 only on explicit request. Do not delay an authorized copy, rewrite code, change attribution or mark a match based on ledger verification.
+
 5. **`verify` output**: relay FAIL/WARN lines verbatim. For `MODIFIED`/`UNLEDGERED` never "fix" by editing the manuscript folder -- the remedy is always a `/promote` or `/promote revoke` decision by the PI. For `STALE`, offer to diff source vs promoted copy so the PI can decide whether to re-promote.
 
 ---

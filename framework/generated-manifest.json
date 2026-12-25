@@ -1,7 +1,7 @@
 {
   "files": {
     ".agents/skills/analyze/SKILL.md": {
-      "sha256": "8378f6d9b994c93ff3314146a691e24c6c411d337c27113416b4fbac6d7e6017",
+      "sha256": "58e787dce6bb175695bd0b20dc5ca03d6b3013cd5bbfec1c187984ef6773fd05",
       "source": "framework/skills/analyze/workflow.md"
     },
     ".agents/skills/analyze/config/replication-tolerances.json": {
@@ -33,7 +33,7 @@
       "source": "framework/skills/analyze/templates/paper-to-code-map.md"
     },
     ".agents/skills/analyze/templates/pre-code-report.md": {
-      "sha256": "f91f2de995981834b96735ee6c9ae782cb405da9d9740309c651149c38894eb6",
+      "sha256": "57e0fc827a6639f76b1139577894414f5b9907d7f6b5be03c34f2a74314fdc1d",
       "source": "framework/skills/analyze/templates/pre-code-report.md"
     },
     ".agents/skills/analyze/templates/python-script-structure.py": {
@@ -45,11 +45,11 @@
       "source": "framework/skills/analyze/templates/r-script-structure.R"
     },
     ".agents/skills/analyze/templates/results-summary.md": {
-      "sha256": "73644d43336151d7d038d3dd2fb5e98dbe8cb3f5abe8bdcf4ca9e563ddfb4e59",
+      "sha256": "8347564a9945760c0bcfd7163961f7127efdb546e1ffc9ed3f191ae33b6fe3bf",
       "source": "framework/skills/analyze/templates/results-summary.md"
     },
     ".agents/skills/analyze/templates/stata-script-structure.do": {
-      "sha256": "127e2749b91ca146e5df2a39ff12f1425fbbf6d7ccaec147b657e8cf9258813d",
+      "sha256": "2d6adde071b5622a6b8e4e9d9f3717c9dc3440537fc1acb7c7436af7f692e117",
       "source": "framework/skills/analyze/templates/stata-script-structure.do"
     },
     ".agents/skills/careful/SKILL.md": {
@@ -149,7 +149,7 @@
       "source": "framework/skills/new-project/gotchas.md"
     },
     ".agents/skills/promote/SKILL.md": {
-      "sha256": "599441d88719c7a834c7ced0c093361e4b296857859ae531a26214844a10549e",
+      "sha256": "a38787e728309e215f45f932a2329d3a409ab708ab827cade2eb3f58434eebbf",
       "source": "framework/skills/promote/workflow.md"
     },
     ".agents/skills/promote/agents/openai.yaml": {
@@ -185,7 +185,7 @@
       "source": "framework/skills/review/templates/causal-audit-4-phases.md"
     },
     ".agents/skills/review/templates/code-review-16-categories.md": {
-      "sha256": "151eeaa2f1810707717d50f198fe42dca31f0ecefd99526eeaff1bf3db38030d",
+      "sha256": "88acd38d5ab5afb48c1241ba49517fa1be50ea13cfca7ee9f1ef69fd507765ad",
       "source": "framework/skills/review/templates/code-review-16-categories.md"
     },
     ".agents/skills/review/templates/data-review-6-categories.md": {
@@ -373,12 +373,16 @@
       "source": "framework/skills/talk/templates/quarto-scaffold.qmd"
     },
     ".agents/skills/tools/SKILL.md": {
-      "sha256": "60a7da6caa9ac389e46173955b38b1fdadd6c30ea627e5d9861de466d54c0362",
+      "sha256": "c257900fb1bce1c18b7e482461dc5347389c0250409f91a6f2fae55001f179d3",
       "source": "framework/skills/tools/workflow.md"
     },
     ".agents/skills/tools/gotchas.md": {
       "sha256": "ce4361774564776ba868e38a9f7cf600ce4a20e674103f8e92412140f4292750",
       "source": "framework/skills/tools/gotchas.md"
+    },
+    ".agents/skills/tools/references/stata-reproduce.md": {
+      "sha256": "bc16b678f6219a952f27fad7822fb4f9900c5713efb532ef37ac778c5eb684ec",
+      "source": "framework/skills/tools/references/stata-reproduce.md"
     },
     ".agents/skills/write/SKILL.md": {
       "sha256": "a60772426c149d8ab12bbcf33c7b94969d4427b6b2f1e7d07c78feacd9b0d733",
@@ -517,7 +521,7 @@
       "source": "framework/references/coding-standards-r.md"
     },
     ".claude/references/coding-standards-stata.md": {
-      "sha256": "1ddd044db76ebe17a2dd76e4c7be007d3f7209e573a43d11274ea45c87b50600",
+      "sha256": "e12af34f46d4fb97479cc375ede0ccbfebb3c20882b714a7bfbf599ed3455b1c",
       "source": "framework/references/coding-standards-stata.md"
     },
     ".claude/references/domain-profile.md": {
@@ -549,7 +553,7 @@
       "source": "framework/rules/data-sourcing.md"
     },
     ".claude/rules/explorations.md": {
-      "sha256": "b97160bc5c9b17b2e9ab2ffe8fe4cd1f326edfac1eaf7138bd31d9674f4eca20",
+      "sha256": "68b517d10b3f91b746e2ca5ce974fc6297224f7e6aa630e8c1564953bdd87705",
       "source": "framework/rules/explorations.md"
     },
     ".claude/rules/html-dashboard.md": {
@@ -557,7 +561,7 @@
       "source": "framework/rules/html-dashboard.md"
     },
     ".claude/rules/language-policy.md": {
-      "sha256": "9233fe872e0cc1d451d87b1a13826e46abbe5c50f38da4519605606a5ac63ff6",
+      "sha256": "fac774a99b1ec3b8a6d764451705186c0df96a2f20fd6a1f3ce089425958c86a",
       "source": "framework/rules/language-policy.md"
     },
     ".claude/rules/lifecycle.md": {
@@ -597,7 +601,7 @@
       "source": "framework/rules/working-paper-format.md"
     },
     ".claude/skills/analyze/SKILL.md": {
-      "sha256": "baeb4fd20c26f9ec7c6dac69846c76d596088ccb97fcaab179e023ceb8dac72e",
+      "sha256": "ddf60d689b91b5ff73667bdd4dbeee6f4d03e990c79b932acc0e9ff426067526",
       "source": "framework/skills/analyze/workflow.md"
     },
     ".claude/skills/analyze/config/replication-tolerances.json": {
@@ -629,7 +633,7 @@
       "source": "framework/skills/analyze/templates/paper-to-code-map.md"
     },
     ".claude/skills/analyze/templates/pre-code-report.md": {
-      "sha256": "f91f2de995981834b96735ee6c9ae782cb405da9d9740309c651149c38894eb6",
+      "sha256": "57e0fc827a6639f76b1139577894414f5b9907d7f6b5be03c34f2a74314fdc1d",
       "source": "framework/skills/analyze/templates/pre-code-report.md"
     },
     ".claude/skills/analyze/templates/python-script-structure.py": {
@@ -641,11 +645,11 @@
       "source": "framework/skills/analyze/templates/r-script-structure.R"
     },
     ".claude/skills/analyze/templates/results-summary.md": {
-      "sha256": "c644020ba49e5450a101a25d38eb3184ac3f4c05fef045a5ab0cb00c7f5d1b13",
+      "sha256": "01956a0b7a6abcfd3da83a98b53cc4bcd12d57c6c209130995195744192fbd73",
       "source": "framework/skills/analyze/templates/results-summary.md"
     },
     ".claude/skills/analyze/templates/stata-script-structure.do": {
-      "sha256": "127e2749b91ca146e5df2a39ff12f1425fbbf6d7ccaec147b657e8cf9258813d",
+      "sha256": "2d6adde071b5622a6b8e4e9d9f3717c9dc3440537fc1acb7c7436af7f692e117",
       "source": "framework/skills/analyze/templates/stata-script-structure.do"
     },
     ".claude/skills/careful/SKILL.md": {
@@ -745,7 +749,7 @@
       "source": "framework/skills/new-project/gotchas.md"
     },
     ".claude/skills/promote/SKILL.md": {
-      "sha256": "b6f3383eb5f3d8ba0b02fefb1458c5883a68664ac0ee15442972ec2761e11881",
+      "sha256": "6ae80077e1a9ba5a0d8126d9d1b5e59c2ecf2a6e5922d95944e7177e043f51ac",
       "source": "framework/skills/promote/workflow.md"
     },
     ".claude/skills/promote/gotchas.md": {
@@ -777,7 +781,7 @@
       "source": "framework/skills/review/templates/causal-audit-4-phases.md"
     },
     ".claude/skills/review/templates/code-review-16-categories.md": {
-      "sha256": "919f3c7258a9f3a762a0612b045b8d8399ac523f18933d1a6988e3eee7e392c5",
+      "sha256": "c6f2247490c177c523644a4fcbe7d701f2fae02740d735ba6f5feb9f64a04901",
       "source": "framework/skills/review/templates/code-review-16-categories.md"
     },
     ".claude/skills/review/templates/data-review-6-categories.md": {
@@ -965,12 +969,16 @@
       "source": "framework/skills/talk/templates/quarto-scaffold.qmd"
     },
     ".claude/skills/tools/SKILL.md": {
-      "sha256": "6983b4298f6ff4d688750297268b6f2bf230f92537b4cf33be379c3a36548025",
+      "sha256": "f006f7b45fb220c6f8c69eab05fbaaf266c00bd36f36e1eea3051184e1da1aea",
       "source": "framework/skills/tools/workflow.md"
     },
     ".claude/skills/tools/gotchas.md": {
       "sha256": "86ae1efdcff972e22d865127bdf5cfb11bb7208bc4d4bf3968073468f16b5288",
       "source": "framework/skills/tools/gotchas.md"
+    },
+    ".claude/skills/tools/references/stata-reproduce.md": {
+      "sha256": "bc16b678f6219a952f27fad7822fb4f9900c5713efb532ef37ac778c5eb684ec",
+      "source": "framework/skills/tools/references/stata-reproduce.md"
     },
     ".claude/skills/write/SKILL.md": {
       "sha256": "e2da2cc13dcd1874ddcdf9236cc4be90c365845b508d6965c241568d7f1be75e",
@@ -1106,5 +1114,5 @@
     }
   },
   "schema_version": 1,
-  "template_version": "26.12.2"
+  "template_version": "26.12.3"
 }

@@ -28,7 +28,9 @@ Write a complete `.do` file before estimation. Discover the actual tools through
 
 Use a reproducible `.dta` handoff from Python, for example `DataFrame.to_stata()`, and verify types, missing-value codes, labels, dates, and precision after loading in Stata. A CSV handoff needs explicit import and schema checks. Do not describe parquet as directly readable by `import delimited`. Never retype data or estimates manually.
 
-Stata standards: `framework/references/coding-standards-stata.md`; scaffold: `framework/skills/analyze/templates/stata-script-structure.do`. Load Python, R, or Julia standards only for languages used.
+For every new Stata estimation do-file, including a standalone request, follow **B1 readiness** in `framework/references/coding-standards-stata.md`. The first run must save a log per attempt and the native estimates and actual sample keys for each successful fit. Map model IDs to the exported results. Run the paired B1 comparison only on explicit request.
+
+Adapt `framework/skills/analyze/templates/stata-script-structure.do` to the study. Load Python, R or Julia standards only for languages used.
 
 ## Reproducibility across languages
 

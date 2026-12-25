@@ -193,6 +193,7 @@
     "framework/skills/talk/templates/quarto-scaffold.qmd",
     "framework/skills/talk/workflow.md",
     "framework/skills/tools/gotchas.md",
+    "framework/skills/tools/references/stata-reproduce.md",
     "framework/skills/tools/workflow.md",
     "framework/skills/write/gotchas.md",
     "framework/skills/write/references/notation-protocol.md",
@@ -203,6 +204,7 @@
     "framework/skills/write/templates/section-templates.md",
     "framework/skills/write/templates/style-extraction-protocol.md",
     "framework/skills/write/workflow.md",
+    "framework/stata_evidence.py",
     "framework/third_party/clo-author/LICENSE",
     "framework/third_party/clo-author/provenance.json",
     "framework/verification_report.py",
@@ -223,6 +225,7 @@
     "scripts/run_hook.py",
     "scripts/session_guards.py",
     "scripts/spec_history.py",
+    "scripts/stata_reproduce.py",
     "scripts/style_metrics.py",
     "scripts/sync_adapters.py",
     "scripts/upgrade_project.py",
@@ -252,6 +255,9 @@
     ".gitignore": "framework/distribution/defaults/gitignore"
   },
   "required_files": [
+    "scripts/stata_reproduce.py",
+    "framework/stata_evidence.py",
+    "framework/skills/tools/references/stata-reproduce.md",
     "scripts/spec_history.py",
     "framework/skills/analyze/references/specification-history.md",
     "framework/verification_report.py",

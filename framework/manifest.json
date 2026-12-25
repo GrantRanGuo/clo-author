@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "template_version": "26.12.2",
+  "template_version": "26.12.3",
   "skills": [
     {
       "name": "analyze",
@@ -128,9 +128,9 @@
     },
     {
       "name": "tools",
-      "description": "Install or upgrade clo-author, add missing research folders, or run project utilities such as compile, validate-bib, lint, dashboard, journal, context, learn, commit, deploy and Overleaf sync. Every Overleaf push needs explicit PI approval for that draft and destination.",
+      "description": "Install or upgrade clo-author, add missing research folders, compare two Stata do-files on request with stata-reproduce, or run project utilities such as compile, validate-bib, lint, dashboard, journal, context, learn, commit, deploy and Overleaf sync. Every Overleaf push needs explicit PI approval for that draft and destination.",
       "claude_metadata": {
-        "argument-hint": "[dashboard | commit | compile | overleaf | validate-bib | lint | journal | context | deploy | learn | install | upgrade] [args]",
+        "argument-hint": "[dashboard | commit | compile | overleaf | validate-bib | stata-reproduce | lint | journal | context | deploy | learn | install | upgrade] [args]",
         "allowed-tools": "Read,Grep,Glob,Task"
       }
     },

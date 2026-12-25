@@ -156,6 +156,29 @@ class DeliverableTests(unittest.TestCase):
                     self.assertIn("| " + column, source)
         self.assertNotIn("until the PI runs", template)
 
+    def test_stata_promotion_reminder_reaches_both_proposal_forms_and_hosts(self):
+        rule = read("rules/explorations.md").split("### Stata reminder at promotion", 1)[1].split("---", 1)[0]
+        for term in ("actual sample keys", "full covariance", "column order", "advisory",
+                     "**not run**", "**incomplete**", "**different**", "**match**"):
+            self.assertIn(term, rule)
+        proposals = [(ROOT / "templates/exploration-readme.md").read_text(),
+                     read("skills/analyze/templates/results-summary.md")]
+        workflows = [read("skills/promote/workflow.md")]
+        for host in (".agents", ".claude"):
+            skills = ROOT / host / "skills"
+            proposals.append((skills / "analyze/templates/results-summary.md").read_text())
+            workflows.append((skills / "promote/SKILL.md").read_text())
+        for proposal in proposals:
+            section = proposal.split("## Promotion ", 1)[1].split("\n## ", 1)[0]
+            self.assertIn("clean up a separate replication copy", section)
+            self.assertIn("request B1", section)
+            self.assertIn("only on explicit request", section)
+        for workflow in workflows:
+            self.assertIn("tools stata-reproduce", workflow)
+            self.assertIn("Run B1 only on explicit request", workflow)
+            self.assertIn("wrapper", workflow)
+            self.assertIn("Do not delay an authorized copy", workflow)
+
     def test_pipeline_examples_follow_the_language_policy(self):
         layout = read("rules/explorations.md")
         governance = (ROOT / "templates/constitutional-governance.md").read_text()

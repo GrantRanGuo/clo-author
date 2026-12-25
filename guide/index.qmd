@@ -85,7 +85,7 @@ An assessment-only request produces findings and recommended fixes. Request repa
 | [Rules & Invariants](rules.qmd) | Evidence safeguards and readiness states |
 | [Hooks & Automation](hooks.qmd) | Trust, session guards, lifecycle, and coverage limits |
 | [Customization](customization.qmd) | Project facts, profiles, local skills, and source edits |
-| [What's New](changelog.qmd#r26122) | 26.12.2 changes to estimation records, headline findings and submission checks |
+| [What's New](changelog.qmd#r26123) | 26.12.3 brings clearer Stata do-files and on-demand reproducibility checks |
 
 ## Requirements and support baseline
 
